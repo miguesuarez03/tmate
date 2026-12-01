@@ -1,7 +1,7 @@
 # AGENTS.md — Normas comunes para Claude y Codex
 
 Este archivo lo leen los dos agentes que trabajan en este repo: **Claude Code** y **Codex**.
-El contexto técnico completo (arquitectura, comandos, SSG, datos, rutas, estilos, despliegue) está en `CLAUDE.md`: **léelo antes de tocar código**.
+El contexto técnico está en dos archivos: `CLAUDE.md` (proyecto, comandos y flujo; **léelo antes de tocar código**) y `docs/arquitectura.md` (SSG, datos y capas, ciudades nuevas, «Mi universidad», rutas, estilos, iconos, despliegue, tests y reglas de coste; **lee la sección del área que vayas a tocar o revisar**).
 
 ## Proyecto
 MAbroad (repo `tmate`): web en español para elegir ciudad de Erasmus. React + Vite, sin backend, prerenderizada (SSG) y desplegada en Vercel. Dueño: Miguel.
