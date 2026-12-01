@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "../Link";
 import Flag from "../Flag";
 import styles from "./Experiences.module.css";
 

@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from "react";
-import { BrowserRouter } from "react-router-dom";
+import { BrowserRouter } from "react-router";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import AppShell from "./AppShell";
@@ -64,12 +64,12 @@ export default function App() {
   }, []);
   const idle = useIdleReady();
 
-  // v7_startTransition: al navegar, la página anterior se queda a la vista
-  // hasta que la nueva (su chunk y, en una ciudad, su ficha) está lista, en
+  // React Router navega dentro de startTransition: la página anterior se queda
+  // a la vista hasta que la nueva (su chunk y, en una ciudad, su ficha) está lista, en
   // vez de cambiarla por un fallback vacío. Mientras, NavigationProgress
   // enseña la barra de carga.
   return (
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <BrowserRouter>
       <AppShell pages={PAGES} />
       {idle && (
         <Suspense fallback={null}>

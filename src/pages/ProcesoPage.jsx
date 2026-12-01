@@ -1,5 +1,6 @@
 import { useRef, useEffect } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router";
+import Link from "../components/Link";
 import { Navbar, Footer, SectionLabel } from "../components/Layout";
 import JourneySteps from "../components/JourneySteps";
 import { IconLupa, IconClipboard, IconSobre, IconCheck, IconEdificio, IconMaleta, IconFiesta, IconCasa, IconBombilla, IconLearningAgreement, IconDocumento, IconComparar, IconBeca } from "../components/icons";

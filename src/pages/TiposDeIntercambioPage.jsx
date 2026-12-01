@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "../components/Link";
 import { Navbar, Footer, SectionLabel } from "../components/Layout";
 import { IconGlobo, IconBeca, IconDocumento, IconMaleta, IconViajes } from "../components/icons";
 import { useSEO } from "../hooks/useSEO";

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useMemo, useId, lazy, Suspense } from "react";
-import { useNavigate, useSearchParams, Link } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router";
+import Link from "../components/Link";
 import {
   formatScore,
   getAllCities, findBestCityMatch, getCitiesGroupedByRegion,

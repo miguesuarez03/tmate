@@ -1069,3 +1069,10 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 - Propuesta enviada a Miguel; pendiente de su visto bueno antes de programar.
 - Visto bueno recibido (con «Tu grado» y mismo estilo con y sin universidad). Después: Lisboa 437 px (390) y 328 px (1280); capturas `despues*` en `tmp/convenios/`.
 - `npm test` 97/97, build 286/286 y `check:responsive` limpios. Codex (solo diff): «sin cambios». Preview: tmate-git-tarea-convenios-compacto-miguelsuarez-tmate.vercel.app. OK de Miguel recibido: integrado en `main` por fast-forward.
+
+## tarea/react-router-7
+
+- `react-router-dom` 6.30.6 → `react-router` 7.18.7 (solo ese paquete; la 8 pide React 19). Trae `cookie` y `set-cookie-parser`, que no acaban usándose aquí. `npm audit`: 0.
+- Aviso previo en v6: solo `v7_relativeSplatPath` (activado en un commit aparte; sin efecto, no hay enlaces relativos en rutas splat). `v7_startTransition` ya estaba. Las demás flags son de data routers.
+- La v7 añade `data-discover="true"` a cada `<Link>`: se quita con `src/components/Link.jsx` (`discover="none"`).
+- Build frente a v6: 662 archivos en ambos, 286 páginas, 287 HTML + sitemap y robots idénticos salvo hashes; JS total 5136 → 5154 kB. npm test 97/97, check:responsive limpio (553).

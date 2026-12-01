@@ -1,6 +1,7 @@
 import { formatScore } from "../lib/cities";
 import { useId, useState, useEffect, useRef } from "react";
-import { useLocation, Link } from "react-router-dom";
+import { useLocation } from "react-router";
+import Link from "./Link";
 import {
   IconExplorar,
   IconCityMatch,

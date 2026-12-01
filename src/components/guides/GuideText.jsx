@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { Link } from "react-router-dom";
+import Link from "../Link";
 
 // Formato inline de src/data/guides.js (y de las respuestas de src/data/faqs.js):
 //   [texto](/ruta)       → <Link> interno

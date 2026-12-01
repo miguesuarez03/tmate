@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { getAllCities } from "../../lib/cities";
 import { createPortal } from "react-dom";
-import { Link } from "react-router-dom";
+import Link from "../Link";
 import { IconCheck, IconLapiz } from "../icons";
 import styles from "./ShareExperienceModal.module.css";
 import { CONTACT_EMAIL } from "../../data/contact";

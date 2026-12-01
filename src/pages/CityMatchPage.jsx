@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useRef, useId } from "react";
 import Flag from "../components/Flag";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
+import Link from "../components/Link";
 import { useSessionUrlParams } from "../hooks/useSessionMemory";
 import { CITY_MATCH_QUESTION_IDS, CITY_MATCH_QUESTION_COUNT } from "../data/cityMatch";
 import { formatScore, getMatchCities, getScoreMap, getOverallScore, isErasmusEligible, getCitySize, parseMinCost } from "../lib/cities";

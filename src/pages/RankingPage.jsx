@@ -1,5 +1,6 @@
 import { useMemo } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router";
+import Link from "../components/Link";
 import { Navbar, Footer, SectionLabel } from "../components/Layout";
 import Flag from "../components/Flag";
 import { IconMedalla, IconGrafica, IconComparar, IconCityMatch } from "../components/icons";

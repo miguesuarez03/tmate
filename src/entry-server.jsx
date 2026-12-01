@@ -16,7 +16,7 @@
 // a window/document/localStorage (que vive en efectos) es inofensivo aquí.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { StaticRouter } from "react-router-dom/server";
+import { StaticRouter } from "react-router";
 import { renderToString } from "react-dom/server";
 import AppShell from "./AppShell";
 import { matchRoute, preloadRouteData } from "./routes";

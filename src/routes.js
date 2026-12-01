@@ -14,7 +14,7 @@
 // renderizar, decláralo aquí o React verá un HTML distinto al hidratar.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { matchPath } from "react-router-dom";
+import { matchPath } from "react-router";
 import { loadCityDetail } from "./lib/cities";
 import { loadUniversityPage } from "./lib/universityPages";
 

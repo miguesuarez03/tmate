@@ -6,7 +6,7 @@ import {
   Marker,
   ZoomableGroup,
 } from "react-simple-maps";
-import { Link } from "react-router-dom";
+import Link from "./Link";
 import styles from "./WorldMap.module.css";
 import { formatScore, getAllCities, getOverallScore, getScoreMap, getScoreLevel, getMapCountry, getMapCountries } from "../lib/cities";
 import { CITY_COORDS } from "../lib/cityCoords";

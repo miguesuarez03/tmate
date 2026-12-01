@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router";
+import Link from "../components/Link";
 import { Navbar, Footer, SectionLabel } from "../components/Layout";
 import Flag from "../components/Flag";
 import UniversityOfficialInfo from "../components/university/UniversityOfficialInfo";

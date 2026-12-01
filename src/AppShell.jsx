@@ -1,5 +1,5 @@
 import { Suspense, createElement, useEffect, useState, useSyncExternalStore } from "react";
-import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router";
 import ScrollRestoration from "./components/ScrollRestoration";
 import RouteLoader from "./components/RouteLoader";
 import RouteErrorBoundary from "./components/RouteErrorBoundary";

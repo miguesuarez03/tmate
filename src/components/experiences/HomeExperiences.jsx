@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import Flag from "../Flag";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
+import Link from "../Link";
 import { FOUNDER_EXPERIENCE, HOME_EXPERIENCES_REPLACE_FOUNDER_AT } from "../../data/cityExperiences";
 import { getAllExperiences, getFounderEntry, getCityBySlug } from "../../lib/cities";
 import { SectionLabel, MASymbol } from "../Layout";

@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
+import Link from "./Link";
 import styles from "./FeedbackWidget.module.css";
 import { CONTACT_EMAIL } from "../data/contact";
 

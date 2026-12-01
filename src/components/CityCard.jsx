@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { Link } from "react-router-dom";
+import Link from "./Link";
 import { IconFuego } from "./icons";
 import { isErasmusEligible, getErasmusTransition, getOverallScore } from "../lib/cities";
 import ScoreRing from "./ScoreRing";

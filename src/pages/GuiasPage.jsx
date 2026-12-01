@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "../components/Link";
 import { Navbar, Footer, SectionLabel } from "../components/Layout";
 import { useSEO } from "../hooks/useSEO";
 import { getGuides, getGuidePath, getGuideReadingMinutes, GUIDES_INDEX_META, GUIDES_INDEX_JSON_LD } from "../lib/guides";

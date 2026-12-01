@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router";
 import { useIsoLayoutEffect } from "./useIsoLayoutEffect";
 import { getUniversityEntry } from "../data/universities/registry";
 import { buildUniversityView, getCampus, getDegreeName, isStudyRelation } from "../lib/universities";

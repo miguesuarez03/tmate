@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "../Link";
 import { useUniversity } from "../../hooks/useUniversity";
 import { formatPlacesBadge, formatAgreementCount, getUniversityPath } from "../../lib/universities";
 import styles from "./University.module.css";

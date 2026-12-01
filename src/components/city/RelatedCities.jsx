@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "../Link";
 import Flag from "../Flag";
 import styles from "./RelatedCities.module.css";
 import { IconComparar } from "../icons";

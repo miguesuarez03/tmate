@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 import { IconUniversidad } from "../icons";
 import { useUniversity } from "../../hooks/useUniversity";
 import { useFloatingBelow, useScrollLock } from "../../hooks/useFloatingBelow";

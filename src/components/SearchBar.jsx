@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useId } from "react";
 import { createPortal } from "react-dom";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { searchCities, findBestCityMatch } from "../lib/cities";
 import { IconLupa, IconPin } from "./icons";
 import Flag from "./Flag";

@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from "react";
 import Flag from "../components/Flag";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
+import Link from "../components/Link";
 import {
   formatScore,
   getAllCities, getScoreMap, getOverallScore, parseMinCost, getProgramLabel, getCompareLeader, buildCompareVerdict, COMPARE_MIN_CATEGORY_GAP,

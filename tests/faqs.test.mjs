@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { HOME_FAQS, BECA_FAQS } from "../src/data/faqs.js";
 import { HOME_JSON_LD, BECA_JSON_LD, plainInline } from "../src/lib/seo.js";
 import { ROUTES } from "../src/routes.js";
-import { matchPath } from "react-router-dom";
+import { matchPath } from "react-router";
 
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 const HOME_ANCHORS = new Set(["#destinos"]);

@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import { getCityBySlug, getRelatedCities, getOverallScore, getCityReview } from "../lib/cities";
 import { useCityDetail } from "../hooks/useCityDetail";
 import { getCityJsonLd, getBreadcrumbJsonLd } from "../lib/seo";

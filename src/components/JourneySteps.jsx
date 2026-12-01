@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "./Link";
 import { IconProceso, IconCityMatch, IconComparar, IconBeca, IconLearningAgreement, IconDocumento } from "./icons";
 import styles from "./JourneySteps.module.css";
 
