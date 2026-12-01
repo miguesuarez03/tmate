@@ -69,7 +69,7 @@ export default function App() {
   // vez de cambiarla por un fallback vacío. Mientras, NavigationProgress
   // enseña la barra de carga.
   return (
-    <BrowserRouter future={{ v7_startTransition: true }}>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <AppShell pages={PAGES} />
       {idle && (
         <Suspense fallback={null}>
