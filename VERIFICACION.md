@@ -1054,3 +1054,11 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 - Vite 5→6.4.5 o posterior bastaría para quitar vite y esbuild (`@vitejs/plugin-react` 4.7.0 ya lo admite). Vite 8 (tarea aparte del plan) pide Node ^20.19 o ≥22.12.
 - React Router 6→7: Node ≥20, React ≥18; `StaticRouter` deja de importarse de `react-router-dom/server` (`src/entry-server.jsx`).
 - Exposición: `deserializeErrors` es de la hidratación SSR de React Router y aquí se usan `BrowserRouter`/`StaticRouter` sin datos de hidratación. El open redirect exige pasar a `<Link>`/`navigate` una ruta controlada por terceros; revisados por búsqueda, los destinos salen de datos propios o de la ruta actual.
+
+### Subida a Vite 6.4.5 (misma rama)
+
+- `vite` fijado a 6.4.5 (sin `^`: no pasar de ahí en esta tarea); `esbuild` 0.25.12. `@vitejs/plugin-react` 4.7.0 ya lo admitía; no hay vitest.
+- Guía de migración revisada: `vite.config.js` no define `resolve.conditions`, `ssr.resolve` ni `json`; sin cambios de código ni de configuración.
+- `npm audit`: quedan 2 moderadas (react-router y react-router-dom).
+- Build frente a Vite 5: 662 archivos en ambos, 286 páginas prerenderizadas, HTML idéntico salvo hashes, mismas precargas en home, Lisboa y /universidades/loyola; JS total 4986 → 5015 kB, CSS igual.
+- npm test 96/96, check:responsive limpio (553), `vite dev` arranca y sirve.

@@ -34,7 +34,7 @@
     "country-flag-icons": "^1.6.20",
     "playwright-core": "^1.65.1",
     "typescript": "^6.0.3",
-    "vite": "^5.1.0",
+    "vite": "6.4.5",
     "world-atlas": "^2.0.2"
   },
   "overrides": {
