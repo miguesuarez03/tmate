@@ -328,3 +328,19 @@ test("sugerencias: con una o dos letras no hay coincidencias aproximadas", async
   assert.deepEqual(searchDegrees(loyola, "zq"), []);
   assert.equal(searchDegrees(loyola, "ps")[0].id, "psicologia");
 });
+
+test("groupByHostUniversity: una fila por universidad, las de tu grado primero y sin idiomas inventados", async () => {
+  const { groupByHostUniversity } = await import("../src/lib/universities.js");
+  const rel = (university, degreeIds, languageRequirement) => ({ university, degreeIds, languageRequirement });
+  const rows = groupByHostUniversity([
+    rel("B", ["ade"], "Inglés B1"), rel("B", ["ade"], "inglés B1"),
+    rel("A", ["derecho"], "Inglés B2 https://example.org/x"),
+    rel("C", ["ade"], "Inglés B1"), rel("C", [], ""),
+  ], "derecho");
+  assert.deepEqual(rows.map((r) => [r.university, r.relations.length, r.mine]), [["A", 1, true], ["B", 2, false], ["C", 2, false]]);
+  assert.equal(rows[0].language, "Inglés B2");
+  assert.equal(rows[1].language, "Inglés B1");
+  // Si algún convenio no dice idioma, no se atribuye el de los demás.
+  assert.equal(rows[2].language, null);
+  assert.equal(rows[2].languageVaries, true);
+});

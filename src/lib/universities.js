@@ -228,6 +228,41 @@ export function formatAgreementCount(n) {
   return `${n} convenio${n === 1 ? "" : "s"}`;
 }
 
+/**
+ * Convenios de una ciudad agrupados por universidad de destino, para la ficha
+ * (una fila por universidad). Solo datos del portal:
+ *  · degreeIds   grados que el portal indica (sin repetir);
+ *  · language    el requisito si es el mismo en todos sus convenios (sin URL);
+ *  · languageVaries  hay requisito, pero no es el mismo en todos;
+ *  · mine        el portal indica el grado elegido en algún convenio.
+ * Orden: las de tu grado primero; después, por número de convenios y nombre.
+ * @param {any[]} relations
+ * @param {string | null} [degreeId]
+ */
+export function groupByHostUniversity(relations = [], degreeId = null) {
+  const groups = new Map();
+  for (const rel of relations) {
+    if (!groups.has(rel.university)) groups.set(rel.university, []);
+    groups.get(rel.university).push(rel);
+  }
+  return [...groups]
+    .map(([university, list]) => {
+      const languages = list.map((r) => cleanPortalText(r.languageRequirement)?.replace(URL_RE, "").replace(/\s{2,}/g, " ").trim() || null);
+      const distinct = new Set(languages.filter(Boolean).map((l) => fold(l).replace(/[.,;:]+$/, "")));
+      const same = distinct.size === 1 && languages.every(Boolean);
+      const degreeIds = [...new Set(list.flatMap((r) => r.degreeIds ?? []))];
+      return {
+        university,
+        relations: list,
+        degreeIds,
+        language: same ? languages[0] : null,
+        languageVaries: !same && distinct.size > 0,
+        mine: Boolean(degreeId) && degreeIds.includes(degreeId),
+      };
+    })
+    .sort((a, b) => b.mine - a.mine || b.relations.length - a.relations.length || a.university.localeCompare(b.university, "es"));
+}
+
 /** Texto del distintivo: «3 convenios · Erasmus+ · Bilateral». */
 export function formatPlacesBadge(relations = []) {
   const { count, types } = summarizeRelations(relations);

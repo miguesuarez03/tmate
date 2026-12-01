@@ -1,10 +1,10 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useUniversity } from "../../hooks/useUniversity";
 import { getUniversityEntry } from "../../data/universities/registry";
 import {
   getAgreementLabel, formatExtractedAt, formatAgreementCount, studentQuoteLabel,
   cleanPortalText, splitPortalCosts, linkifyParts, getDegreeShortName, relationMatchesDegree, getUniversityPath,
+  groupByHostUniversity,
 } from "../../lib/universities";
 import styles from "./University.module.css";
 
@@ -49,24 +49,24 @@ function PortalText({ text }) {
   );
 }
 
-function PlaceCard({ rel, cityName, shortName }) {
+/** Detalle de un convenio (dentro de la fila plegada de su universidad). */
+function Agreement({ rel, cityName, shortName, degreeName }) {
   const otherCity = norm(rel.city) !== norm(cityName) ? rel.city : null;
   // Textos del portal ordenados (sin «||» ni erratas) y coste de vida y
   // alojamiento por separado; las cifras no cambian.
   const { living, housing } = splitPortalCosts(rel);
   const language = cleanPortalText(rel.languageRequirement);
   const major = cleanPortalText(rel.major);
+  const degrees = (rel.degreeIds ?? []).map(degreeName).filter(Boolean).join(", ");
   return (
-    <li className={styles.placeCard}>
-      <div className={styles.placeHead}>
-        <p className={styles.placeUni}>
-          {rel.university}
-          {otherCity && <span className={styles.placeCity}> · {otherCity}</span>}
-        </p>
+    <li className={styles.agreement}>
+      <p className={styles.agreementHead}>
         <span className={styles.agreementTag}>{getAgreementLabel(rel.agreementType)}</span>
-      </div>
-      {rel.degreesUnspecified && <p className={styles.rriTag}>Consulta en tu oficina de RRII</p>}
+        {otherCity && <span>{otherCity}</span>}
+        {rel.degreesUnspecified && <span className={styles.rriTag}>Consulta en tu oficina de RRII</span>}
+      </p>
       <dl className={styles.placeFacts}>
+        {degrees && (<><dt>Grados</dt><dd>{degrees}</dd></>)}
         {language && (<><dt>Idioma requerido</dt><dd><PortalText text={language} /></dd></>)}
         {living && (<><dt>Coste de vida al mes</dt><dd><PortalText text={living} /></dd></>)}
         {housing && (<><dt>Alojamiento</dt><dd><PortalText text={housing} /></dd></>)}
@@ -77,136 +77,110 @@ function PlaceCard({ rel, cityName, shortName }) {
   );
 }
 
-/** Tarjetas de convenios y, plegados, los de otros programas (MAGIS…). */
-function PlaceLists({ list, others, cityName, shortName }) {
+/** Una universidad de destino: una línea a la vista y sus convenios plegados. */
+function HostRow({ group, cityName, shortName, degreeName }) {
+  const { university, relations, degreeIds, language, languageVaries, mine } = group;
+  const names = degreeIds.map(degreeName).filter(Boolean);
+  const meta = [
+    formatAgreementCount(relations.length),
+    names.length > 2 ? `${names.length} grados` : names.join(", "),
+    language ?? (languageVaries ? "Idioma según convenio" : null),
+  ].filter(Boolean);
   return (
-    <>
-      {list.length > 0 && (
-        <ul className={styles.placesList}>
-          {list.map((rel) => <PlaceCard key={rel.relationId} rel={rel} cityName={cityName} shortName={shortName} />)}
+    <li>
+      <details className={styles.host}>
+        <summary>
+          <span className={styles.hostName}>
+            {university}
+            {mine && <span className={styles.mineTag}>Tu grado</span>}
+          </span>
+          <span className={styles.hostMeta}>{meta.join(" · ")}</span>
+        </summary>
+        <ul className={styles.agreements}>
+          {relations.map((rel) => (
+            <Agreement key={rel.relationId} rel={rel} cityName={cityName} shortName={shortName} degreeName={degreeName} />
+          ))}
         </ul>
-      )}
-      {others.length > 0 && (
-        <details className={styles.otherPrograms}>
-          <summary>
-            Otros programas: {[...new Set(others.map((r) => getAgreementLabel(r.agreementType)))].join(", ")} ({others.length})
-          </summary>
-          <p className={styles.pendingSub}>No son intercambios de estudios de un cuatrimestre o un curso.</p>
-          <ul className={styles.placesList}>
-            {others.map((rel) => <PlaceCard key={rel.relationId} rel={rel} cityName={cityName} shortName={shortName} />)}
-          </ul>
-        </details>
-      )}
-    </>
+      </details>
+    </li>
   );
 }
 
-/** Enlace a la página de la universidad y fuente (portal de movilidad y fecha). */
-function PlacesFoot({ entry, agreements }) {
+const VISIBLE = 3;
+
+/** Los convenios de una universidad de origen en esta ciudad. */
+function HomeUniversity({ entry, agreements, cityName, degreeId }) {
+  const degreeName = (id) => getDegreeShortName(entry.degrees?.find((d) => d.id === id)?.name, id);
+  const { study, other } = agreements;
+  const groups = groupByHostUniversity(study, degreeId);
+  const noneForDegree = degreeId && study.length > 0 && !study.some((r) => relationMatchesDegree(r, degreeId));
+  const row = (g) => (
+    <HostRow key={g.university} group={g} cityName={cityName} shortName={entry.shortName} degreeName={degreeName} />
+  );
   return (
-    <>
-      <p className={styles.placesMore}>
-        <Link to={getUniversityPath(entry.id)}>Todos los destinos de {entry.shortName}, por grado y por país →</Link>
+    <div className={styles.home}>
+      <p className={styles.homeLine}>
+        {entry.name}: {study.length ? formatAgreementCount(study.length) : "sin convenios de estudios aquí"}
       </p>
-      <p className={styles.placesFoot}>
-        <a href={agreements.source} target="_blank" rel="noopener noreferrer" className={styles.portalLink}>
-          Ver en el portal de {entry.shortName} ↗
-        </a>
+      {noneForDegree && <p className={styles.noneForDegree}>Ningún convenio para tu grado en este destino</p>}
+      {groups.length > 0 && <ul className={styles.hosts}>{groups.slice(0, VISIBLE).map(row)}</ul>}
+      {groups.length > VISIBLE && (
+        <details className={styles.more}>
+          <summary>Ver todos ({groups.length})</summary>
+          <ul className={styles.hosts}>{groups.slice(VISIBLE).map(row)}</ul>
+        </details>
+      )}
+      {other.length > 0 && (
+        <details className={styles.otherPrograms}>
+          <summary>
+            Otros programas: {[...new Set(other.map((r) => getAgreementLabel(r.agreementType)))].join(", ")} ({other.length})
+          </summary>
+          <p className={styles.pendingSub}>No son intercambios de estudios de un cuatrimestre o un curso.</p>
+          <ul className={styles.hosts}>{groupByHostUniversity(other).map(row)}</ul>
+        </details>
+      )}
+      <p className={styles.homeFoot}>
+        <Link to={getUniversityPath(entry.id)}>Todos los destinos de {entry.shortName} →</Link>
+        <a href={agreements.source} target="_blank" rel="noopener noreferrer">Ver en el portal de {entry.shortName} ↗</a>
         <span>
-          Fuente: {entry.name}, portal de movilidad ({formatExtractedAt(agreements.extractedAt)}). Confirma siempre
-          con la Oficina de Relaciones Internacionales.
+          Fuente: portal de movilidad de {entry.shortName} ({formatExtractedAt(agreements.extractedAt)}). Confirma
+          siempre con la Oficina de Relaciones Internacionales.
         </span>
       </p>
-    </>
+    </div>
   );
 }
 
 /**
- * Convenios de intercambio de las universidades del registro en esta ciudad.
- * Los datos vienen en la ficha (`universityAgreements`, generado por
- * scripts/city-data.mjs), así que el bloque sale en el HTML prerenderizado:
- *  · Sin universidad elegida (también en el prerender): un desplegable por
- *    universidad, plegado, con enlace a /universidades/<id>.
- *  · Con universidad elegida (se aplica al hidratar): «Tus convenios desde
- *    Loyola», filtrados por el grado (interruptor «Solo mi grado / Todos los
- *    grados»), y plegados los de otros programas (MAGIS…). Si esa universidad
- *    no tiene convenios aquí, nada.
+ * Convenios de intercambio de las universidades del registro en esta ciudad,
+ * al final de la ficha. Los datos vienen en la ficha (`universityAgreements`,
+ * generado por scripts/city-data.mjs), así que el bloque sale en el HTML
+ * prerenderizado. Mismo título y estilo con y sin universidad elegida:
+ *  · una línea por universidad de destino (3 a la vista y «Ver todos»), con
+ *    el detalle de cada convenio plegado; MAGIS y demás, aparte y plegados;
+ *  · sin universidad (también en el prerender), todas las del registro; con
+ *    una elegida (al hidratar), solo la tuya, y con grado, las de tu grado
+ *    primero con la marca «Tu grado».
  * No enlaza a los factsheets: el portal los sirve desde una sesión.
  * @param {{ cityName: string, agreements?: any[] | null }} props
  */
 export default function UniversityPlaces({ cityName, agreements = null }) {
   const uni = useUniversity();
-  const [allDegrees, setAllDegrees] = useState(false);
-  if (!agreements?.length) return null;
-
-  if (!uni.uniId) {
-    return (
-      <section id="convenios" className={styles.places} aria-labelledby="convenios-title">
-        <div className={styles.placesInner}>
-          <p className={styles.placesEyebrow}>Universidades</p>
-          <h2 id="convenios-title" className={styles.placesTitle}>Convenios de intercambio en {cityName}</h2>
-          {agreements.map((a) => {
-            const entry = getUniversityEntry(a.id);
-            if (!entry) return null;
-            return (
-              <details key={a.id} className={styles.cityAgreements}>
-                <summary>
-                  {entry.name}: {formatAgreementCount(a.count)}
-                  {a.other.length > 0 && ` (y ${a.other.length} de otros programas)`}
-                </summary>
-                <PlaceLists list={a.study} others={a.other} cityName={cityName} shortName={entry.shortName} />
-                <PlacesFoot entry={entry} agreements={a} />
-              </details>
-            );
-          })}
-        </div>
-      </section>
-    );
-  }
-
-  const mine = agreements.find((a) => a.id === uni.uniId);
-  const entry = uni.entry;
-  if (!mine || !entry) return null;
-  const all = mine.study;
-  // Grado: el nombre sale del registro (no hace falta esperar a los convenios).
-  const degree = entry.degrees?.find((d) => d.id === uni.degreeId) ?? null;
-  const byDegree = degree ? all.filter((r) => relationMatchesDegree(r, degree.id)) : all;
-  const list = degree && !allDegrees ? byDegree : all;
-  const name = entry.shortName;
-  const degreeShort = degree ? getDegreeShortName(degree.name, degree.id) : null;
+  const shown = (agreements ?? [])
+    .filter((a) => !uni.uniId || a.id === uni.uniId)
+    .map((a) => ({ a, entry: getUniversityEntry(a.id) }))
+    .filter((x) => x.entry);
+  if (!shown.length) return null;
+  // El ancla cambia con universidad elegida: la usa la tarjeta de la nota.
+  const id = uni.uniId ? "tus-convenios" : "convenios";
 
   return (
-    <section id="tus-convenios" className={styles.places} aria-labelledby="tus-convenios-title">
+    <section id={id} className={styles.places} aria-labelledby="convenios-title">
       <div className={styles.placesInner}>
-        <p className={styles.placesEyebrow}>Mi universidad</p>
-        <h2 id="tus-convenios-title" className={styles.placesTitle}>Tus convenios desde {name}</h2>
-        <p className={styles.placesSub}>
-          {all.length === 0
-            ? `${name} no tiene convenios de estudios en ${cityName}.`
-            : degree
-              ? byDegree.length
-                ? `Para tu grado (${degreeShort}) hay ${formatAgreementCount(byDegree.length)} en ${cityName}. En total, ${name} tiene ${formatAgreementCount(all.length)} aquí.`
-                : `Para tu grado (${degreeShort}) no hay convenios en ${cityName}. En total, ${name} tiene ${formatAgreementCount(all.length)} aquí, de otros grados.`
-              : `${name} tiene ${formatAgreementCount(all.length)} en ${cityName}, de todos sus grados.`}
-        </p>
-        {degree && all.length > 0 && (
-          <div className={styles.segmented} role="group" aria-label="Qué convenios ver">
-            <button type="button" aria-pressed={!allDegrees} className={!allDegrees ? styles.segmentedOn : ""} onClick={() => setAllDegrees(false)}>
-              Solo mi grado ({byDegree.length})
-            </button>
-            <button type="button" aria-pressed={allDegrees} className={allDegrees ? styles.segmentedOn : ""} onClick={() => setAllDegrees(true)}>
-              Todos los grados de {name} ({all.length})
-            </button>
-          </div>
-        )}
-
-        {all.length > 0 && list.length === 0 && (
-          <p className={styles.placesEmpty}>
-            No hay convenios para tu grado en {cityName}. Pulsa «Todos los grados de {name}» para ver los demás.
-          </p>
-        )}
-        <PlaceLists list={list} others={mine.other} cityName={cityName} shortName={name} />
-        <PlacesFoot entry={entry} agreements={mine} />
+        <h2 id="convenios-title" className={styles.placesTitle}>Convenios de intercambio en {cityName}</h2>
+        {shown.map(({ a, entry }) => (
+          <HomeUniversity key={a.id} entry={entry} agreements={a} cityName={cityName} degreeId={uni.uniId ? uni.degreeId : null} />
+        ))}
       </div>
     </section>
   );

@@ -54,9 +54,6 @@ export default function CityDetailPage() {
       {/* 1. Hero */}
       <HeroSection city={city} overallScore={overallScore} insights={insights} scoreDetail={detail?.scoring?.detail} universityAgreements={detail?.universityAgreements ?? null} />
 
-      {/* Convenios de las universidades del registro aquí: plegados, o «Tus convenios» con universidad elegida */}
-      <UniversityPlaces cityName={city.name} agreements={detail?.universityAgreements ?? null} />
-
       {/* 2. Bento highlights — with photos */}
       <BentoHighlights highlights={city.highlights} cityName={city.name} cityImg={city.heroImg || city.img} />
 
@@ -84,6 +81,9 @@ export default function CityDetailPage() {
 
       {/* 7. Universities */}
       <NeighborhoodSlider universities={city.universities} />
+
+      {/* Convenios de las universidades del registro aquí, después del contenido de la ciudad */}
+      <UniversityPlaces cityName={city.name} agreements={detail?.universityAgreements ?? null} />
 
       {/* 8. Related cities + CTA */}
       <RelatedCities relatedCities={relatedCities} currentCity={city} />

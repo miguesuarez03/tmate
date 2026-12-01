@@ -1062,3 +1062,10 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 - `npm audit`: quedan 2 moderadas (react-router y react-router-dom).
 - Build frente a Vite 5: 662 archivos en ambos, 286 páginas prerenderizadas, HTML idéntico salvo hashes, mismas precargas en home, Lisboa y /universidades/loyola; JS total 4986 → 5015 kB, CSS igual.
 - npm test 96/96, check:responsive limpio (553), `vite dev` arranca y sirve.
+
+## tarea/convenios-compacto
+
+- Capturas del antes en `tmp/convenios/` (390 y 1280 px; Lisboa 19 convenios, Aberystwyth 1; con y sin universidad). Alto del bloque con Loyola elegida en Lisboa: 3510 px (390) y 1557 px (1280).
+- Propuesta enviada a Miguel; pendiente de su visto bueno antes de programar.
+- Visto bueno recibido (con «Tu grado» y mismo estilo con y sin universidad). Después: Lisboa 437 px (390) y 328 px (1280); capturas `despues*` en `tmp/convenios/`.
+- `npm test` 97/97, build 286/286 y `check:responsive` limpios. Pendiente: Codex, preview y OK.

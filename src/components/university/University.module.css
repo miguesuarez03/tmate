@@ -1,6 +1,6 @@
 /* ─── Modo «Mi universidad» ───────────────────────────────────────────────
    Selector, aviso de filtrado, tarjetas «Ficha en preparación» y la sección
-   «Tus plazas desde…» de la ficha. Solo variables de la paleta (global.css),
+   de convenios de la ficha. Solo variables de la paleta (global.css),
    así el modo oscuro sale solo. */
 
 /* ── Selector ── */
@@ -63,12 +63,12 @@
   background: var(--surface-tint-teal); color: var(--color-teal); font: 700 12px var(--font-body);
 }
 .rriTag {
-  display: inline-block; margin: 6px 0 0; padding: 3px 10px; border-radius: var(--radius-full);
+  display: inline-block; margin: 0; padding: 3px 10px; border-radius: var(--radius-full);
   background: var(--surface-tint-primary); color: var(--color-dark); font: 600 12px var(--font-body);
 }
 .pendingSub { margin: 4px 0 16px; color: var(--color-slate); font: 400 14px/1.5 var(--font-body); }
 .placeFacts {
-  display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin-top: 12px;
+  display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 8px 0 0;
   font: 400 13px/1.45 var(--font-body); color: var(--color-dark-mid);
 }
 .placeFacts dt { font-weight: 700; color: var(--color-slate); }
@@ -101,47 +101,57 @@
 .domesticCity { font: 700 13px var(--font-body); color: var(--color-dark); }
 .domesticPlaces { font: 600 12px var(--font-body); color: var(--color-slate); }
 
-/* ── Ficha: «Tus plazas desde…» ── */
-.places { padding: clamp(32px, 6vw, 56px) var(--section-px); background: var(--color-surface); }
+/* ── Ficha: convenios de intercambio ── */
+.places { padding: clamp(20px, 3vw, 32px) var(--section-px); background: var(--color-surface); scroll-margin-top: 72px; }
 .placesInner { max-width: 1100px; margin: 0 auto; }
 .placesEyebrow {
   font: 700 12px var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-teal);
 }
-.placesTitle { margin-top: 4px; font: 700 clamp(24px, 3.4vw, 34px) var(--font-display); color: var(--color-dark); }
+.placesTitle { margin: 0; font: 700 18px/1.3 var(--font-display); color: var(--color-dark); }
 .placesSub { margin-top: 6px; color: var(--color-slate); font: 400 15px/1.5 var(--font-body); }
-.toggle {
-  display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; cursor: pointer;
-  font: 600 14px var(--font-body); color: var(--color-dark);
-}
-.toggle input { width: 16px; height: 16px; accent-color: var(--color-teal); }
-/* Interruptor «Solo mi grado / Todos los grados» (ficha). */
-.segmented {
-  display: inline-flex; flex-wrap: wrap; gap: 4px; margin-top: 14px; padding: 4px;
-  border-radius: var(--radius-full); background: var(--color-white); border: 1px solid var(--color-border);
-}
-.segmented button {
-  min-height: 40px; padding: 0 16px; border: 0; border-radius: var(--radius-full);
-  background: none; color: var(--color-slate); font: 600 14px var(--font-body); cursor: pointer;
-}
-.segmented .segmentedOn { background: var(--color-teal); color: #fff; }
 .portalInlineLink { color: var(--color-teal); font-weight: 600; }
-.placesEmpty { margin-top: 18px; color: var(--color-slate); font: 400 15px/1.5 var(--font-body); }
-.placesList {
-  list-style: none; margin-top: 18px; display: grid; gap: 14px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+.home { margin-top: 10px; }
+.home + .home { margin-top: 20px; }
+.homeLine { margin: 0 0 6px; font: 500 14px/1.4 var(--font-body); color: var(--color-slate); }
+.noneForDegree { margin: 0 0 6px; font: 500 13px/1.4 var(--font-body); color: var(--color-slate); }
+.hosts {
+  list-style: none; margin: 0; padding: 0; border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  background: var(--color-white); overflow: hidden;
 }
-.placeCard {
-  padding: 16px 18px; border-radius: var(--radius-md); border: 1px solid var(--color-border);
-  background: var(--color-white); box-shadow: var(--shadow-sm); min-width: 0;
+.hosts > li + li { border-top: 1px solid var(--color-border); }
+.host > summary {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: baseline;
+  list-style: none; cursor: pointer; min-height: 44px; padding: 9px 14px; box-sizing: border-box;
 }
-.placeHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.placeUni { font: 700 15px/1.35 var(--font-body); color: var(--color-dark); min-width: 0; overflow-wrap: anywhere; }
-.placeCity { font-weight: 500; color: var(--color-slate); }
+.host > summary::-webkit-details-marker { display: none; }
+.host > summary::before { content: "▸"; grid-row: span 2; color: var(--color-teal); font-size: 12px; }
+.host[open] > summary::before { content: "▾"; }
+.host > summary:hover, .host > summary:focus-visible { background: var(--surface-tint-teal); }
+.hostName { min-width: 0; overflow-wrap: anywhere; font: 700 14px/1.35 var(--font-body); color: var(--color-dark); }
+.hostMeta { min-width: 0; overflow-wrap: anywhere; font: 500 13px/1.4 var(--font-body); color: var(--color-slate); }
+.mineTag {
+  display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: var(--radius-full); white-space: nowrap;
+  border: 1px solid var(--color-teal); color: var(--color-teal); font: 600 11px/1.6 var(--font-body);
+}
+@media (min-width: 900px) {
+  .host > summary { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; }
+  .host > summary::before { grid-row: auto; }
+}
+.agreements { list-style: none; margin: 0; padding: 0 14px 8px 34px; }
+.agreement { padding: 10px 0; border-top: 1px dashed var(--color-border); }
+.agreementHead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; font: 500 13px var(--font-body); color: var(--color-slate); }
+.more > summary, .homeFoot a { font: 700 13px var(--font-body); color: var(--color-teal); }
+.more > summary { cursor: pointer; width: fit-content; min-height: 40px; line-height: 40px; }
+.more[open] > summary { margin-bottom: 4px; }
+.homeFoot {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 10px 0 0;
+  font: 400 12px/1.5 var(--font-body); color: var(--color-slate);
+}
 .agreementTag {
   flex-shrink: 0; padding: 3px 10px; border-radius: var(--radius-full);
   background: var(--surface-tint-teal); color: var(--color-teal); font: 700 12px var(--font-body);
 }
-.notes { margin-top: 12px; font: 400 13px/1.5 var(--font-body); color: var(--color-dark-mid); }
+.notes { margin-top: 8px; font: 400 13px/1.5 var(--font-body); color: var(--color-dark-mid); }
 .notes summary { cursor: pointer; font-weight: 700; color: var(--color-teal); }
 .notes p { margin-top: 8px; white-space: pre-line; overflow-wrap: anywhere; }
 .placesFoot {
@@ -149,21 +159,6 @@
   font: 400 12px/1.5 var(--font-body); color: var(--color-slate);
 }
 .portalLink { font: 700 14px var(--font-body); color: var(--color-teal); }
-.placesMore { margin-top: 18px; font: 700 14px var(--font-body); }
-.placesMore a { color: var(--color-teal); }
-
-/* Ficha sin universidad elegida: un desplegable por universidad. */
-.cityAgreements {
-  margin-top: 14px; padding: 4px 18px; border: 1px solid var(--color-border); border-radius: var(--radius-md);
-  background: var(--color-white);
-}
-.cityAgreements > summary {
-  cursor: pointer; padding: 12px 0; min-height: 44px; box-sizing: border-box;
-  font: 700 15px/1.4 var(--font-body); color: var(--color-dark);
-}
-.cityAgreements[open] { padding-bottom: 18px; }
-.cityAgreements > .placesList { margin-top: 6px; }
-
 .primaryBtn { border-color: var(--color-primary); background: var(--color-primary); color: #fff; }
 .primaryBtn:hover, .primaryBtn:focus-visible { border-color: var(--color-primary); color: #fff; filter: brightness(1.05); }
 
@@ -179,7 +174,7 @@
 .quote figcaption { margin-top: 4px; font: 600 12px var(--font-body); color: var(--color-slate); }
 
 /* ── Otros programas (MAGIS…): plegado y discreto, al final ── */
-.otherPrograms { margin-top: 28px; font: 400 14px/1.5 var(--font-body); color: var(--color-slate); }
+.otherPrograms { margin-top: 10px; font: 400 14px/1.5 var(--font-body); color: var(--color-slate); }
 .otherPrograms > summary {
   cursor: pointer; width: fit-content; padding: 6px 12px; border-radius: var(--radius-full);
   border: 1px solid var(--color-border); font: 600 13px var(--font-body); color: var(--color-slate);
