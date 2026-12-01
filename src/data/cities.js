@@ -7030,6 +7030,7 @@ export const CITIES = [
   },
   {
     slug: "uagadugu",
+    matchExcluded: true, // Exteriores desaconseja viajar a Burkina Faso: City Match no la sugiere; quitarlo si cambia
     name: "Uagadugú",
     nameEn: "Ouagadougou",
     country: "Burkina Faso",

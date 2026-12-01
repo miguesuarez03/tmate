@@ -94,6 +94,15 @@ export function isErasmusEligible(city) {
 }
 
 /**
+ * Ciudades que City Match puede sugerir: todas menos las marcadas con
+ * `matchExcluded` (Exteriores desaconseja viajar). Estas siguen visibles en el
+ * listado, la ficha, el mapa y el comparador.
+ */
+export function getMatchCities() {
+  return CITIES.filter((c) => !c.matchExcluded);
+}
+
+/**
  * Destino que entra (o prevé entrar) en Erasmus+ a partir de un curso concreto.
  * Devuelve null si la ciudad no está en transición, o
  * { from, status, label, short }:

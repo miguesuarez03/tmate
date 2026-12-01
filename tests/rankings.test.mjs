@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  getAllCities, getRankingCriteria, getCriterion, getCriterionBySlug, getCriterionValue, rankCities,
+  getAllCities, getMatchCities, getRankingCriteria, getCriterion, getCriterionBySlug, getCriterionValue, rankCities,
   getErasmusRanking, filterByProgram, isErasmusEligible, getCostMidpoint, formatCriterionValue, RANKING_TOP,
 } from "../src/lib/cities.js";
 
@@ -89,4 +89,9 @@ test("filterByProgram reparte las ciudades entre Erasmus+ y fuera", () => {
   assert.ok(er.every(isErasmusEligible));
   assert.ok(otros.every((c) => !isErasmusEligible(c)));
   assert.equal(filterByProgram(CITIES, "todos").length, CITIES.length);
+});
+
+test("City Match no sugiere Uagadugú (Exteriores desaconseja viajar), pero sigue en el listado", () => {
+  assert.ok(CITIES.some((c) => c.slug === "uagadugu"));
+  assert.deepEqual(CITIES.filter((c) => !getMatchCities().includes(c)).map((c) => c.slug), ["uagadugu"]);
 });

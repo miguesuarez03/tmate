@@ -63,6 +63,8 @@ export interface CityBase {
   erasmusFrom?: string;
   /** confirmed: acuerdo cerrado (ya cuenta como Erasmus+); pending: falta aprobación (no cuenta aún). */
   erasmusStatus?: ErasmusStatus;
+  /** true: City Match no la sugiere (Exteriores desaconseja viajar); sigue visible en el resto de la web. */
+  matchExcluded?: boolean;
 }
 
 // ── Ciudad completa (detalle de página) ──────────────────────────────────────
@@ -169,7 +171,7 @@ export interface CityInsights {
 export interface CityIndexEntry extends Pick<City,
   'slug' | 'name' | 'nameEn' | 'country' | 'emoji' | 'programType' | 'region' | 'tag' |
   'phrase' | 'costDetail' | 'vibe' | 'erasmus' | 'weather' | 'language' | 'img' | 'experiences' |
-  'erasmusFrom' | 'erasmusStatus'> {
+  'erasmusFrom' | 'erasmusStatus' | 'matchExcluded'> {
   /** Nota 0–10 de cada categoría (id de SCORE_CATEGORIES → nota). */
   scores: Record<string, number>;
   /** Nota MAbroad (src/lib/scoring.js): media ponderada de las 8 subnotas; null si falta más del 30 % del peso. */

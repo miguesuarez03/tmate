@@ -3,7 +3,7 @@ import Flag from "../components/Flag";
 import { Link, useSearchParams } from "react-router-dom";
 import { useSessionUrlParams } from "../hooks/useSessionMemory";
 import { CITY_MATCH_QUESTION_IDS, CITY_MATCH_QUESTION_COUNT } from "../data/cityMatch";
-import { formatScore, getAllCities, getScoreMap, getOverallScore, isErasmusEligible, getCitySize, parseMinCost } from "../lib/cities";
+import { formatScore, getMatchCities, getScoreMap, getOverallScore, isErasmusEligible, getCitySize, parseMinCost } from "../lib/cities";
 import { useSEO } from "../hooks/useSEO";
 import { Navbar, Footer } from "../components/Layout";
 import JourneySteps from "../components/JourneySteps";
@@ -21,7 +21,7 @@ import UniversityBanner from "../components/university/UniversityBanner";
 import UniversityInvite from "../components/university/UniversityInvite";
 import { useUniversity } from "../hooks/useUniversity";
 
-const ALL_CITIES = getAllCities();
+const MATCH_CITIES = getMatchCities();
 
 // Foto de cada resultado: columna de 160px junto al texto (vertical, ~160×210)
 // y, en móvil, a todo el ancho con 140px de alto.
@@ -458,9 +458,9 @@ function computeMatch(city, answers) {
 }
 
 function cityPool(destino) {
-  if (destino === "erasmus") return ALL_CITIES.filter(isErasmusEligible);
-  if (destino === "europa") return ALL_CITIES.filter((c) => c.region.startsWith("Europa"));
-  return ALL_CITIES; // "mundo" y "me da igual"
+  if (destino === "erasmus") return MATCH_CITIES.filter(isErasmusEligible);
+  if (destino === "europa") return MATCH_CITIES.filter((c) => c.region.startsWith("Europa"));
+  return MATCH_CITIES; // "mundo" y "me da igual"
 }
 
 /* ─── Enlace compartible: ?r=resp1.resp2.… (varias en orden: a~b~c) ────── */
@@ -1027,11 +1027,11 @@ export default function CityMatchPage() {
               <ul className={styles.introFacts}>
                 <li><strong>{CITY_MATCH_QUESTION_COUNT}</strong><span>preguntas</span></li>
                 <li><strong>~2</strong><span>minutos</span></li>
-                <li><strong>{uni.filtering ? ALL_CITIES.filter((c) => uni.isIncluded(c.slug)).length : ALL_CITIES.length}</strong><span>destinos</span></li>
+                <li><strong>{uni.filtering ? MATCH_CITIES.filter((c) => uni.isIncluded(c.slug)).length : MATCH_CITIES.length}</strong><span>destinos</span></li>
               </ul>
               {/* Modo «Mi universidad»: invitación o aviso del filtro. */}
               <UniversityInvite className={styles.uniInvite} />
-              <UniversityBanner count={ALL_CITIES.filter((c) => uni.isIncluded(c.slug)).length} />
+              <UniversityBanner count={MATCH_CITIES.filter((c) => uni.isIncluded(c.slug)).length} />
               <button type="button" className={`${styles.continueBtn} ${styles.introStart}`} onClick={() => setStarted(true)}>
                 Empezar →
               </button>
