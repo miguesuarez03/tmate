@@ -1041,16 +1041,16 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 
 ## Tanda tarea/npm-audit
 
-`npm audit`: 4 vulnerabilidades. `npm audit fix` (sin --force) no cambia `package-lock.json`: ninguna tiene arreglo dentro de la versión mayor actual.
+`npm audit` (2026-12-01): 4 vulnerabilidades. `npm audit fix` (sin --force) no cambia `package-lock.json`: ninguna tiene arreglo dentro de la versión mayor actual.
 
 | Paquete (instalado) | Gravedad | Alcance | Corregido en |
 |---|---|---|---|
-| vite 5.4.21 | alta | desarrollo (dev server) | ≥6.4.4 (npm propone 8.4.0) |
-| esbuild 0.21.5 (vía vite) | moderada | desarrollo (dev server) | ≥0.25.0; llega con vite 6.4 |
+| vite 5.4.21 | alta | desarrollo (dev server) | 6.4.5 en la rama 6 (la 6.4.4 tiene otro fallo, GHSA-8g5g-mxqh-grgj); npm propone 8.4.0 |
+| esbuild 0.21.5 (vía vite) | moderada | desarrollo (dev server) | ≥0.25.0; llega con vite 6.4.x (el fallo es del servidor propio de esbuild, `serve`) |
 | react-router 6.30.6 | moderada | producción | ≥7.18.0 |
-| react-router-dom 6.30.6 | moderada (por react-router) | producción | 7.18.7 |
+| react-router-dom 6.30.6 | moderada (por react-router) | producción | react-router ≥7.18.0; npm propone react-router-dom 7.18.7 |
 
 - No se sube ninguna versión mayor.
-- Vite 5→6.4.x bastaría para quitar vite y esbuild (`@vitejs/plugin-react` 4.7.0 ya lo admite). Vite 8 (tarea aparte del plan) pide Node ^20.19 o ≥22.12.
+- Vite 5→6.4.5 o posterior bastaría para quitar vite y esbuild (`@vitejs/plugin-react` 4.7.0 ya lo admite). Vite 8 (tarea aparte del plan) pide Node ^20.19 o ≥22.12.
 - React Router 6→7: Node ≥20, React ≥18; `StaticRouter` deja de importarse de `react-router-dom/server` (`src/entry-server.jsx`).
 - Exposición: `deserializeErrors` es de la hidratación SSR de React Router y aquí se usan `BrowserRouter`/`StaticRouter` sin datos de hidratación. El open redirect exige pasar a `<Link>`/`navigate` una ruta controlada por terceros; revisados por búsqueda, los destinos salen de datos propios o de la ruta actual.
