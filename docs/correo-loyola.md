@@ -110,7 +110,8 @@ Al preparar en MAbroad las fichas de vuestros destinos internacionales hemos com
 - **Laredo:** portal, nota media de 6,5; TAMIU no la publica.
 - **Limerick:** portal, solo primer semestre en la convocatoria ordinaria; MIC abre también la primavera.
 - **Omaha:** portal, no aceptan estudiantes de último curso y piden nota media de 6,5; sin fuente en la web de Creighton.
-- **Seúl (Konkuk):** el portal aún pide llegar antes del 7 de febrero para una cuarentena de 14 días; parece un dato antiguo. de visado de 1.600 AUD; la general es de 2.500 AUD desde el 1-7-2026, aunque los programas sin titulación siguen con la tarifa anterior actualizada.
+- **Seúl (Konkuk):** el portal aún pide llegar antes del 7 de febrero para una cuarentena de 14 días; parece un dato antiguo.
+- **Sídney:** portal, tasa de visado de 1.600 AUD; la general es de 2.500 AUD desde el 1-7-2026, aunque los programas sin titulación siguen con la tarifa anterior actualizada.
 - **Taipéi (Fu Jen):** las notas del portal citan la nominación de otoño de 2021.
 
 Si nos confirmáis los datos correctos, los actualizamos en MAbroad. Muchas gracias.
