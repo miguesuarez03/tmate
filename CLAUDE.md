@@ -26,7 +26,7 @@ npm run scoring:data      # regenerates src/data/scoring/*.js — see docs/scori
 Details are in `docs/arquitectura.md`. **Read the matching section before touching that area** (only that section, not the whole file):
 
 - **SSG-over-SPA for SEO**: before changing `entry-server.jsx`, `main.jsx`, the prerender, `useSEO()`, or anything read during the first render (hydration).
-- **Data / logic / UI layering**: before adding or editing data, logic, hooks, components or the MAbroad score. Client code never imports `data/cities` or `data/insights`.
+- **Data / logic / UI layering**: before adding or editing data, logic, hooks, components or the MAbroad score. Client code never imports `data/cities` or `data/insights` (only exception: `CreditosPage`).
 - **Adding a new city**: before adding a city or country, or touching flags, city photos or Erasmus+ transition status.
 - **Modo «Mi universidad»**: before touching universities, agreements («convenios», never «plazas») or `/universidades`.
 - **Routing**: before adding or changing a page, route, ranking, guide or URL parameter.
