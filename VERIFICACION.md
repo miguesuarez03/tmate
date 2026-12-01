@@ -1078,4 +1078,4 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 - Build frente a v6: 662 archivos en ambos, 286 páginas, 287 HTML + sitemap y robots idénticos salvo hashes; JS total 5136 → 5154 kB. npm test 97/97, check:responsive limpio (553).
 - Codex (solo diff): «sin cambios». Navegación en la preview igual que en producción (v6): home → ficha → comparador → /universidades → Loyola sin recargas completas, atrás ×4, adelante y recarga en rutas internas (200; /no-existe 404), también con ?cities=, ?region=, ?buscar=, ?uni= y barra final.
 - React #421 (no se arregla aquí): sigue saliendo, 8/8 cargas limpias en /, /city/bolonia, /comparar y /universidades/loyola, igual en producción con v6; solo al hidratar, no en navegación interna ni con ?cities=, ?region= o ?buscar= (ahí no se hidrata).
-- Preview: tmate-git-tarea-react-router-7-miguelsuarez-tmate.vercel.app. Pendiente del OK de Miguel.
+- Preview: tmate-git-tarea-react-router-7-miguelsuarez-tmate.vercel.app. OK de Miguel recibido: integrado en `main` por fast-forward.
