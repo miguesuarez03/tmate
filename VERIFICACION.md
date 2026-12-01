@@ -1031,3 +1031,10 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 - Clima: «✨ Mejor época» estaba en absoluto sobre el nombre de la estación; ahora va en el flujo y baja de línea si no cabe.
 - Comprobado: npm test (96), build (286 páginas), check:responsive (553); Playwright (Chromium, no WebKit): 450 cargas sin elementos ocultos ni solapados; clima de 320 a 1440 px, también con nombre largo.
 - Pendiente, anterior a esta tanda: en consola sale React #421 (hidratación) en alguna página con universidad elegida.
+
+### Segunda comprobación: «en el iPad real sigue sin verse»
+
+- WebKit de Playwright (iPad gen 7, Pro 11 y Mini en ambas orientaciones, y user agent de Mac con maxTouchPoints 5): rama 96 cargas, 0 fallos; producción (sin esta rama) 28 fallos, hamburguesa oculta en `/` y `/universidades/loyola` entre 1024 y 1199 px.
+- Barrido de 320 a 1600 px (también sin JavaScript y en la preview desplegada): nunca oculta, fuera ni tapada. Nada la decide por user agent, matchMedia ni estado de React: solo CSS.
+- React #421 sale también en producción y no afecta a la hamburguesa. Sin cambios de código.
+- No probado en un iPad físico.
