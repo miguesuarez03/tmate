@@ -37,13 +37,15 @@ export default function WeatherTimeline({ cityName, citySlug }) {
       <div className={styles.grid}>
         {seasons.map(s => (
           <div key={s.id} className={`${styles.card} ${s.highlight ? styles.cardHighlight : ""}`} style={{ "--sbg": s.bg, "--sacc": s.accent, "--slight": s.light }}>
-            {s.highlight && <div className={styles.bestBadge} style={{ background: s.accent }}>✨ Mejor época</div>}
             <div className={styles.cardTop}>
-              <span className={styles.cardEmoji}>{s.emoji}</span>
-              <div>
-                <h3 className={styles.cardLabel} style={{ color: s.accent }}>{s.label}</h3>
-                <p className={styles.cardMonths}>{s.months}</p>
+              <div className={styles.cardName}>
+                <span className={styles.cardEmoji}>{s.emoji}</span>
+                <div>
+                  <h3 className={styles.cardLabel} style={{ color: s.accent }}>{s.label}</h3>
+                  <p className={styles.cardMonths}>{s.months}</p>
+                </div>
               </div>
+              {s.highlight && <div className={styles.bestBadge} style={{ background: s.accent }}>✨ Mejor época</div>}
             </div>
             <p className={styles.cardTemp} style={{ color: s.accent }}>{s.temp}</p>
             <p className={styles.cardSummary}>{s.summary}</p>

@@ -1023,3 +1023,11 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 **Sin fuente oficial (no se publica en la ficha):** fundación de la UNAH (1847) y de la UCAB (1953), solo en prensa; fundación y nº de estudiantes de KoJUS, Magis University y la UIR; páginas de entrantes de Loyola College, KoJUS, CERAP, Magis, UNAH y UCAB; alojamiento y coste de casi todas; ficha de XIM de 2022-23 (la única, desfasada); billetes urbanos de las diez; residencia en Marruecos para más de 90 días; normales de clima de Abiyán y Tegucigalpa.
 
 **Revisión de Codex (27-11, solo lectura, sobre `tarea/destinos-tanda-9...tarea/destinos-tanda-10`), aplicada:** la UoC sí ofrece alojamiento en el campus ([life on campus](https://uoc.cw/life-on-campus/)), no «sin residencia» (grave); el verano de Chennai no es seco: las normales del IMD dan 58,8, 101,7 y 132,8 mm en junio, julio y agosto ([IMD](https://mausam.imd.gov.in/chennai/mcdata/extreme_chennai.pdf); grave); el dato NEET de Willemstad es de Curazao (OIT, CUW) y el desglose decía «Países Bajos» (grave: `NEET_TERRITORY` en `src/lib/scoring.js`); en el mapa, Curazao tiene rótulo y encuadre propios (`getMapCountry` en `src/lib/cities.js` y entrada en `mapCountries.js`, con test), mientras la beca sigue con Países Bajos. Sin segunda ronda: lo grave se corrige con la fuente que da Codex.
+
+## Tanda tarea/ipad-menu-clima
+
+- Menú: la hamburguesa se ocultaba a propósito entre 1024 y 1199 px (alto ≥600), incluido iPad 1024×1366. Ahora se ve en todos los anchos; hasta 1365 px los enlaces van en el flujo para no meterse bajo los botones.
+- Birrete: icono azul marino fijo, invisible sobre la cabecera transparente y en modo oscuro; además 18 px con universidad elegida. Ahora 24 px y disco blanco en esos dos casos.
+- Clima: «✨ Mejor época» estaba en absoluto sobre el nombre de la estación; ahora va en el flujo y baja de línea si no cabe.
+- Comprobado: npm test (96), build (286 páginas), check:responsive (553); Playwright (Chromium, no WebKit): 450 cargas sin elementos ocultos ni solapados; clima de 320 a 1440 px, también con nombre largo.
+- Pendiente, anterior a esta tanda: en consola sale React #421 (hidratación) en alguna página con universidad elegida.

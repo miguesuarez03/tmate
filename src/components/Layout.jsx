@@ -361,16 +361,13 @@ function NavMenuDrawer({ menuOpen, setMenuOpen, triggerRef }) {
   );
 }
 
-// mobileOnly: en iPad horizontal (1024–1199px) el navbar ya enseña los
-// enlaces en horizontal y la hamburguesa se oculta (ver .navbar__hamburger--
-// mobile-only en global.css); en escritorio (≥1200px) se ve, a propósito.
-// NavbarCity no lo pasa: no tiene otro menú.
-export function HamburgerButton({ menuOpen, setMenuOpen, isDark, buttonRef, mobileOnly = false }) {
+// Se ve en todos los anchos (también junto a los enlaces horizontales).
+export function HamburgerButton({ menuOpen, setMenuOpen, isDark, buttonRef }) {
   return (
     <button
       ref={buttonRef}
       type="button"
-      className={`navbar__hamburger${mobileOnly ? " navbar__hamburger--mobile-only" : ""}${menuOpen ? " navbar__hamburger--open" : ""}`}
+      className={`navbar__hamburger${menuOpen ? " navbar__hamburger--open" : ""}`}
       aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
       aria-expanded={menuOpen}
       aria-controls={MENU_ID}
@@ -413,7 +410,7 @@ export function Navbar({ transparent = false }) {
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginLeft: "auto" }}>
           <UniversityChip isDark={overlay} />
           <ThemeToggle isDark={overlay} />
-          <HamburgerButton menuOpen={menuOpen} setMenuOpen={setMenuOpen} isDark={overlay} buttonRef={menuButtonRef} mobileOnly />
+          <HamburgerButton menuOpen={menuOpen} setMenuOpen={setMenuOpen} isDark={overlay} buttonRef={menuButtonRef} />
         </div>
       </nav>
 

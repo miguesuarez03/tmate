@@ -318,11 +318,12 @@ a { text-decoration: none; color: inherit; }
     transform: translate(-50%, -50%);
   }
 }
-/* Con 7 enlaces (desde que entró «Guías Erasmus»), a 1200–1365px los chips
-   quedaban a ~13px del logo: un poco más compactos hasta que sobra sitio. */
+/* Con 7 enlaces, hasta 1365px no caben centrados respecto a la ventana sin
+   meterse bajo el birrete y los botones: van en el flujo, centrados en el
+   hueco real entre el logo y los botones, y más compactos. */
 @media (min-width: 1200px) and (max-width: 1365px) {
-  .navbar__links { gap: 6px; }
-  .navbar__link { font-size: 14px; padding: 7px 12px; }
+  .navbar__links { position: static; transform: none; flex: 1; justify-content: center; gap: 4px; }
+  .navbar__link { font-size: 14px; padding: 7px 10px; }
 }
 .navbar__hamburger {
   display: flex; flex-direction: column; gap: 5px;
@@ -351,11 +352,10 @@ a { text-decoration: none; color: inherit; }
   display: block; width: 22px; height: 2px;
   border-radius: 2px; /* transiciones: ver "NAV DRAWER" */
 }
-/* En escritorio (≥1200px) la hamburguesa se queda junto a los enlaces
-   horizontales A PROPÓSITO (decisión de Miguel): abre el menú lateral con
-   todas las opciones y su descripción, incluidas las que no caben en la
-   barra («Cuéntanos tu experiencia»). Solo se oculta en iPad horizontal
-   (bloque 1024–1199px más abajo), como antes de la tanda 2. */
+/* La hamburguesa no se oculta en ningún ancho (decisión de Miguel): con los
+   enlaces horizontales a la vista abre el menú lateral con todas las opciones
+   y su descripción, incluidas las que no caben en la barra («Cuéntanos tu
+   experiencia»). */
 
 /* ─── UNIVERSITY CHIP / INVITACIÓN ──────────────────────────────────────────
    Modo «Mi universidad» (hooks/useUniversity.jsx). La invitación plegada
@@ -411,7 +411,11 @@ a { text-decoration: none; color: inherit; }
    horizontales del navbar a la vista (1024–1599 px), para no tapar «Guías
    Erasmus». Las fichas (navbar--city) no tienen esos enlaces. */
 /* Solo icono: el birrete ocupa ~64 % del círculo (28 de 44 px). */
-.uni-chip__btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+.uni-chip__btn svg { width: 24px; height: 24px; flex-shrink: 0; border-radius: 50%; }
+/* El birrete es azul marino: sobre foto o en modo oscuro no se distinguía.
+   Va sobre un disco blanco sólido. */
+.uni-chip--dark .uni-chip__btn svg,
+[data-theme="dark"] .uni-chip__btn svg { background: #fff; }
 /* Sin universidad elegida: siempre solo el birrete, en todos los anchos. */
 .uni-chip--empty .uni-chip__btn { width: 44px; padding: 0; justify-content: center; }
 .uni-chip--empty .uni-chip__btn svg { width: 28px; height: 28px; }
@@ -1277,13 +1281,8 @@ a.btn-primary, a.btn-ghost { display: inline-block; line-height: normal; text-al
 @media (min-width: 1024px) and (max-width: 1199px) and (min-height: 600px) {
   .hero { padding-top: 90px; }
   .hero__quicklinks { display: none; }
-  .navbar__hamburger--mobile-only { display: none; }
-  .navbar__links {
-    display: flex; align-items: center; gap: 4px;
-    position: absolute; left: 50%; top: 50%;
-    transform: translate(-50%, -50%);
-  }
-  .navbar__link { font-size: 12.5px; padding: 6px 10px; }
+  .navbar__links { display: flex; flex: 1; justify-content: center; align-items: center; gap: 3px; }
+  .navbar__link { font-size: 12px; padding: 6px 7px; }
 }
 
 @media (max-width: 768px) {
