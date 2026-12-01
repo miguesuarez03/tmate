@@ -59,23 +59,37 @@ function AppRoutes({ pages }) {
   );
 }
 
-/** @param {{ pages: Record<string, import('react').ComponentType> }} props */
-export default function AppShell({ pages }) {
+/**
+ * `children`: lo que solo existe en el cliente (widget, analítica). Va aquí y
+ * no como hermano de AppShell en App.jsx porque useId() depende de la forma
+ * del árbol: con hermanos solo en el cliente, sus ids no coincidían con los
+ * del prerender.
+ * @param {{ pages: Record<string, import('react').ComponentType>, children?: import('react').ReactNode }} props
+ */
+export default function AppShell({ pages, children }) {
   const { pathname } = useLocation();
   return (
-    // Modo «Mi universidad» (hooks/useUniversity): apagado en el primer render,
-    // igual que el HTML prerenderizado.
-    <UniversityProvider>
+    <>
       <a className="skip-link" href="#contenido" onClick={skipToContent}>Saltar al contenido</a>
       <ScrollRestoration />
       <NavigationProgress />
-      <RouteErrorBoundary resetKey={pathname}>
-        {/* Solo se ve si una página se pinta sin transición (p. ej. la
-            primera carga sin HTML prerenderizado, en `vite dev`). */}
-        <Suspense fallback={<RouteLoader />}>
-          <AppRoutes pages={pages} />
-        </Suspense>
-      </RouteErrorBoundary>
-    </UniversityProvider>
+      {/* Solo se ve si una página se pinta sin transición (p. ej. la
+          primera carga sin HTML prerenderizado, en `vite dev`). */}
+      <Suspense fallback={<RouteLoader />}>
+        {/* Modo «Mi universidad» (hooks/useUniversity): apagado en el primer
+            render, igual que el HTML prerenderizado. Va DENTRO de <Suspense>:
+            React hidrata ese límite después de lo de fuera, y el layout effect
+            del proveedor (que aplica lo guardado) cambiaba el contexto antes
+            de que la página se hidratara (React #421: tiraba el HTML y la
+            repintaba entera). Fuera de RouteErrorBoundary, para que un fallo
+            de la página no borre su estado. */}
+        <UniversityProvider>
+          <RouteErrorBoundary resetKey={pathname}>
+            <AppRoutes pages={pages} />
+          </RouteErrorBoundary>
+        </UniversityProvider>
+      </Suspense>
+      {children}
+    </>
   );
 }

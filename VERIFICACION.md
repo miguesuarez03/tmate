@@ -1077,5 +1077,15 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 - La v7 añade `data-discover="true"` a cada `<Link>`: se quita con `src/components/Link.jsx` (`discover="none"`).
 - Build frente a v6: 662 archivos en ambos, 286 páginas, 287 HTML + sitemap y robots idénticos salvo hashes; JS total 5136 → 5154 kB. npm test 97/97, check:responsive limpio (553).
 - Codex (solo diff): «sin cambios». Navegación en la preview igual que en producción (v6): home → ficha → comparador → /universidades → Loyola sin recargas completas, atrás ×4, adelante y recarga en rutas internas (200; /no-existe 404), también con ?cities=, ?region=, ?buscar=, ?uni= y barra final.
-- React #421 (no se arregla aquí): sigue saliendo, 8/8 cargas limpias en /, /city/bolonia, /comparar y /universidades/loyola, igual en producción con v6; solo al hidratar, no en navegación interna ni con ?cities=, ?region= o ?buscar= (ahí no se hidrata).
+- React #421 (no se arregla aquí): sigue saliendo, 8/8 cargas limpias en /, /city/bolonia, /comparar y /universidades/loyola, igual en producción con v6; solo al hidratar, no en navegación interna ni al entrar con ?cities=, ?region= o ?buscar= (ahí no se hidrata). Matiz: /?buscar=Berlin abre /city/berlin, y al recargar ahí sí sale, porque esa recarga hidrata la ficha. Corregido en tarea/hidratacion-421.
 - Preview: tmate-git-tarea-react-router-7-miguelsuarez-tmate.vercel.app. OK de Miguel recibido: integrado en `main` por fast-forward.
+
+## tarea/hidratacion-421
+
+- Causa 1 (siempre): `UniversityProvider` estaba por encima del `<Suspense>` de la página y su layout effect (`setReady`) cambiaba el contexto antes de hidratarla. React tiraba el HTML y repintaba la página entera. Ahora va dentro del `<Suspense>`.
+- Causa 2 (a veces, CPU lenta): el estado `idle` de `App` volvía a renderizar el `<Suspense>` a media hidratación. Ahora vive en `IdleFeedback`. Visto 1/160 y, forzado, 1/200; después 0/299 (otra carga más acabó en timeout con CPU ×20 y 8 pestañas).
+- Lo que tapaba el error: los `useId` del cliente no coincidían con los del prerender; el widget y la analítica pasan a ser `children` de `AppShell`.
+- Build de producción en local, 160 cargas (home, Bolonia, comparador, Loyola y Berlín; carga y recarga, 390 y 1280 px, con y sin universidad, claro y oscuro, CPU ×1 y ×6): antes 153 con #421 (las 7 restantes se midieron antes de que arrancara React); después 0, y el HTML se conserva en 160/160. /?buscar=Berlin y recarga: 0.
+- Build de desarrollo, 288 rutas en 1280 px y en 390 px con universidad: 576 cargas, 0 avisos de hidratación.
+- Dos pasadas intermedias se cortaron (timeout de `load` y navegador colgado); no se repitió el cuelgue en la pasada con detección de cuelgues y no se conoce la causa.
+- npm test 97/97, build 286/286, check:responsive limpio (553). Codex (solo diff): «sin cambios», en el primer diff y en el final; no vio la causa 2.

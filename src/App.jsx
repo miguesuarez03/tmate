@@ -53,6 +53,18 @@ function useIdleReady(timeout = 3000) {
   return ready;
 }
 
+// Componente aparte, no un estado de App: al cambiar, App volvería a renderizar
+// AppShell con su <Suspense> y, si la página aún se está hidratando (móvil
+// lento), React tiraría el HTML y la repintaría entera (React #421).
+function IdleFeedback() {
+  const idle = useIdleReady();
+  return idle ? (
+    <Suspense fallback={null}>
+      <FeedbackWidget />
+    </Suspense>
+  ) : null;
+}
+
 export default function App() {
   // <html class="js">: activa los estados "oculto hasta entrar en pantalla"
   // (p. ej. .city-card en global.css). Se pone DESPUÉS del primer render: los
@@ -62,7 +74,6 @@ export default function App() {
     document.documentElement.classList.add("js");
     markFirstRenderDone();
   }, []);
-  const idle = useIdleReady();
 
   // React Router navega dentro de startTransition: la página anterior se queda
   // a la vista hasta que la nueva (su chunk y, en una ciudad, su ficha) está lista, en
@@ -70,17 +81,14 @@ export default function App() {
   // enseña la barra de carga.
   return (
     <BrowserRouter>
-      <AppShell pages={PAGES} />
-      {idle && (
-        <Suspense fallback={null}>
-          <FeedbackWidget />
-        </Suspense>
-      )}
-      {/* Vercel Web Analytics + Speed Insights: sin cookies, datos anónimos.
-          No pintan nada (inyectan su script en un efecto), así que no
-          alteran el árbol que se hidrata; detectan solos los cambios de ruta. */}
-      <Analytics />
-      <SpeedInsights />
+      <AppShell pages={PAGES}>
+        <IdleFeedback />
+        {/* Vercel Web Analytics + Speed Insights: sin cookies, datos anónimos.
+            No pintan nada (inyectan su script en un efecto), así que no
+            alteran el árbol que se hidrata; detectan solos los cambios de ruta. */}
+        <Analytics />
+        <SpeedInsights />
+      </AppShell>
     </BrowserRouter>
   );
 }
