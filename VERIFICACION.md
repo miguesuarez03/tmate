@@ -1112,3 +1112,12 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 - Codex (solo diff): «sin cambios».
 - Rebase sobre main (Vite 8): conflicto solo en VERIFICACION.md (las dos secciones se conservan). Tras npm ci (vite 8.4.1): npm test 100/100, build 286/286, check:responsive limpio (553). El prerender saca el aviso de React «useLayoutEffect does nothing on the server» en SearchBar (home): viene de main, no de este diff.
 - OK de Miguel recibido: integrado en `main` por fast-forward.
+
+## tarea/legal-2
+
+- Comprobación en producción de Vite 8 (antes de empezar esta rama): despliegue de producción de 435e6cd en Vercel «Ready», `https://www.mabroad.com` responde 200 y la ficha de Aarhus se ve bien.
+- `npm ci` en local: node_modules pasa de Vite 6 a 8.4.1 (el de main).
+- Licencias de terceros: `scripts/third-party-licenses.mjs` (`npm run licenses`) genera `public/licencias-terceros.txt` desde package-lock.json: 30 dependencias de producción (directas y transitivas; fuera los tipos `@types/react` y `csstype`, «devOptional») más 2 de desarrollo cuyo contenido se publica (country-flag-icons, world-atlas). Lleva versión, licencia y el texto con el aviso de copyright (todas lo exigen: MIT, ISC, BSD-3, Apache-2.0, OFL-1.1); ningún paquete trae NOTICE. Test: el archivo tiene que coincidir con el lockfile.
+- /creditos pasa a «Créditos y licencias»: fotos y vídeo, datos (clima, beca, universidades, nota MAbroad, Nominatim/OSM), mapas y banderas, tipografías y software con enlace al archivo. Licencias comprobadas: Eurostat (reutilización con cita de la fuente, ec.europa.eu/eurostat/web/main/help/copyright-notice), Banco Mundial WDI (CC BY 4.0, data.worldbank.org/summary-terms-of-use).
+- **Pendiente para Miguel (no se toca en esta rama):** THE dice en sus condiciones (timeshighereducation.com/website-terms-of-use, apdo. 9) que reproducir o distribuir datos de los rankings se pide a data@timeshighereducation.com; la nota usa y muestra el mejor puesto THE de cada ciudad. ESN (accounts.esn.org/terms-conditions, apdo. 10) solo autoriza reproducir su contenido para fines no comerciales citando la fuente; usamos el número de secciones activas. Hoy no hay actividad económica; si la hay, revisar las dos.
+- Registro interno de actividades de tratamiento: `docs/registro-tratamientos.md` (borrador). Solo lo que hace el código; lo demás, [PENDIENTE]. Visto en el código: el feedback manda la URL completa con parámetros (la política lo cubre); `tmate:favorites` y `tmate:compare` existen en `src/lib/cities.js` pero no se usan.

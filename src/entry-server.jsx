@@ -158,8 +158,8 @@ const STATIC_PAGE_META = {
   // noindex: se prerenderiza (con <meta robots noindex>, sin canonical) pero
   // no entra en el sitemap.
   "/creditos": {
-    title: "Créditos de las fotos | MAbroad",
-    description: "Autores y licencias de las fotos de las ciudades de MAbroad, de Wikimedia Commons.",
+    title: "Créditos y licencias | MAbroad",
+    description: "Fotos, datos, mapas y software de terceros que usa MAbroad, con su autor o fuente y su licencia.",
     changefreq: "yearly",
     priority: 0.1,
     noindex: true,

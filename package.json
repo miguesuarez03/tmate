@@ -11,6 +11,7 @@
     "flags:sprite": "node scripts/build-flags.mjs",
     "scoring:data": "node --import ./tests/resolve-hook.mjs scripts/scoring-data.mjs",
     "universities:match": "node --import ./tests/resolve-hook.mjs scripts/match-university-cities.mjs",
+    "licenses": "node scripts/third-party-licenses.mjs",
     "build": "npm run build:client && npm run build:ssr && npm run prerender",
     "preview": "vite preview",
     "pretest": "node --import ./tests/resolve-hook.mjs scripts/city-data.mjs",

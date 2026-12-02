@@ -489,7 +489,7 @@ export function Footer() {
         © {FOOTER_YEAR} MAbroad · Hecho para ciudadanos globales ·{" "}
         <Link to="/privacidad" className="footer__link">Aviso legal y privacidad</Link>
         {" · "}
-        <Link to="/creditos" className="footer__link">Créditos de las fotos</Link>
+        <Link to="/creditos" className="footer__link">Créditos y licencias</Link>
       </p>
       <p className="footer__copy">
         <a href={`mailto:${CONTACT_EMAIL}`} className="footer__link">{CONTACT_EMAIL}</a>
