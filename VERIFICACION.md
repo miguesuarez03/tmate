@@ -1109,3 +1109,4 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 - Solo variables de color de global.css (claro y oscuro); fuera los emojis y los colores fijos. «Mejor época» sin tocar.
 - Medido sobre el build local (360, 390 y 1280 px; claro y oscuro): Lisboa (sin aviso), Passau (aviso «Estación a 8 km · 24 de 30 años de datos»: debajo del título en móvil, en la misma línea en ordenador), Múnich («días de hasta» en las dos columnas), Aarhus (sin datos: sin bloque). Sin desbordes; «Mejor época» no pisa el nombre de la estación en ningún caso. Bloque: 1152×188 px en ordenador (Lisboa) y 320×284 px a 360 px, con las dos cifras lado a lado (159+159 px).
 - npm test 98/98, build 286/286, check:responsive limpio (553).
+- Codex (solo diff): «sin cambios».
