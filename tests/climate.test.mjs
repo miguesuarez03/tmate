@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { CITY_SEASONS, CITY_CLIMATE_EXTREMES } from "../src/data/weatherSeasons.js";
 import { CITY_COORDS } from "../src/lib/cityCoords.js";
+import { climateCaveat } from "../src/lib/cityMetrics.js";
 
 const range = (t) => {
   const m = /^(-?\d+)–(-?\d+)°C$/.exec(t);
@@ -87,5 +88,19 @@ test("los meses extremos solo existen para ciudades con bloque de clima y cuadra
     const [winter, summer] = lat < 0 ? [[5, 6, 7], [11, 0, 1]] : [[11, 0, 1], [5, 6, 7]];
     assert.ok(winter.includes(e.cold.month), `${slug}: el mes más frío no es de invierno`);
     assert.ok(summer.includes(e.hot.month), `${slug}: el mes más cálido no es de verano`);
+  }
+});
+
+test("el aviso de estación lejana o serie incompleta sale de la fuente y del periodo", () => {
+  const E = CITY_CLIMATE_EXTREMES;
+  assert.equal(climateCaveat(E.lisboa), null);
+  assert.equal(climateCaveat(E.munich), null);
+  assert.equal(climateCaveat(E.passau), "Estación a 8 km · 24 de 30 años de datos");
+  assert.equal(climateCaveat(E.covilha), "Estación a 16 km y más baja");
+  assert.equal(climateCaveat(E.grenoble), "Serie 1999–2020");
+  assert.equal(climateCaveat(undefined), null);
+  // Toda fuente que hable de distancia o de años de datos tiene que acabar en el aviso.
+  for (const [slug, e] of Object.entries(E)) {
+    if (/\d+ km|\d+ de \d+ años/.test(e.source)) assert.ok(climateCaveat(e), `${slug}: la fuente avisa y el bloque no`);
   }
 });

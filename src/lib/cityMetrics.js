@@ -79,3 +79,21 @@ export function natureLevel(city) {
   if (hits <= 2) return 1;
   return 2;
 }
+
+/**
+ * Aviso del bloque de meses extremos cuando la estación no es de la ciudad o la
+ * serie no es completa. Sale de lo que ya dice CITY_CLIMATE_EXTREMES (fuente y period):
+ * «a unos N km», «con X de Y años de datos», «más bajo que…» y un period distinto de 1991–2020.
+ * Devuelve null si no hay nada que avisar.
+ */
+export function climateCaveat(extremes) {
+  if (!extremes) return null;
+  const source = extremes.source ?? "";
+  const parts = [];
+  const km = /a unos (\d+) km/.exec(source);
+  if (km) parts.push(`Estación a ${km[1]} km${/más baj[oa] que/.test(source) ? " y más baja" : ""}`);
+  const years = /con (\d+) de (\d+) años/.exec(source);
+  if (years) parts.push(`${years[1]} de ${years[2]} años de datos`);
+  if (extremes.period && extremes.period !== "1991–2020") parts.push(`Serie ${extremes.period}`);
+  return parts.length ? parts.join(" · ") : null;
+}

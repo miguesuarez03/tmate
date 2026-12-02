@@ -1,5 +1,7 @@
 import styles from "./WeatherTimeline.module.css";
 import { CITY_SEASONS, CITY_CLIMATE_EXTREMES } from "../../data/weatherSeasons";
+import { climateCaveat } from "../../lib/cityMetrics";
+import { IconCopo, IconSolLinea, IconInfo } from "../icons";
 
 // Licencia de los datos diarios con que MAbroad calcula «días de hasta…» (daysBy).
 const DAYS_LICENSE = {
@@ -26,6 +28,7 @@ export default function WeatherTimeline({ cityName, citySlug }) {
   const seasons = CITY_SEASONS[citySlug];
   if (!seasons) return null;
   const extremes = CITY_CLIMATE_EXTREMES[citySlug];
+  const caveat = climateCaveat(extremes);
 
   return (
     <section className={styles.weather}>
@@ -62,33 +65,43 @@ export default function WeatherTimeline({ cityName, citySlug }) {
 
       {extremes && (
         <div className={styles.extremes}>
-          <p className={styles.extremesNote}>
-            <strong>Rangos medios: habrá días más fríos y más calurosos.</strong> Estos son los meses extremos:
-          </p>
+          <div className={styles.extremesHead}>
+            <h3 className={styles.extremesTitle}>Meses extremos</h3>
+            {caveat && (
+              <span className={styles.caveat}>
+                <IconInfo size={12} className={styles.caveatIcon} />
+                {caveat}
+              </span>
+            )}
+          </div>
           <div className={styles.extremesGrid}>
-            <div className={`${styles.extreme} ${styles.extremeCold}`}>
-              <span className={styles.extremeEmoji} aria-hidden="true">🥶</span>
-              <div>
-                <p className={styles.extremeLabel}>Mes más frío: {MONTHS[extremes.cold.month]}</p>
-                <p className={styles.extremeValue}>Mínimas de {deg(extremes.cold.min)} de media</p>
+            <div className={styles.extreme}>
+              <span className={`${styles.extremeIcon} ${styles.extremeIconCold}`}><IconCopo size={22} /></span>
+              <div className={styles.extremeBody}>
+                <p className={styles.extremeLabel}>Mes más frío · {MONTHS[extremes.cold.month]}</p>
+                <p className={styles.extremeValue}>
+                  <span className={styles.extremeNum}>{deg(extremes.cold.min)}</span> <span className={styles.extremeUnit}>mínima media</span>
+                </p>
                 {extremes.cold.low != null && (
-                  <p className={styles.extremeSub}>y días de hasta {deg(extremes.cold.low)}</p>
+                  <p className={styles.extremeSub}>Días de hasta {deg(extremes.cold.low)}</p>
                 )}
               </div>
             </div>
-            <div className={`${styles.extreme} ${styles.extremeHot}`}>
-              <span className={styles.extremeEmoji} aria-hidden="true">🥵</span>
-              <div>
-                <p className={styles.extremeLabel}>Mes más cálido: {MONTHS[extremes.hot.month]}</p>
-                <p className={styles.extremeValue}>Máximas de {deg(extremes.hot.max)} de media</p>
+            <div className={styles.extreme}>
+              <span className={`${styles.extremeIcon} ${styles.extremeIconHot}`}><IconSolLinea size={22} /></span>
+              <div className={styles.extremeBody}>
+                <p className={styles.extremeLabel}>Mes más cálido · {MONTHS[extremes.hot.month]}</p>
+                <p className={styles.extremeValue}>
+                  <span className={styles.extremeNum}>{deg(extremes.hot.max)}</span> <span className={styles.extremeUnit}>máxima media</span>
+                </p>
                 {extremes.hot.high != null && (
-                  <p className={styles.extremeSub}>y días de hasta {deg(extremes.hot.high)}</p>
+                  <p className={styles.extremeSub}>Días de hasta {deg(extremes.hot.high)}</p>
                 )}
               </div>
             </div>
           </div>
           <p className={styles.extremesSource}>
-            Normales climatológicas {extremes.period ?? "1991–2020"} · {extremes.source}
+            Son medias: habrá días más fríos y más calurosos. Normales climatológicas {extremes.period ?? "1991–2020"} · {extremes.source}
             {extremes.daysBy && (
               <>
                 {" · «Días de hasta»: cálculo de MAbroad (media de la temperatura más baja o más alta de ese mes en cada año) con datos de "}

@@ -1101,3 +1101,11 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 - npm test 97/97, check:responsive limpio (553), `vite dev` arranca (8.4.1) y sirve /, /city/aarhus y /src/main.jsx.
 - Avisos: `configLoader: 'native'` (solo aviso de una futura versión; el config carga como siempre). El `useLayoutEffect does nothing on the server` del prerender ya salía con v6 (`StaticRouter` de React Router 7, React en modo desarrollo en Node); no es de esta subida.
 - Codex (solo diff): «sin cambios».
+
+## tarea/clima-rediseno
+
+- Bloque de meses extremos (fichas): propuesta B elegida por Miguel (tarjeta partida frío | calor, cifra grande, iconos de línea), con el aviso de estación lejana o serie incompleta como etiqueta junto al título y la fuente en el pie. Maquetas: artifact privado «Clima en las fichas: 3 propuestas».
+- El aviso sale de `climateCaveat()` (src/lib/cityMetrics.js), que lee lo que ya dice la fuente («a unos N km», «con X de Y años», «más bajo que») y `period`; test: toda fuente que mencione km o años lleva aviso.
+- Solo variables de color de global.css (claro y oscuro); fuera los emojis y los colores fijos. «Mejor época» sin tocar.
+- Medido sobre el build local (360, 390 y 1280 px; claro y oscuro): Lisboa (sin aviso), Passau (aviso «Estación a 8 km · 24 de 30 años de datos»: debajo del título en móvil, en la misma línea en ordenador), Múnich («días de hasta» en las dos columnas), Aarhus (sin datos: sin bloque). Sin desbordes; «Mejor época» no pisa el nombre de la estación en ningún caso. Bloque: 1152×188 px en ordenador (Lisboa) y 320×284 px a 360 px, con las dos cifras lado a lado (159+159 px).
+- npm test 99/99, build 286/286, check:responsive limpio (553).

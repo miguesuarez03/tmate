@@ -56,4 +56,6 @@ export { default as IconEmpleo } from "./IconEmpleo";
 export { default as IconPausa } from "./IconPausa";
 export { default as IconReproducir } from "./IconReproducir";
 export { default as IconInfo } from "./IconInfo";
+export { default as IconCopo } from "./IconCopo";
+export { default as IconSolLinea } from "./IconSolLinea";
 export { default as IconCompartir } from "./IconCompartir";
