@@ -1092,3 +1092,11 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 - Preview: tmate-git-tarea-hidratacion-421-miguelsuarez-tmate.vercel.app. OK de Miguel recibido: integrado en `main` por fast-forward.
 - Producción (b2e2754, Ready), mabroad.com con CPU ×1: 80 cargas (home, Bolonia, comparador, Loyola y Berlín; carga y recarga; 390 y 1280 px; con y sin universidad; claro y oscuro): 0 #421 y HTML conservado en 80/80. /?buscar=Berlin + recarga: 0.
 - Pendiente: con CPU ×6 (mabroad.com, o red lenta emulada en local) hay páginas que no terminan de arrancar en 40 s, también con la build anterior (2 de 38), y salieron 2 crashes del renderizador (Loyola en producción; home en local). No se reproducen a propósito: 48 cargas de la home con CPU ×6 y red lenta, con y sin depurador, antes y después: 0 crashes; #421 solo antes (24/24). Causa desconocida.
+
+## tarea/vite-8
+
+- Node en Vercel: 24.x (Vite 8 pide ^20.19 o >=22.12). `vite` 6.4.5 → 8.4.1 (fijada, como antes) y `@vitejs/plugin-react` 4 → 6.3.1. Guías de la 7 y la 8: nada que tocar en `vite.config.js` (sin `esbuild`, `rollupOptions`, Sass ni `build.target` propio). `npm audit`: 0.
+- Build frente a v6: 286/286 páginas, 287 HTML + sitemap y robots. HTML idéntico salvo hashes, el `<style>` inline del `index.html` (ahora minificado) y menos `modulepreload` (3270 → 2193): Rolldown mete los iconos pequeños en el chunk principal (305 → 294 JS).
+- JS total 5154 → 5138 kB (gzip 1171 → 1158 kB). Por página (entry + preloads), crudo +3–6 % pero gzip −1 a −3,5 % (home 179,7 → 178,4 kB; Aarhus 245,7 → 239,0 kB). CSS 304 → 299 kB (Lightning CSS).
+- npm test 97/97, check:responsive limpio (553), `vite dev` arranca (8.4.1) y sirve /, /city/aarhus y /src/main.jsx.
+- Avisos: `configLoader: 'native'` (solo aviso de una futura versión; el config carga como siempre). El `useLayoutEffect does nothing on the server` del prerender ya salía con v6 (`StaticRouter` de React Router 7, React en modo desarrollo en Node); no es de esta subida.
