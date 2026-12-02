@@ -11,7 +11,7 @@ import { CONTACT_EMAIL } from "../data/contact";
 // ─────────────────────────────────────────────────────────────────────────────
 
 const OWNER_NAME = "Miguel Ángel Suárez Álvarez";
-const LAST_UPDATED = "26 de noviembre de 2026";
+const LAST_UPDATED = "2 de diciembre de 2026";
 
 /** Una fila «Etiqueta: texto» de la ficha de cada tratamiento. */
 function Item({ label, children }) {
@@ -113,8 +113,9 @@ export default function PrivacidadPage() {
             accede a tu dispositivo, no te pedimos consentimiento con un banner.
           </Item>
           <Item label="Cuánto tiempo">
-            las estadísticas se pueden consultar en el panel de Vercel durante el periodo de su plan (1 mes en
-            el gratuito, 12 en los de pago); Vercel puede guardarlas más tiempo según su política.
+            usamos el plan gratuito de Vercel, que garantiza guardar las estadísticas de visitas durante 1 mes;
+            el panel de velocidad de carga muestra los últimos 7 días. Vercel puede guardarlas más tiempo, según
+            su documentación.
           </Item>
           <Item label="Quién los recibe">Vercel Inc. (Estados Unidos).</Item>
         </ul>
@@ -170,9 +171,8 @@ export default function PrivacidadPage() {
             cuando quieras y quitaremos tu experiencia de la web.
           </Item>
           <Item label="Cuánto tiempo">
-            si se publica, mientras siga publicada o hasta que retires tu consentimiento. Si no se publica,
-            borramos el envío de nuestro correo en un mes. Tu email lo borramos cuando ya no haga falta para
-            avisarte, como máximo a los 12 meses. Web3Forms conserva una copia hasta 3 años.
+            si se publica, mientras siga publicada o hasta que retires tu consentimiento. El envío lo guardamos
+            en nuestro correo un máximo de 12 meses y luego lo borramos. Web3Forms conserva una copia hasta 3 años.
           </Item>
           <Item label="Quién los recibe">
             Web3Forms y nuestro correo, igual que en el feedback. Una vez publicada, cualquier visitante.
@@ -197,7 +197,7 @@ export default function PrivacidadPage() {
           </Item>
           <Item label="Base legal">atender la solicitud que tú nos haces (art. 6.1.b RGPD).</Item>
           <Item label="Cuánto tiempo">
-            borramos tu solicitud y nuestra respuesta de nuestro correo 6 meses después de contestarte.
+            guardamos tu solicitud y nuestra respuesta en nuestro correo un máximo de 12 meses y luego las borramos.
             Web3Forms conserva una copia hasta 3 años, como establece su contrato de tratamiento de datos.
           </Item>
           <Item label="Quién los recibe">
