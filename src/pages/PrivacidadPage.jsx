@@ -99,8 +99,8 @@ export default function PrivacidadPage() {
         <h2>2. Analítica: Vercel Web Analytics y Speed Insights</h2>
         <ul>
           <Item label="Qué datos">
-            la página que visitas (su dirección completa, que puede incluir parámetros como las respuestas de
-            City Match), la página de procedencia, el país o la zona aproximada, el tipo de dispositivo, el
+            la página que visitas (solo la ruta: antes de enviar nada quitamos los parámetros de la dirección,
+            como búsquedas o respuestas de City Match), la página de procedencia, el país o la zona aproximada, el tipo de dispositivo, el
             sistema operativo y el navegador, y métricas de velocidad de carga. Para no contar dos veces la
             misma visita, Vercel calcula un identificador a partir de la petición que se descarta a las
             24 horas. No usa cookies ni guarda nada en tu dispositivo, y nosotros no vemos tu IP ni sabemos

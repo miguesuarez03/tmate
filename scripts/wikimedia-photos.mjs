@@ -42,6 +42,8 @@ function plainText(html = "") {
 // Autores cuyo campo en Commons es un párrafo de texto libre: nombre corto a mano.
 const AUTHOR_OVERRIDES = {
   "8/8a/Malm%C3%B6%E2%80%93flygbild_06_september_2014.jpg": "David Castor",
+  // El autor (User:Sveter) pide que fuera de Wikimedia se le acredite así.
+  "d/d0/Brno_Panorama_Spilberk_2010_02.jpg": "Petr Šmerkl, Wikipedia",
 };
 
 /** Nombre de autor breve: sin "Photograph by …", sin URLs entre paréntesis, ≤70 caracteres. */

@@ -392,6 +392,13 @@ function Calculator() {
               {calcStatus === "error" && (
                 <p className="beca-distance-calc__error" style={{ display: "flex", alignItems: "center", gap: 6 }}><IconAlerta size={18} /> {calcError}</p>
               )}
+              {/* Atribución que piden las condiciones de uso de Nominatim y la licencia ODbL */}
+              <p className="beca-distance-calc__attribution">
+                Ubicación de tu ciudad de origen: búsqueda con{" "}
+                <a href="https://nominatim.org/" target="_blank" rel="noopener noreferrer">Nominatim</a>. Datos ©{" "}
+                <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">colaboradores de OpenStreetMap</a>,
+                licencia ODbL.
+              </p>
             </div>
           </div>
 

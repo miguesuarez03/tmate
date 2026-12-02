@@ -2502,6 +2502,12 @@ a.btn-primary, a.btn-ghost { display: inline-block; line-height: normal; text-al
   padding: 8px 12px;
   margin: 0;
 }
+.beca-distance-calc__attribution {
+  font-size: 12px;
+  color: var(--color-muted);
+  margin: 0;
+}
+.beca-distance-calc__attribution a { color: inherit; text-decoration: underline; }
 .beca-calc__check input[type="checkbox"] {
   width: 16px;
   height: 16px;

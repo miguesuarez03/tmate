@@ -3,6 +3,7 @@ import { BrowserRouter } from "react-router";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import AppShell from "./AppShell";
+import { redactAnalyticsEvent } from "./lib/analyticsPrivacy";
 import { lazyPage } from "./lib/lazyPage";
 import { markFirstRenderDone } from "./lib/firstRender";
 import "./styles/global.css";
@@ -85,9 +86,10 @@ export default function App() {
         <IdleFeedback />
         {/* Vercel Web Analytics + Speed Insights: sin cookies, datos anónimos.
             No pintan nada (inyectan su script en un efecto), así que no
-            alteran el árbol que se hidrata; detectan solos los cambios de ruta. */}
-        <Analytics />
-        <SpeedInsights />
+            alteran el árbol que se hidrata; detectan solos los cambios de ruta.
+            beforeSend quita los parámetros de la URL (búsquedas, selecciones). */}
+        <Analytics beforeSend={redactAnalyticsEvent} />
+        <SpeedInsights beforeSend={redactAnalyticsEvent} />
       </AppShell>
     </BrowserRouter>
   );

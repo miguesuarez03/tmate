@@ -189,7 +189,7 @@ export const WIKIMEDIA_PHOTOS = {
   "c/cf/Altstadt_Bern_%28S%C3%BCdostseite%29.jpg": [6002,3988,22637167,"August Geyler","CC BY-SA 4.0"],
   "c/cf/Hassan_Tower_01.jpg": [2288,1712,1801887,"Bernard Gagnon","CC BY-SA 3.0"],
   "c/cf/Quito_calle_Garc%C3%ADa_Moreno.jpg": [4256,2832,7548225,"Cayambe","CC BY-SA 3.0"],
-  "d/d0/Brno_Panorama_Spilberk_2010_02.jpg": [10977,2677,36847963,"User:Sveter (Please credit as \"Petr Šmerkl, Wikipedia\" in case you…","CC BY-SA 3.0"],
+  "d/d0/Brno_Panorama_Spilberk_2010_02.jpg": [10977,2677,36847963,"Petr Šmerkl, Wikipedia","CC BY-SA 3.0"],
   "d/d1/Braga_Panorama.jpg": [5616,3159,16157960,"Otto Domes","CC BY-SA 4.0"],
   "d/d1/Manchester_City_Centre_Skyline_from_the_Canal.jpg": [4000,3000,2720523,"StephenH1973","CC BY-SA 4.0"],
   "d/d3/Downtown_Kuopio_and_Kallavesi_as_seen_from_Puijo_tower%2C_Kuopio%2C_North_Savo%2C_Finland%2C_2023_April.jpg": [4200,2800,9740600,"Ximonic (Simo Räsänen)","CC BY-SA 4.0"],
