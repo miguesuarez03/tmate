@@ -88,8 +88,11 @@ export function buildLicensesText() {
   return [
     "MAbroad — licencias de software de terceros",
     "",
-    "Paquetes de código abierto cuyo código o contenido se incluye en esta web,",
-    "con su licencia y, cuando la licencia lo exige, su texto y aviso de copyright.",
+    "Inventario de los paquetes de código abierto de los que depende esta web en",
+    "producción (directos y transitivos, aunque alguno, como commander, solo sirva a",
+    "herramientas de línea de comandos y no llegue al navegador), más los paquetes de",
+    "desarrollo cuyo contenido se publica. Cada uno con su licencia y, cuando la",
+    "licencia lo exige, su texto y aviso de copyright.",
     "Archivo generado con scripts/third-party-licenses.mjs (npm run licenses) a partir",
     "de package-lock.json: no se edita a mano.",
     "",

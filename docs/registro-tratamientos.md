@@ -9,7 +9,7 @@ Regla de este documento: **solo se apunta lo que hace el código** (con el archi
 - **Responsable:** el titular de la web que figura en `/privacidad` (`OWNER_NAME` en `src/pages/PrivacidadPage.jsx`), particular, sin actividad económica según esa página. Contacto: el correo de esa misma página.
 - **Delegado de protección de datos:** [PENDIENTE] (el código no dice nada; decidir si hace falta y apuntarlo).
 - **Correo donde llegan los formularios:** el buzón configurado en la cuenta de Web3Forms. El código solo tiene la clave pública (`VITE_WEB3FORMS_KEY`); el buzón destino no se ve. [PENDIENTE] confirmar el buzón y su proveedor (la política dice Gmail).
-- **Medidas técnicas que sí se ven en el código** (`vercel.json`): HTTPS, CSP aplicada (no solo de informe) que limita las conexiones a `'self'`, `api.web3forms.com`, `nominatim.openstreetmap.org` y `vercel.live`; `Referrer-Policy: strict-origin` (a otros sitios solo se manda el dominio, no la ruta ni los parámetros); `Permissions-Policy` sin cámara, micrófono, geolocalización ni pago. No hay cookies propias ni servidor propio (web estática).
+- **Medidas técnicas que sí se ven en el código** (`vercel.json`): HTTPS, CSP aplicada (no solo de informe) cuyo `connect-src` permite `'self'`, `api.web3forms.com`, `nominatim.openstreetmap.org`, `vercel.live` y `wss://ws-us3.pusher.com` (estos dos últimos son de la barra de comentarios de las previews de Vercel; el código de la web solo llama a los tres primeros); `Referrer-Policy: strict-origin` (a otros sitios solo se manda el dominio, no la ruta ni los parámetros); `Permissions-Policy` sin cámara, micrófono, geolocalización ni pago. No hay cookies propias ni servidor propio (web estática).
 - **Medidas organizativas:** [PENDIENTE] (acceso al buzón y a los paneles de Vercel y Web3Forms, doble factor, quién tiene acceso).
 
 ---
@@ -73,7 +73,7 @@ Regla de este documento: **solo se apunta lo que hace el código** (con el archi
 
 ## 6. Almacenamiento en el navegador (localStorage y sessionStorage)
 
-No sale del navegador: el código no lo envía a ningún servidor. Se apunta aquí para tener el inventario; no requiere base legal del RGPD en el sentido de un tratamiento por nuestra parte, y la política lo trata como almacenamiento necesario para funciones que pide el usuario (art. 22.2 LSSI). [PENDIENTE] confirmar ese encaje con asesoría.
+El almacenamiento en sí es local: el código no envía estas claves a ningún servidor. Pero algunos valores guardados sí salen cuando el usuario usa una función: el borrador del asistente, al enviarlo (punto 5); la ciudad de origen de la beca, a Nominatim al calcular la distancia; y los parámetros que se recuperan de la sesión y vuelven a la URL (comparador, City Match, región del listado), dentro de la URL completa que manda el feedback (punto 3). Se apunta aquí para tener el inventario; no requiere base legal del RGPD en el sentido de un tratamiento por nuestra parte, y la política lo trata como almacenamiento necesario para funciones que pide el usuario (art. 22.2 LSSI). [PENDIENTE] confirmar ese encaje con asesoría.
 
 **localStorage** (dura hasta que el usuario borra los datos del sitio):
 
@@ -89,9 +89,9 @@ No sale del navegador: el código no lo envía a ningún servidor. Se apunta aqu
 
 | Clave | Qué guarda | Código |
 |---|---|---|
-| `mabroad:sesion:comparar` | parámetros `cities`, `orden`, `programa` del comparador | `src/pages/ComparePage.jsx` |
-| `mabroad:sesion:city-match` | respuestas (`r`) e imprescindibles (`imp`) de City Match | `src/pages/CityMatchPage.jsx` |
-| `mabroad:sesion:home` | región del listado (`region`) | `src/pages/HomePage.jsx` |
+| `mabroad:sesion:url:comparar` | parámetros `cities`, `orden`, `programa` del comparador | `src/pages/ComparePage.jsx` |
+| `mabroad:sesion:url:city-match` | respuestas (`r`) e imprescindibles (`imp`) de City Match | `src/pages/CityMatchPage.jsx` |
+| `mabroad:sesion:url:home` | región del listado (`region`) | `src/pages/HomePage.jsx` |
 | `mabroad:sesion:mapa:pais`, `mabroad:sesion:mapa:filtro` | país y filtro del mapa | `src/components/WorldMap.jsx` |
 | `mabroad:sesion:beca:origen`, `mabroad:sesion:beca:destino` | ciudad de origen (texto libre) y destino de la calculadora | `src/pages/BecaErasmusPage.jsx` |
 | `mabroad:sesion:vistos` | últimas 8 fichas vistas | `src/hooks/useSessionMemory.js` |
