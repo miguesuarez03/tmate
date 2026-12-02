@@ -1089,3 +1089,4 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 - Build de desarrollo, 288 rutas en 1280 px y en 390 px con universidad: 576 cargas, 0 avisos de hidratación.
 - Dos pasadas intermedias se cortaron (timeout de `load` y navegador colgado); no se repitió el cuelgue en la pasada con detección de cuelgues y no se conoce la causa.
 - npm test 97/97, build 286/286, check:responsive limpio (553). Codex (solo diff): «sin cambios», en el primer diff y en el final; no vio la causa 2.
+- Preview: tmate-git-tarea-hidratacion-421-miguelsuarez-tmate.vercel.app. OK de Miguel recibido: integrado en `main` por fast-forward.
