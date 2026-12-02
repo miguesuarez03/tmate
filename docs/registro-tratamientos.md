@@ -9,7 +9,7 @@ Regla de este documento: **solo se apunta lo que hace el código** (con el archi
 - **Responsable:** el titular de la web que figura en `/privacidad` (`OWNER_NAME` en `src/pages/PrivacidadPage.jsx`), particular, sin actividad económica según esa página. Contacto: el correo de esa misma página.
 - **Delegado de protección de datos:** **Decidido:** no es obligatorio: MAbroad no es autoridad pública, no observa a personas de forma habitual, sistemática y a gran escala ni trata categorías especiales a gran escala (art. 37.1 RGPD), y no es ninguna de las entidades que enumera el art. 34.1 LOPDGDD.
 - **Correo donde llegan los formularios:** **Decidido:** `hola.mabroad@gmail.com` (Gmail, Google). En el código solo está la clave pública de Web3Forms (`VITE_WEB3FORMS_KEY`); el buzón se configura en la cuenta de Web3Forms.
-- **Derecho de supresión:** **Decidido:** lo atiende Miguel a mano, borrando el correo del buzón, en un plazo máximo de un mes desde la petición. La copia que guarda Web3Forms no se borra al borrar el correo: [PENDIENTE] comprobar si se puede borrar desde su panel (su DPA, apdo. 8, solo habla del borrado automático a los tres años).
+- **Derecho de supresión:** **Decidido:** lo atiende Miguel a mano, borrando el correo del buzón, en un plazo máximo de un mes desde la petición. La copia que guarda Web3Forms no se borra al borrar el correo: Su [DPA](https://web3forms.com/dpa) prevé ayudar a atender los derechos (apdo. 6), el borrado automático a los tres años y la devolución o eliminación al terminar el contrato, en 90 días y con salvedades para copias de seguridad (apdo. 8). [PENDIENTE] confirmar cómo pedir la supresión de un envío concreto (desde su panel o por soporte).
 - **Medidas técnicas que sí se ven en el código** (`vercel.json`): HTTPS, CSP aplicada (no solo de informe) cuyo `connect-src` permite `'self'`, `api.web3forms.com`, `nominatim.openstreetmap.org`, `vercel.live` y `wss://ws-us3.pusher.com` (estos dos últimos son de la barra de comentarios de las previews de Vercel; el código de la web solo llama a los tres primeros); `Referrer-Policy: strict-origin` (a otros sitios solo se manda el dominio, no la ruta ni los parámetros); `Permissions-Policy` sin cámara, micrófono, geolocalización ni pago. No hay cookies propias ni servidor propio (web estática).
 - **Medidas organizativas:** **Decidido:** solo Miguel tiene acceso a las cuentas de Vercel, Web3Forms y `hola.mabroad@gmail.com`. [PENDIENTE] apuntar si las tres tienen doble factor.
 
@@ -120,7 +120,7 @@ El almacenamiento en sí es local: el código no envía estas claves a ningún s
 1. **Vercel en plan Hobby:** su DPA dice que se aplica a los planes Pro y Enterprise (ver punto 1). Pasar a Pro o pedir confirmación a privacy@vercel.com.
 2. Comprobar que Vercel y Google siguen certificadas en el Data Privacy Framework.
 3. Cotejar los subencargados del anexo 3 del DPA de Web3Forms con la lista de `/privacidad`.
-4. Ver si la copia de Web3Forms se puede borrar desde su panel (para atender una supresión antes de los tres años).
+4. Confirmar cómo se pide a Web3Forms la supresión de un envío concreto (panel o soporte), para atenderla antes de los tres años.
 5. Doble factor en Vercel, Web3Forms y el buzón.
 6. Plazo de los registros de servidor de Vercel (alojamiento).
 7. Encaje del almacenamiento local en el art. 22.2 LSSI, con asesoría.
