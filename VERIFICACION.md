@@ -1100,3 +1100,4 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 - JS total 5154 → 5138 kB (gzip 1171 → 1158 kB). Por página (entry + preloads), crudo +3–6 % pero gzip −1 a −3,5 % (home 179,7 → 178,4 kB; Aarhus 245,7 → 239,0 kB). CSS 304 → 299 kB (Lightning CSS).
 - npm test 97/97, check:responsive limpio (553), `vite dev` arranca (8.4.1) y sirve /, /city/aarhus y /src/main.jsx.
 - Avisos: `configLoader: 'native'` (solo aviso de una futura versión; el config carga como siempre). El `useLayoutEffect does nothing on the server` del prerender ya salía con v6 (`StaticRouter` de React Router 7, React en modo desarrollo en Node); no es de esta subida.
+- Codex (solo diff): «sin cambios».
