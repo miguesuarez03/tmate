@@ -11,7 +11,7 @@ import { CONTACT_EMAIL } from "../data/contact";
 // ─────────────────────────────────────────────────────────────────────────────
 
 const OWNER_NAME = "Miguel Ángel Suárez Álvarez";
-const LAST_UPDATED = "2 de diciembre de 2026";
+const LAST_UPDATED = "3 de diciembre de 2026";
 
 /** Una fila «Etiqueta: texto» de la ficha de cada tratamiento. */
 function Item({ label, children }) {
@@ -101,7 +101,7 @@ export default function PrivacidadPage() {
           <Item label="Qué datos">
             la página que visitas (solo la ruta: quitamos de la dirección los parámetros, como búsquedas o
             respuestas de City Match, y el navegador tampoco los manda en la cabecera de procedencia), la página de procedencia, el país o la zona aproximada, el tipo de dispositivo, el
-            sistema operativo y el navegador, y métricas de velocidad de carga. Para no contar dos veces la
+            sistema operativo y el navegador, el tipo de conexión (4G, 3G…) y métricas de velocidad de carga. Para no contar dos veces la
             misma visita, Vercel calcula un identificador a partir de la petición que se descarta a las
             24 horas. No usa cookies ni guarda nada en tu dispositivo, y nosotros no vemos tu IP ni sabemos
             quién eres.
@@ -143,8 +143,10 @@ export default function PrivacidadPage() {
           </Item>
           <Item label="Quién los recibe">
             <strong>Web3Forms</strong>, servicio de Web3Creative (India), que gestiona el envío por encargo
-            nuestro. Aloja los datos en Amazon Web Services, Cloudflare y Hetzner (Unión Europea) y, para
-            filtrar spam, pasa la IP y el email a CleanTalk y Akismet (Estados Unidos). Después el mensaje nos
+            nuestro. Aloja los datos en Amazon Web Services y Cloudflare (con servidores en varios países) y en
+            Hetzner (Unión Europea); para filtrar spam, pasa la IP y el email a CleanTalk y Akismet (Estados
+            Unidos), y usa Microsoft Clarity (Estados Unidos) para analizar su propio panel, donde se ven los
+            envíos. Después el mensaje nos
             llega a nuestro correo, que es Gmail (Google). Ver «Transferencias internacionales».
           </Item>
         </ul>
@@ -274,7 +276,7 @@ export default function PrivacidadPage() {
           <li>
             <strong>India — Web3Creative (Web3Forms):</strong> con las cláusulas contractuales tipo de la
             Comisión Europea (Decisión de Ejecución (UE) 2021/914), incorporadas a su contrato de tratamiento
-            de datos. Sus subencargados en Estados Unidos (CleanTalk y Akismet) están sujetos, según ese mismo
+            de datos. Sus subencargados en Estados Unidos (CleanTalk, Akismet y Microsoft Clarity) están sujetos, según ese mismo
             contrato, a obligaciones de protección equivalentes.
           </li>
           <li>

@@ -1132,3 +1132,14 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 - **A revisar por Miguel:** el DPA de Vercel (vercel.com/legal/dpa, apdo. 1) dice que se aplica a Vercel como encargado «for Customers who are on Enterprise and Pro plans»; las condiciones (vercel.com/legal/terms, apdo. 11.1) lo incorporan por referencia, pero el proyecto está en Hobby. Apuntado en el registro como pendiente (pasar a Pro o preguntar a privacy@vercel.com).
 - /privacidad alineada con lo decidido: experiencias (antes, un mes si no se publican) y Learning Agreement (antes, 6 meses después de contestar) pasan a 12 meses en el buzón; plazo de la analítica según el plan gratuito; fecha de actualización 2 de diciembre de 2026.
 - Codex (solo diff): 1 corrección, hecha: el DPA de Web3Forms no solo prevé el borrado a los tres años, también ayuda con los derechos (apdo. 6) y eliminación en 90 días al terminar el contrato (apdo. 8); sigue pendiente cómo pedir la supresión de un envío concreto. npm test 102/102, build 286/286, check:responsive limpio (553).
+- OK de Miguel recibido: integrado en `main` por fast-forward.
+
+## tarea/legal-3
+
+- Rama creada desde `origin/main` (a224840). Cierre de los [PENDIENTE] de `docs/registro-tratamientos.md` comprobables en fuentes oficiales.
+- DPF (dataprivacyframework.gov/participant/6847 y /5780): Vercel Inc. y Google LLC activos en el EU-U.S. DPF; recertificación 29-04-2027 y 13-09-2027.
+- Web3Forms: anexo 3 del DPA (web3forms.com/dpa) con 7 subencargados: AWS, Cloudflare, Hetzner, CleanTalk, Akismet, SparrowDesk y Microsoft Clarity. /privacidad decía que AWS y Cloudflare estaban en la UE (solo Hetzner) y no nombraba Clarity: corregido. Supresión de un envío concreto: no hay botón ni API documentados (la API de envíos solo lee y crea); por soporte (support@web3forms.com). Hay plazo de conservación por formulario (7 días a 3 años): propuesta a Miguel de bajarlo.
+- Vercel: Runtime Logs, 1 hora en Hobby (vercel.com/docs/logs/runtime); el plazo interno de Vercel no se publica (vercel.com/legal/privacy-policy), sigue [PENDIENTE]. Datos que añaden Web Analytics y Speed Insights, de sus páginas de privacidad; /privacidad añade el tipo de conexión.
+- Almacenamiento local: clave por clave con la guía de cookies de la AEPD. Exentas todas salvo tres dudosas, con propuesta (sin tocar código): `tmate_la_wizard_draft` (persistente sin caducidad), `mabroad:sesion:vistos` (personalización decidida por la web) y `mabroad:universidad` cuando llega por enlace.
+- IPMA (`docs/fuentes-clima.md`): solo uso sin ánimo de lucro (lo cumplimos hoy); piden citar la fuente (lo hacemos) y logotipo con enlace a su web (no lo hacemos): propuesta a Miguel.
+- /privacidad: fecha 3 de diciembre de 2026.
