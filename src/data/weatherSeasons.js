@@ -1146,7 +1146,7 @@ export const CITY_SEASONS = {
     { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "26–32°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "El calor más fuerte y las pocas lluvias del año.", tags: ["Semestre de otoño","Calor","Chaparrones"], highlight: true },
     { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "25–30°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Calor algo más suave.", tags: ["Calor suave","Brisa","Playa"] },
   ],
-  // Perugia: Perugia Santa Giuliana (Servizio Idrografico de la Regione Umbria, en la ciudad). Medias 1991–2020 calculadas por MAbroad con sus datos diarios abiertos (CC BY), 30 años completos; es la estación que usa ISPRA para Perugia.
+  // Perugia: Perugia Santa Giuliana (Servizio Idrografico de la Regione Umbria, en la ciudad). Medias 1991–2020 calculadas por MAbroad con sus datos diarios abiertos (CC BY) y el criterio OMM de días ausentes: 30 años, salvo agosto (29, fuera 1993); es la estación que usa ISPRA para Perugia.
   perugia: [
     { id: "spring", label: "Primavera", months: "Mar–May", temp: "9–18°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera suave, buena para recorrer la ciudad a pie.", tags: ["Suave","Paseos","Terrazas"] },
     { id: "summer", label: "Verano", months: "Jun–Ago", temp: "18–29°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso de día y más fresco de noche.", tags: ["Calor","Noches frescas","Festivales"] },
@@ -1181,7 +1181,7 @@ export const CITY_SEASONS = {
     { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "10–22°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio y muy lluvioso después.", tags: ["Inicio Erasmus","Templado","Lluvias"], highlight: true },
     { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "3–15°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno lluvioso, frío de noche.", tags: ["Lluvias","Noches frías","Heladas"] },
   ],
-  // Lima: Campo de Marte (SENAMHI 112171, en Jesús María; normales climáticas estándares 1991–2020 del SENAMHI). Hemisferio sur, junto al ecuador: etiquetas de estación del sur.
+  // Lima: Campo de Marte (SENAMHI 112171, en Jesús María; medias 1991–2020 del SENAMHI de tipo «MEDIA», que SENAMHI usa para series de 5 a 23 años; no publica cuántos). Hemisferio sur, junto al ecuador: etiquetas de estación del sur.
   lima: [
     { id: "spring", label: "Otoño", months: "Mar–May", temp: "19–24°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado; el sol se va retirando.", tags: ["Templado","Sol","Paseos"] },
     { id: "summer", label: "Invierno", months: "Jun–Ago", temp: "15–18°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno gris y húmedo, casi sin lluvia; empieza el semestre de agosto.", tags: ["Inicio de semestre","Cielo gris","Húmedo"], highlight: true },
@@ -1195,7 +1195,7 @@ export const CITY_SEASONS = {
     { id: "autumn", label: "Primavera", months: "Sep–Nov", temp: "9–23°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera seca y templada.", tags: ["Seca","Templada","Cerros"] },
     { id: "winter", label: "Verano", months: "Dic–Feb", temp: "13–30°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y seco.", tags: ["Calor","Seco","Sol"] },
   ],
-  // Montreal: aeropuerto Montreal-Trudeau (ECCC 7025250, a unos 15 km; normales climáticas canadienses 1991–2020 de Environment and Climate Change Canada).
+  // Montreal: aeropuerto Montreal-Trudeau (serie compuesta ECCC 7025250/7025251, a unos 15 km; normales climáticas canadienses 1991–2020 de Environment and Climate Change Canada, con 2 años ausentes y el 94 % de las observaciones).
   montreal: [
     { id: "spring", label: "Primavera", months: "Mar–May", temp: "1–11°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera corta: nieve en marzo y calor en mayo.", tags: ["Deshielo","Fresco","Parques"] },
     { id: "summer", label: "Verano", months: "Jun–Ago", temp: "15–26°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido y húmedo, con festivales.", tags: ["Calor","Húmedo","Festivales"] },
@@ -1212,7 +1212,7 @@ export const CITY_SEASONS = {
   // Bogotá: aeropuerto El Dorado (CATAM, IDEAM 21205791, a unos 8 km; normales OMM 1991–2020 publicadas por NOAA/NCEI). A 2.500 m: fresco todo el año.
   bogota: [
     { id: "spring", label: "Primavera", months: "Mar–May", temp: "9–20°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Fresco, con la primera temporada de lluvias.", tags: ["Fresco","Lluvias","Altura"] },
-    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "9–19°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Fresco y algo más seco; empieza el semestre de agosto.", tags: ["Inicio de semestre","Fresco","Viento"], highlight: true },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "9–19°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Fresco y algo más seco; empieza el segundo semestre.", tags: ["Inicio de semestre","Fresco","Viento"], highlight: true },
     { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "8–19°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Fresco, con la segunda temporada de lluvias.", tags: ["Fresco","Lluvias","Altura"] },
     { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "7–20°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Época seca: días soleados y noches frías.", tags: ["Seco","Sol","Noches frías"] },
   ],
@@ -1427,14 +1427,14 @@ export const CITY_CLIMATE_EXTREMES = {
   rabat: { cold: { month: 0, min: 7.2 }, hot: { month: 7, max: 27.8 }, source: "OMM, Rabat-Salé (60135)" },
   caracas: { cold: { month: 0, min: 17.3 }, hot: { month: 4, max: 29.4 }, source: "OMM, Caracas La Carlota (80416)" },
   willemstad: { cold: { month: 0, min: 24.5 }, hot: { month: 8, max: 33 }, source: "Meteorological Department Curaçao, aeropuerto Hato" },
-  perugia: { cold: { month: 0, min: 2.7 }, hot: { month: 6, max: 30.52 }, source: "Regione Umbria, Perugia Santa Giuliana: medias calculadas con sus datos diarios oficiales" },
+  perugia: { cold: { month: 0, min: 2.71 }, hot: { month: 7, max: 30.65 }, source: "Regione Umbria, Perugia Santa Giuliana: medias calculadas con sus datos diarios oficiales, con 29 de 30 años de datos" },
   "buenos-aires": { cold: { month: 6, min: 7.5 }, hot: { month: 0, max: 30.1 }, source: "OMM, Buenos Aires Observatorio Central (87585), a unos 10 km" },
   estambul: { cold: { month: 0, min: 3.7 }, hot: { month: 7, max: 29.7 }, source: "OMM, Florya (17636), a unos 17 km" },
   wroclaw: { cold: { month: 0, min: -3.3 }, hot: { month: 6, max: 25.6 }, source: "OMM, Wrocław-Strachowice (12424), a unos 10 km" },
-  braga: { cold: { month: 0, min: 3.1 }, hot: { month: 7, max: 28.7 }, source: "IPMA, Braga/Merelim (622)" },
-  lima: { cold: { month: 7, min: 14.6 }, hot: { month: 1, max: 27.1 }, source: "SENAMHI, Campo de Marte (112171)" },
+  braga: { cold: { month: 0, min: 3.1 }, hot: { month: 7, max: 28.7 }, source: "IPMA, Braga/Merelim (622): serie híbrida, estación con datos desde 1999" },
+  lima: { cold: { month: 7, min: 14.6 }, hot: { month: 1, max: 27.1 }, source: "SENAMHI, Campo de Marte (112171): media de los años disponibles, sin serie completa", period: "1991–2020 incompleta" },
   "santiago-de-chile": { cold: { month: 6, min: 3.8 }, hot: { month: 0, max: 30.4 }, source: "OMM, Santiago Quinta Normal (85577)" },
-  montreal: { cold: { month: 0, min: -13.5 }, hot: { month: 6, max: 26.7 }, source: "ECCC, aeropuerto Montreal-Trudeau (7025250), a unos 15 km" },
+  montreal: { cold: { month: 0, min: -13.5 }, hot: { month: 6, max: 26.7 }, source: "ECCC, aeropuerto Montreal-Trudeau (7025250/7025251), a unos 15 km, con 28 de 30 años de datos" },
   padua: { cold: { month: 0, min: -0.01 }, hot: { month: 6, max: 29.64 }, source: "ARPAV, Legnaro: medias calculadas con sus datos mensuales oficiales, a unos 9 km, con 27 de 30 años de datos" },
   bogota: { cold: { month: 0, min: 6.41 }, hot: { month: 1, max: 20.18 }, source: "OMM, aeropuerto El Dorado (21205791), a unos 8 km" },
   "ciudad-de-guatemala": { cold: { month: 0, min: 15.3 }, hot: { month: 3, max: 25.2 }, source: "OMM, INSIVUMEH (78640), a unos 5 km" },
