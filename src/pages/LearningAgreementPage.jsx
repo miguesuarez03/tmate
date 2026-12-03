@@ -319,8 +319,10 @@ const PROPOSAL_RESPONSE_TIME = "48 horas";
 
 // El borrador del wizard se guarda en localStorage: es un formulario de 5
 // pasos y perder todo por recargar la página o salir sin querer sería
-// bastante frustrante.
+// bastante frustrante. Caduca a los 7 días (lleva nombre y email): pasado ese
+// plazo se borra al volver. Lo explica /privacidad.
 const WIZARD_STORAGE_KEY = "tmate_la_wizard_draft";
+const WIZARD_DRAFT_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 const WIZARD_DEFAULTS = {
   universidadOrigen: "",
   gradoOrigen: "",
@@ -379,7 +381,7 @@ function LAWizard() {
   const botRef = useRef(null);
   // Borrador recuperado tras el primer render (useStoredState), para poder
   // hidratar el HTML prerenderizado (que sale con el formulario vacío).
-  const [data, setData] = useStoredState(WIZARD_STORAGE_KEY, WIZARD_DEFAULTS, (saved) => ({ ...WIZARD_DEFAULTS, ...saved }));
+  const [data, setData] = useStoredState(WIZARD_STORAGE_KEY, WIZARD_DEFAULTS, (saved) => ({ ...WIZARD_DEFAULTS, ...saved }), { maxAgeMs: WIZARD_DRAFT_MAX_AGE_MS });
 
   const total = WIZARD_STEPS.length;
   const isLast = step === total - 1;

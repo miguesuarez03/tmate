@@ -7,10 +7,12 @@ import { buildUniversityView, getCampus, getDegreeName, isStudyRelation } from "
 // ─────────────────────────────────────────────────────────────────────────────
 // Modo «Mi universidad»: universidad, grado y campus elegidos, para toda la web.
 //
-// Se guarda en localStorage y también se puede abrir por enlace
-// (/?uni=loyola&grado=giti: la URL manda, se guarda y se quita de la barra
-// de direcciones, para que cambiar o quitar la elección no se deshaga al
-// recargar; «Copiar enlace» la vuelve a generar). Como en useStoredState,
+// Lo que el usuario elige en el selector (birrete) se guarda en localStorage.
+// También se puede abrir por enlace (/?uni=loyola&grado=giti): la URL manda,
+// pero solo para esa visita (sessionStorage, LINK_SESSION_KEY; no pisa lo
+// guardado), y se quita de la barra de direcciones para que cambiar o quitar
+// la elección no se deshaga al recargar («Copiar enlace» la vuelve a generar).
+// Si el usuario la toca en el selector, pasa a guardarse como suya. Como en useStoredState,
 // el primer render es SIEMPRE el modo apagado —igual que el HTML
 // prerenderizado— y lo guardado se aplica en un layout effect, antes de pintar:
 // así se hidrata sin desajustes y la URL no cambia lo que se prerenderiza.
@@ -26,6 +28,7 @@ import { buildUniversityView, getCampus, getDegreeName, isStudyRelation } from "
 
 export const UNIVERSITY_STORAGE_KEY = "mabroad:universidad";
 export const INVITE_DISMISSED_KEY = "mabroad:invitacion-universidad";
+export const LINK_SESSION_KEY = "mabroad:sesion:universidad-enlace";
 
 const OFF = {
   ready: false,
@@ -57,12 +60,35 @@ const OFF = {
 
 const UniversityContext = createContext(OFF);
 
+// Elección del usuario en el selector: se guarda y deja de valer la del enlace.
 function save(sel) {
+  try {
+    sessionStorage.removeItem(LINK_SESSION_KEY);
+  } catch {
+    // Sin sessionStorage: no había nada del enlace guardado.
+  }
   try {
     if (sel.uni) localStorage.setItem(UNIVERSITY_STORAGE_KEY, JSON.stringify(sel));
     else localStorage.removeItem(UNIVERSITY_STORAGE_KEY);
   } catch {
     // Sin almacenamiento: el modo funciona igual, solo que no se recuerda.
+  }
+}
+
+// Elección llegada por enlace: solo para esta visita (pestaña).
+function saveFromLink(sel) {
+  try {
+    sessionStorage.setItem(LINK_SESSION_KEY, JSON.stringify(sel));
+  } catch {
+    // Sin sessionStorage: vale hasta recargar.
+  }
+}
+
+function readJson(storage, key) {
+  try {
+    return JSON.parse(storage.getItem(key) ?? "null");
+  } catch {
+    return null;
   }
 }
 
@@ -89,17 +115,21 @@ export function UniversityProvider({ children }) {
     try {
       const params = new URLSearchParams(window.location.search);
       const fromUrl = params.get("uni");
-      const saved = JSON.parse(localStorage.getItem(UNIVERSITY_STORAGE_KEY) ?? "null");
+      const saved = readJson(localStorage, UNIVERSITY_STORAGE_KEY);
+      // Un enlace abierto antes en esta pestaña (la URL ya está limpia).
+      const linked = readJson(sessionStorage, LINK_SESSION_KEY);
       if (fromUrl && getUniversityEntry(fromUrl)) {
         // El campus guardado se conserva si el enlace es de la misma universidad.
         const next = { uni: fromUrl, grado: params.get("grado") || null, campus: saved?.uni === fromUrl ? saved.campus ?? null : null };
         setSel(next);
-        save(next);
+        saveFromLink(next);
+      } else if (linked?.uni && getUniversityEntry(linked.uni)) {
+        setSel({ uni: linked.uni, grado: linked.grado ?? null, campus: linked.campus ?? null });
       } else if (saved?.uni && getUniversityEntry(saved.uni)) {
         setSel({ uni: saved.uni, grado: saved.grado ?? null, campus: saved.campus ?? null });
       }
     } catch {
-      // JSON roto o sin almacenamiento: modo apagado.
+      // Sin almacenamiento: modo apagado.
     }
     setReady(true);
   }, []);

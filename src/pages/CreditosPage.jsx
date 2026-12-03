@@ -61,6 +61,21 @@ export default function CreditosPage() {
             y el servicio; cada uno tiene su licencia, como{" "}
             <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="license noopener noreferrer">CC BY 4.0</a>,
             la Licence Ouverte 2.0 o la Open Government Licence v3.0.
+            <span className={styles.sourceLogo}>
+              Las normales de Portugal son del{" "}
+              <a href="https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/" target="_blank" rel="noopener noreferrer">
+                Instituto Português do Mar e da Atmosfera (IPMA)
+              </a>
+              , que permite usarlas sin fines lucrativos citando la fuente:
+              <a
+                className={styles.logoLink}
+                href="https://www.ipma.pt/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img src="/logos/ipma.svg" alt="IPMA" width="160" height="36" loading="lazy" decoding="async" />
+              </a>
+            </span>
           </li>
           <li>
             <strong>Beca Erasmus+:</strong> grupos de países e importes de la convocatoria del{" "}

@@ -13,7 +13,8 @@ import { useIsoLayoutEffect } from "./useIsoLayoutEffect";
 //    ellos, se recuperan los de la última vez; si los cambias (o los quitas),
 //    se guarda tal cual. Si la URL ya trae alguno, manda la URL.
 //  · useSessionState: un estado cualquiera (filtros del mapa, beca).
-//  · rememberViewedCity / readViewedCities: últimos destinos vistos.
+// (Ya no se guardan las fichas vistas: la sugerencia «Vistos hace poco» del
+// comparador era personalización decidida por la web; ver /privacidad.)
 // ─────────────────────────────────────────────────────────────────────────────
 
 const PREFIX = "mabroad:sesion:";
@@ -104,21 +105,6 @@ export function useSessionState(name, initial) {
     setValue(next);
   }, []);
   return [value, set];
-}
-
-const VIEWED = "vistos";
-const VIEWED_MAX = 8;
-
-/** Apunta una ficha vista (la más reciente primero, sin repetir). */
-export function rememberViewedCity(slug) {
-  const list = readSession(VIEWED, []).filter((s) => s !== slug);
-  writeSession(VIEWED, [slug, ...list].slice(0, VIEWED_MAX));
-}
-
-/** Últimas fichas vistas en la sesión (solo en efectos o eventos). */
-export function readViewedCities() {
-  const list = readSession(VIEWED, []);
-  return Array.isArray(list) ? list : [];
 }
 
 /** Destinos del comparador guardados en la sesión (para el enlace del chip). */

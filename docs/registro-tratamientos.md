@@ -9,7 +9,7 @@ Regla de este documento: **solo se apunta lo que hace el código** (con el archi
 - **Responsable:** el titular de la web que figura en `/privacidad` (`OWNER_NAME` en `src/pages/PrivacidadPage.jsx`), particular, sin actividad económica según esa página. Contacto: el correo de esa misma página.
 - **Delegado de protección de datos:** **Decidido:** no es obligatorio: MAbroad no es autoridad pública, no observa a personas de forma habitual, sistemática y a gran escala ni trata categorías especiales a gran escala (art. 37.1 RGPD), y no es ninguna de las entidades que enumera el art. 34.1 LOPDGDD.
 - **Correo donde llegan los formularios:** **Decidido:** `hola.mabroad@gmail.com` (Gmail, Google). En el código solo está la clave pública de Web3Forms (`VITE_WEB3FORMS_KEY`); el buzón se configura en la cuenta de Web3Forms.
-- **Derecho de supresión:** **Decidido:** lo atiende Miguel a mano, borrando el correo del buzón, en un plazo máximo de un mes desde la petición. La copia que guarda Web3Forms no se borra al borrar el correo: Su [DPA](https://web3forms.com/dpa) prevé ayudar a atender los derechos (apdo. 6), el borrado automático a los tres años y la devolución o eliminación al terminar el contrato, en 90 días y con salvedades para copias de seguridad (apdo. 8). **Comprobado (03-12-2026):** Web3Forms no documenta ningún botón ni API para borrar un envío concreto: su [API de envíos](https://docs.web3forms.com/getting-started/submissions-api) solo permite leer y crear, y su [política de privacidad](https://web3forms.com/privacy) dice que los envíos se borran a los tres años «unless a shorter period applies to your plan or you delete it earlier», sin explicar cómo. Lo que sí documenta es un plazo de conservación por formulario (7 días, 30 días, 3 meses, 1 año o 3 años, en «Form Settings → Advanced Options»; [novedades del 12-07-2026](https://web3forms.userjot.com/updates) y [precios](https://web3forms.com/pricing)). Para una petición de supresión concreta, el canal es el soporte (`support@web3forms.com`, el contacto de su [DPA](https://web3forms.com/dpa) y sus [condiciones](https://web3forms.com/terms), apdo. 26), pidiendo que actúen según el apdo. 6 del DPA. [PENDIENTE] confirmar en el panel si hay botón de borrar (no se ve sin entrar en la cuenta). **Propuesta para Miguel:** bajar el plazo de conservación de los tres formularios en Web3Forms (por ejemplo, a 30 días, ya que todo llega al buzón): reduce la copia de tres años y hace casi innecesario pedir supresiones a Web3Forms. Si se cambia, hay que actualizar los plazos de este registro y de `/privacidad`.
+- **Derecho de supresión:** **Decidido:** lo atiende Miguel a mano, borrando el correo del buzón, en un plazo máximo de un mes desde la petición. La copia que guarda Web3Forms no se borra al borrar el correo: Su [DPA](https://web3forms.com/dpa) prevé ayudar a atender los derechos (apdo. 6), el borrado automático a los tres años y la devolución o eliminación al terminar el contrato, en 90 días y con salvedades para copias de seguridad (apdo. 8). **Comprobado (03-12-2026):** Web3Forms no documenta ningún botón ni API para borrar un envío concreto: su [API de envíos](https://docs.web3forms.com/getting-started/submissions-api) solo permite leer y crear, y su [política de privacidad](https://web3forms.com/privacy) dice que los envíos se borran a los tres años «unless a shorter period applies to your plan or you delete it earlier», sin explicar cómo. Lo que sí documenta es un plazo de conservación por formulario (7 días, 30 días, 3 meses, 1 año o 3 años, en «Form Settings → Advanced Options»; [novedades del 12-07-2026](https://web3forms.userjot.com/updates) y [precios](https://web3forms.com/pricing)). Para una petición de supresión concreta, el canal es el soporte (`support@web3forms.com`, el contacto de su [DPA](https://web3forms.com/dpa) y sus [condiciones](https://web3forms.com/terms), apdo. 26), pidiendo que actúen según el apdo. 6 del DPA. [PENDIENTE] confirmar en el panel si hay botón de borrar (no se ve sin entrar en la cuenta). **Decidido (03-12-2026):** plazo de conservación en Web3Forms de 30 días (todo llega al buzón); con eso la copia de Web3Forms desaparece sola en un mes, el mismo plazo máximo que nos damos para atender una supresión. Lo configura Miguel en el panel; `/privacidad` y este registro ya lo dicen.
 - **Medidas técnicas que sí se ven en el código** (`vercel.json`): HTTPS, CSP aplicada (no solo de informe) cuyo `connect-src` permite `'self'`, `api.web3forms.com`, `nominatim.openstreetmap.org`, `vercel.live` y `wss://ws-us3.pusher.com` (estos dos últimos son de la barra de comentarios de las previews de Vercel; el código de la web solo llama a los tres primeros); `Referrer-Policy: strict-origin` (a otros sitios solo se manda el dominio, no la ruta ni los parámetros); `Permissions-Policy` sin cámara, micrófono, geolocalización ni pago. No hay cookies propias ni servidor propio (web estática).
 - **Medidas organizativas:** **Decidido:** solo Miguel tiene acceso a las cuentas de Vercel, Web3Forms y `hola.mabroad@gmail.com`. [PENDIENTE] apuntar si las tres tienen doble factor.
 
@@ -52,7 +52,7 @@ Regla de este documento: **solo se apunta lo que hace el código** (con el archi
 - **Base legal:** la que declara la política: consentimiento (art. 6.1.a), al enviar.
 - **Destinatarios / encargado:** Web3Forms (Web3Creative, India) y el buzón `hola.mabroad@gmail.com`. **Decidido:** Web3Forms es encargado del tratamiento con su [DPA](https://web3forms.com/dpa) (versión 1.0, 13-07-2026), que forma parte de sus [condiciones](https://web3forms.com/terms) y se acepta al usar el servicio. Sus subencargados están en el anexo 3 del DPA. **Comprobado (03-12-2026)** contra el [anexo 3](https://web3forms.com/dpa): Amazon Web Services (regiones según su configuración), Cloudflare (red global), Hetzner (UE: Alemania y Finlandia), CleanTalk (EE. UU./global, recibe IP y email), Automattic/Akismet (EE. UU./global, recibe IP y email), SparrowDesk (solo datos de quien escribe a su soporte) y Microsoft Clarity (EE. UU./global: analítica y grabación de sesiones de su propio panel, que «puede captar datos de pantalla», es decir, lo que se vea de los envíos en el panel). La política tenía AWS, Cloudflare, Hetzner, CleanTalk y Akismet, y además ubicaba los tres primeros en la UE, cuando solo Hetzner lo está. `/privacidad` corregida: ubicación de cada uno y Microsoft Clarity añadido. SparrowDesk no se añade: no trata datos de nuestros usuarios salvo que nosotros escribamos a soporte.
 - **Transferencias internacionales:** India (Web3Forms), con las cláusulas contractuales tipo que su DPA incorpora (apdo. 10); EE. UU. (antispam, Microsoft Clarity y Google, por Gmail). **Comprobado (03-12-2026):** Google LLC figura en la [lista oficial del DPF](https://www.dataprivacyframework.gov/participant/5780) con el EU-U.S. DPF **activo** (RR. HH. y no RR. HH.), próxima recertificación el 13-09-2027. A CleanTalk, Akismet y Clarity los contrata Web3Creative, así que su garantía es la de su DPA (subencargados con obligaciones equivalentes, apdo. 5), no el DPF.
-- **Plazo de conservación:** **Decidido:** 12 meses en el buzón y luego se borran (a mano; el código no lo hace). Web3Forms: tres años, el plazo de borrado automático de su DPA (apdo. 8).
+- **Plazo de conservación:** **Decidido:** 12 meses en el buzón y luego se borran (a mano; el código no lo hace). Web3Forms: **Decidido (03-12-2026):** 30 días, con el plazo de conservación por formulario de su panel (lo configura Miguel; hasta entonces, tres años, el borrado automático de su DPA, apdo. 8).
 
 ## 4. Formulario «Comparte tu experiencia» (Web3Forms)
 
@@ -65,7 +65,7 @@ Regla de este documento: **solo se apunta lo que hace el código** (con el archi
 - **Base legal:** la que declara la política: consentimiento (art. 6.1.a), con casilla.
 - **Destinatarios:** Web3Forms y el buzón (como el punto 3); lo publicado, cualquier visitante.
 - **Transferencias:** como el punto 3.
-- **Plazo de conservación:** **Decidido:** 12 meses en el buzón y luego se borran; Web3Forms, tres años (DPA, apdo. 8). Lo publicado, mientras siga publicado o hasta que se retire el consentimiento. `/privacidad` alineada el 02-12-2026 (antes decía un mes para las no publicadas).
+- **Plazo de conservación:** **Decidido:** 12 meses en el buzón y luego se borran; Web3Forms, 30 días (como el punto 3). Lo publicado, mientras siga publicado o hasta que se retire el consentimiento. `/privacidad` alineada el 02-12-2026 (antes decía un mes para las no publicadas).
 
 ## 5. Asistente del Learning Agreement (Web3Forms)
 
@@ -76,7 +76,7 @@ Regla de este documento: **solo se apunta lo que hace el código** (con el archi
 - **Si el envío falla o no hay clave:** `mailto:` con el mismo contenido, o copiarlo para mandarlo desde su correo.
 - **Base legal:** la que declara la política: ejecución de la solicitud del interesado (art. 6.1.b).
 - **Destinatarios y transferencias:** como el punto 3; con el `mailto:`, también el proveedor de correo del usuario.
-- **Plazo de conservación:** **Decidido:** 12 meses en el buzón y luego se borran; Web3Forms, tres años (DPA, apdo. 8). `/privacidad` alineada el 02-12-2026 (antes decía 6 meses después de contestar).
+- **Plazo de conservación:** **Decidido:** 12 meses en el buzón y luego se borran; Web3Forms, 30 días (como el punto 3). `/privacidad` alineada el 02-12-2026 (antes decía 6 meses después de contestar).
 
 ## 6. Almacenamiento en el navegador (localStorage y sessionStorage)
 
@@ -92,18 +92,19 @@ El almacenamiento en sí es local: el código no envía estas claves a ningún s
 | `tmate-theme` | Exenta: preferencia que elige el usuario. |
 | `tmate-hero-video-paused` | Exenta: el usuario pausa el vídeo y se respeta su elección. |
 | `tmate_la_checklist` | Exenta: es el propio checklist que el usuario va marcando; sin guardarlo, la función no sirve. |
-| `tmate_la_wizard_draft` | **Dudosa → propuesta.** Es «entrada del usuario», pero persistente y sin caducidad, con nombre y email, y se queda si el envío falla. No encaja bien con la duración que admite el GT29. |
-| `mabroad:universidad` | Exenta cuando el usuario elige su universidad. Matiz: con un enlace `?uni=…` se guarda sin que el visitante lo elija (lo eligió quien compartió el enlace). Ver propuesta. |
+| `tmate_la_wizard_draft` | «Entrada del usuario» (formulario de 5 pasos). **Decidido (03-12-2026):** caduca a los 7 días del último cambio (`useStoredState` con `maxAgeMs`; test en `tests/stored-state.test.mjs`). Antes era persistente sin caducidad. |
+| `mabroad:universidad` | Exenta: preferencia que elige el usuario en el selector. **Decidido (03-12-2026):** lo que llega por enlace `?uni=…` ya no se guarda aquí (ver la fila siguiente). |
+| `mabroad:sesion:universidad-enlace` | Exenta: la universidad de un enlace compartido, solo para esa visita (sessionStorage). Si el usuario la elige o la cambia en el selector, pasa a `mabroad:universidad` y esta se borra. |
 | `mabroad:sesion:url:*`, `mabroad:sesion:mapa:*`, `mabroad:sesion:beca:*` | Exentas: lo que el usuario ha elegido o escrito, solo durante la sesión. |
-| `mabroad:sesion:vistos` | **Dudosa → propuesta.** No la pide el usuario: la web la usa para sugerirle en el comparador las fichas que ha visto (`ComparePage.jsx`), que es personalización decidida por el editor. Es de sesión, propia y no sale del navegador, pero la guía no la exime por eso. |
+| ~~`mabroad:sesion:vistos`~~ | **Decidido (03-12-2026): eliminada**, con la sugerencia «Vistos hace poco» del comparador (era personalización decidida por la web). Las que queden en pestañas abiertas desaparecen al cerrarlas. |
 | `mabroad:invitacion-universidad` | Exenta: recuerda que el usuario cerró el aviso (como la cookie que guarda la elección del banner). |
 | `tmate:scroll-positions` | Exenta: técnica, para volver atrás al mismo punto de la página. |
 
-**Propuestas para Miguel (no se toca el código en esta rama):**
+**Decisiones de Miguel (03-12-2026), aplicadas en `tarea/legal-3`** a partir de estas propuestas:
 1. `tmate_la_wizard_draft`: pasarlo a sessionStorage (se pierde al cerrar la pestaña) o darle caducidad corta (p. ej. 24 horas) y borrarlo también cuando el envío falla y el usuario lo manda por correo. Con eso encaja mucho mejor en «entrada del usuario», aunque la duración corta por sí sola no garantiza la exención: tiene que justificarse por la función.
 2. `mabroad:sesion:vistos`: o quitar la sugerencia de fichas vistas del comparador, o guardar las vistas solo si el usuario lo activa (p. ej. un «Recordar las fichas que veo»). La opción mínima es quitarla.
 3. `mabroad:universidad` desde enlace: preguntar «¿Guardar esta universidad?» antes de guardarla.
-Si se aplican las tres, todo el almacenamiento encaja razonablemente en la exención y `/privacidad` puede seguir diciendo que no necesita consentimiento. Mientras no se apliquen, esas tres frases de `/privacidad` son discutibles. [PENDIENTE] confirmarlo con asesoría si se quiere seguridad jurídica.
+Aplicado así: borrador con caducidad de 7 días; «Vistos hace poco» quitado; universidad de un enlace solo para la sesión. Con eso, todo el almacenamiento encaja razonablemente en la exención y `/privacidad` lo explica así (solo lo necesario para funciones o preferencias del usuario, y el tiempo necesario). Asesoría solo si se quiere seguridad jurídica.
 
 **localStorage** (dura hasta que el usuario borra los datos del sitio):
 
@@ -112,8 +113,8 @@ Si se aplican las tres, todo el almacenamiento encaja razonablemente en la exenc
 | `tmate-theme` | tema claro u oscuro, si el usuario lo elige | `src/hooks/useTheme.js` | nunca por código |
 | `tmate-hero-video-paused` | `"1"` si se pausó el vídeo de la portada | `src/pages/HomePage.jsx` | al volver a reproducir |
 | `tmate_la_checklist` | casillas marcadas del checklist del Learning Agreement | `src/pages/LearningAgreementPage.jsx` | nunca por código |
-| `tmate_la_wizard_draft` | borrador del asistente, **con nombre y email** si se escribieron, y el resto de campos del punto 5 | `src/pages/LearningAgreementPage.jsx` | al enviar con éxito o al abrir el `mailto:` sin clave; si el envío falla, se queda |
-| `mabroad:universidad` | universidad, grado y campus de «Mi universidad» (también si llega por `?uni=…&grado=…`) | `src/hooks/useUniversity.jsx` | al pulsar «Quitar» |
+| `tmate_la_wizard_draft` | borrador del asistente, **con nombre y email** si se escribieron, y el resto de campos del punto 5 | `src/pages/LearningAgreementPage.jsx` | al enviar con éxito o al abrir el `mailto:` sin clave; si no, al volver pasados 7 días desde el último cambio |
+| `mabroad:universidad` | universidad, grado y campus que el usuario elige en «Mi universidad» | `src/hooks/useUniversity.jsx` | al pulsar «Quitar» |
 
 **sessionStorage** (dura lo que la pestaña):
 
@@ -124,7 +125,7 @@ Si se aplican las tres, todo el almacenamiento encaja razonablemente en la exenc
 | `mabroad:sesion:url:home` | región del listado (`region`) | `src/pages/HomePage.jsx` |
 | `mabroad:sesion:mapa:pais`, `mabroad:sesion:mapa:filtro` | país y filtro del mapa | `src/components/WorldMap.jsx` |
 | `mabroad:sesion:beca:origen`, `mabroad:sesion:beca:destino` | ciudad de origen (texto libre) y destino de la calculadora | `src/pages/BecaErasmusPage.jsx` |
-| `mabroad:sesion:vistos` | últimas 8 fichas vistas | `src/hooks/useSessionMemory.js` |
+| `mabroad:sesion:universidad-enlace` | universidad, grado y campus de un enlace `?uni=…&grado=…` | `src/hooks/useUniversity.jsx` |
 | `mabroad:invitacion-universidad` | `"1"` si se cerró la invitación de «Mi universidad» | `src/hooks/useUniversity.jsx` |
 | `tmate:scroll-positions` | posición de scroll por entrada del historial | `src/components/ScrollRestoration.jsx` |
 
@@ -143,8 +144,9 @@ Si se aplican las tres, todo el almacenamiento encaja razonablemente en la exenc
 1. **Vercel en plan Hobby:** su DPA dice que se aplica a los planes Pro y Enterprise (ver punto 1). Pasar a Pro o pedir confirmación a privacy@vercel.com.
 2. ~~DPF de Vercel y Google~~: **comprobado** el 03-12-2026, los dos activos (recertificación: Vercel 29-04-2027, Google 13-09-2027). Volver a mirarlo después de esas fechas.
 3. ~~Subencargados de Web3Forms~~: **comprobado**; `/privacidad` corregida (ubicaciones y Microsoft Clarity).
-4. Supresión de un envío concreto en Web3Forms: no hay botón ni API documentados; se pide por soporte. Falta mirar el panel. Propuesta: bajar el plazo de conservación por formulario (punto «Derecho de supresión»).
+4. Supresión de un envío concreto en Web3Forms: no hay botón ni API documentados; se pide por soporte. Falta mirar el panel. Con el plazo de 30 días (decidido el 03-12-2026) la copia se borra sola en un mes.
 5. Doble factor en Vercel, Web3Forms y el buzón (lo tiene que mirar Miguel en cada cuenta).
 6. Registros de Vercel: lo que ve el proyecto, 1 hora en Hobby (**comprobado**); el plazo interno de Vercel no se publica.
-7. Almacenamiento local: analizado clave por clave (punto 6). Tres claves dudosas con propuesta para Miguel (`tmate_la_wizard_draft`, `mabroad:sesion:vistos` y `mabroad:universidad` desde enlace). Asesoría solo si se quiere seguridad jurídica.
+7. ~~Almacenamiento local~~: analizado clave por clave (punto 6) y **resuelto** con las decisiones de Miguel del 03-12-2026.
 8. ~~Datos que añade Vercel en Analytics y Speed Insights~~: **comprobado** con su documentación (puntos 1 y 2).
+9. **Miguel:** poner a 30 días el plazo de conservación del formulario en el panel de Web3Forms (`/privacidad` ya lo dice).

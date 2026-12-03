@@ -14,6 +14,23 @@ const DAYS_LICENSE = {
   MeteoSwiss: ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
 };
 
+// Servicios cuyas condiciones piden enlazar a su web junto a la cita
+// (IPMA: ipma.pt/pt/siteinfo; ver docs/fuentes-clima.md).
+const SOURCE_LINKS = {
+  IPMA: "https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/",
+};
+
+function ClimateSource({ source }) {
+  const name = Object.keys(SOURCE_LINKS).find((n) => source === n || source.startsWith(`${n},`));
+  if (!name) return source;
+  return (
+    <>
+      <a href={SOURCE_LINKS[name]} target="_blank" rel="noopener noreferrer">{name}</a>
+      {source.slice(name.length)}
+    </>
+  );
+}
+
 const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 // Grados enteros, como los rangos por estación. Los ,5 se redondean alejándose
 // de cero (-2,5 → -3, no -2) y nunca sale «-0».
@@ -101,7 +118,7 @@ export default function WeatherTimeline({ cityName, citySlug }) {
             </div>
           </div>
           <p className={styles.extremesSource}>
-            Son medias: habrá días más fríos y más calurosos. Normales climatológicas {extremes.period ?? "1991–2020"} · {extremes.source}
+            Son medias: habrá días más fríos y más calurosos. Normales climatológicas {extremes.period ?? "1991–2020"} · <ClimateSource source={extremes.source} />
             {extremes.daysBy && (
               <>
                 {" · «Días de hasta»: cálculo de MAbroad (media de la temperatura más baja o más alta de ese mes en cada año) con datos de "}

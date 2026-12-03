@@ -138,8 +138,8 @@ export default function PrivacidadPage() {
             pidiéndonos que lo borremos.
           </Item>
           <Item label="Cuánto tiempo">
-            lo guardamos en nuestro correo un máximo de 12 meses. Web3Forms conserva una copia hasta 3 años,
-            como establece su contrato de tratamiento de datos.
+            lo guardamos en nuestro correo un máximo de 12 meses. Web3Forms conserva una copia 30 días
+            (el plazo que tenemos configurado en su servicio) y luego la borra.
           </Item>
           <Item label="Quién los recibe">
             <strong>Web3Forms</strong>, servicio de Web3Creative (India), que gestiona el envío por encargo
@@ -174,7 +174,7 @@ export default function PrivacidadPage() {
           </Item>
           <Item label="Cuánto tiempo">
             si se publica, mientras siga publicada o hasta que retires tu consentimiento. El envío lo guardamos
-            en nuestro correo un máximo de 12 meses y luego lo borramos. Web3Forms conserva una copia hasta 3 años.
+            en nuestro correo un máximo de 12 meses y luego lo borramos. Web3Forms conserva una copia 30 días y luego la borra.
           </Item>
           <Item label="Quién los recibe">
             Web3Forms y nuestro correo, igual que en el feedback. Una vez publicada, cualquier visitante.
@@ -200,7 +200,7 @@ export default function PrivacidadPage() {
           <Item label="Base legal">atender la solicitud que tú nos haces (art. 6.1.b RGPD).</Item>
           <Item label="Cuánto tiempo">
             guardamos tu solicitud y nuestra respuesta en nuestro correo un máximo de 12 meses y luego las borramos.
-            Web3Forms conserva una copia hasta 3 años, como establece su contrato de tratamiento de datos.
+            Web3Forms conserva una copia 30 días (el plazo que tenemos configurado en su servicio) y luego la borra.
           </Item>
           <Item label="Quién los recibe">
             Web3Forms y nuestro correo, igual que en el feedback (ver apartado 3). Si usas el envío de respaldo
@@ -210,24 +210,25 @@ export default function PrivacidadPage() {
 
         <h2>Lo que se guarda en tu navegador</h2>
         <p>
-          <strong>No usamos cookies.</strong> Algunas cosas se guardan en el almacenamiento de tu navegador
-          para que funcionen las opciones que tú usas. Nunca se envían a nuestros servidores y por eso no
-          necesitan consentimiento:
+          <strong>No usamos cookies.</strong> En el almacenamiento de tu navegador solo se guarda lo que hace
+          falta para las funciones que tú usas o las preferencias que tú eliges, y solo el tiempo que hace
+          falta para eso. Por eso no necesita consentimiento (art. 22.2 de la LSSI):
         </p>
         <ul>
           <li>
             <strong>Hasta que borres los datos del sitio</strong> (localStorage): el tema claro u oscuro, si
             pausaste el vídeo de la portada, el progreso del checklist del Learning
             Agreement y el borrador de su asistente (con tu nombre y email si los escribiste; se borra al
-            enviar la solicitud).
+            enviar la solicitud o, si no, a los 7 días de tu último cambio).
           </li>
           <li>
             <strong>Mi universidad</strong> (localStorage, clave <code>mabroad:universidad</code>): la universidad,
             el grado y el campus que eliges en «Mi universidad», para seguir enseñándote solo los destinos con
             convenio de tu universidad y calcular la beca desde tu campus cuando vuelvas. Solo se guarda si eliges
-            una universidad, y se borra al pulsar «Quitar». Si abres un enlace compartido con{" "}
-            <code>?uni=…&amp;grado=…</code>, esa elección se guarda igual y el enlace se limpia de la barra de
-            direcciones.
+            tú una universidad en «Mi universidad», y se borra al pulsar «Quitar». Si abres un enlace compartido
+            con <code>?uni=…&amp;grado=…</code>, esa universidad se aplica solo mientras tengas la pestaña abierta
+            (clave <code>mabroad:sesion:universidad-enlace</code>) y no se guarda, salvo que la elijas o la
+            cambies tú; el enlace se limpia de la barra de direcciones.
           </li>
           <li>
             <strong>Hasta que cierras la pestaña</strong> (sessionStorage), para que no pierdas lo que has
@@ -237,7 +238,7 @@ export default function PrivacidadPage() {
                 Tu selección (claves que empiezan por <code>mabroad:sesion:</code>): los destinos del comparador,
                 su orden y el programa; la región del listado de destinos; el país y el filtro del mapa; tus
                 respuestas de City Match y lo que marcaste como imprescindible; la ciudad de origen y el destino
-                de la calculadora de la beca; y las últimas fichas que has visto.
+                de la calculadora de la beca; y la universidad de un enlace compartido (ver arriba).
               </li>
               <li>La posición de scroll de cada página, para volver atrás al mismo sitio.</li>
               <li>
