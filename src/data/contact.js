@@ -4,6 +4,6 @@
 export const CONTACT_EMAIL = "hola.mabroad@gmail.com";
 
 export const INSTAGRAM = {
-  handle: "@mabroad.app",
-  url: "https://www.instagram.com/mabroad.app/",
+  handle: "@mabroadcom",
+  url: "https://www.instagram.com/mabroadcom/",
 };
