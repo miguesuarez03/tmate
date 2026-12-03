@@ -60,7 +60,10 @@ export default function CreditosPage() {
             Meteorológica Mundial, publicadas por NOAA-NCEI (dominio público). Cada ficha indica la estación
             y el servicio; cada uno tiene su licencia, como{" "}
             <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="license noopener noreferrer">CC BY 4.0</a>,
-            la Licence Ouverte 2.0 o la Open Government Licence v3.0.
+            la Licence Ouverte 2.0 o la Open Government Licence v3.0. Los datos de Irlanda son ©{" "}
+            <a href="https://www.met.ie/about-us/specialised-services/open-data" target="_blank" rel="noopener noreferrer">Met Éireann</a>{" "}
+            (CC BY 4.0), que no responde de errores ni omisiones; en Galway, MAbroad toma la celda de su
+            rejilla 1991–2020 más cercana al centro y redondea los rangos.
             <span className={styles.sourceLogo}>
               Las normales de Portugal son del{" "}
               <a href="https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/" target="_blank" rel="noopener noreferrer">
