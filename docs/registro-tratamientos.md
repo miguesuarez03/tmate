@@ -100,10 +100,10 @@ El almacenamiento en sí es local: el código no envía estas claves a ningún s
 | `tmate:scroll-positions` | Exenta: técnica, para volver atrás al mismo punto de la página. |
 
 **Propuestas para Miguel (no se toca el código en esta rama):**
-1. `tmate_la_wizard_draft`: pasarlo a sessionStorage (se pierde al cerrar la pestaña) o darle caducidad corta (p. ej. 24 horas) y borrarlo también cuando el envío falla y el usuario lo manda por correo. Con eso entra en «entrada del usuario».
+1. `tmate_la_wizard_draft`: pasarlo a sessionStorage (se pierde al cerrar la pestaña) o darle caducidad corta (p. ej. 24 horas) y borrarlo también cuando el envío falla y el usuario lo manda por correo. Con eso encaja mucho mejor en «entrada del usuario», aunque la duración corta por sí sola no garantiza la exención: tiene que justificarse por la función.
 2. `mabroad:sesion:vistos`: o quitar la sugerencia de fichas vistas del comparador, o guardar las vistas solo si el usuario lo activa (p. ej. un «Recordar las fichas que veo»). La opción mínima es quitarla.
-3. `mabroad:universidad` desde enlace: preguntar «¿Guardar esta universidad?» antes de guardarla, o guardarla solo para la sesión hasta que el usuario la confirme.
-Si se aplican las tres, todo el almacenamiento queda exento y `/privacidad` puede seguir diciendo que no necesita consentimiento. Mientras no se apliquen, esas tres frases de `/privacidad` son discutibles. [PENDIENTE] confirmarlo con asesoría si se quiere seguridad jurídica.
+3. `mabroad:universidad` desde enlace: preguntar «¿Guardar esta universidad?» antes de guardarla.
+Si se aplican las tres, todo el almacenamiento encaja razonablemente en la exención y `/privacidad` puede seguir diciendo que no necesita consentimiento. Mientras no se apliquen, esas tres frases de `/privacidad` son discutibles. [PENDIENTE] confirmarlo con asesoría si se quiere seguridad jurídica.
 
 **localStorage** (dura hasta que el usuario borra los datos del sitio):
 

@@ -245,8 +245,11 @@ export default function PrivacidadPage() {
                 <code>mabroad:invitacion-universidad</code>).
               </li>
             </ul>
-            Nada de esto sale de tu navegador, salvo que copies y compartas tú el enlace de «Mi universidad», que
-            lleva tu universidad, tu grado y los destinos del comparador.
+            Nada de esto sale de tu navegador por sí solo. Sale solo cuando usas una función: el borrador del
+            asistente, al enviar la solicitud; la ciudad de origen, a Nominatim al calcular la distancia; lo que
+            esté en la dirección de la página (por ejemplo, el comparador o City Match), si nos envías feedback;
+            y tu universidad, tu grado y los destinos del comparador, si copias y compartes el enlace de «Mi
+            universidad».
           </li>
         </ul>
         <p>Puedes borrarlo todo cuando quieras limpiando los datos del sitio en tu navegador.</p>
