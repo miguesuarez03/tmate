@@ -168,7 +168,7 @@ function layoutChecks() {
     const w = Math.min(t.right, c.right) - Math.max(t.left, c.left);
     const v = Math.min(t.bottom, c.bottom) - Math.max(t.top, c.top);
     if (w > 0 && v > 0) problems.push(`clima: la etiqueta de aviso pisa el título (${Math.round(w)}×${Math.round(v)}px)`);
-    if (c.left < h.left - 1 || c.right > h.right + 1 || tag.scrollWidth > tag.clientWidth + 1) problems.push(`clima: la etiqueta de aviso se sale o se corta (de ${Math.round(c.left)} a ${Math.round(c.right)}px)`);
+    if (c.left < h.left - 1 || c.right > h.right + 1 || tag.scrollWidth > tag.clientWidth + 1 || tag.scrollHeight > tag.clientHeight + 1) problems.push(`clima: la etiqueta de aviso se sale o se corta (de ${Math.round(c.left)} a ${Math.round(c.right)}px)`);
     if (line) {
       const before = getComputedStyle(line, "::before");
       const lineTop = line.getBoundingClientRect().top + (parseFloat(before.top) || 0);

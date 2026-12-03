@@ -1354,7 +1354,7 @@ export const CITY_SEASONS = {
     { id: "spring", label: "Primavera", months: "Mar–May", temp: "10–17°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada y cada vez más seca.", tags: ["Templado","Viento","Sol"] },
     { id: "summer", label: "Verano", months: "Jun–Ago", temp: "12–19°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano fresco, con niebla y viento.", tags: ["Fresco","Niebla","Viento"] },
     { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "12–20°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado, con los días más cálidos del año.", tags: ["Semestre de otoño","Templado","Sol"], highlight: true },
-    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "8–15°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave; casi toda la lluvia del año.", tags: ["Suave","Lluvias","Fresco"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "8–15°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave; la época más lluviosa.", tags: ["Suave","Lluvias","Fresco"] },
   ],
   // Toronto: Toronto City (OMM 71508, en la ciudad; normales OMM 1991–2020 publicadas por NOAA/NCEI, con 29 a 30 años de datos según el mes).
   toronto: [
