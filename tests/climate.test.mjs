@@ -85,7 +85,9 @@ test("los meses extremos solo existen para ciudades con bloque de clima y cuadra
     const lat = CITY_COORDS[slug]?.[1];
     assert.ok(lat != null, `${slug}: sin coordenadas`);
     if (Math.abs(lat) < 23.5) continue;
-    const [winter, summer] = lat < 0 ? [[5, 6, 7], [11, 0, 1]] : [[11, 0, 1], [5, 6, 7]];
+    // San Francisco: la niebla del verano retrasa el calor; el mes más cálido es septiembre (NOAA).
+    const LATE_SUMMER = { "san-francisco": 8 };
+    const [winter, summer] = lat < 0 ? [[5, 6, 7], [11, 0, 1]] : [[11, 0, 1], [5, 6, 7, ...(slug in LATE_SUMMER ? [LATE_SUMMER[slug]] : [])]];
     assert.ok(winter.includes(e.cold.month), `${slug}: el mes más frío no es de invierno`);
     assert.ok(summer.includes(e.hot.month), `${slug}: el mes más cálido no es de verano`);
   }

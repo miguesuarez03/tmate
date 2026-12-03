@@ -26099,7 +26099,7 @@ export const CITY_INSIGHTS = {
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 6.0, desc: "Parques y colinas de Dalma." },
-          { label: "Clima", score: 5.0, desc: "Tropical húmedo y seco, con monzón de junio a septiembre: la estación de Jamshedpur solo tiene 10–16 años de datos en las normales OMM 1991–2020, así que no se muestran temperaturas." },
+          { label: "Clima", score: 5.0, desc: "Tropical húmedo y seco, con monzón de junio a septiembre: la estación de Jamshedpur solo tiene 14–16 años de datos en las normales OMM 1991–2020, y la ficha lo avisa junto a las temperaturas." },
           { label: "Calidad de vida", score: 5.5, desc: "Ciudad ordenada para la India." },
           { label: "Autenticidad local", score: 6.5, desc: "Ciudad de empresa." },
           { label: "Estilo de vida", score: 5.0, desc: "Ritmo tranquilo." },

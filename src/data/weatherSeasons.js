@@ -1335,6 +1335,83 @@ export const CITY_SEASONS = {
     { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "15–26°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Calor seco al empezar el curso, más suave en noviembre.", tags: ["Semestre de otoño","Sol","Seco"], highlight: true },
     { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "9–20°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave; casi toda la lluvia del año.", tags: ["Suave","Lluvias","Sol"] },
   ],
+  // Miami: aeropuerto Miami International (NOAA USW00012839, a unos 13 km del centro; normales 1991–2020 de NOAA/NCEI, con 25 a 28 años de datos según el mes).
+  miami: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "21–29°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera cálida y cada vez más húmeda.", tags: ["Cálido","Sol","Playa"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "25–32°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y húmedo, con tormentas.", tags: ["Calor","Húmedo","Tormentas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "23–30°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Calor húmedo al empezar el curso, algo más suave en noviembre.", tags: ["Semestre de otoño","Calor","Húmedo"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "17–25°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave y templado.", tags: ["Suave","Sol","Playa"] },
+  ],
+  // Nueva York: Central Park (NOAA USW00094728, en Manhattan, a unos 8 km del Ayuntamiento; normales 1991–2020 de NOAA/NCEI, con 28 a 30 años de datos según el mes).
+  "nueva-york": [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "7–16°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca al principio y templada en mayo.", tags: ["Fresco","Parques","Terrazas"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "20–28°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y húmedo, con tormentas.", tags: ["Calor","Húmedo","Tormentas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "11–18°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño agradable en septiembre y fresco en noviembre.", tags: ["Semestre de otoño","Templado","Colores"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-1–6°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con heladas y algo de nieve.", tags: ["Frío","Heladas","Nieve"] },
+  ],
+  // San Francisco: San Francisco Downtown (NOAA USW00023272, en la ciudad; normales 1991–2020 de NOAA/NCEI, con 27 a 30 años de datos según el mes). El mes más cálido es septiembre.
+  "san-francisco": [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "10–17°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada y cada vez más seca.", tags: ["Templado","Viento","Sol"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "12–19°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano fresco, con niebla y viento.", tags: ["Fresco","Niebla","Viento"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "12–20°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado, con los días más cálidos del año.", tags: ["Semestre de otoño","Templado","Sol"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "8–15°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave; casi toda la lluvia del año.", tags: ["Suave","Lluvias","Fresco"] },
+  ],
+  // Toronto: Toronto City (OMM 71508, en la ciudad; normales OMM 1991–2020 publicadas por NOAA/NCEI, con 29 a 30 años de datos según el mes).
+  toronto: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "4–12°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fría al principio y templada en mayo.", tags: ["Fresco","Deshielo","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "17–26°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido y húmedo, con tormentas.", tags: ["Cálido","Húmedo","Lago"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "8–15°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño agradable en septiembre y frío en noviembre.", tags: ["Semestre de otoño","Templado","Colores"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-5–1°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con nieve y viento.", tags: ["Frío","Nieve","Viento"] },
+  ],
+  // Uppsala: Uppsala Aut (OMM 02462, en la ciudad; normales OMM 1991–2020 publicadas por NOAA/NCEI, 30 años).
+  uppsala: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "1–11°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fría al principio y suave en mayo.", tags: ["Fresco","Deshielo","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "12–22°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano templado, con días muy largos.", tags: ["Templado","Días largos","Terrazas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "4–10°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco que se enfría rápido.", tags: ["Inicio Erasmus","Fresco","Lluvias"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-4–1°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con nieve y pocas horas de luz.", tags: ["Frío","Nieve","Días cortos"] },
+  ],
+  // Zúrich: Zürich-Fluntern (OMM 06660, en la ciudad; normales OMM 1991–2020 publicadas por NOAA/NCEI, sin número de años en el fichero). A 556 m.
+  zurich: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "5–15°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca que se templa en mayo.", tags: ["Fresco","Lago","Paseos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "14–24°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido, con tormentas.", tags: ["Cálido","Lago","Tormentas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "7–14°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio y frío al final.", tags: ["Inicio Erasmus","Templado","Niebla"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-1–4°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con heladas y algo de nieve.", tags: ["Frío","Heladas","Nieve"] },
+  ],
+  // Turín: «Torino – Serie Ultracentenaria» de Arpa Piemonte (PIE-001272-100, en el centro; Buon Pastore hasta 2004 y Via della Consolata después). Medias 1991–2020 calculadas por MAbroad con sus datos diarios originales y el criterio OMM de días ausentes: 30 años en todos los meses. La serie OMM de Torino-Bric (a 710 m) no se usa.
+  turin: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "10–19°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada, con lluvias.", tags: ["Templado","Lluvias","Paseos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "19–29°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso, con tormentas.", tags: ["Calor","Tormentas","Terrazas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "11–18°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio y fresco al final.", tags: ["Inicio Erasmus","Templado","Niebla"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "2–9°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con heladas y niebla.", tags: ["Frío","Heladas","Niebla"] },
+  ],
+  // Roskilde: Landbohøjskolen (OMM 06186, en Copenhague, a unos 30 km): DMI no publica todavía máximas ni mínimas 1991–2020 de Roskilde Lufthavn (06170). Normales 1991–2020 del informe DMI 21-11 (World Weather Records), 30 años.
+  roskilde: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "5–12°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca que se templa en mayo.", tags: ["Fresco","Viento","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "14–22°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano templado, con días muy largos.", tags: ["Templado","Días largos","Fiordo"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "7–13°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco, ventoso y cada vez más oscuro.", tags: ["Inicio Erasmus","Fresco","Lluvias"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "0–4°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío y gris, con pocas horas de luz.", tags: ["Frío","Gris","Días cortos"] },
+  ],
+  // Ann Arbor: Ann Arbor University of Michigan (NOAA USC00200230, a unos 7 km del centro; normales 1991–2020 de NOAA/NCEI, con 28 a 30 años de datos según el mes).
+  "ann-arbor": [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "2–15°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fría al principio y templada en mayo.", tags: ["Fresco","Deshielo","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "15–28°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido y húmedo, con tormentas.", tags: ["Cálido","Húmedo","Tormentas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "5–17°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño agradable en septiembre y frío en noviembre.", tags: ["Semestre de otoño","Templado","Colores"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-7–1°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno muy frío, con nieve.", tags: ["Muy frío","Nieve","Heladas"] },
+  ],
+  // Asunción: aeropuerto Silvio Pettirossi (OMM 86218, en Luque, a unos 14 km del centro; normales OMM 1991–2020 publicadas por NOAA/NCEI, 30 años). Hemisferio sur: etiquetas de estación del sur.
+  asuncion: [
+    { id: "spring", label: "Otoño", months: "Mar–May", temp: "19–29°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño cálido que se va templando.", tags: ["Cálido","Templado","Paseos"] },
+    { id: "summer", label: "Invierno", months: "Jun–Ago", temp: "14–24°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave: lo más fresco del año.", tags: ["Suave","Noches frescas","Paseos"], highlight: true },
+    { id: "autumn", label: "Primavera", months: "Sep–Nov", temp: "19–30°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera calurosa, con tormentas.", tags: ["Calor","Tormentas","Sol"] },
+    { id: "winter", label: "Verano", months: "Dic–Feb", temp: "23–33°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano muy caluroso y húmedo.", tags: ["Muy caluroso","Húmedo","Tormentas"] },
+  ],
+  // Austin: Camp Mabry (NOAA USW00013958, a unos 6 km del centro; normales 1991–2020 de NOAA/NCEI, con 29 a 30 años de datos según el mes).
+  austin: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "15–27°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera cálida, con tormentas.", tags: ["Cálido","Tormentas","Terrazas"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "24–35°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano muy caluroso y soleado.", tags: ["Muy caluroso","Sol","Húmedo"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "16–28°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Calor al empezar el curso, más suave en noviembre.", tags: ["Semestre de otoño","Calor","Sol"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "6–18°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave, con alguna noche fría.", tags: ["Suave","Noches frescas","Sol"] },
+  ],
 };
 
 // Mes más frío y mes más cálido de cada ciudad (normales 1991–2020 de la misma fuente oficial que
@@ -1538,4 +1615,15 @@ export const CITY_CLIMATE_EXTREMES = {
   kaunas: { cold: { month: 0, min: -5.46 }, hot: { month: 6, max: 24.03 }, source: "LHMT, Kaunas: medias calculadas con sus datos diarios oficiales" },
   laredo: { cold: { month: 0, min: 8.2 }, hot: { month: 7, max: 38.2 }, source: "NOAA, Laredo 2 (USC00415060), a unos 6 km, con 24 de 30 años de datos" },
   "los-angeles": { cold: { month: 11, min: 9 }, hot: { month: 7, max: 28.9 }, source: "NOAA, Los Angeles Downtown/USC (USW00093134), a unos 5 km, con 25 de 30 años de datos" },
+  miami: { cold: { month: 0, min: 16.1 }, hot: { month: 7, max: 32.6 }, source: "NOAA, aeropuerto Miami International (USW00012839), a unos 13 km, con 25 de 30 años de datos" },
+  "nueva-york": { cold: { month: 0, min: -2.3 }, hot: { month: 6, max: 29.4 }, source: "NOAA, Central Park (USW00094728), a unos 8 km, con 28 de 30 años de datos" },
+  "san-francisco": { cold: { month: 0, min: 8.1 }, hot: { month: 8, max: 21.2 }, source: "NOAA, San Francisco Downtown (USW00023272), con 27 de 30 años de datos" },
+  toronto: { cold: { month: 0, min: -6.7 }, hot: { month: 6, max: 27 }, source: "OMM, Toronto City (71508), con 29 de 30 años de datos" },
+  uppsala: { cold: { month: 1, min: -5 }, hot: { month: 6, max: 23.6 }, source: "OMM, Uppsala (02462)" },
+  zurich: { cold: { month: 0, min: -1.4 }, hot: { month: 6, max: 24.3 }, source: "OMM, Zürich-Fluntern (06660)" },
+  turin: { cold: { month: 0, min: 0.9 }, hot: { month: 6, max: 29.8 }, source: "Arpa Piemonte, Torino (serie urbana Buon Pastore–Consolata): medias calculadas con sus datos diarios oficiales" },
+  roskilde: { cold: { month: 1, min: -0.3 }, hot: { month: 6, max: 22.7 }, source: "DMI, Landbohøjskolen (06186), en Copenhague, a unos 30 km" },
+  "ann-arbor": { cold: { month: 0, min: -8.8 }, hot: { month: 6, max: 28.7 }, source: "NOAA, Ann Arbor University of Michigan (USC00200230), a unos 7 km, con 28 de 30 años de datos" },
+  asuncion: { cold: { month: 6, min: 12.9 }, hot: { month: 0, max: 34 }, source: "OMM, aeropuerto Silvio Pettirossi (86218), a unos 14 km" },
+  austin: { cold: { month: 0, min: 5.4 }, hot: { month: 7, max: 36.6 }, source: "NOAA, Camp Mabry (USW00013958), a unos 6 km, con 29 de 30 años de datos" },
 };
