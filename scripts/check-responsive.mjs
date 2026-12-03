@@ -12,6 +12,7 @@
 //   · en móvil, campos de texto con letra de menos de 16 px (iOS hace zoom);
 //   · tarjetas de destino: etiquetas de arriba (tag, «No Erasmus», convenios)
 //     que tocan el nombre o la frase de abajo;
+//   · bloque de clima: la etiqueta de aviso no pisa el título ni la línea central;
 //   · el birrete de la cabecera, en todas las páginas, con y sin universidad
 //     y también tras deslizar; sin universidad, su menú («Tu uni y grado»).
 // En home (también con todos los destinos, ?ver=todo), una ficha con convenios, comparador, City Match, beca, proceso y
@@ -47,6 +48,7 @@ const PAGES = [
   { name: "Learning Agreement", path: "/learning-agreement" },
   { name: "universidad (Loyola)", path: "/universidades/loyola" },
   { name: "ficha con convenios (Lisboa)", path: "/city/lisboa" },
+  { name: "ficha con aviso de clima (Montevideo)", path: "/city/montevideo" },
 ];
 const WIDTHS = [360, 390, 768, 1024, 1280, 1536, 1920];
 const STATES = [
@@ -153,7 +155,29 @@ function layoutChecks() {
     }
   }
 
-  // 4. El birrete de la cabecera, siempre a la vista.
+  // 4. Bloque de clima («Meses extremos»): la etiqueta de aviso no toca el título
+  //    ni la línea central, y no se sale ni se corta.
+  for (const head of document.querySelectorAll("[class*='extremesHead']")) {
+    const title = head.querySelector("[class*='extremesTitle']");
+    const tag = head.querySelector("[class*='caveat']:not([class*='caveatIcon'])");
+    const line = head.parentElement.querySelector("[class*='extremesGrid'] > :nth-child(2)");
+    if (!tag || !title || !visible(tag)) continue;
+    const t = title.getBoundingClientRect();
+    const c = tag.getBoundingClientRect();
+    const h = head.getBoundingClientRect();
+    const w = Math.min(t.right, c.right) - Math.max(t.left, c.left);
+    const v = Math.min(t.bottom, c.bottom) - Math.max(t.top, c.top);
+    if (w > 0 && v > 0) problems.push(`clima: la etiqueta de aviso pisa el título (${Math.round(w)}×${Math.round(v)}px)`);
+    if (c.left < h.left - 1 || c.right > h.right + 1 || tag.scrollWidth > tag.clientWidth + 1) problems.push(`clima: la etiqueta de aviso se sale o se corta (de ${Math.round(c.left)} a ${Math.round(c.right)}px)`);
+    if (line) {
+      const before = getComputedStyle(line, "::before");
+      const lineTop = line.getBoundingClientRect().top + (parseFloat(before.top) || 0);
+      const lineX = line.getBoundingClientRect().left;
+      if (c.bottom > lineTop - 4 && c.left < lineX + 1 && c.right > lineX - 1) problems.push(`clima: la etiqueta de aviso toca la línea central (acaba en ${Math.round(c.bottom)}px, la línea empieza en ${Math.round(lineTop)}px)`);
+    }
+  }
+
+  // 5. El birrete de la cabecera, siempre a la vista.
   const cap = document.querySelector(".navbar .uni-chip__btn");
   if (!cap || !visible(cap)) problems.push("no se ve el birrete (Tu uni y grado) en la cabecera");
   else {

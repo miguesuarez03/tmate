@@ -42,13 +42,17 @@
    Una tarjeta partida en dos (frío | calor); el aviso de estación lejana o serie incompleta
    va como etiqueta junto al título y la fuente, en el pie. Solo variables de color: claro y oscuro. */
 .extremes { margin-top: 1.25rem; background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
-.extremesHead { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; padding: 1.1rem 1.75rem 0; }
+/* La etiqueta va en el flujo junto al título; si no cabe entera, baja a su propia línea
+   (flex-wrap) y, si tampoco cabe ahí, parte el texto dentro de la etiqueta (nunca se corta ni se sale).
+   La línea central (::before de la segunda mitad) empieza por debajo de la cabecera: nunca la toca. */
+.extremesHead { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; padding: 1.1rem 1.75rem 0.25rem; }
 .extremesTitle { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: var(--color-dark); margin: 0; line-height: 1.2; }
-.caveat { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--font-body); font-size: 0.75rem; font-weight: 700; line-height: 1.3; color: var(--color-dark); background: var(--surface-tint-primary); border: 1px solid var(--color-primary); border-radius: var(--radius-full); padding: 0.2rem 0.65rem; }
+.caveat { display: inline-flex; align-items: center; gap: 0.35rem; max-width: 100%; min-width: 0; font-family: var(--font-body); font-size: 0.75rem; font-weight: 700; line-height: 1.3; color: var(--color-dark); background: var(--surface-tint-primary); border: 1px solid var(--color-primary); border-radius: 1rem; padding: 0.2rem 0.65rem; overflow-wrap: break-word; }
 .caveatIcon { flex-shrink: 0; color: var(--color-primary); }
 .extremesGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .extreme { display: flex; align-items: flex-start; gap: 1rem; padding: 1.25rem 1.75rem 1.4rem; min-width: 0; }
-.extreme + .extreme { border-left: 1px solid var(--color-border); }
+.extreme + .extreme { position: relative; }
+.extreme + .extreme::before { content: ""; position: absolute; left: 0; top: 1rem; bottom: 1rem; border-left: 1px solid var(--color-border); }
 .extremeIcon { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .extremeIconCold { background: var(--surface-tint-teal); color: var(--color-teal); }
 .extremeIconHot { background: var(--surface-tint-primary); color: var(--color-primary); }
@@ -65,7 +69,7 @@
 @media (max-width: 560px)  {
   .grid { grid-template-columns: 1fr; }
   /* En el móvil, las dos cifras siguen lado a lado: icono arriba y unidad debajo de la cifra. */
-  .extremesHead { padding: 1rem 1rem 0; }
+  .extremesHead { padding: 1rem 1rem 0.25rem; }
   .extreme { flex-direction: column; gap: 0.6rem; padding: 1rem 1rem 1.15rem; }
   .extremeIcon { width: 36px; height: 36px; }
   .extremeValue { font-size: 1.85rem; }
