@@ -1146,6 +1146,111 @@ export const CITY_SEASONS = {
     { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "26–32°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "El calor más fuerte y las pocas lluvias del año.", tags: ["Semestre de otoño","Calor","Chaparrones"], highlight: true },
     { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "25–30°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Calor algo más suave.", tags: ["Calor suave","Brisa","Playa"] },
   ],
+  // Perugia: Perugia Santa Giuliana (Servizio Idrografico de la Regione Umbria, en la ciudad). Medias 1991–2020 calculadas por MAbroad con sus datos diarios abiertos (CC BY), 30 años completos; es la estación que usa ISPRA para Perugia.
+  perugia: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "9–18°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera suave, buena para recorrer la ciudad a pie.", tags: ["Suave","Paseos","Terrazas"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "18–29°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso de día y más fresco de noche.", tags: ["Calor","Noches frescas","Festivales"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "11–19°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado para empezar el curso.", tags: ["Inicio Erasmus","Templado","Lluvias"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "3–9°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío y húmedo, con alguna helada.", tags: ["Frío","Húmedo","Heladas"] },
+  ],
+  // Buenos Aires: Buenos Aires Observatorio Central (OMM 87585, a unos 10 km del centro; normales OMM 1991–2020 publicadas por NOAA/NCEI). Hemisferio sur: etiquetas de estación del sur.
+  "buenos-aires": [
+    { id: "spring", label: "Otoño", months: "Mar–May", temp: "14–23°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado.", tags: ["Templado","Parques","Paseos"] },
+    { id: "summer", label: "Invierno", months: "Jun–Ago", temp: "8–17°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno fresco y húmedo; empieza el segundo cuatrimestre.", tags: ["Inicio de cuatrimestre","Fresco","Húmedo"], highlight: true },
+    { id: "autumn", label: "Primavera", months: "Sep–Nov", temp: "13–23°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada.", tags: ["Templada","Parques","Terrazas"] },
+    { id: "winter", label: "Verano", months: "Dic–Feb", temp: "19–29°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y húmedo.", tags: ["Caluroso","Húmedo","Tormentas"] },
+  ],
+  // Estambul: Florya (OMM 17636, a unos 17 km del centro; normales OMM 1991–2020 publicadas por NOAA/NCEI).
+  estambul: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "9–17°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera suave junto al Bósforo.", tags: ["Suave","Paseos","Terrazas"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "20–29°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y húmedo.", tags: ["Calor","Húmedo","Playas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "13–21°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado para empezar el curso.", tags: ["Inicio Erasmus","Templado","Lluvias"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "4–10°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno fresco, lluvioso y con viento.", tags: ["Fresco","Lluvias","Viento"] },
+  ],
+  // Breslavia: Wrocław-Strachowice (OMM 12424, en el aeropuerto, a unos 10 km; normales OMM 1991–2020 publicadas por NOAA/NCEI).
+  wroclaw: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "4–15°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca que se templa en mayo.", tags: ["Fresco","Parques","Terrazas"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "13–25°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano templado.", tags: ["Templado","Terrazas","Río Óder"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "5–14°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco para empezar el curso.", tags: ["Inicio Erasmus","Fresco","Lluvias"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-3–4°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con heladas.", tags: ["Frío","Heladas","Mercado navideño"] },
+  ],
+  // Braga: Braga/Merelim (IPMA 622, a unos 3 km; normales 1991–2020 del IPMA, serie híbrida con datos desde 1999).
+  braga: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "8–20°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera suave, con lluvias.", tags: ["Suave","Lluvias","Paseos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "14–28°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso de día y fresco de noche.", tags: ["Calor","Noches frescas","Sol"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "10–22°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio y muy lluvioso después.", tags: ["Inicio Erasmus","Templado","Lluvias"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "3–15°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno lluvioso, frío de noche.", tags: ["Lluvias","Noches frías","Heladas"] },
+  ],
+  // Lima: Campo de Marte (SENAMHI 112171, en Jesús María; normales climáticas estándares 1991–2020 del SENAMHI). Hemisferio sur, junto al ecuador: etiquetas de estación del sur.
+  lima: [
+    { id: "spring", label: "Otoño", months: "Mar–May", temp: "19–24°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado; el sol se va retirando.", tags: ["Templado","Sol","Paseos"] },
+    { id: "summer", label: "Invierno", months: "Jun–Ago", temp: "15–18°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno gris y húmedo, casi sin lluvia; empieza el semestre de agosto.", tags: ["Inicio de semestre","Cielo gris","Húmedo"], highlight: true },
+    { id: "autumn", label: "Primavera", months: "Sep–Nov", temp: "16–20°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca, todavía con cielo cubierto.", tags: ["Fresco","Cielo gris","Húmedo"] },
+    { id: "winter", label: "Verano", months: "Dic–Feb", temp: "20–25°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido y soleado.", tags: ["Cálido","Sol","Playas"] },
+  ],
+  // Santiago de Chile: Quinta Normal (OMM 85577, en la ciudad; normales OMM 1991–2020 publicadas por NOAA/NCEI). Hemisferio sur: etiquetas de estación del sur.
+  "santiago-de-chile": [
+    { id: "spring", label: "Otoño", months: "Mar–May", temp: "9–23°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño seco, con mucha diferencia entre el día y la noche.", tags: ["Seco","Noches frescas","Cordillera"] },
+    { id: "summer", label: "Invierno", months: "Jun–Ago", temp: "4–16°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío de noche, con las lluvias del año; empieza el segundo semestre.", tags: ["Inicio de semestre","Noches frías","Lluvias"], highlight: true },
+    { id: "autumn", label: "Primavera", months: "Sep–Nov", temp: "9–23°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera seca y templada.", tags: ["Seca","Templada","Cerros"] },
+    { id: "winter", label: "Verano", months: "Dic–Feb", temp: "13–30°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y seco.", tags: ["Calor","Seco","Sol"] },
+  ],
+  // Montreal: aeropuerto Montreal-Trudeau (ECCC 7025250, a unos 15 km; normales climáticas canadienses 1991–2020 de Environment and Climate Change Canada).
+  montreal: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "1–11°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera corta: nieve en marzo y calor en mayo.", tags: ["Deshielo","Fresco","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "15–26°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido y húmedo, con festivales.", tags: ["Calor","Húmedo","Festivales"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "5–13°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco para empezar el curso, con colores.", tags: ["Inicio de curso","Fresco","Colores"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-12–-3°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno muy frío y con nieve.", tags: ["Muy frío","Nieve","Ciudad subterránea"] },
+  ],
+  // Padua: Legnaro (ARPAV, a unos 9 km). Medias calculadas por MAbroad con los datos mensuales abiertos de ARPAV (CC BY 4.0), con 27 de 30 años (desde 1994): la estación de Padua solo tiene datos desde 2000.
+  padua: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "8–19°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera suave en la llanura.", tags: ["Suave","Bici","Terrazas"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "17–29°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y húmedo.", tags: ["Calor","Húmedo","Bochorno"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "10–19°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado para empezar el curso, con nieblas.", tags: ["Inicio Erasmus","Templado","Niebla"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "1–8°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío y con niebla.", tags: ["Frío","Niebla","Heladas"] },
+  ],
+  // Bogotá: aeropuerto El Dorado (CATAM, IDEAM 21205791, a unos 8 km; normales OMM 1991–2020 publicadas por NOAA/NCEI). A 2.500 m: fresco todo el año.
+  bogota: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "9–20°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Fresco, con la primera temporada de lluvias.", tags: ["Fresco","Lluvias","Altura"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "9–19°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Fresco y algo más seco; empieza el semestre de agosto.", tags: ["Inicio de semestre","Fresco","Viento"], highlight: true },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "8–19°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Fresco, con la segunda temporada de lluvias.", tags: ["Fresco","Lluvias","Altura"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "7–20°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Época seca: días soleados y noches frías.", tags: ["Seco","Sol","Noches frías"] },
+  ],
+  // Ciudad de Guatemala: INSIVUMEH (OMM 78640, en la ciudad, a unos 5 km del centro; normales OMM 1991–2020 publicadas por NOAA/NCEI). A 1.500 m: templado todo el año.
+  "ciudad-de-guatemala": [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "17–25°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Templado y seco hasta que llegan las lluvias en mayo.", tags: ["Templado","Seco","Sol"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "17–24°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Época de lluvias, con chaparrones por la tarde; empieza el semestre.", tags: ["Inicio de semestre","Lluvias","Templado"], highlight: true },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "17–24°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Lluvias hasta octubre y después más seco.", tags: ["Lluvias","Templado","Verde"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "16–24°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Época seca, con noches frescas.", tags: ["Seco","Noches frescas","Sol"] },
+  ],
+  // Ciudad de México: Tacubaya (OMM 76680, a unos 8 km del Zócalo; normales OMM 1991–2020 publicadas por NOAA/NCEI, con 27 a 30 años de datos según el mes). A 2.300 m.
+  "ciudad-de-mexico": [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "13–26°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "La época más cálida, seca y soleada.", tags: ["Cálido","Seco","Sol"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "13–24°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Época de lluvias, con tormentas por la tarde; empieza el semestre de agosto.", tags: ["Inicio de semestre","Lluvias","Tormentas"], highlight: true },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "12–22°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Templado; las lluvias se acaban en octubre.", tags: ["Templado","Lluvias","Día de Muertos"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "9–22°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Seco, con días templados y noches frías.", tags: ["Seco","Noches frías","Sol"] },
+  ],
+  // Córdoba (Argentina): Córdoba Observatorio (OMM 87345, en la ciudad; normales OMM 1991–2020 publicadas por NOAA/NCEI, con 27 a 30 años de datos según el mes). Hemisferio sur: etiquetas de estación del sur.
+  "cordoba-argentina": [
+    { id: "spring", label: "Otoño", months: "Mar–May", temp: "13–25°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado y cada vez más seco.", tags: ["Templado","Seco","Sierras"] },
+    { id: "summer", label: "Invierno", months: "Jun–Ago", temp: "6–20°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno seco, con noches frías; empieza el segundo cuatrimestre.", tags: ["Inicio de cuatrimestre","Seco","Noches frías"], highlight: true },
+    { id: "autumn", label: "Primavera", months: "Sep–Nov", temp: "13–26°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera cálida, con viento.", tags: ["Cálida","Viento","Sierras"] },
+    { id: "winter", label: "Verano", months: "Dic–Feb", temp: "18–31°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso, con tormentas.", tags: ["Calor","Tormentas","Sierras"] },
+  ],
+  // Gdansk: Gdańsk-Świbno (IMGW 12155, en la desembocadura del Vístula, a unos 18 km del centro; normales climáticas 1991–2020 del IMGW-PIB).
+  gdansk: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "4–12°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca, con brisa del Báltico.", tags: ["Fresco","Brisa","Paseos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "13–22°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano templado, con días largos.", tags: ["Templado","Playas","Días largos"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "6–13°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco y ventoso para empezar el curso.", tags: ["Inicio Erasmus","Fresco","Viento"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-3–3°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, gris y húmedo.", tags: ["Frío","Gris","Mercado navideño"] },
+  ],
+  // Glasgow: Glasgow Bishopton (Met Office, a unos 18 km del centro; medias 1991–2020 del Met Office).
+  glasgow: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "4–12°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca y cambiante.", tags: ["Fresco","Cambiante","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "11–19°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano suave, con días muy largos.", tags: ["Suave","Días largos","Festivales"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "6–13°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco y lluvioso para empezar el curso.", tags: ["Inicio Erasmus","Lluvias","Fresco"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "1–7°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, húmedo y con pocas horas de luz.", tags: ["Frío","Lluvias","Días cortos"] },
+  ],
 };
 
 // Mes más frío y mes más cálido de cada ciudad (normales 1991–2020 de la misma fuente oficial que
@@ -1322,4 +1427,19 @@ export const CITY_CLIMATE_EXTREMES = {
   rabat: { cold: { month: 0, min: 7.2 }, hot: { month: 7, max: 27.8 }, source: "OMM, Rabat-Salé (60135)" },
   caracas: { cold: { month: 0, min: 17.3 }, hot: { month: 4, max: 29.4 }, source: "OMM, Caracas La Carlota (80416)" },
   willemstad: { cold: { month: 0, min: 24.5 }, hot: { month: 8, max: 33 }, source: "Meteorological Department Curaçao, aeropuerto Hato" },
+  perugia: { cold: { month: 0, min: 2.7 }, hot: { month: 6, max: 30.52 }, source: "Regione Umbria, Perugia Santa Giuliana: medias calculadas con sus datos diarios oficiales" },
+  "buenos-aires": { cold: { month: 6, min: 7.5 }, hot: { month: 0, max: 30.1 }, source: "OMM, Buenos Aires Observatorio Central (87585), a unos 10 km" },
+  estambul: { cold: { month: 0, min: 3.7 }, hot: { month: 7, max: 29.7 }, source: "OMM, Florya (17636), a unos 17 km" },
+  wroclaw: { cold: { month: 0, min: -3.3 }, hot: { month: 6, max: 25.6 }, source: "OMM, Wrocław-Strachowice (12424), a unos 10 km" },
+  braga: { cold: { month: 0, min: 3.1 }, hot: { month: 7, max: 28.7 }, source: "IPMA, Braga/Merelim (622)" },
+  lima: { cold: { month: 7, min: 14.6 }, hot: { month: 1, max: 27.1 }, source: "SENAMHI, Campo de Marte (112171)" },
+  "santiago-de-chile": { cold: { month: 6, min: 3.8 }, hot: { month: 0, max: 30.4 }, source: "OMM, Santiago Quinta Normal (85577)" },
+  montreal: { cold: { month: 0, min: -13.5 }, hot: { month: 6, max: 26.7 }, source: "ECCC, aeropuerto Montreal-Trudeau (7025250), a unos 15 km" },
+  padua: { cold: { month: 0, min: -0.01 }, hot: { month: 6, max: 29.64 }, source: "ARPAV, Legnaro: medias calculadas con sus datos mensuales oficiales, a unos 9 km, con 27 de 30 años de datos" },
+  bogota: { cold: { month: 0, min: 6.41 }, hot: { month: 1, max: 20.18 }, source: "OMM, aeropuerto El Dorado (21205791), a unos 8 km" },
+  "ciudad-de-guatemala": { cold: { month: 0, min: 15.3 }, hot: { month: 3, max: 25.2 }, source: "OMM, INSIVUMEH (78640), a unos 5 km" },
+  "ciudad-de-mexico": { cold: { month: 0, min: 8.1 }, hot: { month: 3, max: 26.6 }, source: "OMM, Tacubaya (76680), a unos 8 km, con 27 de 30 años de datos" },
+  "cordoba-argentina": { cold: { month: 6, min: 5.5 }, hot: { month: 0, max: 31.2 }, source: "OMM, Córdoba Observatorio (87345), con 27 de 30 años de datos" },
+  gdansk: { cold: { month: 0, min: -3.3 }, hot: { month: 7, max: 22.9 }, source: "IMGW, Gdańsk-Świbno (12155), a unos 18 km" },
+  glasgow: { cold: { month: 11, min: 1.4 }, hot: { month: 6, max: 19.3 }, source: "Met Office, Glasgow Bishopton, a unos 18 km" },
 };
