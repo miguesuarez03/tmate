@@ -2756,7 +2756,7 @@ export const CITY_INSIGHTS = {
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 8.0, desc: "Canales limpios para bañarse en pleno centro, parques como Frederiksberg Have y la costa a un pedaleo de distancia." },
-          { label: "Clima", score: 6.0, desc: "Veranos suaves y luminosos (16-22°C) frente a inviernos oscuros y húmedos con apenas 7 horas de luz." },
+          { label: "Clima", score: 6.0, desc: "Veranos suaves y luminosos (14–22 °C) frente a inviernos oscuros y húmedos con apenas 7 horas de luz." },
           { label: "Calidad de vida", score: 9.5, desc: "Dinamarca aparece año tras año entre los países más felices del mundo — y Copenhague concentra buena parte de ese bienestar." },
           { label: "Autenticidad local", score: 8.5, desc: "El hygge (bienestar cotidiano con velas, café y buena compañía) es una forma de vida real, no un concepto turístico." },
           { label: "Estilo de vida", score: 8.5, desc: "Ritmo pausado, mucha vida en bici y al aire libre, y un diseño escandinavo presente en cada edificio y mueble." },
@@ -12134,7 +12134,7 @@ export const CITY_INSIGHTS = {
         summary: "Vida caribeña relajada, con el mar, el calor y la música marcando cada día.",
         color: "#3F7A7D",
         subcategories: [
-          { label: "Clima", score: 6.0, desc: "Tropical seco caribeño: 28-32°C todo el año, con temporada de lluvias entre agosto y noviembre." },
+          { label: "Clima", score: 6.0, desc: "Tropical seco caribeño: calor todo el año (máximas de 31–32 °C y mínimas de 24–26 °C), con la temporada de lluvias de mayo a noviembre, más intensa en octubre." },
           { label: "Calidad de vida", score: 8.5, desc: "Ritmo de vida pausado, muy centrado en la calle, la plaza y el mar." },
           { label: "Autenticidad local", score: 9.0, desc: "Patrimonio de la Humanidad con arquitectura colonial, música champeta y una identidad caribeña fortísima." },
           { label: "Estilo de vida", score: 8.5, desc: "Playa, música en vivo y vida social al aire libre casi todos los días del año." },
@@ -12252,7 +12252,7 @@ export const CITY_INSIGHTS = {
         summary: "Entorno histórico y natural incomparable, con Machu Picchu y el Valle Sagrado como telón de fondo permanente.",
         color: "#3F7A7D",
         subcategories: [
-          { label: "Clima", score: 6.5, desc: "Andino de altura: días soleados y secos de mayo a octubre, noches frías todo el año (0-10°C); lluvias de noviembre a abril." },
+          { label: "Clima", score: 6.5, desc: "Andino de altura: días soleados y secos de mayo a octubre, noches frías todo el año, sobre todo en junio y julio; lluvias de noviembre a marzo." },
           { label: "Calidad de vida", score: 8.5, desc: "Ritmo de vida pausado, muy alejado del estrés de las grandes capitales." },
           { label: "Autenticidad local", score: 9.5, desc: "Capital histórica del Imperio inca, con arquitectura, gastronomía y tradiciones quechuas vivas en el día a día." },
           { label: "Estilo de vida", score: 9.0, desc: "Senderismo, historia y naturaleza a la vuelta de la esquina; fines de semana entre ruinas incas y montañas." },

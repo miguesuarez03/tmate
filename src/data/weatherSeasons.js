@@ -1412,6 +1412,104 @@ export const CITY_SEASONS = {
     { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "16–28°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Calor al empezar el curso, más suave en noviembre.", tags: ["Semestre de otoño","Calor","Sol"], highlight: true },
     { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "6–18°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave, con alguna noche fría.", tags: ["Suave","Noches frescas","Sol"] },
   ],
+  // Basilea: Basel-Binningen (OMM 06601, en la ciudad; normales OMM 1991–2020 publicadas por NOAA/NCEI, sin número de años en el fichero).
+  basilea: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "6–16°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca que se templa en mayo.", tags: ["Fresco","Río","Paseos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "14–25°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido, con tormentas.", tags: ["Cálido","Río","Tormentas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "7–15°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio y frío al final.", tags: ["Inicio Erasmus","Templado","Niebla"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "0–6°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con heladas y niebla.", tags: ["Frío","Heladas","Niebla"] },
+  ],
+  // Berna: Bern-Zollikofen (OMM 06631, a unos 5 km del centro; normales OMM 1991–2020 publicadas por NOAA/NCEI, sin número de años en el fichero).
+  berna: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "4–14°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca que se templa en mayo.", tags: ["Fresco","Río","Paseos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "12–24°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido, con tormentas.", tags: ["Cálido","Río","Tormentas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "5–14°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio y frío al final.", tags: ["Inicio Erasmus","Templado","Niebla"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-3–4°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con heladas y algo de nieve.", tags: ["Frío","Heladas","Nieve"] },
+  ],
+  // Boston: aeropuerto Logan International (NOAA USW00014739, a unos 4 km del centro; normales 1991–2020 de NOAA/NCEI, con 27 a 28 años de datos según el mes).
+  boston: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "5–13°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fría al principio y templada en mayo.", tags: ["Fresco","Viento","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "18–26°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido y húmedo, con tormentas.", tags: ["Cálido","Húmedo","Costa"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "9–17°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño agradable en septiembre y frío en noviembre.", tags: ["Semestre de otoño","Templado","Colores"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-4–4°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con nieve y viento.", tags: ["Frío","Nieve","Viento"] },
+  ],
+  // Bristol: Filton (Met Office, a unos 8 km del centro; medias 1991–2020 del Met Office, que no publica el número de años).
+  bristol: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "6–14°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca, con chubascos.", tags: ["Fresco","Chubascos","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "13–21°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano templado, con algún chubasco.", tags: ["Templado","Días largos","Terrazas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "8–15°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio, cada vez más lluvioso.", tags: ["Inicio Erasmus","Templado","Lluvias"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "3–8°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave, gris y lluvioso.", tags: ["Suave","Lluvias","Gris"] },
+  ],
+  // Cartagena de Indias: aeropuerto Rafael Núñez (IDEAM 14015080, a unos 6 km del punto de la ciudad; normales OMM 1991–2020 publicadas por NOAA/NCEI, 30 años).
+  "cartagena-de-indias": [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "26–32°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Calor húmedo todo el año.", tags: ["Calor","Húmedo","Playa"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "26–32°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Calor húmedo; empieza el segundo semestre.", tags: ["Inicio de semestre","Calor","Húmedo"], highlight: true },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "26–32°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Calor húmedo, en la época más lluviosa.", tags: ["Calor","Lluvias","Húmedo"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "24–31°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Lo más fresco del año, con brisa y poca lluvia.", tags: ["Calor","Brisa","Seco"] },
+  ],
+  // Cluj-Napoca: Cluj-Napoca (OMM 15120, en la ciudad; normales OMM 1991–2020 publicadas por NOAA/NCEI, 30 años).
+  "cluj-napoca": [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "5–16°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca al principio y templada en mayo.", tags: ["Fresco","Deshielo","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "14–26°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido, con tormentas.", tags: ["Cálido","Tormentas","Terrazas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "5–15°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño agradable en septiembre y frío al final.", tags: ["Inicio Erasmus","Templado","Colores"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-4–2°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con heladas y nieve.", tags: ["Frío","Heladas","Nieve"] },
+  ],
+  // Copenhague: Landbohøjskolen (OMM 06186, en Frederiksberg, a unos 2 km del centro). Normales 1991–2020 del informe DMI 21-11 (World Weather Records), 30 años; la misma serie que Roskilde.
+  copenhague: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "5–12°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca que se templa en mayo.", tags: ["Fresco","Viento","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "14–22°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano templado, con días muy largos.", tags: ["Templado","Días largos","Canales"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "7–13°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco, ventoso y cada vez más oscuro.", tags: ["Inicio Erasmus","Fresco","Lluvias"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "0–4°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío y gris, con pocas horas de luz.", tags: ["Frío","Gris","Días cortos"] },
+  ],
+  // Cusco: Granja Kcayra (SENAMHI 34001, en el valle, a unos 11 km del centro y unos 190 m más baja; normales OMM 1991–2020 publicadas por NOAA/NCEI, con 28 a 30 años de datos según el mes). Hemisferio sur: etiquetas de estación del sur.
+  cusco: [
+    { id: "spring", label: "Otoño", months: "Mar–May", temp: "4–21°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Fin de las lluvias; días templados y noches frías.", tags: ["Templado","Noches frías","Altura"] },
+    { id: "summer", label: "Invierno", months: "Jun–Ago", temp: "-1–21°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Época seca: días soleados y noches con heladas; empieza el semestre de agosto.", tags: ["Inicio de semestre","Seco","Heladas"], highlight: true },
+    { id: "autumn", label: "Primavera", months: "Sep–Nov", temp: "5–22°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Días templados y soleados; vuelven las lluvias en noviembre.", tags: ["Templado","Sol","Altura"] },
+    { id: "winter", label: "Verano", months: "Dic–Feb", temp: "7–20°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Época de lluvias, con días templados.", tags: ["Lluvias","Templado","Altura"] },
+  ],
+  // Florianópolis: estación del INMET 83897 (en São José, a unos 7 km del centro; normales 1991–2020 del INMET, sin número de años en el fichero). Hemisferio sur: etiquetas de estación del sur.
+  florianopolis: [
+    { id: "spring", label: "Otoño", months: "Mar–May", temp: "18–27°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño cálido que se va templando.", tags: ["Cálido","Playa","Paseos"] },
+    { id: "summer", label: "Invierno", months: "Jun–Ago", temp: "13–22°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave: lo más fresco del año; empieza el semestre de agosto.", tags: ["Inicio de semestre","Suave","Fresco"], highlight: true },
+    { id: "autumn", label: "Primavera", months: "Sep–Nov", temp: "17–24°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada y cada vez más cálida.", tags: ["Templado","Playa","Sol"] },
+    { id: "winter", label: "Verano", months: "Dic–Feb", temp: "21–29°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y húmedo, con tormentas.", tags: ["Calor","Húmedo","Playa"] },
+  ],
+  // Galway: rejilla de 1 km de Met Éireann (medias 1991–2020, Climatological Note 23), celda junto al centro (Irish Grid 129000/225000, la más cercana con dato); no es una estación.
+  galway: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "6–13°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca y ventosa, con chubascos.", tags: ["Fresco","Viento","Chubascos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "11–19°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano suave, con días muy largos.", tags: ["Suave","Días largos","Costa"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "8–14°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño suave, cada vez más lluvioso y ventoso.", tags: ["Inicio Erasmus","Lluvias","Viento"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "3–9°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave, lluvioso y ventoso.", tags: ["Suave","Lluvias","Viento"] },
+  ],
+  // Gotemburgo: Göteborg A (OMM 02513, en la ciudad; normales OMM 1991–2020 publicadas por NOAA/NCEI, 30 años).
+  gotemburgo: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "4–12°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca que se templa en mayo.", tags: ["Fresco","Viento","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "13–21°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano templado, con días muy largos.", tags: ["Templado","Días largos","Archipiélago"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "7–12°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco, ventoso y lluvioso.", tags: ["Inicio Erasmus","Fresco","Lluvias"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-1–3°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío y gris, con pocas horas de luz.", tags: ["Frío","Gris","Días cortos"] },
+  ],
+  // La Valeta: Luqa (OMM 16597, estación del Met Office del aeropuerto, a unos 6 km). Normales 1991–2020 publicadas por la Oficina Nacional de Estadística de Malta (The State of the Climate 2022, tabla 1.1).
+  "la-valeta": [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "13–21°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada y soleada.", tags: ["Templado","Sol","Paseos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "22–31°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso, seco y soleado.", tags: ["Calor","Sol","Playa"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "18–25°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Calor al empezar el curso; vuelven las lluvias en otoño.", tags: ["Inicio Erasmus","Cálido","Mar"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "10–16°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave, con lluvias y viento.", tags: ["Suave","Lluvias","Viento"] },
+  ],
+  // Lausana: Pully (OMM 06711, a orillas del lago, a unos 3 km del centro; normales OMM 1991–2020 publicadas por NOAA/NCEI, sin número de años en el fichero).
+  lausana: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "7–15°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca que se templa en mayo.", tags: ["Fresco","Lago","Paseos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "16–24°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido, con tormentas.", tags: ["Cálido","Lago","Tormentas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "9–14°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio y frío al final.", tags: ["Inicio Erasmus","Templado","Niebla"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "1–5°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío y gris, con heladas.", tags: ["Frío","Gris","Heladas"] },
+  ],
+  // Leeds: Church Fenton (Met Office, en la llanura del Vale of York, a unos 24 km; medias 1991–2020 del Met Office, que no publica el número de años). Bingley (OMM 03344), más cerca, está a 262 m y no representa la ciudad.
+  leeds: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "5–13°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca, con chubascos.", tags: ["Fresco","Chubascos","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "11–21°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano templado, con días largos.", tags: ["Templado","Días largos","Terrazas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "7–14°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio, cada vez más lluvioso.", tags: ["Inicio Erasmus","Templado","Lluvias"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "1–8°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío y gris, con heladas.", tags: ["Frío","Gris","Heladas"] },
+  ],
 };
 
 // Mes más frío y mes más cálido de cada ciudad (normales 1991–2020 de la misma fuente oficial que
@@ -1626,4 +1724,18 @@ export const CITY_CLIMATE_EXTREMES = {
   "ann-arbor": { cold: { month: 0, min: -8.8 }, hot: { month: 6, max: 28.7 }, source: "NOAA, Ann Arbor University of Michigan (USC00200230), a unos 7 km, con 28 de 30 años de datos" },
   asuncion: { cold: { month: 6, min: 12.9 }, hot: { month: 0, max: 34 }, source: "OMM, aeropuerto Silvio Pettirossi (86218), a unos 14 km" },
   austin: { cold: { month: 0, min: 5.4 }, hot: { month: 7, max: 36.6 }, source: "NOAA, Camp Mabry (USW00013958), a unos 6 km, con 29 de 30 años de datos" },
+  basilea: { cold: { month: 0, min: -0.5 }, hot: { month: 6, max: 25.8 }, source: "OMM, Basel-Binningen (06601)" },
+  berna: { cold: { month: 0, min: -2.9 }, hot: { month: 6, max: 24.6 }, source: "OMM, Bern-Zollikofen (06631)" },
+  boston: { cold: { month: 0, min: -4.9 }, hot: { month: 6, max: 27.8 }, source: "NOAA, aeropuerto Logan International (USW00014739), con 27 de 30 años de datos" },
+  bristol: { cold: { month: 1, min: 2.42 }, hot: { month: 6, max: 21.74 }, source: "Met Office, Filton, a unos 8 km" },
+  "cartagena-de-indias": { cold: { month: 0, min: 24.03 }, hot: { month: 5, max: 32.33 }, source: "OMM, aeropuerto Rafael Núñez (14015080), a unos 6 km" },
+  "cluj-napoca": { cold: { month: 0, min: -5.2 }, hot: { month: 7, max: 27 }, source: "OMM, Cluj-Napoca (15120)" },
+  copenhague: { cold: { month: 1, min: -0.3 }, hot: { month: 6, max: 22.7 }, source: "DMI, Landbohøjskolen (06186)" },
+  cusco: { cold: { month: 6, min: -1.3 }, hot: { month: 10, max: 22.2 }, source: "OMM, Granja Kcayra (SENAMHI 34001), a unos 11 km y unos 190 m más baja que la ciudad, con 28 de 30 años de datos" },
+  florianopolis: { cold: { month: 6, min: 12.9 }, hot: { month: 1, max: 29.5 }, source: "INMET, Florianópolis (83897), en São José, a unos 7 km" },
+  galway: { cold: { month: 0, min: 3.1 }, hot: { month: 6, max: 19.4 }, source: "Met Éireann, rejilla 1991–2020 (celda junto al centro, no una estación)" },
+  gotemburgo: { cold: { month: 1, min: -1.6 }, hot: { month: 6, max: 22.4 }, source: "OMM, Göteborg A (02513)" },
+  "la-valeta": { cold: { month: 1, min: 9.6 }, hot: { month: 7, max: 32 }, source: "Met Office de Malta, Luqa (16597), a unos 6 km" },
+  lausana: { cold: { month: 0, min: 0.7 }, hot: { month: 6, max: 25 }, source: "OMM, Pully (06711)" },
+  leeds: { cold: { month: 1, min: 1.24 }, hot: { month: 6, max: 21.45 }, source: "Met Office, Church Fenton, a unos 24 km" },
 };
