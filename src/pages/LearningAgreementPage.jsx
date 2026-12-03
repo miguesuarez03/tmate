@@ -319,8 +319,8 @@ const PROPOSAL_RESPONSE_TIME = "48 horas";
 
 // El borrador del wizard se guarda en localStorage: es un formulario de 5
 // pasos y perder todo por recargar la página o salir sin querer sería
-// bastante frustrante. Caduca a los 7 días (lleva nombre y email): pasado ese
-// plazo se borra al volver. Lo explica /privacidad.
+// bastante frustrante. Caduca a los 7 días del último cambio (lleva nombre y
+// email): si se vuelve más tarde, se descarta y se borra. Lo explica /privacidad.
 const WIZARD_STORAGE_KEY = "tmate_la_wizard_draft";
 const WIZARD_DRAFT_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 const WIZARD_DEFAULTS = {

@@ -84,9 +84,11 @@ function saveFromLink(sel) {
   }
 }
 
+// `storage` es una función: en algunos navegadores solo acceder a
+// localStorage/sessionStorage ya lanza, y eso no debe impedir aplicar el resto.
 function readJson(storage, key) {
   try {
-    return JSON.parse(storage.getItem(key) ?? "null");
+    return JSON.parse(storage().getItem(key) ?? "null");
   } catch {
     return null;
   }
@@ -115,9 +117,9 @@ export function UniversityProvider({ children }) {
     try {
       const params = new URLSearchParams(window.location.search);
       const fromUrl = params.get("uni");
-      const saved = readJson(localStorage, UNIVERSITY_STORAGE_KEY);
+      const saved = readJson(() => localStorage, UNIVERSITY_STORAGE_KEY);
       // Un enlace abierto antes en esta pestaña (la URL ya está limpia).
-      const linked = readJson(sessionStorage, LINK_SESSION_KEY);
+      const linked = readJson(() => sessionStorage, LINK_SESSION_KEY);
       if (fromUrl && getUniversityEntry(fromUrl)) {
         // El campus guardado se conserva si el enlace es de la misma universidad.
         const next = { uni: fromUrl, grado: params.get("grado") || null, campus: saved?.uni === fromUrl ? saved.campus ?? null : null };

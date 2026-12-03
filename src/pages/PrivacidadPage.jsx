@@ -219,7 +219,8 @@ export default function PrivacidadPage() {
             <strong>Hasta que borres los datos del sitio</strong> (localStorage): el tema claro u oscuro, si
             pausaste el vídeo de la portada, el progreso del checklist del Learning
             Agreement y el borrador de su asistente (con tu nombre y email si los escribiste; se borra al
-            enviar la solicitud o, si no, a los 7 días de tu último cambio).
+            enviar la solicitud; si vuelves al asistente pasados 7 días desde tu último cambio, se descarta y
+            se borra).
           </li>
           <li>
             <strong>Mi universidad</strong> (localStorage, clave <code>mabroad:universidad</code>): la universidad,
