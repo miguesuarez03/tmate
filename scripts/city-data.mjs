@@ -125,6 +125,17 @@ export function buildCityData() {
   return { index, details, universityPages };
 }
 
+// Los datos van como JSON.parse('…') y no como literal de objeto: mismos bytes,
+// pero el navegador analiza una cadena JSON bastante más rápido que el mismo
+// objeto escrito en JS (se nota en móviles lentos: el índice va en el bundle
+// inicial de todas las páginas). https://v8.dev/blog/cost-of-javascript-2019#json
+// Comillas simples: con dobles habría que escapar cada " del JSON. JSON nunca
+// lleva saltos de línea sin escapar; solo hay que escapar \ y '.
+function jsonLiteral(value) {
+  const json = JSON.stringify(value).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+  return `JSON.parse('${json}')`;
+}
+
 function writeIfChanged(file, content) {
   if (existsSync(file) && readFileSync(file, "utf-8") === content) return false;
   mkdirSync(dirname(file), { recursive: true });
@@ -141,16 +152,16 @@ export function writeCityData(root = join(dirname(fileURLToPath(import.meta.url)
 
   changed += writeIfChanged(
     join(outDir, "cityIndex.js"),
-    `${HEADER}/** @type {import('../../types').CityIndexEntry[]} */\nexport const CITY_INDEX = ${JSON.stringify(index)};\n`
+    `${HEADER}/** @type {import('../../types').CityIndexEntry[]} */\nexport const CITY_INDEX = ${jsonLiteral(index)};\n`
   );
   for (const [slug, detail] of Object.entries(details)) {
-    changed += writeIfChanged(join(citiesDir, `${slug}.js`), `${HEADER}export default ${JSON.stringify(detail)};\n`);
+    changed += writeIfChanged(join(citiesDir, `${slug}.js`), `${HEADER}export default ${jsonLiteral(detail)};\n`);
   }
   // Página de cada universidad (/universidades/<id>): sus convenios en versión
   // ligera (sin observaciones ni costes, que van en la ficha de cada ciudad).
   const uniDir = join(outDir, "universities");
   for (const [id, page] of Object.entries(universityPages)) {
-    changed += writeIfChanged(join(uniDir, `${id}.js`), `${HEADER}export default ${JSON.stringify(page)};
+    changed += writeIfChanged(join(uniDir, `${id}.js`), `${HEADER}export default ${jsonLiteral(page)};
 `);
   }
   for (const file of existsSync(uniDir) ? readdirSync(uniDir) : []) {

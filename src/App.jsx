@@ -9,16 +9,15 @@ import { markFirstRenderDone } from "./lib/firstRender";
 import "./styles/global.css";
 
 // Code-splitting por ruta: cada página se descarga bajo demanda en vez de
-// ir todas en el bundle inicial. HomePage se mantiene como import normal
-// (no lazy) porque es la primera pantalla que ve todo el mundo — lazy-cargarla
-// solo añadiría una espera innecesaria justo al entrar a la web.
+// ir todas en el bundle inicial. También la home: su HTML trae el
+// modulepreload de su chunk (scripts/prerender.mjs), que baja en paralelo con
+// el bundle principal, así que entrar por ella no espera más; y el resto de
+// páginas dejan de descargar y ejecutar su código.
 // lazyPage (no React.lazy): main.jsx precarga la página de la URL actual
 // antes de hidratar (PAGES[...].preload()). Las claves son los `page` de
 // src/routes.js.
-import HomePage from "./pages/HomePage";
-
 export const PAGES = {
-  HomePage,
+  HomePage:               lazyPage(() => import("./pages/HomePage")),
   CityDetailPage:         lazyPage(() => import("./pages/CityDetailPage")),
   ProcesoPage:            lazyPage(() => import("./pages/ProcesoPage")),
   ComparePage:            lazyPage(() => import("./pages/ComparePage")),
