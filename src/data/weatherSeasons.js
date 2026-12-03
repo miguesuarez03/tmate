@@ -1254,11 +1254,11 @@ export const CITY_SEASONS = {
   // Guadalajara: Guadalajara (DGE) (SMN 14066, en el centro; normal climatológica 1991–2020 del Servicio Meteorológico Nacional, 30 años). A 1.550 m.
   guadalajara: [
     { id: "spring", label: "Primavera", months: "Mar–May", temp: "15–30°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "La época más calurosa y seca, antes de las lluvias.", tags: ["Calor","Seco","Sol"] },
-    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "17–28°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Época de lluvias, con tormentas por la tarde; empieza el semestre de agosto.", tags: ["Inicio de semestre","Lluvias","Tormentas"], highlight: true },
-    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "15–26°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Templado; las lluvias se acaban en octubre.", tags: ["Templado","Fin de las lluvias","Paseos"] },
-    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "11–25°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Seco y soleado, con días templados y noches frescas.", tags: ["Seco","Sol","Noches frescas"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "17–28°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido y lluvioso.", tags: ["Lluvias","Cálido","Verde"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "15–26°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado, con lluvias decrecientes.", tags: ["Templado","Menos lluvias","Paseos"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "11–25°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Seco y soleado, con días templados y noches frescas.", tags: ["Seco","Sol","Noches frescas"], highlight: true },
   ],
-  // Jamshedpur: Jamshedpur City (OMM 42799, en la ciudad; normales OMM 1991–2020 publicadas por NOAA/NCEI, con solo 14 a 16 años de datos según el mes).
+  // Jamshedpur: Jamshedpur (OMM 42798, en la ciudad; normales OMM 1991–2020 publicadas por NOAA/NCEI y en las tablas climatológicas del IMD, con solo 14 a 16 años de datos según el mes). Ojo: en NOAA los nombres de los CSV de 42798 y 42799 están cruzados.
   jamshedpur: [
     { id: "spring", label: "Primavera", months: "Mar–May", temp: "23–38°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Calor muy fuerte antes del monzón.", tags: ["Muy caluroso","Antes del monzón","Sol"] },
     { id: "summer", label: "Verano", months: "Jun–Ago", temp: "25–34°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Monzón: lluvias fuertes y calor húmedo.", tags: ["Monzón","Lluvias","Humedad"] },
@@ -1272,7 +1272,7 @@ export const CITY_SEASONS = {
     { id: "autumn", label: "Primavera", months: "Sep–Nov", temp: "12–21°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada, con viento.", tags: ["Templada","Viento","Rambla"] },
     { id: "winter", label: "Verano", months: "Dic–Feb", temp: "18–27°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido y húmedo.", tags: ["Cálido","Húmedo","Rambla"] },
   ],
-  // Nueva Orleans: New Orleans Audubon (NOAA USW00012930, en la ciudad, a unos 7 km del centro; normales 1991–2020 de NOAA/NCEI, con 24 a 29 años de datos según el mes).
+  // Nueva Orleans: New Orleans Audubon (NOAA USW00012930, en la ciudad, a unos 7 km del centro; normales 1991–2020 de NOAA/NCEI, con 24 a 28 años de datos según el mes).
   "nueva-orleans": [
     { id: "spring", label: "Primavera", months: "Mar–May", temp: "17–27°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera cálida y cada vez más húmeda.", tags: ["Cálido","Húmedo","Terrazas"] },
     { id: "summer", label: "Verano", months: "Jun–Ago", temp: "25–34°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano muy caluroso y húmedo, con tormentas.", tags: ["Muy caluroso","Húmedo","Tormentas"] },
@@ -1282,7 +1282,7 @@ export const CITY_SEASONS = {
   // San Salvador: Ilopango (OMM 78663, a unos 8 km del centro; normales OMM 1991–2020 publicadas por NOAA/NCEI). A unos 600 m: cálido todo el año.
   "san-salvador": [
     { id: "spring", label: "Primavera", months: "Mar–May", temp: "20–33°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Lo más caluroso del año, antes de las lluvias de mayo.", tags: ["Calor","Seco","Sol"] },
-    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "20–31°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Época de lluvias, con tormentas por la tarde.", tags: ["Lluvias","Tormentas","Verde"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "20–31°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Época de lluvias.", tags: ["Lluvias","Cálido","Verde"] },
     { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "20–30°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Lluvias fuertes en septiembre y octubre; más seco después.", tags: ["Lluvias","Cálido","Verde"] },
     { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "18–32°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Época seca y soleada, con noches algo más frescas.", tags: ["Seco","Sol","Noches frescas"], highlight: true },
   ],
@@ -1293,7 +1293,7 @@ export const CITY_SEASONS = {
     { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "6–14°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio y frío al final.", tags: ["Inicio Erasmus","Templado","Colores"], highlight: true },
     { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-3–3°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con heladas y algo de nieve.", tags: ["Frío","Heladas","Mercado navideño"] },
   ],
-  // Chicago: Chicago Midway (NOAA USW00014819 / OMM 72534, aeropuerto, a unos 15 km del Loop; normales 1991–2020 de NOAA/NCEI, con 23 a 24 años de datos según el mes).
+  // Chicago: Chicago Midway (NOAA USW00014819 / OMM 72534, aeropuerto, a unos 15 km del Loop; normales 1991–2020 de NOAA/NCEI, con 19 a 23 años de datos según el mes).
   chicago: [
     { id: "spring", label: "Primavera", months: "Mar–May", temp: "5–15°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fría al principio y templada en mayo.", tags: ["Fresco","Viento","Parques"] },
     { id: "summer", label: "Verano", months: "Jun–Ago", temp: "19–28°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y húmedo, con tormentas.", tags: ["Calor","Húmedo","Tormentas"] },
@@ -1321,14 +1321,14 @@ export const CITY_SEASONS = {
     { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "5–11°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco que se enfría rápido.", tags: ["Inicio Erasmus","Fresco","Lluvias"], highlight: true },
     { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-5–0°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con nieve y pocas horas de luz.", tags: ["Frío","Nieve","Días cortos"] },
   ],
-  // Laredo: Laredo 2 (NOAA USC00415060, a unos 6 km del centro; normales 1991–2020 de NOAA/NCEI, 30 años). La normal del aeropuerto (USW00012907) es estimada, sin datos propios suficientes: no se usa.
+  // Laredo: Laredo 2 (NOAA USC00415060, a unos 6 km del centro; normales 1991–2020 de NOAA/NCEI, con 24 a 26 años de datos según el mes). La normal del aeropuerto (USW00012907) es estimada, sin datos propios suficientes: no se usa.
   laredo: [
     { id: "spring", label: "Primavera", months: "Mar–May", temp: "18–31°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Calor que sube rápido hasta mayo.", tags: ["Calor","Seco","Sol"] },
     { id: "summer", label: "Verano", months: "Jun–Ago", temp: "25–38°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano muy caluroso y soleado.", tags: ["Muy caluroso","Sol","Seco"] },
     { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "18–30°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Calor al empezar el curso, más suave en noviembre.", tags: ["Semestre de otoño","Calor","Tormentas"], highlight: true },
     { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "9–21°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave y seco, con alguna noche fría.", tags: ["Suave","Seco","Sol"] },
   ],
-  // Los Ángeles: Los Angeles Downtown/USC (NOAA USW00093134, en el campus de USC, a unos 5 km del centro; normales 1991–2020 de NOAA/NCEI, 30 años).
+  // Los Ángeles: Los Angeles Downtown/USC (NOAA USW00093134, en el campus de USC, a unos 5 km del centro; normales 1991–2020 de NOAA/NCEI, con 25 a 28 años de datos según el mes).
   "los-angeles": [
     { id: "spring", label: "Primavera", months: "Mar–May", temp: "13–22°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada y seca.", tags: ["Templado","Sol","Seco"] },
     { id: "summer", label: "Verano", months: "Jun–Ago", temp: "18–27°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano seco y soleado.", tags: ["Sol","Seco","Calor"] },
@@ -1527,15 +1527,15 @@ export const CITY_CLIMATE_EXTREMES = {
   gdansk: { cold: { month: 0, min: -3.3 }, hot: { month: 7, max: 22.9 }, source: "IMGW, Gdańsk-Świbno (12155), a unos 18 km" },
   glasgow: { cold: { month: 11, min: 1.4 }, hot: { month: 6, max: 19.3 }, source: "Met Office, Glasgow Bishopton, a unos 18 km" },
   guadalajara: { cold: { month: 0, min: 10.6 }, hot: { month: 4, max: 31.9 }, source: "SMN, Guadalajara (DGE) (14066)" },
-  jamshedpur: { cold: { month: 0, min: 10.5 }, hot: { month: 3, max: 39.2 }, source: "OMM, Jamshedpur City (42799), con 14 de 30 años de datos" },
+  jamshedpur: { cold: { month: 0, min: 10.5 }, hot: { month: 3, max: 39.2 }, source: "OMM, Jamshedpur (42798), con 14 de 30 años de datos" },
   montevideo: { cold: { month: 6, min: 7.3 }, hot: { month: 0, max: 27.8 }, source: "OMM, Prado (86585), a unos 5 km, con 29 de 30 años de datos" },
   "nueva-orleans": { cold: { month: 0, min: 8.1 }, hot: { month: 7, max: 34.4 }, source: "NOAA, New Orleans Audubon (USW00012930), a unos 7 km, con 24 de 30 años de datos" },
   "san-salvador": { cold: { month: 0, min: 17.5 }, hot: { month: 2, max: 33.2 }, source: "OMM, Ilopango (78663), a unos 8 km" },
   brno: { cold: { month: 0, min: -3.5 }, hot: { month: 6, max: 26.5 }, source: "OMM, Brno-Tuřany (11723), a unos 8 km" },
-  chicago: { cold: { month: 0, min: -7 }, hot: { month: 6, max: 29.4 }, source: "NOAA, aeropuerto Chicago Midway (USW00014819), a unos 15 km, con 23 de 30 años de datos" },
+  chicago: { cold: { month: 0, min: -7 }, hot: { month: 6, max: 29.4 }, source: "NOAA, aeropuerto Chicago Midway (USW00014819), a unos 15 km, con 19 de 30 años de datos" },
   innsbruck: { cold: { month: 0, min: -3.1 }, hot: { month: 6, max: 25.7 }, source: "GeoSphere Austria, Innsbruck-Universität" },
   katowice: { cold: { month: 0, min: -4.3 }, hot: { month: 6, max: 24.9 }, source: "OMM, Katowice-Muchowiec (12560)" },
   kaunas: { cold: { month: 0, min: -5.46 }, hot: { month: 6, max: 24.03 }, source: "LHMT, Kaunas: medias calculadas con sus datos diarios oficiales" },
-  laredo: { cold: { month: 0, min: 8.2 }, hot: { month: 7, max: 38.2 }, source: "NOAA, Laredo 2 (USC00415060), a unos 6 km" },
-  "los-angeles": { cold: { month: 11, min: 9 }, hot: { month: 7, max: 28.9 }, source: "NOAA, Los Angeles Downtown/USC (USW00093134), a unos 5 km" },
+  laredo: { cold: { month: 0, min: 8.2 }, hot: { month: 7, max: 38.2 }, source: "NOAA, Laredo 2 (USC00415060), a unos 6 km, con 24 de 30 años de datos" },
+  "los-angeles": { cold: { month: 11, min: 9 }, hot: { month: 7, max: 28.9 }, source: "NOAA, Los Angeles Downtown/USC (USW00093134), a unos 5 km, con 25 de 30 años de datos" },
 };
