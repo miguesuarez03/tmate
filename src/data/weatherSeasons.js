@@ -1251,6 +1251,90 @@ export const CITY_SEASONS = {
     { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "6–13°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco y lluvioso para empezar el curso.", tags: ["Inicio Erasmus","Lluvias","Fresco"], highlight: true },
     { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "1–7°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, húmedo y con pocas horas de luz.", tags: ["Frío","Lluvias","Días cortos"] },
   ],
+  // Guadalajara: Guadalajara (DGE) (SMN 14066, en el centro; normal climatológica 1991–2020 del Servicio Meteorológico Nacional, 30 años). A 1.550 m.
+  guadalajara: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "15–30°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "La época más calurosa y seca, antes de las lluvias.", tags: ["Calor","Seco","Sol"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "17–28°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Época de lluvias, con tormentas por la tarde; empieza el semestre de agosto.", tags: ["Inicio de semestre","Lluvias","Tormentas"], highlight: true },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "15–26°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Templado; las lluvias se acaban en octubre.", tags: ["Templado","Fin de las lluvias","Paseos"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "11–25°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Seco y soleado, con días templados y noches frescas.", tags: ["Seco","Sol","Noches frescas"] },
+  ],
+  // Jamshedpur: Jamshedpur City (OMM 42799, en la ciudad; normales OMM 1991–2020 publicadas por NOAA/NCEI, con solo 14 a 16 años de datos según el mes).
+  jamshedpur: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "23–38°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Calor muy fuerte antes del monzón.", tags: ["Muy caluroso","Antes del monzón","Sol"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "25–34°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Monzón: lluvias fuertes y calor húmedo.", tags: ["Monzón","Lluvias","Humedad"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "21–31°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "El monzón se retira y el calor baja poco a poco.", tags: ["Fin del monzón","Calor","Húmedo"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "12–28°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno seco y templado; la mejor época.", tags: ["Templado","Seco","Sol"], highlight: true },
+  ],
+  // Montevideo: Prado (OMM 86585, en la ciudad, a unos 5 km del centro; normales OMM 1991–2020 publicadas por NOAA/NCEI, con 29 a 30 años de datos según el mes). Hemisferio sur: etiquetas de estación del sur.
+  montevideo: [
+    { id: "spring", label: "Otoño", months: "Mar–May", temp: "14–22°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado y cada vez más fresco.", tags: ["Templado","Rambla","Paseos"] },
+    { id: "summer", label: "Invierno", months: "Jun–Ago", temp: "8–16°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno fresco, húmedo y ventoso; empieza el segundo semestre.", tags: ["Inicio de semestre","Fresco","Viento"], highlight: true },
+    { id: "autumn", label: "Primavera", months: "Sep–Nov", temp: "12–21°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada, con viento.", tags: ["Templada","Viento","Rambla"] },
+    { id: "winter", label: "Verano", months: "Dic–Feb", temp: "18–27°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido y húmedo.", tags: ["Cálido","Húmedo","Rambla"] },
+  ],
+  // Nueva Orleans: New Orleans Audubon (NOAA USW00012930, en la ciudad, a unos 7 km del centro; normales 1991–2020 de NOAA/NCEI, con 24 a 29 años de datos según el mes).
+  "nueva-orleans": [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "17–27°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera cálida y cada vez más húmeda.", tags: ["Cálido","Húmedo","Terrazas"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "25–34°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano muy caluroso y húmedo, con tormentas.", tags: ["Muy caluroso","Húmedo","Tormentas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "18–28°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Calor al empezar el curso, más suave en noviembre.", tags: ["Semestre de otoño","Calor","Húmedo"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "9–19°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave y húmedo, con alguna noche fría.", tags: ["Suave","Húmedo","Noches frescas"] },
+  ],
+  // San Salvador: Ilopango (OMM 78663, a unos 8 km del centro; normales OMM 1991–2020 publicadas por NOAA/NCEI). A unos 600 m: cálido todo el año.
+  "san-salvador": [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "20–33°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Lo más caluroso del año, antes de las lluvias de mayo.", tags: ["Calor","Seco","Sol"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "20–31°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Época de lluvias, con tormentas por la tarde.", tags: ["Lluvias","Tormentas","Verde"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "20–30°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Lluvias fuertes en septiembre y octubre; más seco después.", tags: ["Lluvias","Cálido","Verde"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "18–32°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Época seca y soleada, con noches algo más frescas.", tags: ["Seco","Sol","Noches frescas"], highlight: true },
+  ],
+  // Brno: Brno-Tuřany (OMM 11723, aeropuerto, a unos 8 km del centro; normales OMM 1991–2020 publicadas por NOAA/NCEI).
+  brno: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "5–15°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca que se templa en mayo.", tags: ["Fresco","Parques","Terrazas"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "14–26°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido, con alguna tormenta.", tags: ["Cálido","Terrazas","Tormentas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "6–14°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio y frío al final.", tags: ["Inicio Erasmus","Templado","Colores"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-3–3°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con heladas y algo de nieve.", tags: ["Frío","Heladas","Mercado navideño"] },
+  ],
+  // Chicago: Chicago Midway (NOAA USW00014819 / OMM 72534, aeropuerto, a unos 15 km del Loop; normales 1991–2020 de NOAA/NCEI, con 23 a 24 años de datos según el mes).
+  chicago: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "5–15°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fría al principio y templada en mayo.", tags: ["Fresco","Viento","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "19–28°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y húmedo, con tormentas.", tags: ["Calor","Húmedo","Tormentas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "8–17°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño agradable en septiembre y frío en noviembre.", tags: ["Semestre de otoño","Templado","Colores"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-5–2°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno muy frío, con nieve y viento.", tags: ["Muy frío","Nieve","Viento"] },
+  ],
+  // Innsbruck: Innsbruck-Universität (GeoSphere Austria, en el centro; normales 1991–2020 publicadas por GeoSphere Austria, 30 años). A 578 m, en los Alpes.
+  innsbruck: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "5–17°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca, con nieve aún en las montañas.", tags: ["Fresco","Montaña","Paseos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "13–25°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido de día y fresco de noche.", tags: ["Cálido","Montaña","Tormentas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "6–16°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio y frío al final.", tags: ["Inicio Erasmus","Montaña","Colores"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-3–6°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con heladas y nieve.", tags: ["Frío","Heladas","Nieve"] },
+  ],
+  // Katowice: Katowice-Muchowiec (OMM 12560, en la ciudad; normales OMM 1991–2020 publicadas por NOAA/NCEI). NOAA trae mal la latitud (50,14 °N): el aeródromo está a 50,24 °N.
+  katowice: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "4–14°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca que se templa en mayo.", tags: ["Fresco","Parques","Paseos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "13–24°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano templado, con alguna tormenta.", tags: ["Templado","Tormentas","Terrazas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "5–14°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio y frío al final.", tags: ["Inicio Erasmus","Fresco","Colores"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-4–3°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con heladas y algo de nieve.", tags: ["Frío","Heladas","Nieve"] },
+  ],
+  // Kaunas: Kaunas (LHMT). Medias 1991–2020 calculadas por MAbroad con los datos diarios de LHMT (el mismo archivo que Vilna) y el criterio OMM de días ausentes: 30 años completos.
+  kaunas: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "3–12°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fría al principio y suave en mayo.", tags: ["Fresco","Deshielo","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "12–23°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano templado, con días muy largos.", tags: ["Templado","Días largos","Terrazas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "5–11°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco que se enfría rápido.", tags: ["Inicio Erasmus","Fresco","Lluvias"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-5–0°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con nieve y pocas horas de luz.", tags: ["Frío","Nieve","Días cortos"] },
+  ],
+  // Laredo: Laredo 2 (NOAA USC00415060, a unos 6 km del centro; normales 1991–2020 de NOAA/NCEI, 30 años). La normal del aeropuerto (USW00012907) es estimada, sin datos propios suficientes: no se usa.
+  laredo: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "18–31°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Calor que sube rápido hasta mayo.", tags: ["Calor","Seco","Sol"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "25–38°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano muy caluroso y soleado.", tags: ["Muy caluroso","Sol","Seco"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "18–30°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Calor al empezar el curso, más suave en noviembre.", tags: ["Semestre de otoño","Calor","Tormentas"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "9–21°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave y seco, con alguna noche fría.", tags: ["Suave","Seco","Sol"] },
+  ],
+  // Los Ángeles: Los Angeles Downtown/USC (NOAA USW00093134, en el campus de USC, a unos 5 km del centro; normales 1991–2020 de NOAA/NCEI, 30 años).
+  "los-angeles": [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "13–22°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada y seca.", tags: ["Templado","Sol","Seco"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "18–27°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano seco y soleado.", tags: ["Sol","Seco","Calor"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "15–26°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Calor seco al empezar el curso, más suave en noviembre.", tags: ["Semestre de otoño","Sol","Seco"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "9–20°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave; casi toda la lluvia del año.", tags: ["Suave","Lluvias","Sol"] },
+  ],
 };
 
 // Mes más frío y mes más cálido de cada ciudad (normales 1991–2020 de la misma fuente oficial que
@@ -1420,7 +1504,7 @@ export const CITY_CLIMATE_EXTREMES = {
   taipei: { cold: { month: 0, min: 14.2 }, hot: { month: 6, max: 34.8 }, source: "CWA (Taiwán), Taipéi" },
   manila: { cold: { month: 0, min: 21.4 }, hot: { month: 3, max: 34.6 }, source: "OMM, Science Garden, Quezon City (98430)" },
   sidney: { cold: { month: 6, min: 8.9 }, hot: { month: 1, max: 27.7 }, source: "OMM, Sydney Observatory Hill (94768)" },
-  bhubaneswar: { cold: { month: 11, min: 15.4 }, hot: { month: 3, max: 37.7 }, source: "OMM, Bhubaneswar (42971)" },
+  bhubaneswar: { cold: { month: 11, min: 15.4 }, hot: { month: 3, max: 37.7 }, source: "OMM, Bhubaneswar (42971), con 26 de 30 años de datos" },
   chennai: { cold: { month: 0, min: 21.5 }, hot: { month: 4, max: 37.3 }, source: "OMM, Chennai Nungambakkam (43278)" },
   uagadugu: { cold: { month: 0, min: 17.1 }, hot: { month: 3, max: 40 }, source: "OMM, Uagadugú (65503)" },
   fianarantsoa: { cold: { month: 6, min: 10.7 }, hot: { month: 11, max: 27.7 }, source: "OMM, Fianarantsoa (67137)" },
@@ -1442,4 +1526,16 @@ export const CITY_CLIMATE_EXTREMES = {
   "cordoba-argentina": { cold: { month: 6, min: 5.5 }, hot: { month: 0, max: 31.2 }, source: "OMM, Córdoba Observatorio (87345), con 27 de 30 años de datos" },
   gdansk: { cold: { month: 0, min: -3.3 }, hot: { month: 7, max: 22.9 }, source: "IMGW, Gdańsk-Świbno (12155), a unos 18 km" },
   glasgow: { cold: { month: 11, min: 1.4 }, hot: { month: 6, max: 19.3 }, source: "Met Office, Glasgow Bishopton, a unos 18 km" },
+  guadalajara: { cold: { month: 0, min: 10.6 }, hot: { month: 4, max: 31.9 }, source: "SMN, Guadalajara (DGE) (14066)" },
+  jamshedpur: { cold: { month: 0, min: 10.5 }, hot: { month: 3, max: 39.2 }, source: "OMM, Jamshedpur City (42799), con 14 de 30 años de datos" },
+  montevideo: { cold: { month: 6, min: 7.3 }, hot: { month: 0, max: 27.8 }, source: "OMM, Prado (86585), a unos 5 km, con 29 de 30 años de datos" },
+  "nueva-orleans": { cold: { month: 0, min: 8.1 }, hot: { month: 7, max: 34.4 }, source: "NOAA, New Orleans Audubon (USW00012930), a unos 7 km, con 24 de 30 años de datos" },
+  "san-salvador": { cold: { month: 0, min: 17.5 }, hot: { month: 2, max: 33.2 }, source: "OMM, Ilopango (78663), a unos 8 km" },
+  brno: { cold: { month: 0, min: -3.5 }, hot: { month: 6, max: 26.5 }, source: "OMM, Brno-Tuřany (11723), a unos 8 km" },
+  chicago: { cold: { month: 0, min: -7 }, hot: { month: 6, max: 29.4 }, source: "NOAA, aeropuerto Chicago Midway (USW00014819), a unos 15 km, con 23 de 30 años de datos" },
+  innsbruck: { cold: { month: 0, min: -3.1 }, hot: { month: 6, max: 25.7 }, source: "GeoSphere Austria, Innsbruck-Universität" },
+  katowice: { cold: { month: 0, min: -4.3 }, hot: { month: 6, max: 24.9 }, source: "OMM, Katowice-Muchowiec (12560)" },
+  kaunas: { cold: { month: 0, min: -5.46 }, hot: { month: 6, max: 24.03 }, source: "LHMT, Kaunas: medias calculadas con sus datos diarios oficiales" },
+  laredo: { cold: { month: 0, min: 8.2 }, hot: { month: 7, max: 38.2 }, source: "NOAA, Laredo 2 (USC00415060), a unos 6 km" },
+  "los-angeles": { cold: { month: 11, min: 9 }, hot: { month: 7, max: 28.9 }, source: "NOAA, Los Angeles Downtown/USC (USW00093134), a unos 5 km" },
 };

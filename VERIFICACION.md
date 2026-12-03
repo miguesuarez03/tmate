@@ -1181,3 +1181,25 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 **Sin cambiar (fuera de la tanda):** Bhubaneswar tiene 26–28 años y su ficha no lo avisa (el criterio de entonces no lo exigía).
 
 **Revisión de Codex (1 ronda, sin nada grave; todo aplicado):** Perugia con el criterio OMM completo (mes más cálido agosto, 30,65 °C, antes julio 30,52; rangos iguales); Lima avisa serie incompleta; Montreal avisa «28 de 30 años» (ECCC: 2 años ausentes, 94 % de observaciones) y se nombra la serie compuesta 7025250/7025251 con el enlace completo a su ficha; Braga dice en la fuente «serie híbrida, estación con datos desde 1999»; Bogotá, «segundo semestre» (Javeriana empieza a finales de julio); condiciones de la licencia de ECCC y atribución OGL de Glasgow anotadas en el inventario. Comprobó el resto de cifras, distancias y licencias sin más cambios.
+
+## tarea/clima-tanda-2 — 03-12-2026: Fase 4, clima de las fichas sin bloque (tanda 2 de 15)
+
+**Lista.** Quedaban 68 fichas (93 − 10 sin fuente − 15 de la tanda 1). Mismo orden: convenios de Loyola y, a igualdad, orden alfabético. Tanda 2: Guadalajara, Jamshedpur, Montevideo, Nueva Orleans y San Salvador (2 convenios); Abiyán, Brno, Chicago, Ciudad de Panamá, Innsbruck, Katowice, Kaunas, La Paz, Laredo y Los Ángeles (1). Siguen a 1 convenio: Miami, Nueva York, Quito, Río de Janeiro, Roskilde, San Francisco, Tegucigalpa, Toronto, Turín, Uppsala y Zúrich.
+
+**Criterio** (el de la tanda 1): rango por estación = media de las mínimas y de las máximas mensuales, redondeada a la mitad alejándose de cero; estación a 5 km o más, o menos de 30 años en algún mes → se dice en `source` y la ficha lo avisa sola. Hemisferio sur con etiquetas del sur (Montevideo). Textos genéricos.
+
+**Con bloque (12):**
+- **NOAA/NCEI, normales OMM 1991–2020**: Jamshedpur City (42799, en la ciudad; **solo 14–16 años**: el aeropuerto 42798 tiene 10–13), Montevideo Prado (86585, ~5 km; 29–30 años), San Salvador Ilopango (78663, ~8 km), Brno-Tuřany (11723, ~8 km), Katowice-Muchowiec (12560, en la ciudad; NOAA da 50°08′ N, pero la estación —Muchowiec, así llamada por IMGW desde 2019— está a ~50,24° N).
+- **NOAA/NCEI, normales de EE. UU. 1991–2020** (`normals-monthly/1991-2020/access/<id>.csv`, °F pasados a °C; las de la OMM de EE. UU. no traen años): Los Ángeles Downtown/USC (USW00093134, ~5 km; bandera S), Chicago Midway (USW00014819, ~15 km; bandera R; la OMM 72534 trae las mismas cifras), Nueva Orleans Audubon (USW00012930, ~7 km; bandera S) y Laredo 2 (USC00415060, ~6 km; bandera S). Años contados por MAbroad en los datos diarios GHCN-Daily con el criterio OMM (≤10 días ausentes y ≤4 seguidos): USC 30, Laredo 2 30, Audubon 24–29, Midway 23–24. **Laredo aeropuerto (USW00012907) no se usa:** su normal es «E» (estimada) y solo tiene 9–10 años.
+- **SMN (México)**: Guadalajara (DGE), 14066, en el centro, [normal 1991–2020](https://smn.conagua.gob.mx/tools/RESOURCES/Normales_Climatologicas/Normales9120/jal/nor9120_14066.txt), 30 años. NOAA no trae Guadalajara. Licencia sin confirmar.
+- **GeoSphere Austria**: Innsbruck-Universität, [XLSX 1991–2020](https://klimaportal.geosphere.at/klimamittel/klimanormalperiode_19912020.xlsx), hoja `Temperatur`, columna BH, `mtmin` BH145:BH156 y `mtmax` BH214:BH225, 30 años (Besetzung 30). NOAA trae Innsbruck Flugplatz sin máximas ni mínimas.
+- **Cálculo de MAbroad**: Kaunas con los [datos diarios 1991–2020 de LHMT](https://www.meteo.lt/app/uploads/2023/11/TEMP_KRITUL_1991_2020_kasdieniai.xls) (el de Vilna), columna Kaunas de `Temp_MIN` y `Temp_MAX`, criterio OMM: 30 años en todos los meses. Media anual de control 7,54 °C (falta cotejarla con la normal oficial de LHMT). NOAA no trae Lituania.
+
+**Sin bloque (3), sin máximas y mínimas oficiales 1991–2020:**
+- **Abiyán**: NOAA (65578) trae máximas con 16–17 años y ninguna mínima; SODEXAM no publica la normal.
+- **Ciudad de Panamá**: NOAA no trae Panamá; IMHPA solo publica datos diarios desde 2017 y un estudio de 1977–2010.
+- **La Paz**: NOAA no trae Bolivia; SENAMHI Bolivia solo cita la normal de La Paz Centro mes a mes en sus boletines (en texto, febrero y marzo; el resto en gráficos), sin tabla completa.
+
+**Fuera de la tanda:** Bhubaneswar avisa ahora «26 de 30 años de datos» (NOAA: 26–28 según el mes).
+
+**Pendiente de comprobar:** licencias del SMN y de LHMT (Kaunas, como Vilna).
