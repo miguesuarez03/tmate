@@ -69,7 +69,7 @@ export default function CreditosPage() {
             En Kleve, Aarhus y Odense, MAbroad calcula las medias con los datos diarios del DWD y las
             observaciones del{" "}
             <a href="https://www.dmi.dk/friedata/guides-til-frie-data/vilkar-for-brug-af-data/" target="_blank" rel="noopener noreferrer">DMI</a>{" "}
-            (CC BY 4.0). En las ciudades sin una estación válida, las medias son una estimación de MAbroad
+            (CC BY 4.0; datos del DMI descargados el 4 de diciembre de 2026 y procesados por MAbroad). En las ciudades sin una estación válida, las medias son una estimación de MAbroad
             con el reanálisis{" "}
             <a href="https://doi.org/10.24381/ee82e357" target="_blank" rel="noopener noreferrer">ERA5-Land</a>{" "}
             (CC BY 4.0): «Contains modified Copernicus Climate Change Service information 2026». Ni la
