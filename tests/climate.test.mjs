@@ -109,6 +109,13 @@ test("el aviso de estación lejana o serie incompleta sale de la fuente y del pe
   assert.equal(climateCaveat(E.urbino), "Estación a 25 km · 29 de 30 años de datos");
   assert.equal(climateCaveat(E.vancouver), "28 de 30 años de datos");
   assert.equal(climateCaveat(E.split), null);
+  assert.equal(climateCaveat(E.kleve), "28 de 30 años de datos");
+  assert.equal(climateCaveat(E.aarhus), "Estación a 31 km · 25 de 30 años de datos");
+  assert.equal(climateCaveat(E.odense), "Estación a 9 km · 24 de 30 años de datos");
+  assert.equal(climateCaveat(E.catania), "Estimación por reanálisis");
+  assert.equal(climateCaveat(E["la-paz"]), "Estimación por reanálisis");
+  assert.equal(climateCaveat(E.trento), "Estimación aproximada");
+  assert.equal(climateCaveat(E.genova), "Estimación aproximada");
   assert.equal(climateCaveat(undefined), null);
   // Toda fuente que hable de distancia o de años de datos tiene que acabar en el aviso.
   for (const [slug, e] of Object.entries(E)) {

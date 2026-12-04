@@ -1678,6 +1678,125 @@ export const CITY_SEASONS = {
     { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "6–13°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco, ventoso y cada vez más oscuro.", tags: ["Inicio Erasmus","Fresco","Lluvias"], highlight: true },
     { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "0–4°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío y oscuro, con pocas horas de luz.", tags: ["Frío","Gris","Días cortos"] },
   ],
+  // Salónica: sin estación válida (ver VERIFICACION.md). Estimación por reanálisis: ERA5-Land de Copernicus (CC BY 4.0), celda de 0,1° 40.7 / 22.9 (a 7 km del centro, a 136 m; la ciudad, unos 10 m). Medias 1991–2020 calculadas por MAbroad con la máxima y la mínima de las 24 temperaturas horarias de cada día (hora local estándar).
+  salonica: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "10–18°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada que se calienta en mayo.", tags: ["Templado","Sol","Terrazas"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "21–30°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y soleado.", tags: ["Calor","Sol","Playa"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "12–20°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio, cada vez más fresco.", tags: ["Inicio Erasmus","Templado","Paseos"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "2–9°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave.", tags: ["Suave","Fresco","Ambiente local"] },
+  ],
+  // Nápoles: sin estación válida (ver VERIFICACION.md). Estimación por reanálisis: ERA5-Land de Copernicus (CC BY 4.0), celda de 0,1° 40.9 / 14.3 (a 7 km del centro, a 31 m; la ciudad, unos 17 m). Medias 1991–2020 calculadas por MAbroad con la máxima y la mínima de las 24 temperaturas horarias de cada día (hora local estándar).
+  napoles: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "10–18°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada que se calienta en mayo.", tags: ["Templado","Sol","Terrazas"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "20–28°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y soleado.", tags: ["Calor","Sol","Playa"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "14–21°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio, cada vez más fresco.", tags: ["Inicio Erasmus","Templado","Paseos"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "6–12°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave.", tags: ["Suave","Fresco","Ambiente local"] },
+  ],
+  // Catania: sin estación válida (ver VERIFICACION.md). Estimación por reanálisis: ERA5-Land de Copernicus (CC BY 4.0), celda de 0,1° 37.5 / 15.1 (a 1 km del centro, a 7 m; la ciudad, unos 7 m). Medias 1991–2020 calculadas por MAbroad con la máxima y la mínima de las 24 temperaturas horarias de cada día (hora local estándar).
+  catania: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "12–20°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada que se calienta en mayo.", tags: ["Templado","Sol","Terrazas"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "22–31°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y soleado.", tags: ["Calor","Sol","Playa"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "17–23°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio, cada vez más fresco.", tags: ["Inicio Erasmus","Templado","Paseos"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "8–15°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave.", tags: ["Suave","Fresco","Ambiente local"] },
+  ],
+  // Cosenza: sin estación válida (ver VERIFICACION.md). Estimación por reanálisis: ERA5-Land de Copernicus (CC BY 4.0), celda de 0,1° 39.5 / 16.2 (a 22 km del centro, a 331 m; la ciudad, unos 238 m). Medias 1991–2020 calculadas por MAbroad con la máxima y la mínima de las 24 temperaturas horarias de cada día (hora local estándar).
+  cosenza: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "9–17°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada que se calienta en mayo.", tags: ["Templado","Sol","Paseos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "19–28°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso.", tags: ["Calor","Sol","Noches templadas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "13–20°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio, cada vez más fresco.", tags: ["Inicio Erasmus","Templado","Paseos"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "4–11°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con heladas algunas noches.", tags: ["Frío","Heladas","Ambiente local"] },
+  ],
+  // Salerno: sin estación válida (ver VERIFICACION.md). Estimación por reanálisis: ERA5-Land de Copernicus (CC BY 4.0), celda de 0,1° 40.7 / 14.8 (a 3 km del centro, a 235 m; la ciudad, unos 4 m). Medias 1991–2020 calculadas por MAbroad con la máxima y la mínima de las 24 temperaturas horarias de cada día (hora local estándar).
+  salerno: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "10–17°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada que se calienta en mayo.", tags: ["Templado","Sol","Terrazas"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "19–26°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y soleado.", tags: ["Calor","Sol","Playa"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "14–20°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio, cada vez más fresco.", tags: ["Inicio Erasmus","Templado","Paseos"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "6–11°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave.", tags: ["Suave","Fresco","Ambiente local"] },
+  ],
+  // Tetovo: sin estación válida (ver VERIFICACION.md). Estimación por reanálisis: ERA5-Land de Copernicus (CC BY 4.0), celda de 0,1° 42.0 / 21.1 (a 11 km del centro, a 590 m; la ciudad, unos 468 m). Medias 1991–2020 calculadas por MAbroad con la máxima y la mínima de las 24 temperaturas horarias de cada día (hora local estándar).
+  tetovo: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "5–16°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca que se templa en mayo.", tags: ["Fresco","Templado","Paseos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "16–27°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido y soleado.", tags: ["Calor","Sol","Terrazas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "7–17°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio, cada vez más frío.", tags: ["Inicio Erasmus","Fresco","Paseos"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-3–5°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con heladas y nieve.", tags: ["Frío","Heladas","Nieve"] },
+  ],
+  // Benevento: sin estación válida (ver VERIFICACION.md). Estimación por reanálisis: ERA5-Land de Copernicus (CC BY 4.0), celda de 0,1° 41.1 / 14.8 (a 4 km del centro, a 318 m; la ciudad, unos 135 m). Medias 1991–2020 calculadas por MAbroad con la máxima y la mínima de las 24 temperaturas horarias de cada día (hora local estándar).
+  benevento: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "8–17°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada que se calienta en mayo.", tags: ["Templado","Sol","Paseos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "18–28°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso.", tags: ["Calor","Sol","Noches templadas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "11–19°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio, cada vez más fresco.", tags: ["Inicio Erasmus","Templado","Paseos"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "3–10°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con heladas algunas noches.", tags: ["Frío","Heladas","Ambiente local"] },
+  ],
+  // Puebla: sin estación válida (ver VERIFICACION.md). Estimación por reanálisis: ERA5-Land de Copernicus (CC BY 4.0), celda de 0,1° 19.0 / -98.2 (a 4 km del centro, a 2167 m; la ciudad, unos 2135 m). Medias 1991–2020 calculadas por MAbroad con la máxima y la mínima de las 24 temperaturas horarias de cada día (hora local estándar).
+  puebla: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "12–25°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Días cálidos y noches templadas; los días más cálidos del año.", tags: ["Cálido","Sol","Altura"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "13–22°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Días templados y noches templadas.", tags: ["Templado","Altura","Verde"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "11–21°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Días templados y noches templadas.", tags: ["Templado","Altura","Verde"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "8–22°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Días templados y noches frescas.", tags: ["Templado","Noches frescas","Altura"] },
+  ],
+  // Abiyán: sin estación válida (ver VERIFICACION.md). Estimación por reanálisis: ERA5-Land de Copernicus (CC BY 4.0), celda de 0,1° 5.4 / -4.0 (a 5 km del centro, a 61 m; la ciudad, unos 20 m). Medias 1991–2020 calculadas por MAbroad con la máxima y la mínima de las 24 temperaturas horarias de cada día (hora local estándar).
+  abiyan: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "25–30°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Calor húmedo; los meses más calurosos del año.", tags: ["Calor","Húmedo","Sol"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "23–27°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Calor húmedo, algo menos intenso.", tags: ["Calor","Húmedo","Verde"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "23–28°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Calor húmedo.", tags: ["Calor","Húmedo","Verde"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "24–30°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Calor húmedo.", tags: ["Calor","Húmedo","Sol"] },
+  ],
+  // Tegucigalpa: sin estación válida (ver VERIFICACION.md). Estimación por reanálisis: ERA5-Land de Copernicus (CC BY 4.0), celda de 0,1° 14.1 / -87.2 (a 4 km del centro, a 1310 m; la ciudad, unos 990 m). Medias 1991–2020 calculadas por MAbroad con la máxima y la mínima de las 24 temperaturas horarias de cada día (hora local estándar).
+  tegucigalpa: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "17–28°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Días cálidos y noches templadas; los días más cálidos del año.", tags: ["Cálido","Sol","Altura"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "17–25°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Días templados y noches templadas.", tags: ["Templado","Altura","Verde"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "17–24°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Días templados y noches templadas.", tags: ["Templado","Altura","Verde"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "15–24°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Días templados y noches frescas.", tags: ["Templado","Noches frescas","Altura"] },
+  ],
+  // Ciudad de Panamá: sin estación válida (ver VERIFICACION.md). Estimación por reanálisis: ERA5-Land de Copernicus (CC BY 4.0), celda de 0,1° 9.0 / -79.6 (a 9 km del centro, a 74 m; la ciudad, unos 10 m). Medias 1991–2020 calculadas por MAbroad con la máxima y la mínima de las 24 temperaturas horarias de cada día (hora local estándar).
+  "ciudad-de-panama": [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "24–30°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Calor húmedo; los meses más calurosos del año.", tags: ["Calor","Húmedo","Sol"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "24–28°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Calor húmedo, algo menos intenso.", tags: ["Calor","Húmedo","Verde"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "24–28°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Calor húmedo.", tags: ["Calor","Húmedo","Verde"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "24–29°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Calor húmedo.", tags: ["Calor","Húmedo","Sol"] },
+  ],
+  // Río de Janeiro: sin estación válida (ver VERIFICACION.md). Estimación por reanálisis: ERA5-Land de Copernicus (CC BY 4.0), celda de 0,1° -22.9 / -43.3 (a 9 km del centro, a 103 m; la ciudad, unos 5 m). Medias 1991–2020 calculadas por MAbroad con la máxima y la mínima de las 24 temperaturas horarias de cada día (hora local estándar). Hemisferio sur: etiquetas de estación del sur.
+  "rio-de-janeiro": [
+    { id: "spring", label: "Otoño", months: "Mar–May", temp: "21–28°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño cálido que se va templando.", tags: ["Cálido","Playa","Paseos"] },
+    { id: "summer", label: "Invierno", months: "Jun–Ago", temp: "17–25°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave: lo más fresco del año; empieza el semestre de agosto.", tags: ["Inicio de semestre","Suave","Playa"], highlight: true },
+    { id: "autumn", label: "Primavera", months: "Sep–Nov", temp: "20–27°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera cálida que se calienta hacia diciembre.", tags: ["Cálido","Playa","Sol"] },
+    { id: "winter", label: "Verano", months: "Dic–Feb", temp: "23–30°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y húmedo.", tags: ["Calor","Húmedo","Playa"] },
+  ],
+  // La Paz: sin estación válida (ver VERIFICACION.md). Estimación por reanálisis: ERA5-Land de Copernicus (CC BY 4.0), celda de 0,1° -16.6 / -68.1 (a 12 km del centro, a 3582 m; la ciudad, unos 3640 m). Medias 1991–2020 calculadas por MAbroad con la máxima y la mínima de las 24 temperaturas horarias de cada día (hora local estándar). Hemisferio sur: etiquetas de estación del sur.
+  "la-paz": [
+    { id: "spring", label: "Otoño", months: "Mar–May", temp: "5–15°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco; las noches se van enfriando.", tags: ["Fresco","Sol","Altura"] },
+    { id: "summer", label: "Invierno", months: "Jun–Ago", temp: "2–14°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío de noche y soleado de día; empieza el semestre de agosto.", tags: ["Inicio de semestre","Noches frías","Sol"], highlight: true },
+    { id: "autumn", label: "Primavera", months: "Sep–Nov", temp: "4–15°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca, con los días más templados del año.", tags: ["Fresco","Sol","Altura"] },
+    { id: "winter", label: "Verano", months: "Dic–Feb", temp: "6–15°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano templado de día y fresco de noche.", tags: ["Templado","Altura","Noches frescas"] },
+  ],
+  // Trento: sin estación válida (ver VERIFICACION.md). Estimación por reanálisis: ERA5-Land de Copernicus (CC BY 4.0), celda de 0,1° 46.1 / 11.1 (a 4 km del centro, a 864 m; la ciudad, unos 194 m); corregida por altitud (864 m la celda, 194 m la ciudad: −6,5 °C por cada 1.000 m, +4,35 °C). Medias 1991–2020 calculadas por MAbroad con la máxima y la mínima de las 24 temperaturas horarias de cada día (hora local estándar).
+  trento: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "8–16°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca que se templa en mayo.", tags: ["Fresco","Templado","Paseos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "17–26°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido y soleado.", tags: ["Calor","Sol","Terrazas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "10–17°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio, cada vez más frío.", tags: ["Inicio Erasmus","Fresco","Paseos"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "0–8°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con heladas y nieve.", tags: ["Frío","Heladas","Nieve"] },
+  ],
+  // Cali: sin estación válida (ver VERIFICACION.md). Estimación por reanálisis: ERA5-Land de Copernicus (CC BY 4.0), celda de 0,1° 3.4 / -76.5 (a 6 km del centro, a 1028 m; la ciudad, unos 1000 m); corregida por altitud (1028 m la celda, 1000 m la ciudad: −6,5 °C por cada 1.000 m, +0,18 °C). Medias 1991–2020 calculadas por MAbroad con la máxima y la mínima de las 24 temperaturas horarias de cada día (hora local estándar).
+  cali: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "18–24°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Cálido de día y templado de noche, casi igual todo el año.", tags: ["Cálido","Estable","Verde"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "17–25°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Cálido de día y templado de noche.", tags: ["Cálido","Estable","Sol"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "18–24°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Cálido de día y templado de noche.", tags: ["Cálido","Estable","Verde"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "18–24°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Cálido de día y templado de noche.", tags: ["Cálido","Estable","Sol"] },
+  ],
+  // Génova: sin estación válida (ver VERIFICACION.md). Estimación por reanálisis: ERA5-Land de Copernicus (CC BY 4.0), celda de 0,1° 44.4 / 9.1 (a 14 km del centro, a 230 m; la ciudad, unos 20 m); corregida por altitud (230 m la celda, 20 m la ciudad: −6,5 °C por cada 1.000 m, +1,36 °C). Medias 1991–2020 calculadas por MAbroad con la máxima y la mínima de las 24 temperaturas horarias de cada día (hora local estándar).
+  genova: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "11–17°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada que se calienta en mayo.", tags: ["Templado","Sol","Terrazas"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "20–25°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y soleado.", tags: ["Calor","Sol","Playa"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "14–19°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio, cada vez más fresco.", tags: ["Inicio Erasmus","Templado","Paseos"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "6–11°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave.", tags: ["Suave","Fresco","Ambiente local"] },
+  ],
+  // Quito: sin estación válida (ver VERIFICACION.md). Estimación por reanálisis: ERA5-Land de Copernicus (CC BY 4.0), celda de 0,1° -0.2 / -78.5 (a 4 km del centro, a 2982 m; la ciudad, unos 2850 m); corregida por altitud (2982 m la celda, 2850 m la ciudad: −6,5 °C por cada 1.000 m, +0,86 °C). Medias 1991–2020 calculadas por MAbroad con la máxima y la mínima de las 24 temperaturas horarias de cada día (hora local estándar).
+  quito: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "10–16°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Fresco y estable, casi igual todo el año.", tags: ["Fresco","Altura","Estable"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "9–17°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Fresco y estable, casi igual todo el año.", tags: ["Fresco","Altura","Estable"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "9–16°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Fresco y estable, casi igual todo el año.", tags: ["Fresco","Altura","Estable"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "10–16°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Fresco y estable, casi igual todo el año.", tags: ["Fresco","Altura","Estable"] },
+  ],
 };
 
 // Mes más frío y mes más cálido de cada ciudad (normales 1991–2020 de la misma fuente oficial que
@@ -1930,4 +2049,21 @@ export const CITY_CLIMATE_EXTREMES = {
   kleve: { cold: { month: 0, min: 0.34, low: -7.44 }, hot: { month: 6, max: 24.1, high: 32.47 }, source: "DWD, Kleve (02629): medias calculadas con sus datos diarios oficiales, con 28 de 30 años de datos", daysBy: "DWD" },
   aarhus: { cold: { month: 1, min: -0.93, low: -9.02 }, hot: { month: 7, max: 21.47, high: 27.28 }, source: "DMI, aeropuerto de Aarhus en Tirstrup (06070), a unos 31 km: medias calculadas con sus observaciones oficiales, con 25 de 30 años de datos", daysBy: "DMI" },
   odense: { cold: { month: 1, min: -0.57, low: -7.33 }, hot: { month: 6, max: 22.07, high: 28.21 }, source: "DMI, aeropuerto H. C. Andersen (06120), a unos 9 km: medias calculadas con sus observaciones oficiales, con 24 de 30 años de datos", daysBy: "DMI" },
+  salonica: { cold: { month: 0, min: 0.76 }, hot: { month: 6, max: 30.99 }, source: "Copernicus, reanálisis ERA5-Land (celda a 7 km del centro): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: true },
+  napoles: { cold: { month: 1, min: 5.7 }, hot: { month: 7, max: 29.49 }, source: "Copernicus, reanálisis ERA5-Land (celda a 7 km del centro): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: true },
+  catania: { cold: { month: 1, min: 7.49 }, hot: { month: 7, max: 32.18 }, source: "Copernicus, reanálisis ERA5-Land (celda a 1 km del centro): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: true },
+  cosenza: { cold: { month: 1, min: 3.76 }, hot: { month: 7, max: 29.05 }, source: "Copernicus, reanálisis ERA5-Land (celda a 22 km del centro): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: true },
+  salerno: { cold: { month: 1, min: 5.8 }, hot: { month: 7, max: 27.66 }, source: "Copernicus, reanálisis ERA5-Land (celda a 3 km del centro): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: true },
+  tetovo: { cold: { month: 0, min: -4.4 }, hot: { month: 7, max: 27.98 }, source: "Copernicus, reanálisis ERA5-Land (celda a 11 km del centro): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: true },
+  benevento: { cold: { month: 1, min: 2.58 }, hot: { month: 7, max: 29.81 }, source: "Copernicus, reanálisis ERA5-Land (celda a 4 km del centro): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: true },
+  puebla: { cold: { month: 0, min: 7.24 }, hot: { month: 3, max: 25.64 }, source: "Copernicus, reanálisis ERA5-Land (celda a 4 km del centro): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: true },
+  abiyan: { cold: { month: 7, min: 22.47 }, hot: { month: 2, max: 30.09 }, source: "Copernicus, reanálisis ERA5-Land (celda a 5 km del centro): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: true },
+  tegucigalpa: { cold: { month: 0, min: 14.46 }, hot: { month: 3, max: 29.03 }, source: "Copernicus, reanálisis ERA5-Land (celda a 4 km del centro): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: true },
+  "ciudad-de-panama": { cold: { month: 9, min: 23.55 }, hot: { month: 2, max: 30.1 }, source: "Copernicus, reanálisis ERA5-Land (celda a 9 km del centro): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: true },
+  "rio-de-janeiro": { cold: { month: 6, min: 16.39 }, hot: { month: 1, max: 30.96 }, source: "Copernicus, reanálisis ERA5-Land (celda a 9 km del centro): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: true },
+  "la-paz": { cold: { month: 6, min: 1.11 }, hot: { month: 10, max: 16.16 }, source: "Copernicus, reanálisis ERA5-Land (celda a 12 km del centro): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: true },
+  trento: { cold: { month: 0, min: -1.55 }, hot: { month: 6, max: 26.35 }, source: "Copernicus, reanálisis ERA5-Land (celda a 4 km del centro, corregida por altitud): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: "aproximada" },
+  cali: { cold: { month: 7, min: 16.72 }, hot: { month: 7, max: 25.08 }, source: "Copernicus, reanálisis ERA5-Land (celda a 6 km del centro, corregida por altitud): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: "aproximada" },
+  genova: { cold: { month: 1, min: 6.02 }, hot: { month: 7, max: 26.55 }, source: "Copernicus, reanálisis ERA5-Land (celda a 14 km del centro, corregida por altitud): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: "aproximada" },
+  quito: { cold: { month: 7, min: 8.92 }, hot: { month: 7, max: 17.51 }, source: "Copernicus, reanálisis ERA5-Land (celda a 4 km del centro, corregida por altitud): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: "aproximada" },
 };

@@ -66,6 +66,14 @@ export default function CreditosPage() {
             rejilla 1991–2020 más cercana al centro y redondea los rangos. Los datos del Met Office: «Contains
             public sector information licensed under the{" "}
             <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="license noopener noreferrer">Open Government Licence v3.0</a>».
+            En Kleve, Aarhus y Odense, MAbroad calcula las medias con los datos diarios del DWD y las
+            observaciones del{" "}
+            <a href="https://www.dmi.dk/friedata/guides-til-frie-data/vilkar-for-brug-af-data/" target="_blank" rel="noopener noreferrer">DMI</a>{" "}
+            (CC BY 4.0). En las ciudades sin una estación válida, las medias son una estimación de MAbroad
+            con el reanálisis{" "}
+            <a href="https://doi.org/10.24381/ee82e357" target="_blank" rel="noopener noreferrer">ERA5-Land</a>{" "}
+            (CC BY 4.0): «Contains modified Copernicus Climate Change Service information 2026». Ni la
+            Comisión Europea ni el ECMWF responden del uso que se haga de esta información.
             <span className={styles.sourceLogo}>
               Las normales de Portugal son del{" "}
               <a href="https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/" target="_blank" rel="noopener noreferrer">

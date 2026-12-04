@@ -11898,7 +11898,7 @@ export const CITY_INSIGHTS = {
         summary: "Playa y montaña dentro de la misma ciudad: pocas ciudades del mundo tienen este entorno natural.",
         color: "#3F7A7D",
         subcategories: [
-          { label: "Clima", score: 7.5, desc: "Tropical húmedo: veranos muy calurosos (30-40°C) e inviernos suaves (18-25°C). Playa todo el año." },
+          { label: "Clima", score: 7.5, desc: "Tropical húmedo: veranos calurosos, con máximas de unos 30–31 °C, e inviernos suaves, de 17 a 25 °C. Playa todo el año." },
           { label: "Calidad de vida", score: 9.0, desc: "El estilo de vida carioca gira en torno a la playa, el deporte al aire libre y la vida social." },
           { label: "Autenticidad local", score: 9.5, desc: "Samba, bossa nova, feijoada y una identidad cultural fortísima presente en cada esquina." },
           { label: "Estilo de vida", score: 9.0, desc: "Trilhas al Corcovado o al Pan de Azúcar, fútbol de playa, vida al aire libre constante." },
@@ -13073,7 +13073,7 @@ export const CITY_INSIGHTS = {
         summary: "Contraste único entre rascacielos, selva tropical y el Canal. Clima tropical húmedo todo el año.",
         color: "#3F7A7D",
         subcategories: [
-          { label: "Clima", score: 5.5, desc: "Calor y humedad constantes (27-32°C) todo el año, con temporada de lluvias intensa de mayo a noviembre." },
+          { label: "Clima", score: 5.5, desc: "Calor y humedad constantes todo el año (mínimas de unos 24 °C y máximas de 28–30 °C), con temporada de lluvias intensa de mayo a noviembre." },
           { label: "Naturaleza en la ciudad", score: 8.5, desc: "Parque Natural Metropolitano: selva con monos y perezosos a minutos del centro financiero." },
           { label: "Calidad de vida", score: 7.0, desc: "Infraestructura moderna, centros comerciales y servicios de nivel internacional." },
           { label: "Autenticidad", score: 6.0, desc: "Ciudad más moderna que tradicional; el Casco Viejo colonial es la principal excepción." },
@@ -13412,7 +13412,7 @@ export const CITY_INSIGHTS = {
         summary: "El centro histórico colonial mejor conservado de Latinoamérica, rodeado de volcanes y con clima de eterna primavera.",
         color: "#3F7A7D",
         subcategories: [
-          { label: "Clima", score: 8.0, desc: "18-21°C de día y algo más fresco de noche, prácticamente sin variación estacional por su posición ecuatorial y la altitud." },
+          { label: "Clima", score: 8.0, desc: "Fresco todo el año, con máximas de unos 16–18 °C y noches de unos 9–10 °C, prácticamente sin variación estacional por su posición ecuatorial y la altitud." },
           { label: "Patrimonio y cultura", score: 9.5, desc: "Centro histórico Patrimonio UNESCO desde 1978, el mejor conservado de toda Latinoamérica." },
           { label: "Naturaleza y volcanes", score: 9.0, desc: "Rodeada de volcanes activos como el Cotopaxi y el Pichincha, con el teleférico subiendo hasta los 4.000m." },
           { label: "Autenticidad", score: 8.5, desc: "Mercados indígenas, arquitectura colonial y una identidad andina muy marcada." },
@@ -17454,7 +17454,7 @@ export const CITY_INSIGHTS = {
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 8.5, desc: "Mar y montañas de la Costa Amalfitana." },
-          { label: "Clima", score: 7.5, desc: "Clima mediterráneo (sin normal oficial completa cerca, no damos cifras)." },
+          { label: "Clima", score: 7.5, desc: "Clima mediterráneo, con veranos calurosos e inviernos suaves." },
           { label: "Calidad de vida", score: 7.5, desc: "Ciudad cómoda de tamaño medio." },
           { label: "Autenticidad local", score: 8.0, desc: "Catedral normanda y casco antiguo." },
           { label: "Estilo de vida", score: 8.0, desc: "Vida en la calle y en el paseo marítimo." },
@@ -17929,7 +17929,7 @@ export const CITY_INSIGHTS = {
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 8.5, desc: "Montes Šar junto a la ciudad." },
-          { label: "Clima", score: 5.5, desc: "Continental, con inviernos fríos (sin normal oficial 1991–2020, no damos cifras)." },
+          { label: "Clima", score: 5.5, desc: "Continental, con inviernos fríos (mínimas de unos -4 °C en enero) y veranos cálidos." },
           { label: "Calidad de vida", score: 6.5, desc: "Ciudad barata, con servicios sencillos." },
           { label: "Autenticidad local", score: 8.0, desc: "Mezquita Pintada y cultura balcánica." },
           { label: "Estilo de vida", score: 6.5, desc: "Ritmo tranquilo." },
@@ -18309,7 +18309,7 @@ export const CITY_INSIGHTS = {
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 7.0, desc: "Colinas y campo alrededor." },
-          { label: "Clima", score: 7.0, desc: "Clima mediterráneo de interior (sin normal oficial cercana, no damos cifras)." },
+          { label: "Clima", score: 7.0, desc: "Clima mediterráneo de interior, con veranos calurosos e inviernos frescos." },
           { label: "Calidad de vida", score: 7.5, desc: "Ciudad tranquila y barata." },
           { label: "Autenticidad local", score: 8.5, desc: "Santa Sofia, Patrimonio Mundial de la UNESCO." },
           { label: "Estilo de vida", score: 6.5, desc: "Ritmo de ciudad pequeña." },
@@ -23724,7 +23724,7 @@ export const CITY_INSIGHTS = {
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 8.0, desc: "Farallones y ríos." },
-          { label: "Clima", score: 7.5, desc: "Tropical: calor todo el año (sin normal oficial con mínimas y máximas, no damos cifras)." },
+          { label: "Clima", score: 7.5, desc: "Tropical: cálido todo el año, casi sin cambios de una estación a otra." },
           { label: "Calidad de vida", score: 7.0, desc: "Calidad de vida media." },
           { label: "Autenticidad local", score: 9.0, desc: "Cultura salsera." },
           { label: "Estilo de vida", score: 8.5, desc: "Vida en la calle." },
@@ -23914,7 +23914,7 @@ export const CITY_INSIGHTS = {
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 8.0, desc: "Popocatépetl e Iztaccíhuatl." },
-          { label: "Clima", score: 7.5, desc: "Templado de altura (sin normal oficial con mínimas y máximas cerca, no damos cifras)." },
+          { label: "Clima", score: 7.5, desc: "Templado de altura, con días cálidos y noches frescas en invierno." },
           { label: "Calidad de vida", score: 7.5, desc: "Calidad de vida buena." },
           { label: "Autenticidad local", score: 9.5, desc: "Barroco y gastronomía." },
           { label: "Estilo de vida", score: 8.0, desc: "Vida mexicana." },
@@ -24674,7 +24674,7 @@ export const CITY_INSIGHTS = {
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 5.0, desc: "Río Bravo y llanuras." },
-          { label: "Clima", score: 6.0, desc: "Semiárido cálido: veranos muy calurosos e inviernos suaves (sin estación OMM cercana con normales oficiales, no damos cifras)." },
+          { label: "Clima", score: 6.0, desc: "Semiárido cálido: veranos muy calurosos, con máximas de unos 38 °C en agosto, e inviernos suaves." },
           { label: "Calidad de vida", score: 6.0, desc: "Calidad de vida media." },
           { label: "Autenticidad local", score: 7.5, desc: "Cultura fronteriza." },
           { label: "Estilo de vida", score: 6.0, desc: "Ritmo tranquilo." },
@@ -26289,7 +26289,7 @@ export const CITY_INSIGHTS = {
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 6.5, desc: "Lagunas y Parque del Banco." },
-          { label: "Clima", score: 5.0, desc: "Tropical húmedo, caluroso todo el año, con lluvias fuertes de mayo a julio: la estación OMM de Abiyán no trae temperaturas en las normales 1991–2020 de NOAA, así que no se muestran." },
+          { label: "Clima", score: 5.0, desc: "Tropical húmedo, caluroso todo el año, con lluvias fuertes de mayo a julio." },
           { label: "Calidad de vida", score: 5.0, desc: "Servicios desiguales." },
           { label: "Autenticidad local", score: 8.0, desc: "Cultura marfileña." },
           { label: "Estilo de vida", score: 6.0, desc: "Ritmo intenso." },
@@ -26574,7 +26574,7 @@ export const CITY_INSIGHTS = {
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 7.0, desc: "Montañas y La Tigra." },
-          { label: "Clima", score: 7.0, desc: "Tropical de altura, templado todo el año, con lluvias de mayo a octubre: no hay normales 1991–2020 oficiales de Tegucigalpa accesibles (NOAA no tiene Honduras), así que no se muestran temperaturas." },
+          { label: "Clima", score: 7.0, desc: "Tropical de altura, templado todo el año, con lluvias de mayo a octubre." },
           { label: "Calidad de vida", score: 4.5, desc: "Servicios desiguales." },
           { label: "Autenticidad local", score: 7.0, desc: "Centro colonial." },
           { label: "Estilo de vida", score: 5.5, desc: "Ritmo caótico." },
