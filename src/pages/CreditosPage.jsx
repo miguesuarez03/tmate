@@ -63,9 +63,9 @@ export default function CreditosPage() {
             la Licence Ouverte 2.0 o la Open Government Licence v3.0. Los datos de Irlanda son ©{" "}
             <a href="https://www.met.ie/about-us/specialised-services/open-data" target="_blank" rel="noopener noreferrer">Met Éireann</a>{" "}
             (CC BY 4.0), que no responde de errores ni omisiones; en Galway, MAbroad toma la celda de su
-            rejilla 1991–2020 más cercana al centro y redondea los rangos. En Salónica, MAbroad calcula la
-            normal con los datos diarios de GHCN-Daily (NOAA-NCEI), que proceden de ECA&amp;D (Klein Tank y
-            otros, 2002, <i>Int. J. of Climatology</i>, 22, 1441–1453).
+            rejilla 1991–2020 más cercana al centro y redondea los rangos. Los datos del Met Office: «Contains
+            public sector information licensed under the{" "}
+            <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="license noopener noreferrer">Open Government Licence v3.0</a>».
             <span className={styles.sourceLogo}>
               Las normales de Portugal son del{" "}
               <a href="https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/" target="_blank" rel="noopener noreferrer">

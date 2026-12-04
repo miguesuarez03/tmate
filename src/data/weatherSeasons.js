@@ -1587,13 +1587,6 @@ export const CITY_SEASONS = {
     { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "2–11°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco para empezar el curso, con colores.", tags: ["Inicio de curso","Fresco","Colores"], highlight: true },
     { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-15–-5°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno muy frío y con mucha nieve.", tags: ["Muy frío","Nieve","Deportes de invierno"] },
   ],
-  // Salónica: estación de Thessaloniki (GHCN-Daily GRE00155825, serie de ECA&D, en la ciudad, a 32 m). Ni NOAA ni el HNMS publican una normal 1991–2020 de máximas y mínimas: cálculo de MAbroad con los datos diarios 1991–2020 (criterio OMM: ≤10 días ausentes y ≤4 seguidos), 30 años.
-  salonica: [
-    { id: "spring", label: "Primavera", months: "Mar–May", temp: "9–20°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada que se calienta en mayo.", tags: ["Templado","Sol","Paseo marítimo"] },
-    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "20–31°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y soleado.", tags: ["Calor","Sol","Playa"] },
-    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "12–22°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Calor al empezar el curso, más fresco en noviembre.", tags: ["Inicio Erasmus","Cálido","Mar"], highlight: true },
-    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "3–11°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno fresco, con noches frías.", tags: ["Fresco","Noches frías","Gris"] },
-  ],
   // San Diego: aeropuerto Lindbergh Field (NOAA USW00023188, a unos 3 km del centro; normales 1991–2020 de NOAA/NCEI, con 22 a 28 años de datos según el mes).
   "san-diego": [
     { id: "spring", label: "Primavera", months: "Mar–May", temp: "14–20°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera suave y casi sin lluvia.", tags: ["Suave","Sol","Playa"] },
@@ -1854,7 +1847,6 @@ export const CITY_CLIMATE_EXTREMES = {
   pecs: { cold: { month: 0, min: -2.4 }, hot: { month: 6, max: 27.7 }, source: "OMM, Pécs-Pogány (12942), a unos 8 km" },
   poznan: { cold: { month: 0, min: -2.9 }, hot: { month: 6, max: 25.2 }, source: "OMM, Poznań-Ławica (12330), a unos 7 km" },
   quebec: { cold: { month: 0, min: -16.7 }, hot: { month: 6, max: 25 }, source: "ECCC, aeropuerto Jean Lesage (7016294), a unos 13 km, con 28 de 30 años de datos" },
-  salonica: { cold: { month: 0, min: 2.02 }, hot: { month: 6, max: 32.26 }, source: "Cálculo de MAbroad con datos diarios de NOAA (GHCN-Daily), Thessaloniki (GRE00155825)" },
   "san-diego": { cold: { month: 11, min: 9.9 }, hot: { month: 7, max: 25.2 }, source: "NOAA, aeropuerto Lindbergh Field (USW00023188), con 22 de 30 años de datos" },
   "san-jose-costa-rica": { cold: { month: 0, min: 15.6 }, hot: { month: 3, max: 31.5 }, source: "OMM, aeropuerto Tobías Bolaños (78764), en Pavas, a unos 6 km" },
   "santo-domingo": { cold: { month: 0, min: 21.2 }, hot: { month: 8, max: 32.4 }, source: "OMM, Santo Domingo (78486)" },

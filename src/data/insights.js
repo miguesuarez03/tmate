@@ -13186,7 +13186,7 @@ export const CITY_INSIGHTS = {
         summary: "La mejor relación entre ciudad y naturaleza de toda la región. Clima primaveral casi todo el año.",
         color: "#3F7A7D",
         subcategories: [
-          { label: "Clima", score: 8.5, desc: "Temperaturas parecidas todo el año gracias a la altitud del Valle Central (máximas de 29–31 °C y mínimas de 16–17 °C); estación seca (dic-abr) y lluviosa (may-nov)." },
+          { label: "Clima", score: 8.5, desc: "Temperaturas parecidas todo el año gracias a la altitud del Valle Central (máximas de 29–32 °C y mínimas de 16–17 °C); estación seca (dic-abr) y lluviosa (may-nov)." },
           { label: "Naturaleza y biodiversidad", score: 10.0, desc: "El país con mayor densidad de biodiversidad del planeta, con un 25% del territorio protegido." },
           { label: "Calidad de vida", score: 8.0, desc: "Ritmo pausado, aire limpio y una cultura de bienestar muy marcada." },
           { label: "Autenticidad", score: 7.5, desc: "El 'pura vida' impregna la forma de relacionarse y de vivir el día a día." },
