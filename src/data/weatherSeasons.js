@@ -1608,6 +1608,55 @@ export const CITY_SEASONS = {
     { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "24–32°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Calor húmedo, en la época más lluviosa.", tags: ["Calor","Lluvias","Húmedo"] },
     { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "21–30°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Lo más fresco y seco del año.", tags: ["Cálido","Seco","Brisa"], highlight: true },
   ],
+  // São Paulo: Mirante de Santana (INMET 83781, a unos 6 km al norte del centro; normales 1991–2020 del INMET, sin número de años en el fichero). Hemisferio sur: Dic–Feb es verano.
+  "sao-paulo": [
+    { id: "spring", label: "Otoño", months: "Mar–May", temp: "17–26°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado, cada vez más seco.", tags: ["Templado","Menos lluvia","Paseos"] },
+    { id: "summer", label: "Invierno", months: "Jun–Ago", temp: "13–23°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave y seco: lo más fresco del año; empieza el semestre de agosto.", tags: ["Inicio de semestre","Suave","Seco"], highlight: true },
+    { id: "autumn", label: "Primavera", months: "Sep–Nov", temp: "16–26°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada; vuelven las lluvias.", tags: ["Templado","Lluvias","Parques"] },
+    { id: "winter", label: "Verano", months: "Dic–Feb", temp: "19–29°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido y lluvioso, con tormentas por la tarde.", tags: ["Calor","Lluvias","Tormentas"] },
+  ],
+  // Seattle: aeropuerto Seattle-Tacoma (NOAA USW00024233, a unos 18 km al sur del centro; normales de EE. UU. 1991–2020 de NOAA/NCEI, con 25 a 30 años según el mes). Boeing Field, a 9 km, tiene solo 17–21 años.
+  seattle: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "7–16°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca; la lluvia va a menos.", tags: ["Fresco","Chubascos","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "13–24°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano suave, seco y soleado.", tags: ["Suave","Seco","Sol"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "8–16°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio; las lluvias vuelven en octubre.", tags: ["Inicio Erasmus","Templado","Lluvias"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "3–9°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave, gris y lluvioso.", tags: ["Suave","Lluvias","Gris"] },
+  ],
+  // Split: Split-Marjan (OMM 14445, en la ciudad; normales OMM 1991–2020 publicadas por NOAA/NCEI, 30 años; el CSV trae mal la latitud).
+  split: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "12–19°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada y cada vez más soleada.", tags: ["Templado","Sol","Paseos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "22–30°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso, seco y soleado.", tags: ["Calor","Playa","Sol"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "15–21°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado; el mar sigue cálido en septiembre.", tags: ["Inicio Erasmus","Templado","Playa"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "6–11°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave, con lluvias y viento.", tags: ["Suave","Lluvias","Viento"] },
+  ],
+  // Turku: aeropuerto (OMM 02972, a unos 7 km al norte del centro; normales OMM 1991–2020 publicadas por NOAA/NCEI, sin número de años en el fichero).
+  turku: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "0–9°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fría al principio; el deshielo llega en abril.", tags: ["Frío","Deshielo","Días largos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "11–21°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano corto y templado, con días muy largos.", tags: ["Templado","Días largos","Terrazas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "3–9°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco y cada vez más oscuro.", tags: ["Inicio Erasmus","Fresco","Días cortos"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-6–-1°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío y oscuro, con nieve.", tags: ["Frío","Nieve","Días cortos"] },
+  ],
+  // Urbino: Frontone (OMM 16179, a unos 25 km al sur y a 574 m, algo más alta que Urbino; normales OMM 1991–2020 publicadas por NOAA/NCEI, con 29 a 30 años según el mes).
+  urbino: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "8–16°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca que se templa en mayo.", tags: ["Fresco","Templado","Paseos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "18–28°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido, con noches frescas en la colina.", tags: ["Calor","Noches frescas","Terrazas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "11–17°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio, cada vez más fresco.", tags: ["Inicio Erasmus","Templado","Lluvias"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "3–8°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con alguna nevada.", tags: ["Frío","Niebla","Nieve"] },
+  ],
+  // Vancouver: Vancouver Harbour (ECCC 1108446, en el centro; normales canadienses 1991–2020, código A, 2 años ausentes).
+  vancouver: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "7–14°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca; las lluvias van a menos.", tags: ["Fresco","Chubascos","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "14–22°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano suave, seco y soleado.", tags: ["Suave","Seco","Sol"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "9–14°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio; las lluvias vuelven en octubre.", tags: ["Inicio Erasmus","Templado","Lluvias"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "3–8°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave pero muy lluvioso.", tags: ["Suave","Lluvias","Gris"] },
+  ],
+  // Washington: aeropuerto Reagan National (NOAA USW00013743, a unos 7 km al sur del centro; normales de EE. UU. 1991–2020 de NOAA/NCEI, con 25 a 28 años según el mes).
+  washington: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "9–19°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada, con los cerezos en flor.", tags: ["Templado","Cerezos","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "21–31°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y húmedo, con tormentas.", tags: ["Calor","Húmedo","Tormentas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "11–21°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado y agradable.", tags: ["Inicio Erasmus","Templado","Parques"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "0–9°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con alguna nevada.", tags: ["Frío","Heladas","Nieve"] },
+  ],
 };
 
 // Mes más frío y mes más cálido de cada ciudad (normales 1991–2020 de la misma fuente oficial que
@@ -1850,4 +1899,11 @@ export const CITY_CLIMATE_EXTREMES = {
   "san-diego": { cold: { month: 11, min: 9.9 }, hot: { month: 7, max: 25.2 }, source: "NOAA, aeropuerto Lindbergh Field (USW00023188), con 22 de 30 años de datos" },
   "san-jose-costa-rica": { cold: { month: 0, min: 15.6 }, hot: { month: 3, max: 31.5 }, source: "OMM, aeropuerto Tobías Bolaños (78764), en Pavas, a unos 6 km" },
   "santo-domingo": { cold: { month: 0, min: 21.2 }, hot: { month: 8, max: 32.4 }, source: "OMM, Santo Domingo (78486)" },
+  "sao-paulo": { cold: { month: 6, min: 12.8 }, hot: { month: 1, max: 29 }, source: "INMET, Mirante de Santana (83781), a unos 6 km" },
+  seattle: { cold: { month: 11, min: 2.8 }, hot: { month: 7, max: 25.3 }, source: "NOAA, aeropuerto Seattle-Tacoma (USW00024233), a unos 18 km, con 25 de 30 años de datos" },
+  split: { cold: { month: 0, min: 5.9 }, hot: { month: 6, max: 31 }, source: "OMM, Split-Marjan (14445)" },
+  turku: { cold: { month: 1, min: -7.1 }, hot: { month: 6, max: 22.6 }, source: "OMM, aeropuerto de Turku (02972), a unos 7 km" },
+  urbino: { cold: { month: 0, min: 2.39 }, hot: { month: 6, max: 29.39 }, source: "OMM, Frontone (16179), a unos 25 km, con 29 de 30 años de datos" },
+  vancouver: { cold: { month: 11, min: 3.2 }, hot: { month: 6, max: 23 }, source: "ECCC, Vancouver Harbour (1108446), con 28 de 30 años de datos" },
+  washington: { cold: { month: 0, min: -1.1 }, hot: { month: 6, max: 32 }, source: "NOAA, aeropuerto Reagan National (USW00013743), a unos 7 km, con 25 de 30 años de datos" },
 };

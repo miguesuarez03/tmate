@@ -5778,7 +5778,7 @@ export const CITY_INSIGHTS = {
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 9.0, desc: "El Adriático, las islas y el Parque Nacional de Krka a poca distancia." },
-          { label: "Clima", score: 8.5, desc: "Mediterráneo con veranos largos y soleados, ideal para la vida de playa casi todo el año." },
+          { label: "Clima", score: 8.5, desc: "Mediterráneo, con veranos largos, soleados y calurosos (máximas de 28–31 °C) e inviernos suaves (mínimas de 6–7 °C)." },
           { label: "Calidad de vida", score: 8.0, desc: "Ritmo pausado, mediterráneo, con la costa como parte central de la vida diaria." },
           { label: "Autenticidad local", score: 8.5, desc: "Fuera de la Riva más turística, la Split local mantiene tradiciones dálmatas muy vivas." },
           { label: "Estilo de vida", score: 8.5, desc: "Vivir dentro de las ruinas de un palacio romano de 1.700 años, usado a diario como si fuera cualquier centro histórico." },

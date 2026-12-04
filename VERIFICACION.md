@@ -1276,3 +1276,29 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 **Test:** `climateCaveat` de Quebec y San Diego fijados.
 
 **Revisión de Codex (1 ronda; todo aplicado):** Salónica sin bloque por la licencia de ECA&D (lo único grave); San José, máximas «29–32 °C» (abril 31,5); altitud de Rochdale (110 m) y redacción de Woodford; /creditos incluye ahora la frase de atribución de la OGL del Met Office («Contains public sector information licensed under the Open Government Licence v3.0») y el inventario lo dice en las filas del Met Office. Regla «con años estimados» de `climateCaveat` (c1a7b0d): correcta para Leeds y sin falsos positivos en las fuentes actuales; solo fallaría con una negación literal («sin … con años estimados»), que ninguna fuente usa: se deja así. Cifras, distancias, años y textos del resto, sin cambios. Sin poder confirmar: las máximas de Tobías Bolaños con una tabla independiente del IMN.
+
+## tarea/clima-tanda-6 — 04-12-2026: Fase 4, clima de las fichas sin bloque (tanda 6, la última)
+
+**Lista.** Las 7 que quedaban (São Paulo, Seattle, Split, Turku, Urbino, Vancouver y Washington) y un nuevo intento con Catania y Génova.
+
+**Criterio** (el de las tandas anteriores): rango por estación = media de las mínimas y de las máximas mensuales, redondeada al entero y las mitades alejándose de cero; mes más frío = el de la mínima media más baja y mes más cálido = el de la máxima media más alta, con la precisión de la fuente (las de EE. UU., de °F a °C con un decimal); estación a 5 km o más del punto de `cityCoords.js`, o menos de 30 años en algún mes → se dice en `source` y la ficha lo avisa sola. Años de las normales de EE. UU.: los de la propia normal (`years_MLY-TMAX/TMIN-NORMAL`), el mínimo de los dos. Textos genéricos, cotejados con la precipitación de la misma normal donde hablan de lluvias o de época seca (São Paulo, Seattle, Vancouver).
+
+**Con bloque (7):**
+- **NOAA/NCEI, normales OMM 1991–2020**: **Split** con Split-Marjan (14445; 30 años; el CSV da 45° 30′ 30″ N, pero GHCN la sitúa en 43,517 N 16,433 E, a ~1 km del centro), **Turku** con el aeropuerto (02972, 60,516 N 22,279 E, ~7 km; el CSV no trae número de años; Turku Artukainen, 02773, a ~3 km, viene sin temperaturas) y **Urbino** con Frontone (16179, 43,517 N 12,733 E, a 574 m; ~25 km al sur; 29–30 años). Urbino está a unos 485 m: Frontone es algo más alta, no más baja, así que el aviso es solo de distancia. No hay estación OMM más cercana; podrían mejorarlo los datos diarios de la Protezione Civile de Marche (Urbino), con licencia sin revisar.
+- **NOAA/NCEI, normales de EE. UU.**: **Seattle** con Seattle-Tacoma (USW00024233, ~18 km; bandera S; máximas 30 años, mínimas 25–27 → «25 de 30 años»). Boeing Field (USW00024234) está a ~9 km pero su normal es R (representativa) con 17–21 años: se prefiere Sea-Tac, la estación de referencia de Seattle. **Washington** con Reagan National (USW00013743, ~7 km; bandera S; 25–28 años → «25 de 30 años»).
+- **ECCC**: **Vancouver** con Vancouver Harbour CS (1108446, 49,295 N 123,122 W, ~1,7 km, en el centro), normales canadienses 1991–2020, código A, «Missing Years» 2 → «28 de 30 años». El aeropuerto (1108395) tiene código B y está a ~11 km.
+- **INMET, normales 1991–2020** (`Normal-Climatologica-TMAX.xlsx` y `TMIN.xlsx`): **São Paulo** con Mirante de Santana (83781; −23,50 −46,617 según GHCN, ~6 km al norte del centro; el fichero no trae número de años). NOAA no trae São Paulo en las normales OMM. Febrero es el mes más cálido (29,0) y julio el más frío (12,8). Precipitación de la misma normal: 292 mm en enero, 32 mm en agosto (verano lluvioso, invierno seco). Licencia del INMET **sin confirmar**, como Florianópolis.
+
+**Sin bloque (2), otra vez:**
+- **Catania**: el visor de ISPRA (valori-climatici-normali.isprambiente.it) sigue en mantenimiento el 04-12-2026 («È possibile fare richiesta di dati via mail all'indirizzo scia@isprambiente.it»). Catania-Fontanarossa (16460) solo trae septiembre y octubre con datos en el CSV de NOAA; Sigonella está en el interior. GHCN-Daily no tiene otra serie cerca.
+- **Génova**: a Genova-Sestri (16120) siguen faltándole las máximas de marzo y mayo y la mínima de mayo; la única otra serie de GHCN-Daily (ITE00100552 «GENOA») viene de ECA&D, que no permite uso comercial.
+- **Pendiente:** pedir las normales de las dos a ISPRA por correo (scia@isprambiente.it), con su licencia.
+
+**Textos de clima (`insights.js`) que chocaban con la normal:** Split («ideal para la vida de playa casi todo el año» → veranos con máximas de 28–31 °C e inviernos suaves con mínimas de 6–7 °C). El resto cuadra: Seattle (lluvia de octubre a abril: 99–160 mm frente a 15–41 mm de junio a septiembre), Vancouver (lluvia de noviembre a marzo), Washington (veranos de 30 °C o más: máximas de 29,5–32 °C), São Paulo (verano lluvioso e invierno seco), Turku y Urbino.
+
+**Test:** `climateCaveat` de Seattle, Urbino, Vancouver y Split fijados.
+
+**Fichas que siguen sin clima (20 de 260)**, todas por falta de una normal 1991–2020 oficial de máximas y mínimas, representativa y con licencia válida:
+- **Sin normal oficial con máximas y mínimas**: Nápoles, Salerno, Trento (Meteotrentino solo da medias), Kleve (el DWD solo da medias), Cosenza (ISPRA caído), Odense (la OMM 06120 solo da la media), Tetovo, Cali, Puebla, Abiyán (NOAA sin mínimas), Ciudad de Panamá, La Paz (solo boletines mes a mes), Quito (INAMHI sin tabla accesible), Tegucigalpa, Aarhus (el DMI solo desde 2011).
+- **Sin estación representativa**: Benevento (Grazzanise, a 60 km en la llanura) y Río de Janeiro (solo Alto da Boa Vista, a 366 m en el bosque de Tijuca; además, sin uso comercial según la nota de la tanda 3).
+- **Serie incompleta o licencia no válida**: Catania y Génova (arriba) y Salónica (solo hay serie de ECA&D, sin uso comercial).
