@@ -13186,7 +13186,7 @@ export const CITY_INSIGHTS = {
         summary: "La mejor relación entre ciudad y naturaleza de toda la región. Clima primaveral casi todo el año.",
         color: "#3F7A7D",
         subcategories: [
-          { label: "Clima", score: 8.5, desc: "18-27°C todo el año gracias a la altitud del Valle Central; estación seca (dic-abr) y verde (may-nov)." },
+          { label: "Clima", score: 8.5, desc: "Temperaturas parecidas todo el año gracias a la altitud del Valle Central (máximas de 29–31 °C y mínimas de 16–17 °C); estación seca (dic-abr) y lluviosa (may-nov)." },
           { label: "Naturaleza y biodiversidad", score: 10.0, desc: "El país con mayor densidad de biodiversidad del planeta, con un 25% del territorio protegido." },
           { label: "Calidad de vida", score: 8.0, desc: "Ritmo pausado, aire limpio y una cultura de bienestar muy marcada." },
           { label: "Autenticidad", score: 7.5, desc: "El 'pura vida' impregna la forma de relacionarse y de vivir el día a día." },
@@ -14591,7 +14591,7 @@ export const CITY_INSIGHTS = {
         summary: "Historia, playa y música conviven en una ciudad caribeña con mucha identidad propia.",
         color: "#3F7A7D",
         subcategories: [
-          { label: "Clima", score: 7.0, desc: "Tropical caribeño todo el año (25–32°C); temporada de huracanes de junio a noviembre, con picos en agosto-octubre." },
+          { label: "Clima", score: 7.0, desc: "Tropical caribeño todo el año (máximas de 30–32 °C y mínimas de 21–24 °C); temporada de huracanes de junio a noviembre, con picos en agosto-octubre." },
           { label: "Calidad de vida", score: 8.5, desc: "Buen equilibrio entre vida urbana, historia y playa a menos de una hora; ritmo de vida animado pero no agobiante." },
           { label: "Autenticidad local", score: 9.0, desc: "Zona Colonial Patrimonio UNESCO, merengue y bachata en vivo, gastronomía criolla muy presente en el día a día." },
           { label: "Entorno natural", score: 8.5, desc: "Playas cercanas como Boca Chica y Juan Dolio, y el Malecón como paseo marítimo de referencia de la ciudad." },
@@ -15387,7 +15387,7 @@ export const CITY_INSIGHTS = {
         summary: "Probablemente el casco histórico más bonito de Norteamérica, con cuatro estaciones muy marcadas.",
         color: "#3F7A7D",
         subcategories: [
-          { label: "Clima", score: 6.0, desc: "Inviernos muy fríos y nevados (hasta -25°C), veranos cortos pero luminosos." },
+          { label: "Clima", score: 6.0, desc: "Inviernos muy fríos y nevados (mínimas medias de unos -17 °C en enero), veranos cortos pero luminosos." },
           { label: "Calidad de vida", score: 8.8, desc: "Ciudad tranquila, segura y a escala humana, con el río San Lorenzo como telón de fondo." },
           { label: "Autenticidad local", score: 9.5, desc: "Château Frontenac, murallas, Terrasse Dufferin: cada esquina parece sacada de otra época." },
         ],
@@ -15720,7 +15720,7 @@ export const CITY_INSIGHTS = {
         summary: "Ciudad de montañas y buena comida, aunque el calor del verano y el tráfico pueden pesar.",
         color: "#3F7A7D",
         subcategories: [
-          { label: "Clima", score: 5.0, desc: "Veranos muy calurosos (fácilmente 40°C), inviernos suaves con algún frente frío puntual." },
+          { label: "Clima", score: 5.0, desc: "Veranos muy calurosos (máximas medias de unos 36 °C), inviernos suaves con algún frente frío puntual." },
           { label: "Calidad de vida", score: 7.5, desc: "Parque Fundidora, Chipinque y el Cerro de la Silla dan mucho verde y montaña cerca de la ciudad." },
           { label: "Autenticidad local", score: 8.0, desc: "Carne asada de domingo, cabrito y una identidad norteña muy marcada." },
         ],

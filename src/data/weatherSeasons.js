@@ -1510,6 +1510,111 @@ export const CITY_SEASONS = {
     { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "7–14°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio, cada vez más lluvioso.", tags: ["Inicio Erasmus","Templado","Lluvias"], highlight: true },
     { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "1–8°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío y gris, con heladas.", tags: ["Frío","Gris","Heladas"] },
   ],
+  // Liverpool: Crosby (OMM 03316, en la costa, a unos 11 km del centro; normales OMM 1991–2020 publicadas por NOAA/NCEI, sin número de años en el fichero; las mismas cifras que las medias del Met Office).
+  liverpool: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "6–13°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca y ventosa, con chubascos.", tags: ["Fresco","Viento","Chubascos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "13–19°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano suave, con días largos.", tags: ["Suave","Días largos","Costa"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "8–14°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio, cada vez más lluvioso.", tags: ["Inicio Erasmus","Templado","Lluvias"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "3–8°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave, gris y lluvioso.", tags: ["Suave","Lluvias","Gris"] },
+  ],
+  // Lund: Lund (OMM 02631, en la ciudad; normales OMM 1991–2020 publicadas por NOAA/NCEI, 30 años).
+  lund: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "4–12°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca que se templa en mayo.", tags: ["Fresco","Viento","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "13–22°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano templado, con días muy largos.", tags: ["Templado","Días largos","Terrazas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "7–13°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco, ventoso y cada vez más oscuro.", tags: ["Inicio Erasmus","Fresco","Lluvias"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-1–4°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío y gris, con pocas horas de luz.", tags: ["Frío","Gris","Días cortos"] },
+  ],
+  // Malmö: Malmö A (OMM 02635, en el sur de la ciudad, a unos 6 km del centro; normales OMM 1991–2020 publicadas por NOAA/NCEI, 30 años).
+  malmo: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "4–12°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca que se templa en mayo.", tags: ["Fresco","Viento","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "13–22°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano templado, con días muy largos.", tags: ["Templado","Días largos","Playa"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "7–13°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco, ventoso y cada vez más oscuro.", tags: ["Inicio Erasmus","Fresco","Lluvias"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "0–4°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío y gris, con pocas horas de luz.", tags: ["Frío","Gris","Días cortos"] },
+  ],
+  // Mánchester: Rochdale (Met Office, a unos 15 km al norte del centro; medias 1991–2020 del Met Office, que no publica el número de años). Woodford, la otra estación cercana de la lista del Met Office, no tiene medias 1991–2020.
+  manchester: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "5–13°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca, con chubascos.", tags: ["Fresco","Chubascos","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "11–19°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano templado, con días largos.", tags: ["Templado","Días largos","Terrazas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "7–13°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio, cada vez más lluvioso.", tags: ["Inicio Erasmus","Templado","Lluvias"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "1–7°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, gris y lluvioso.", tags: ["Frío","Lluvias","Gris"] },
+  ],
+  // Medellín: aeropuerto Olaya Herrera (IDEAM 27015330, a unos 4 km del centro; normales OMM 1991–2020 publicadas por NOAA/NCEI, 30 años). A 1.490 m: templado todo el año.
+  medellin: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "18–28°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Templado, con la primera temporada de lluvias.", tags: ["Templado","Lluvias","Verde"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "18–29°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Templado y algo menos lluvioso; empieza el segundo semestre.", tags: ["Inicio de semestre","Templado","Sol"], highlight: true },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "17–28°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Templado, con la segunda temporada de lluvias.", tags: ["Templado","Lluvias","Verde"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "18–28°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "La época más seca, con días templados.", tags: ["Seco","Templado","Sol"] },
+  ],
+  // Monterrey: Monterrey (OMM 76393, a menos de 5 km del centro; normales OMM 1991–2020 publicadas por NOAA/NCEI, con 29 a 30 años de datos según el mes).
+  monterrey: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "18–31°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Calor cada vez más fuerte, con poca lluvia.", tags: ["Calor","Seco","Sol"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "23–36°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano muy caluroso; empieza el semestre de agosto.", tags: ["Inicio de semestre","Mucho calor","Sol"], highlight: true },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "18–29°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Septiembre es el mes más lluvioso; más templado en noviembre.", tags: ["Lluvias","Cálido","Templado"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "11–23°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave y seco.", tags: ["Suave","Seco","Noches frescas"] },
+  ],
+  // Nicosia: Athalassa (OMM 17607, a unos 4 km del centro; normales OMM 1991–2020 publicadas por NOAA/NCEI, 30 años).
+  nicosia: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "11–25°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada y soleada, cada vez más cálida.", tags: ["Templado","Sol","Paseos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "22–36°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano muy caluroso y seco.", tags: ["Mucho calor","Seco","Sol"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "15–29°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Calor al empezar el curso, más suave en noviembre.", tags: ["Inicio Erasmus","Calor","Sol"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "6–17°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave, con la mayor parte de la lluvia del año.", tags: ["Suave","Lluvias","Noches frescas"] },
+  ],
+  // Ottawa: Ottawa CDA RCS (OMM 71063, en la Granja Experimental Central, a unos 4 km del centro; normales OMM 1991–2020 publicadas por NOAA/NCEI, con 29 a 30 años de datos según el mes).
+  ottawa: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "1–11°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera corta: nieve en marzo y calor en mayo.", tags: ["Deshielo","Fresco","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "15–26°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido y húmedo.", tags: ["Cálido","Húmedo","Canal"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "4–13°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco para empezar el curso, con colores.", tags: ["Inicio de curso","Fresco","Colores"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-12–-3°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno muy frío y con nieve.", tags: ["Muy frío","Nieve","Deportes de invierno"] },
+  ],
+  // Pécs: Pécs-Pogány (OMM 12942, en el aeropuerto, a unos 8 km del centro; normales OMM 1991–2020 publicadas por NOAA/NCEI, 30 años).
+  pecs: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "7–17°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada que se calienta en mayo.", tags: ["Templado","Parques","Terrazas"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "16–27°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso, con tormentas.", tags: ["Calor","Tormentas","Terrazas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "8–16°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño agradable en septiembre y frío al final.", tags: ["Inicio Erasmus","Templado","Colores"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-2–5°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con heladas.", tags: ["Frío","Heladas","Gris"] },
+  ],
+  // Poznan: Poznań-Ławica (OMM 12330, en el aeropuerto, a unos 7 km del centro; NOAA trae mal las coordenadas; normales OMM 1991–2020 publicadas por NOAA/NCEI, 30 años).
+  poznan: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "4–14°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca al principio y templada en mayo.", tags: ["Fresco","Parques","Deshielo"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "13–24°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano cálido, con tormentas.", tags: ["Cálido","Tormentas","Parques"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "6–13°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño agradable en septiembre y frío al final.", tags: ["Inicio Erasmus","Templado","Colores"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-2–3°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con heladas y algo de nieve.", tags: ["Frío","Heladas","Nieve"] },
+  ],
+  // Quebec: aeropuerto Jean Lesage (ECCC 7016294, serie compuesta con 701S001, a unos 13 km del centro; normales canadienses 1991–2020 de ECCC, código A, 28 de 30 años).
+  quebec: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "-2–9°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera corta: nieve en marzo y templado en mayo.", tags: ["Deshielo","Fresco","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "13–24°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano templado y luminoso.", tags: ["Templado","Días largos","Terrazas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "2–11°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco para empezar el curso, con colores.", tags: ["Inicio de curso","Fresco","Colores"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-15–-5°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno muy frío y con mucha nieve.", tags: ["Muy frío","Nieve","Deportes de invierno"] },
+  ],
+  // Salónica: estación de Thessaloniki (GHCN-Daily GRE00155825, serie de ECA&D, en la ciudad, a 32 m). Ni NOAA ni el HNMS publican una normal 1991–2020 de máximas y mínimas: cálculo de MAbroad con los datos diarios 1991–2020 (criterio OMM: ≤10 días ausentes y ≤4 seguidos), 30 años.
+  salonica: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "9–20°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada que se calienta en mayo.", tags: ["Templado","Sol","Paseo marítimo"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "20–31°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y soleado.", tags: ["Calor","Sol","Playa"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "12–22°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Calor al empezar el curso, más fresco en noviembre.", tags: ["Inicio Erasmus","Cálido","Mar"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "3–11°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno fresco, con noches frías.", tags: ["Fresco","Noches frías","Gris"] },
+  ],
+  // San Diego: aeropuerto Lindbergh Field (NOAA USW00023188, a unos 3 km del centro; normales 1991–2020 de NOAA/NCEI, con 22 a 28 años de datos según el mes).
+  "san-diego": [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "14–20°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera suave y casi sin lluvia.", tags: ["Suave","Sol","Playa"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "19–24°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano templado y seco.", tags: ["Templado","Seco","Playa"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "16–23°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Templado y seco al empezar el curso.", tags: ["Semestre de otoño","Templado","Sol"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "10–19°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave; la época de lluvias.", tags: ["Suave","Lluvias","Sol"] },
+  ],
+  // San José (Costa Rica): aeropuerto Tobías Bolaños (OMM 78764, en Pavas, a unos 6 km del centro; normales OMM 1991–2020 publicadas por NOAA/NCEI, 30 años). A unos 1.000 m.
+  "san-jose-costa-rica": [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "16–31°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Final de la época seca; vuelven las lluvias en mayo.", tags: ["Cálido","Seco","Sol"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "17–30°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Época de lluvias; empieza el segundo semestre.", tags: ["Inicio de semestre","Lluvias","Verde"], highlight: true },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "16–29°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Lo más lluvioso del año, sobre todo en septiembre y octubre.", tags: ["Lluvias","Templado","Verde"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "16–30°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Época seca y soleada, con noches frescas.", tags: ["Seco","Sol","Noches frescas"] },
+  ],
+  // Santo Domingo: Santo Domingo (OMM 78486, a unos 4 km del centro; normales OMM 1991–2020 publicadas por NOAA/NCEI, 30 años).
+  "santo-domingo": [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "23–31°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Calor; las lluvias empiezan en mayo.", tags: ["Calor","Sol","Playa"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "24–32°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Calor húmedo, con lluvias.", tags: ["Calor","Húmedo","Lluvias"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "24–32°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Calor húmedo, en la época más lluviosa.", tags: ["Calor","Lluvias","Húmedo"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "21–30°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Lo más fresco y seco del año.", tags: ["Cálido","Seco","Brisa"], highlight: true },
+  ],
 };
 
 // Mes más frío y mes más cálido de cada ciudad (normales 1991–2020 de la misma fuente oficial que
@@ -1738,4 +1843,19 @@ export const CITY_CLIMATE_EXTREMES = {
   "la-valeta": { cold: { month: 1, min: 9.6 }, hot: { month: 7, max: 32 }, source: "Met Office de Malta, Luqa (16597), a unos 6 km" },
   lausana: { cold: { month: 0, min: 0.7 }, hot: { month: 6, max: 25 }, source: "OMM, Pully (06711)" },
   leeds: { cold: { month: 1, min: 1.24 }, hot: { month: 6, max: 21.45 }, source: "Met Office, Church Fenton, a unos 24 km, con años estimados (la estación cerró en 2013)" },
+  liverpool: { cold: { month: 1, min: 2.7 }, hot: { month: 6, max: 20 }, source: "OMM, Crosby (03316), a unos 11 km" },
+  lund: { cold: { month: 0, min: -1.2 }, hot: { month: 6, max: 23.2 }, source: "OMM, Lund (02631)" },
+  malmo: { cold: { month: 0, min: -1 }, hot: { month: 6, max: 22.7 }, source: "OMM, Malmö A (02635), a unos 6 km" },
+  manchester: { cold: { month: 1, min: 1.41 }, hot: { month: 6, max: 20.01 }, source: "Met Office, Rochdale, a unos 15 km" },
+  medellin: { cold: { month: 9, min: 17.42 }, hot: { month: 7, max: 28.7 }, source: "OMM, aeropuerto Olaya Herrera (27015330)" },
+  monterrey: { cold: { month: 0, min: 10 }, hot: { month: 7, max: 36.1 }, source: "OMM, Monterrey (76393), con 29 de 30 años de datos" },
+  nicosia: { cold: { month: 0, min: 5.7 }, hot: { month: 6, max: 37.5 }, source: "OMM, Athalassa (17607)" },
+  ottawa: { cold: { month: 0, min: -14 }, hot: { month: 6, max: 26.7 }, source: "OMM, Ottawa CDA RCS (71063), con 29 de 30 años de datos" },
+  pecs: { cold: { month: 0, min: -2.4 }, hot: { month: 6, max: 27.7 }, source: "OMM, Pécs-Pogány (12942), a unos 8 km" },
+  poznan: { cold: { month: 0, min: -2.9 }, hot: { month: 6, max: 25.2 }, source: "OMM, Poznań-Ławica (12330), a unos 7 km" },
+  quebec: { cold: { month: 0, min: -16.7 }, hot: { month: 6, max: 25 }, source: "ECCC, aeropuerto Jean Lesage (7016294), a unos 13 km, con 28 de 30 años de datos" },
+  salonica: { cold: { month: 0, min: 2.02 }, hot: { month: 6, max: 32.26 }, source: "Cálculo de MAbroad con datos diarios de NOAA (GHCN-Daily), Thessaloniki (GRE00155825)" },
+  "san-diego": { cold: { month: 11, min: 9.9 }, hot: { month: 7, max: 25.2 }, source: "NOAA, aeropuerto Lindbergh Field (USW00023188), con 22 de 30 años de datos" },
+  "san-jose-costa-rica": { cold: { month: 0, min: 15.6 }, hot: { month: 3, max: 31.5 }, source: "OMM, aeropuerto Tobías Bolaños (78764), en Pavas, a unos 6 km" },
+  "santo-domingo": { cold: { month: 0, min: 21.2 }, hot: { month: 8, max: 32.4 }, source: "OMM, Santo Domingo (78486)" },
 };
