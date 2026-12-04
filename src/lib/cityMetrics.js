@@ -94,6 +94,7 @@ export function climateCaveat(extremes) {
   if (km) parts.push(`Estación a ${km[1]} km${/más baj[oa] que/.test(source) ? " y más baja" : ""}`);
   const years = /con (\d+) de (\d+) años/.exec(source);
   if (years) parts.push(`${years[1]} de ${years[2]} años de datos`);
+  if (/con años estimados/.test(source)) parts.push("Serie con años estimados");
   if (extremes.period && extremes.period !== "1991–2020") parts.push(`Serie ${extremes.period}`);
   return parts.length ? parts.join(" · ") : null;
 }

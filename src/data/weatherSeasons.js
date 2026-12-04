@@ -1737,5 +1737,5 @@ export const CITY_CLIMATE_EXTREMES = {
   gotemburgo: { cold: { month: 1, min: -1.6 }, hot: { month: 6, max: 22.4 }, source: "OMM, Göteborg A (02513)" },
   "la-valeta": { cold: { month: 1, min: 9.6 }, hot: { month: 7, max: 32 }, source: "Met Office de Malta, Luqa (16597), a unos 6 km" },
   lausana: { cold: { month: 0, min: 0.7 }, hot: { month: 6, max: 25 }, source: "OMM, Pully (06711)" },
-  leeds: { cold: { month: 1, min: 1.24 }, hot: { month: 6, max: 21.45 }, source: "Met Office, Church Fenton, a unos 24 km" },
+  leeds: { cold: { month: 1, min: 1.24 }, hot: { month: 6, max: 21.45 }, source: "Met Office, Church Fenton, a unos 24 km, con años estimados (la estación cerró en 2013)" },
 };
