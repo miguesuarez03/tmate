@@ -17834,7 +17834,7 @@ export const CITY_INSIGHTS = {
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 7.0, desc: "Parques y costa de Fionia." },
-          { label: "Clima", score: 5.5, desc: "Inviernos fríos y oscuros y veranos frescos (sin normal oficial con mínimas y máximas, no damos cifras)." },
+          { label: "Clima", score: 5.5, desc: "Inviernos fríos y oscuros, con mínimas en torno a 0 °C, y veranos frescos, con máximas de unos 21–22 °C." },
           { label: "Calidad de vida", score: 8.5, desc: "Calidad de vida muy alta." },
           { label: "Autenticidad local", score: 7.5, desc: "La ciudad de Hans Christian Andersen." },
           { label: "Estilo de vida", score: 7.5, desc: "Ritmo tranquilo y ciclista." },
@@ -21444,7 +21444,7 @@ export const CITY_INSIGHTS = {
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 7.5, desc: "Fiordo de Roskilde." },
-          { label: "Clima", score: 5.5, desc: "Inviernos fríos y oscuros y veranos frescos (sin normal oficial con mínimas y máximas, no damos cifras)." },
+          { label: "Clima", score: 5.5, desc: "Inviernos fríos y oscuros, con mínimas en torno a 0 °C, y veranos frescos, con máximas de unos 22–23 °C." },
           { label: "Calidad de vida", score: 8.5, desc: "Calidad de vida muy alta." },
           { label: "Autenticidad local", score: 8.0, desc: "Catedral UNESCO." },
           { label: "Estilo de vida", score: 7.0, desc: "Ritmo tranquilo." },

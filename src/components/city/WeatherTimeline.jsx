@@ -9,6 +9,7 @@ const DAYS_LICENSE = {
   KNMI: ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   "Météo-France": ["Licence Ouverte 2.0", "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"],
   "GeoSphere Austria": ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  DMI: ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   SMHI: ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   FMI: ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   MeteoSwiss: ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
@@ -118,7 +119,7 @@ export default function WeatherTimeline({ cityName, citySlug }) {
             </div>
           </div>
           <p className={styles.extremesSource}>
-            Son medias: habrá días más fríos y más calurosos. Normales climatológicas {extremes.period ?? "1991–2020"} · <ClimateSource source={extremes.source} />
+            Son medias: habrá días más fríos y más calurosos. {extremes.reanalysis ? "Medias" : "Normales climatológicas"} {extremes.period ?? "1991–2020"} · <ClimateSource source={extremes.source} />
             {extremes.daysBy && (
               <>
                 {" · «Días de hasta»: cálculo de MAbroad (media de la temperatura más baja o más alta de ese mes en cada año) con datos de "}

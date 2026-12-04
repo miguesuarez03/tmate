@@ -90,6 +90,8 @@ export function climateCaveat(extremes) {
   if (!extremes) return null;
   const source = extremes.source ?? "";
   const parts = [];
+  // Sin estación válida: medias del reanálisis ERA5 de Copernicus (no son observaciones).
+  if (extremes.reanalysis) parts.push("Estimación por reanálisis");
   const km = /a unos (\d+) km/.exec(source);
   if (km) parts.push(`Estación a ${km[1]} km${/más baj[oa] que/.test(source) ? " y más baja" : ""}`);
   const years = /con (\d+) de (\d+) años/.exec(source);

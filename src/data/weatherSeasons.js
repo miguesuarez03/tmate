@@ -1657,6 +1657,27 @@ export const CITY_SEASONS = {
     { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "11–21°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado y agradable.", tags: ["Inicio Erasmus","Templado","Parques"], highlight: true },
     { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "0–9°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con alguna nevada.", tags: ["Frío","Heladas","Nieve"] },
   ],
+  // Kleve: estación Kleve del DWD (02629, a unos 4 km del centro; trasladada en 1992). Medias 1991–2020 calculadas por MAbroad con sus datos diarios abiertos (CDC, CC BY 4.0) y el criterio OMM de días ausentes: 28 a 30 años según el mes.
+  kleve: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "5–15°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca que se templa en mayo.", tags: ["Fresco","Chubascos","Bici"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "12–23°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano templado, con días largos.", tags: ["Templado","Días largos","Terrazas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "7–15°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio, cada vez más fresco y gris.", tags: ["Inicio Erasmus","Fresco","Lluvias"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "1–6°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío y gris, con alguna helada.", tags: ["Frío","Gris","Heladas"] },
+  ],
+  // Aarhus: aeropuerto de Aarhus en Tirstrup (DMI 06070, a unos 31 km al noreste; Århus Syd, a 10 km, solo tiene datos desde 2001). Medias 1991–2020 calculadas por MAbroad con las observaciones abiertas del DMI (metObs, CC BY 4.0): máxima y mínima de 12 h y, donde faltan, las horarias; criterio OMM de días ausentes: 25 a 27 años según el mes.
+  aarhus: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "3–11°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fría al principio que se templa en mayo.", tags: ["Fresco","Viento","Días largos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "12–21°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano templado, con días muy largos.", tags: ["Templado","Días largos","Playa"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "6–12°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco, ventoso y cada vez más oscuro.", tags: ["Inicio Erasmus","Fresco","Lluvias"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-1–4°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío y oscuro, con pocas horas de luz.", tags: ["Frío","Gris","Días cortos"] },
+  ],
+  // Odense: aeropuerto H. C. Andersen (DMI 06120, a unos 9 km al noreste). Medias 1991–2020 calculadas por MAbroad con las observaciones abiertas del DMI (metObs, CC BY 4.0), como Aarhus: 24 a 27 años según el mes.
+  odense: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "4–12°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca que se templa en mayo.", tags: ["Fresco","Viento","Parques"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "12–21°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano templado, con días muy largos.", tags: ["Templado","Días largos","Terrazas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "6–13°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco, ventoso y cada vez más oscuro.", tags: ["Inicio Erasmus","Fresco","Lluvias"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "0–4°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío y oscuro, con pocas horas de luz.", tags: ["Frío","Gris","Días cortos"] },
+  ],
 };
 
 // Mes más frío y mes más cálido de cada ciudad (normales 1991–2020 de la misma fuente oficial que
@@ -1906,4 +1927,7 @@ export const CITY_CLIMATE_EXTREMES = {
   urbino: { cold: { month: 0, min: 2.39 }, hot: { month: 6, max: 29.39 }, source: "OMM, Frontone (16179), a unos 25 km, con 29 de 30 años de datos" },
   vancouver: { cold: { month: 11, min: 3.2 }, hot: { month: 6, max: 23 }, source: "ECCC, Vancouver Harbour (1108446), con 28 de 30 años de datos" },
   washington: { cold: { month: 0, min: -1.1 }, hot: { month: 6, max: 32 }, source: "NOAA, aeropuerto Reagan National (USW00013743), a unos 7 km, con 25 de 30 años de datos" },
+  kleve: { cold: { month: 0, min: 0.34, low: -7.44 }, hot: { month: 6, max: 24.1, high: 32.47 }, source: "DWD, Kleve (02629): medias calculadas con sus datos diarios oficiales, con 28 de 30 años de datos", daysBy: "DWD" },
+  aarhus: { cold: { month: 1, min: -0.93, low: -9.02 }, hot: { month: 7, max: 21.47, high: 27.28 }, source: "DMI, aeropuerto de Aarhus en Tirstrup (06070), a unos 31 km: medias calculadas con sus observaciones oficiales, con 25 de 30 años de datos", daysBy: "DMI" },
+  odense: { cold: { month: 1, min: -0.57, low: -7.33 }, hot: { month: 6, max: 22.07, high: 28.21 }, source: "DMI, aeropuerto H. C. Andersen (06120), a unos 9 km: medias calculadas con sus observaciones oficiales, con 24 de 30 años de datos", daysBy: "DMI" },
 };
