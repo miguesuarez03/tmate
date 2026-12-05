@@ -250,7 +250,7 @@ export const COMPARE_PHRASES = {
     vida_social: "Reducida pero muy unida, todo el mundo acaba conociéndose",
     integracion: "Inglés altísimo, islandeses cercanos con una comunidad pequeña y acogedora",
     movilidad: "Strætó cubre la ciudad, coche compartido imprescindible para excursiones",
-    estilo_vida: "Volcanes, géiseres y auroras — el entorno más espectacular de la guía",
+    estilo_vida: "Volcanes, géiseres y auroras — un entorno natural espectacular",
     empleo: "Mercado pequeño, pero turismo y energía geotérmica ofrecen oportunidades",
     seguridad: "Capital pequeña y muy segura",
   },
@@ -351,7 +351,7 @@ export const COMPARE_PHRASES = {
     integracion: "Rumanos hospitalarios, inglés variable según generación y zona",
     movilidad: "Metro rápido y barato para una ciudad grande y muy extensa",
     estilo_vida: "El 'Pequeño París' con contrastes entre Belle Époque y comunismo",
-    empleo: "Fuerte en IT y outsourcing, uno de los sectores tech más grandes del Este",
+    empleo: "Fuerte en IT y outsourcing, con un sector tech grande y dinámico",
     seguridad: "Segura en general, con más precaución que en otras capitales de la guía",
   },
   sofia: {

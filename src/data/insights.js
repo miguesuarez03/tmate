@@ -4028,7 +4028,7 @@ export const CITY_INSIGHTS = {
           { label: "Naturaleza", score: 7.5, desc: "Bosques y lagos bálticos a un trayecto corto; el río Neris y sus orillas ofrecen naturaleza dentro de la propia ciudad." },
           { label: "Clima", score: 6.0, desc: "Continental húmedo con inviernos fríos y veranos suaves — clima báltico típico con estaciones marcadas." },
           { label: "Calidad de vida", score: 7.5, desc: "Ciudad tranquila y a escala humana, con un coste de vida que permite disfrutar sin grandes preocupaciones." },
-          { label: "Autenticidad local", score: 8.5, desc: "Užupis, con su constitución propia llena de humor, es de las experiencias urbanas más originales de Europa." },
+          { label: "Autenticidad local", score: 8.5, desc: "Užupis, con su constitución propia llena de humor, es una experiencia urbana muy original." },
           { label: "Estilo de vida", score: 7.5, desc: "Ritmo tranquilo, mucha vida de café y una identidad creativa que se nota especialmente en el barrio bohemio." },
         ],
       },
@@ -4056,7 +4056,7 @@ export const CITY_INSIGHTS = {
         summary: "Una de las capitales más seguras y tranquilas del Báltico, con un índice de criminalidad bajo.",
         color: "#22C55E",
         subcategories: [
-          { label: "Seguridad general", score: 8.5, desc: "Lituania se sitúa entre los países más seguros de Europa del Este, con criminalidad baja." },
+          { label: "Seguridad general", score: 8.5, desc: "Ciudad tranquila, con criminalidad baja." },
           { label: "Seguridad nocturna", score: 8.0, desc: "Volver de noche por el casco antiguo o Užupis es tranquilo y seguro." },
           { label: "Ambiente de la ciudad", score: 8.5, desc: "Ciudad ordenada y de ritmo pausado, con un ambiente generalmente relajado." },
         ],
@@ -4419,7 +4419,7 @@ export const CITY_INSIGHTS = {
         label: "Empleo y oportunidades",
         icon: "💼",
         score: 7.0,
-        summary: "Fuerte en IT y outsourcing, con uno de los sectores tecnológicos más grandes y dinámicos de Europa del Este.",
+        summary: "Fuerte en IT y outsourcing, con un sector tecnológico grande y dinámico.",
         color: "#8B5CF6",
         subcategories: [
           { label: "Mercado laboral", score: 7.5, desc: "Rumanía es uno de los principales hubs de IT y outsourcing tecnológico de Europa del Este." },
@@ -5551,7 +5551,7 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "vida_social", label: "Vida social y ambiente", icon: "🎉", score: 8.8,
-        summary: "El sistema de 'naciones' estudiantiles hace de Lund una de las ciudades con vida social universitaria más particular de Europa.",
+        summary: "El sistema de 'naciones' estudiantiles da a Lund una vida social universitaria muy particular.",
         color: "#8B5CF6",
         subcategories: [
           { label: "Comunidad Erasmus", score: 8.5, desc: "ESN Lund y las naciones organizan actividades constantes durante todo el semestre." },
@@ -5607,7 +5607,7 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "seguridad", label: "Seguridad", icon: "🛡️", score: 8.8,
-        summary: "Una de las ciudades más seguras de esta guía, con criminalidad prácticamente inexistente en el entorno universitario.",
+        summary: "Ciudad tranquila y segura, sobre todo en el entorno universitario.",
         color: "#22C55E",
         subcategories: [
           { label: "Seguridad general", score: 9.0, desc: "Criminalidad muy baja, como es habitual en las ciudades universitarias suecas de tamaño medio." },
@@ -5629,7 +5629,7 @@ export const CITY_INSIGHTS = {
         subcategories: [
           { label: "Alojamiento", score: 5.5, desc: "500–1.000 € al mes por habitación individual o estudio con suministros, según el MCI." },
           { label: "Comida y supermercados", score: 6.5, desc: "Spar y Hofer (Aldi austriaco) cubren la compra básica a precios razonables." },
-          { label: "Transporte", score: 6.5, desc: "Ticket semestral de IVB para estudiantes: 145,70 € en la ciudad (Universität Innsbruck); los buses de esquí tienen sus propias condiciones." },
+          { label: "Transporte", score: 6.5, desc: "Ticket semestral de IVB para estudiantes menores de 27 años; los buses de esquí tienen sus propias condiciones." },
           { label: "Ocio y gastos diarios", score: 5.0, desc: "Los forfaits de esquí, aunque con descuento estudiantil, son un gasto recurrente en invierno." },
         ],
       },
@@ -6256,7 +6256,7 @@ export const CITY_INSIGHTS = {
           { label: "Clima", score: 5.5, desc: "Inviernos largos y oscuros con nieve; veranos cortos pero con días interminables de luz." },
           { label: "Calidad de vida", score: 8.5, desc: "Ciudad segura, tranquila y muy bien organizada, típica del modelo sueco." },
           { label: "Autenticidad local", score: 8.0, desc: "Fuera del circuito de naciones, se vive la Suecia académica real, lejos del turismo." },
-          { label: "Estilo de vida", score: 8.5, desc: "El equilibrio entre tradición centenaria, naturaleza y vida social de naciones es único en Europa." },
+          { label: "Estilo de vida", score: 8.5, desc: "El equilibrio entre tradición centenaria, naturaleza y vida social de naciones es muy particular." },
         ],
       },
       {
@@ -6272,7 +6272,7 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "seguridad", label: "Seguridad", icon: "🛡️", score: 8.8,
-        summary: "Una de las ciudades más seguras de esta guía, con la tranquilidad típica de una ciudad universitaria sueca.",
+        summary: "Ciudad tranquila, típica de una ciudad universitaria sueca.",
         color: "#22C55E",
         subcategories: [
           { label: "Seguridad general", score: 9.0, desc: "Criminalidad muy baja; la vida gira en torno al campus y las naciones." },
@@ -6652,7 +6652,7 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "seguridad", label: "Seguridad", icon: "🛡️", score: 7.5,
-        summary: "Una de las ciudades más seguras de Rumanía, con un ambiente tranquilo fuera de las horas de mayor fiesta.",
+        summary: "Ciudad tranquila fuera de las horas de mayor fiesta.",
         color: "#22C55E",
         subcategories: [
           { label: "Seguridad general", score: 7.5, desc: "Criminalidad baja; los hurtos ocasionales en zonas de ocio son el principal riesgo." },
@@ -6887,7 +6887,7 @@ export const CITY_INSIGHTS = {
           { label: "Comunidad Erasmus", score: 7.5, desc: "ESN Malmö organiza actividades constantes, incluyendo escapadas a Copenhague." },
           { label: "Ambiente internacional", score: 8.5, desc: "Una de las ciudades más multiculturales de Suecia, con una identidad muy internacional." },
           { label: "Fiesta y vida nocturna", score: 7.5, desc: "Möllevången y el centro concentran bares y una vida nocturna variada." },
-          { label: "Eventos y actividades", score: 8.0, desc: "El Malmöfestivalen en agosto es uno de los mayores festivales urbanos gratuitos de Escandinavia." },
+          { label: "Eventos y actividades", score: 8.0, desc: "El Malmöfestivalen en agosto es un gran festival urbano gratuito." },
         ],
       },
       {
@@ -6976,7 +6976,7 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "vida_social", label: "Vida social y ambiente", icon: "🎉", score: 8.3,
-        summary: "Ciudad joven y compacta, con una de las proporciones de estudiantes más altas de Europa.",
+        summary: "Ciudad joven y compacta, con una gran población estudiantil.",
         color: "#8B5CF6",
         subcategories: [
           { label: "Comunidad Erasmus", score: 8.5, desc: "ESN Aarhus organiza actividades constantes, desde saunas en el fiordo hasta fiestas temáticas." },
@@ -7032,10 +7032,10 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "seguridad", label: "Seguridad", icon: "🛡️", score: 9.0,
-        summary: "Una de las ciudades más seguras de esta guía, con la tranquilidad típica de una ciudad universitaria danesa.",
+        summary: "Ciudad tranquila, típica de una ciudad universitaria danesa.",
         color: "#22C55E",
         subcategories: [
-          { label: "Seguridad general", score: 9.0, desc: "Criminalidad muy baja, entre las tasas más bajas de las ciudades universitarias europeas." },
+          { label: "Seguridad general", score: 9.0, desc: "Criminalidad baja." },
           { label: "Seguridad nocturna", score: 8.5, desc: "Volver en bici de madrugada por el centro se siente completamente seguro." },
           { label: "Ambiente de la ciudad", score: 9.0, desc: "Ciudad ordenada, limpia y con fuerte sensación de comunidad." },
         ],
@@ -11117,7 +11117,7 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "seguridad", label: "Seguridad", icon: "🛡️", score: 8.0,
-        summary: "Una de las ciudades más seguras de esta guía, con la tranquilidad típica de una ciudad universitaria sueca.",
+        summary: "Ciudad tranquila, típica de una ciudad universitaria sueca.",
         color: "#22C55E",
         subcategories: [
           { label: "Seguridad general", score: 8.0, desc: "Criminalidad baja, típica de una ciudad sueca de tamaño mediano." },
@@ -11319,7 +11319,7 @@ export const CITY_INSIGHTS = {
   },
   turku: {
     heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/View_from_Turku_Cathedral_tower.jpg/1920px-View_from_Turku_Cathedral_tower.jpg",
-    tagline: "La ciudad más antigua de Finlandia, con fama del mejor ambiente universitario del país.",
+    tagline: "La ciudad más antigua de Finlandia, con mucho ambiente universitario.",
     atmosphere: "Turku huele a salmón ahumado en el mercado junto al río Aura, y suena a música flotando desde los bares en barcos reconvertidos que se amontonan en sus orillas cada primavera, en cuanto el hielo empieza a derretirse.",
     scores: [
       {
@@ -11346,7 +11346,7 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "vida_social", label: "Vida social y ambiente", icon: "🎉", score: 8.0,
-        summary: "Fama de tener el mejor ambiente universitario de Finlandia, con el río Aura como epicentro social.",
+        summary: "Mucho ambiente universitario, con el río Aura como epicentro social.",
         color: "#8B5CF6",
         subcategories: [
           { label: "Comunidad Erasmus", score: 8.0, desc: "ESN Turku organiza excursiones al archipiélago y eventos en los bares flotantes constantemente." },
@@ -11402,10 +11402,10 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "seguridad", label: "Seguridad", icon: "🛡️", score: 9.0,
-        summary: "Una de las ciudades más seguras de esta guía, con la tranquilidad típica de una ciudad universitaria finlandesa.",
+        summary: "Ciudad tranquila, típica de una ciudad universitaria finlandesa.",
         color: "#22C55E",
         subcategories: [
-          { label: "Seguridad general", score: 9.5, desc: "Criminalidad muy baja, entre las más reducidas de las ciudades universitarias europeas." },
+          { label: "Seguridad general", score: 9.5, desc: "Criminalidad baja." },
           { label: "Seguridad nocturna", score: 8.5, desc: "El centro y las orillas del río Aura son seguros incluso de madrugada." },
           { label: "Ambiente de la ciudad", score: 9.0, desc: "Ciudad ordenada, limpia y con fuerte sensación de comunidad." },
         ],
@@ -11615,7 +11615,7 @@ export const CITY_INSIGHTS = {
           { label: "Alojamiento", score: 8.0, desc: "Según KTU (2026), 139–301 € en residencia universitaria y 200–310 € por una habitación compartida en piso privado." },
           { label: "Comida y supermercados", score: 8.5, desc: "Mercados locales y gastronomía lituana son muy económicos." },
           { label: "Transporte", score: 8.0, desc: "El trolebús y bus de Kauno Autobusai cubren bien la ciudad a precio bajo." },
-          { label: "Ocio y gastos diarios", score: 9.0, desc: "Salir de bares en la Laisvės alėja es de lo más barato de Europa del Este." },
+          { label: "Ocio y gastos diarios", score: 9.0, desc: "Salir de bares en la Laisvės alėja es barato." },
         ],
       },
       {
@@ -11664,7 +11664,7 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "estilo_vida", label: "Estilo de vida y entorno", icon: "🏔️", score: 7.8,
-        summary: "La mayor colección de arquitectura modernista de entreguerras de Europa del Este.",
+        summary: "Arquitectura modernista de entreguerras, Patrimonio de la Humanidad desde 2023.",
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 7.0, desc: "La confluencia de los ríos Nemunas y Neris, y los bosques cercanos, ofrecen espacio verde accesible." },
@@ -11687,10 +11687,10 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "seguridad", label: "Seguridad", icon: "🛡️", score: 8.5,
-        summary: "Una de las ciudades más seguras de los países bálticos, con un ambiente tranquilo y ordenado.",
+        summary: "Ciudad tranquila y ordenada.",
         color: "#22C55E",
         subcategories: [
-          { label: "Seguridad general", score: 8.5, desc: "Criminalidad muy baja, entre las más reducidas de las ciudades universitarias bálticas." },
+          { label: "Seguridad general", score: 8.5, desc: "Criminalidad baja." },
           { label: "Seguridad nocturna", score: 8.0, desc: "El centro y la Laisvės alėja son seguros incluso de madrugada." },
           { label: "Ambiente de la ciudad", score: 8.5, desc: "Ciudad ordenada, limpia y con fuerte identidad histórica." },
         ],

@@ -711,7 +711,7 @@ export const CITIES = [
     language: "Islandés",
     img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/View_of_Reykjav%C3%ADk_from_Hallgr%C3%ADmskirkja%2C_20230507_1227_5721.jpg/1920px-View_of_Reykjav%C3%ADk_from_Hallgr%C3%ADmskirkja%2C_20230507_1227_5721.jpg",
     heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/View_of_Reykjav%C3%ADk_from_Hallgr%C3%ADmskirkja%2C_20230507_1227_5721.jpg/1920px-View_of_Reykjav%C3%ADk_from_Hallgr%C3%ADmskirkja%2C_20230507_1227_5721.jpg",
-    description: "Reikiavik es el Erasmus más extremo y espectacular de esta guía: volcanes, géiseres, fuentes termales y auroras boreales en excursiones de un día desde una capital pequeña y muy segura. Comunidad Erasmus reducida pero muy unida, en un entorno que no se parece a ningún otro.",
+    description: "Reikiavik es un Erasmus extremo y espectacular: volcanes, géiseres, fuentes termales y auroras boreales en excursiones de un día desde una capital pequeña y muy segura. Comunidad Erasmus reducida pero muy unida, en un entorno que no se parece a ningún otro.",
     highlights: ["Círculo Dorado — géiseres, cascadas y el parque nacional de Þingvellir en una excursión de un día", "Auroras boreales visibles desde la propia ciudad en invierno", "Piscinas geotermales locales, mucho más baratas que la Blue Lagoon turística", "Capital pequeña y muy segura, en uno de los países más pacíficos según el Índice de Paz Global"],
     universities: ["University of Iceland (Háskóli Íslands)", "Reykjavik University"],
     neighborhoods: [
@@ -1354,7 +1354,7 @@ export const CITIES = [
       { name: "Wilten", vibe: "Estudiantil & tranquilo", price: "€€" },
       { name: "Saggen", vibe: "Residencial & verde", price: "€€" },
     ],
-    tips: ["Ticket semestral de IVB para estudiantes: 145,70 € en la ciudad y 190,90 € en todo el Tirol (Universität Innsbruck)", "Pase de esquí con descuento estudiantil — imprescindible de noviembre a abril", "Teleférico Nordkette con tarifa reducida para estudiantes", "En verano, senderismo alpino a un bus de distancia del centro"],
+    tips: ["Ticket semestral de IVB para estudiantes menores de 27 años, para la ciudad o todo el Tirol: precio vigente en ivb.at", "Pase de esquí con descuento estudiantil — imprescindible de noviembre a abril", "Teleférico Nordkette con tarifa reducida para estudiantes", "En verano, senderismo alpino a un bus de distancia del centro"],
     experiences: ["erasmus"],
   },
   {
