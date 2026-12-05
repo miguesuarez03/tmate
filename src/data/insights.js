@@ -2922,7 +2922,7 @@ export const CITY_INSIGHTS = {
   },
   oslo: {
     heroImg: "https://images.unsplash.com/photo-1690809092810-dc3e9240191f?w=1600&q=85",
-    tagline: "Fiordos, bosques y esquí urbano. La capital más cara de esta guía, pero también una de las que mejor calidad de vida ofrece.",
+    tagline: "Fiordos, bosques y esquí urbano. Coste de vida elevado, pero también una de las mejores calidades de vida.",
     atmosphere: "Salvaje y sofisticada a la vez. Oslo huele a bosque de pino recién llovido y suena al silencio de Nordmarka roto solo por el crujido de la nieve bajo los esquís.",
     scores: [
       // 1. COSTE DE VIDA
@@ -2931,13 +2931,13 @@ export const CITY_INSIGHTS = {
         label: "Coste de vida",
         icon: "💰",
         score: 3.5,
-        summary: "La ciudad más cara de esta guía. Con 1.000–1.350€/mes se vive con comodidad moderada; Noruega no está en la eurozona y el coste se nota en todo.",
+        summary: "La Universidad de Oslo calcula 15.250 NOK al mes (unos 1.420 €), con 7.500 NOK de alojamiento (2026); Noruega no está en la eurozona y el coste se nota en todo.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 4.0, desc: "Habitaciones desde 500–750€. SiO gestiona buena parte de la vivienda estudiantil, la opción más asequible con diferencia." },
+          { label: "Alojamiento", score: 4.0, desc: "La UiO calcula unos 7.500 NOK al mes de alojamiento (unos 700 €). SiO gestiona buena parte de la vivienda estudiantil, la opción más asequible." },
           { label: "Comida y supermercados", score: 3.5, desc: "Kiwi y Rema 1000 son los supermercados más económicos, aun así los precios sorprenden a quien llega de fuera de Escandinavia." },
-          { label: "Transporte", score: 6.5, desc: "Abono Ruter mensual ≈50€, con buen descuento estudiantil, cubre metro, tram, bus y ferris del fiordo." },
-          { label: "Ocio y gastos diarios", score: 3.0, desc: "Una cerveza en bar puede rondar los 9-10€, de las más caras de Europa. El vinmonopolet regula la venta de alcohol fuerte." },
+          { label: "Transporte", score: 6.5, desc: "Abono mensual de Ruter con descuento de estudiante; cubre metro, tram, bus y ferris del fiordo." },
+          { label: "Ocio y gastos diarios", score: 3.0, desc: "Salir de bares es muy caro. El vinmonopolet regula la venta de alcohol fuerte." },
         ],
       },
       // 2. ALOJAMIENTO
@@ -2950,7 +2950,7 @@ export const CITY_INSIGHTS = {
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 3.5, desc: "SiO tiene cupos priorizados para exchange students, pero la demanda sigue superando la oferta en temporada alta." },
-          { label: "Precio", score: 4.0, desc: "500–750€ habitación en residencias SiO. El mercado privado es notablemente más caro." },
+          { label: "Precio", score: 4.0, desc: "Las residencias de SiO son lo más asequible; el mercado privado es notablemente más caro." },
           { label: "Facilidad de búsqueda", score: 4.5, desc: "SiO es prácticamente el único canal recomendable — solicita en cuanto tengas la carta de admisión." },
           { label: "Residencias universitarias", score: 5.5, desc: "Kringsjå y Sogn Student Villages son las más habituales para exchange students, con cocina y baño compartidos." },
         ],
@@ -3009,9 +3009,9 @@ export const CITY_INSIGHTS = {
         summary: "Naturaleza salvaje integrada en la ciudad como en ningún otro destino de esta guía: fiordo y bosque a la vez, con una calidad de vida excepcional.",
         color: "#3F7A7D",
         subcategories: [
-          { label: "Naturaleza", score: 10.0, desc: "Fiordo de Oslo para bañarte en verano y bosque de Nordmarka con 2.600 km de pistas de esquí de fondo en invierno." },
+          { label: "Naturaleza", score: 10.0, desc: "Fiordo de Oslo para bañarte en verano y bosque de Nordmarka con cientos de kilómetros de pistas de esquí de fondo en invierno." },
           { label: "Clima", score: 6.0, desc: "Veranos suaves y luminosos (12–21 °C de media) frente a inviernos fríos y oscuros con nieve casi siempre." },
-          { label: "Calidad de vida", score: 9.5, desc: "Noruega lidera consistentemente los rankings de renta per cápita y desarrollo humano más altos del mundo." },
+          { label: "Calidad de vida", score: 9.5, desc: "Noruega está en los primeros puestos del Índice de Desarrollo Humano de la ONU." },
           { label: "Autenticidad local", score: 8.5, desc: "El friluftsliv (vida al aire libre) no es un concepto de marketing — es la forma en que los noruegos viven su tiempo libre." },
           { label: "Estilo de vida", score: 8.5, desc: "Ritmo pausado, mucho deporte al aire libre y una relación con la naturaleza que impregna toda la cultura." },
         ],
@@ -3048,8 +3048,8 @@ export const CITY_INSIGHTS = {
     ],
   },
   reikiavik: {
-    heroImg: "https://images.unsplash.com/photo-1762339863505-17af5c0478b0?w=1600&q=85",
-    tagline: "El Erasmus más extremo y espectacular de Europa: volcanes, géiseres y auroras boreales a la vuelta de la esquina de la capital más pequeña y segura del continente.",
+    heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/View_of_Reykjav%C3%ADk_from_Hallgr%C3%ADmskirkja%2C_20230507_1227_5721.jpg/1920px-View_of_Reykjav%C3%ADk_from_Hallgr%C3%ADmskirkja%2C_20230507_1227_5721.jpg",
+    tagline: "El Erasmus más extremo y espectacular de Europa: volcanes, géiseres y auroras boreales a un día de excursión desde una capital pequeña y muy segura.",
     atmosphere: "Cruda, espectacular y sorprendentemente acogedora. Reikiavik huele a azufre geotermal en cuanto sales de la ciudad y suena al silencio absoluto de un país con más ovejas que coches en muchas carreteras.",
     scores: [
       // 1. COSTE DE VIDA
@@ -3057,14 +3057,14 @@ export const CITY_INSIGHTS = {
         id: "coste",
         label: "Coste de vida",
         icon: "💰",
-        score: 4.0,
-        summary: "Cara y fuera de la eurozona. Con 900–1.300€/mes se vive, pero comer fuera y el ocio nocturno son de los más caros de Europa.",
+        score: 3.0,
+        summary: "Cara y fuera de la eurozona: la Listaháskóli Íslands calcula desde 222.000 ISK al mes (unos 1.620 €) entre alojamiento, comida, transporte y ocio.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 4.5, desc: "Habitaciones desde 500–750€. Comunidad estudiantil pequeña facilita encontrar piso compartido vía grupos de Facebook." },
-          { label: "Comida y supermercados", score: 4.0, desc: "Bónus y Krónan son los supermercados más económicos. Comer fuera puede triplicar el precio que en el sur de Europa." },
+          { label: "Alojamiento", score: 4.5, desc: "La Universidad de Islandia calcula 130.000–180.000 ISK al mes de alojamiento con suministros (unos 950–1.310 €)." },
+          { label: "Comida y supermercados", score: 4.0, desc: "Bónus y Krónan son los supermercados más económicos. Comer fuera es caro." },
           { label: "Transporte", score: 5.5, desc: "Strætó (bus urbano) cubre la ciudad con descuento estudiantil; para el Círculo Dorado hace falta coche compartido o tour." },
-          { label: "Ocio y gastos diarios", score: 3.5, desc: "Una cerveza en bar puede rondar los 9-10€. Las piscinas geotermales de barrio, en cambio, son una ganga a 6-8€." },
+          { label: "Ocio y gastos diarios", score: 3.5, desc: "Salir de bares es caro; las piscinas geotermales de barrio, en cambio, cuestan mucho menos que la Blue Lagoon." },
         ],
       },
       // 2. ALOJAMIENTO
@@ -3072,12 +3072,12 @@ export const CITY_INSIGHTS = {
         id: "alojamiento",
         label: "Alojamiento",
         icon: "🏠",
-        score: 4.5,
-        summary: "Comunidad estudiantil pequeña que hace el mercado manejable si te mueves con tiempo, aunque la oferta específica para exchange students es limitada.",
+        score: 3.5,
+        summary: "Mercado difícil: la demanda es alta, las plazas de estudiante son limitadas y la universidad no garantiza alojamiento.",
         color: "#EF4444",
         subcategories: [
-          { label: "Disponibilidad", score: 4.0, desc: "Comunidad reducida — la oferta de habitaciones es menor que en capitales grandes, pero también la demanda." },
-          { label: "Precio", score: 4.5, desc: "500–750€ habitación en el centro (101 Reykjavík). Barrios como Hlíðar son algo más asequibles." },
+          { label: "Disponibilidad", score: 4.0, desc: "Plazas de estudiante limitadas y mucha demanda: la mayoría acaba en el mercado privado." },
+          { label: "Precio", score: 4.5, desc: "130.000–180.000 ISK al mes con suministros según la Universidad de Islandia; la Students' Building Association alquila desde 120.000 ISK." },
           { label: "Facilidad de búsqueda", score: 4.5, desc: "Grupos de Facebook de exchange students en Reikiavik y el portal de vivienda de cada universidad son los canales principales." },
           { label: "Residencias universitarias", score: 5.0, desc: "Ambas universidades tienen convenios con residencias, pero conviene solicitarlas en cuanto llega la admisión — las plazas son limitadas." },
         ],
@@ -3154,7 +3154,7 @@ export const CITY_INSIGHTS = {
         subcategories: [
           { label: "Mercado laboral", score: 6.0, desc: "Economía pequeña centrada en turismo, pesca y energía renovable — pocas prácticas específicas para exchange students." },
           { label: "Prácticas", score: 6.5, desc: "Reykjavik University tiene conexiones con energía geotérmica e informática; oportunidades más limitadas que en capitales grandes." },
-          { label: "Empresas relevantes", score: 6.5, desc: "Islandia es referencia mundial en energía 100% renovable (geotérmica e hidroeléctrica), un sector con fuerte proyección." },
+          { label: "Empresas relevantes", score: 6.5, desc: "Islandia genera prácticamente toda su electricidad con fuentes renovables (geotérmica e hidroeléctrica), un sector con fuerte proyección." },
           { label: "Oportunidades para estudiantes", score: 6.5, desc: "El turismo ofrece trabajos estudiantiles a tiempo parcial relativamente accesibles y bien pagados." },
         ],
       },
@@ -3164,11 +3164,11 @@ export const CITY_INSIGHTS = {
         label: "Seguridad",
         icon: "🛡️",
         score: 9.8,
-        summary: "La capital más pequeña y consistentemente más segura de Europa. Islandia encabeza año tras año el Índice Global de Paz.",
+        summary: "Capital pequeña y muy segura, en uno de los países más pacíficos del Índice de Paz Global.",
         color: "#22C55E",
         subcategories: [
           { label: "Seguridad general", score: 10.0, desc: "Islandia lleva más de una década siendo el país más pacífico del mundo según el Índice Global de Paz." },
-          { label: "Seguridad nocturna", score: 9.5, desc: "Caminar de noche por cualquier zona de Reikiavik es completamente normal y seguro, sin excepción." },
+          { label: "Seguridad nocturna", score: 9.5, desc: "Caminar de noche por Reikiavik es normal y, en general, seguro." },
           { label: "Ambiente de la ciudad", score: 9.5, desc: "Comunidad pequeña donde el nivel de confianza social es prácticamente absoluto." },
         ],
       },
@@ -3946,11 +3946,11 @@ export const CITY_INSIGHTS = {
         id: "coste",
         label: "Coste de vida",
         icon: "💰",
-        score: 7.0,
-        summary: "Asequible, de las capitales más baratas de esta guía. Con 500–750€/mes se vive con comodidad.",
+        score: 6.0,
+        summary: "El portal de la Universidad Loyola calcula unos 900 € al mes (Vilnius University), con plaza en residencia compartida a 200–240 €.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 6.5, desc: "Habitaciones desde 280–420€. Užupis y el centro son algo más caros que Žvėrynas." },
+          { label: "Alojamiento", score: 6.5, desc: "La residencia de la Vilnius University cuesta 200–240 € por plaza en habitación compartida; el piso privado sale más caro, sobre todo en el casco antiguo, Užupis y Žvėrynas." },
           { label: "Comida y supermercados", score: 7.5, desc: "Maxima, Rimi e IKI cubren el día a día a precios bajos; los mercados locales ofrecen productos frescos económicos." },
           { label: "Transporte", score: 7.5, desc: "Abono estudiantil de transporte muy económico para una ciudad de tamaño compacto." },
           { label: "Ocio y gastos diarios", score: 7.0, desc: "Cervezas y salidas asequibles; la escena de café de Užupis es un plan barato y constante." },
@@ -3961,12 +3961,12 @@ export const CITY_INSIGHTS = {
         id: "alojamiento",
         label: "Alojamiento",
         icon: "🏠",
-        score: 7.0,
-        summary: "Mercado manejable con una comunidad Erasmus en crecimiento constante, sin la presión de otras capitales.",
+        score: 6.5,
+        summary: "La residencia universitaria es barata pero tiene plazas limitadas: hay que reservar en cuanto se abra el plazo.",
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 7.0, desc: "Oferta razonable para el tamaño de la comunidad internacional, especialmente fuera del corazón del casco antiguo." },
-          { label: "Precio", score: 7.5, desc: "280–420€ habitación, de los más bajos de toda esta guía." },
+          { label: "Precio", score: 7.5, desc: "200–240 € por plaza en la residencia de la Vilnius University (por orden de solicitud y con fianza de 300 €)." },
           { label: "Facilidad de búsqueda", score: 6.5, desc: "Aruodas.lt y grupos de Facebook de exchange students son los canales principales de búsqueda." },
           { label: "Residencias universitarias", score: 6.5, desc: "VU y VILNIUS TECH ofrecen residencias con cupos para exchange students, gestionadas por orden de solicitud." },
         ],
@@ -3980,7 +3980,7 @@ export const CITY_INSIGHTS = {
         summary: "Ambiente bohemio y creativo, con Užupis como epicentro cultural de una comunidad Erasmus en crecimiento.",
         color: "#8B5CF6",
         subcategories: [
-          { label: "Comunidad Erasmus", score: 7.0, desc: "ESN Vilnius organiza eventos regulares con una comunidad internacional cada vez más numerosa." },
+          { label: "Comunidad Erasmus", score: 7.0, desc: "ESN Vilnius University y ESN VILNIUS TECH organizan eventos regulares con una comunidad internacional cada vez más numerosa." },
           { label: "Ambiente internacional", score: 6.5, desc: "VU y VILNIUS TECH reciben estudiantes de decenas de países, con buen ambiente en ambos campus." },
           { label: "Fiesta y vida nocturna", score: 6.5, desc: "Casco antiguo y Užupis concentran bares con ambiente joven y precios muy razonables." },
           { label: "Eventos y actividades", score: 7.5, desc: "El día de la independencia de la 'República de Užupis' (1 de abril) es un evento único con mucho humor local." },
@@ -4320,21 +4320,21 @@ export const CITY_INSIGHTS = {
   bucarest: {
     heroImg: "https://images.unsplash.com/photo-1636196435721-e937d2ad9746?w=1600&q=85",
     tagline: "El 'Pequeño París' del Este, con su propio Arco del Triunfo, arquitectura Belle Époque y el edificio administrativo más pesado del mundo.",
-    atmosphere: "Contrastada y llena de energía. Bucarest huele a mici (albóndigas a la parrilla) en cualquier terraza del Centro Vechi y suena a la mezcla perfecta entre elegancia Belle Époque y el eco monumental del comunismo.",
+    atmosphere: "Contrastada y llena de energía. Bucarest huele a mici (albóndigas a la parrilla) en cualquier terraza del Centrul Vechi y suena a la mezcla perfecta entre elegancia Belle Époque y el eco monumental del comunismo.",
     scores: [
       // 1. COSTE DE VIDA
       {
         id: "coste",
         label: "Coste de vida",
         icon: "💰",
-        score: 8.5,
-        summary: "La capital más barata de toda esta guía. Con 400–650€/mes se vive muy bien, incluyendo salidas frecuentes.",
+        score: 7.5,
+        summary: "La Universidad de Bucarest calcula 570–720 € al mes: alquiler 250–400 €, gastos de la casa 100 €, comida 200 € y transporte 20 € (2023).",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 7.5, desc: "Habitaciones desde 200–350€, de los precios más bajos de toda Europa para una capital." },
+          { label: "Alojamiento", score: 7.5, desc: "Según la Universidad de Bucarest, el alquiler de un piso cuesta 250–400 € al mes según la zona, más unos 100 € de gastos (2023)." },
           { label: "Comida y supermercados", score: 8.5, desc: "Kaufland, Mega Image y Lidl cubren el día a día muy barato; comer fuera también es muy asequible." },
           { label: "Transporte", score: 8.0, desc: "Abono de metro y bus estudiantil muy económico para una ciudad grande y extensa." },
-          { label: "Ocio y gastos diarios", score: 8.5, desc: "Cervezas a 2-3€, entrada a clubs muy barata. La vida nocturna del Centro Vechi es asequible incluso saliendo a menudo." },
+          { label: "Ocio y gastos diarios", score: 8.5, desc: "Salir de bares es asequible; la vida nocturna del Centrul Vechi permite salir a menudo sin gastar mucho." },
         ],
       },
       // 2. ALOJAMIENTO
@@ -4347,7 +4347,7 @@ export const CITY_INSIGHTS = {
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 8.0, desc: "Oferta amplia en toda la ciudad, sin la escasez que sufren otras capitales de esta guía." },
-          { label: "Precio", score: 8.0, desc: "200–350€ habitación, de los más bajos de toda Europa para una capital de este tamaño." },
+          { label: "Precio", score: 8.0, desc: "250–400 € al mes por un piso de alquiler según la zona, más unos 100 € de gastos (Universidad de Bucarest, 2023)." },
           { label: "Facilidad de búsqueda", score: 7.0, desc: "Storia.ro y grupos de Facebook de exchange students son los canales principales de búsqueda." },
           { label: "Residencias universitarias", score: 6.5, desc: "UB y UPB ofrecen residencias con cupos para exchange students, gestionadas por orden de solicitud." },
         ],
@@ -4358,12 +4358,12 @@ export const CITY_INSIGHTS = {
         label: "Vida social y ambiente",
         icon: "🎉",
         score: 8.0,
-        summary: "Vida nocturna intensa en el Centro Vechi, considerada de las mejores de Europa del Este, con precios muy asequibles.",
+        summary: "Vida nocturna intensa en el Centrul Vechi, con precios asequibles.",
         color: "#8B5CF6",
         subcategories: [
           { label: "Comunidad Erasmus", score: 7.5, desc: "UB y UPB reciben una comunidad internacional creciente, con ESN organizando eventos regulares." },
           { label: "Ambiente internacional", score: 7.0, desc: "Ambiente internacional en aumento, especialmente en UPB gracias a su perfil técnico e ingenieril." },
-          { label: "Fiesta y vida nocturna", score: 9.0, desc: "El Centro Vechi concentra decenas de bares y clubs con ambiente hasta la madrugada a precios muy bajos." },
+          { label: "Fiesta y vida nocturna", score: 9.0, desc: "El Centrul Vechi concentra decenas de bares y clubs con ambiente hasta la madrugada a precios muy bajos." },
           { label: "Eventos y actividades", score: 8.0, desc: "Festivales de música, rooftops en verano y una escena cultural en pleno crecimiento." },
         ],
       },
@@ -4408,7 +4408,7 @@ export const CITY_INSIGHTS = {
         subcategories: [
           { label: "Naturaleza", score: 6.5, desc: "El parque Herăstrău, junto a un lago, ofrece un respiro verde dentro de la propia ciudad." },
           { label: "Clima", score: 5.5, desc: "Continental extremo, con veranos calurosos e inviernos fríos con nieve frecuente." },
-          { label: "Calidad de vida", score: 7.0, desc: "El coste de vida bajísimo permite disfrutar de la ciudad sin apenas restricciones económicas." },
+          { label: "Calidad de vida", score: 7.0, desc: "Un coste de vida moderado permite disfrutar de la ciudad sin grandes restricciones." },
           { label: "Autenticidad local", score: 7.5, desc: "El contraste entre el Arco del Triunfo, la arquitectura Belle Époque y el Palacio del Parlamento define el carácter único de la ciudad." },
           { label: "Estilo de vida", score: 7.0, desc: "Ritmo intenso, con una vida social muy activa y un coste que permite disfrutar sin grandes preocupaciones." },
         ],
@@ -4438,7 +4438,7 @@ export const CITY_INSIGHTS = {
         color: "#22C55E",
         subcategories: [
           { label: "Seguridad general", score: 6.5, desc: "Segura para estándares de gran capital, con las precauciones normales de cualquier ciudad extensa." },
-          { label: "Seguridad nocturna", score: 6.0, desc: "El Centro Vechi es seguro y muy transitado; conviene algo más de atención en zonas periféricas de noche." },
+          { label: "Seguridad nocturna", score: 6.0, desc: "El Centrul Vechi es seguro y muy transitado; conviene algo más de atención en zonas periféricas de noche." },
           { label: "Ambiente de la ciudad", score: 7.0, desc: "Ambiente generalmente cálido y acogedor, con la vida callejera activa hasta tarde." },
         ],
       },
@@ -4446,7 +4446,7 @@ export const CITY_INSIGHTS = {
   },
   sofia: {
     heroImg: "https://images.unsplash.com/photo-1753529179550-c6aff1b76e6e?w=1600&q=85",
-    tagline: "Una de las capitales más antiguas de Europa, con más de 7.000 años de historia y pistas de esquí a las puertas de la ciudad.",
+    tagline: "Una de las capitales más antiguas de Europa, con pistas de esquí a las puertas de la ciudad.",
     atmosphere: "Milenaria y sorprendentemente montañosa. Sofía huele a banitsa recién horneada en cualquier panadería y suena al eco ortodoxo de la Catedral Alexander Nevsky, con el monte Vitosha siempre presente al fondo.",
     scores: [
       // 1. COSTE DE VIDA
@@ -4455,13 +4455,13 @@ export const CITY_INSIGHTS = {
         label: "Coste de vida",
         icon: "💰",
         score: 8.7,
-        summary: "De las capitales más baratas de toda esta guía. Con 400–600€/mes se vive muy bien.",
+        summary: "Coste de vida bajo: comedor universitario desde 2,05 € el menú y abono de transporte para estudiantes de 7,50 € al mes (Sofia University, 2026).",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 7.5, desc: "Habitaciones desde 180–320€, de los precios más bajos de toda Europa para una capital." },
+          { label: "Alojamiento", score: 7.5, desc: "Las residencias de Studentski grad son lo más barato; un piso de un dormitorio ronda los 520 € fuera del centro y 680 € en el centro (Sofia University, agosto de 2026)." },
           { label: "Comida y supermercados", score: 8.5, desc: "Kaufland, Lidl y Billa cubren el día a día muy barato; comer fuera también es muy asequible." },
-          { label: "Transporte", score: 8.5, desc: "Abono de metro y bus estudiantil muy económico, con acceso directo a las pistas de Vitosha." },
-          { label: "Ocio y gastos diarios", score: 8.5, desc: "Cervezas a 2€, entrada a clubs muy barata. El forfait de esquí en Vitosha es de los más baratos de Europa." },
+          { label: "Transporte", score: 8.5, desc: "Abono mensual para estudiantes de 7,50 € en toda la red (Sofia University, 2026)." },
+          { label: "Ocio y gastos diarios", score: 8.5, desc: "Salir es asequible y el esquí en Vitosha permite hacer planes de montaña sin salir de la ciudad." },
         ],
       },
       // 2. ALOJAMIENTO
@@ -4474,7 +4474,7 @@ export const CITY_INSIGHTS = {
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 8.0, desc: "Oferta amplia en toda la ciudad, especialmente en Studentski grad, la 'ciudad estudiantil'." },
-          { label: "Precio", score: 8.0, desc: "180–320€ habitación, de los más bajos de toda Europa para una capital." },
+          { label: "Precio", score: 8.0, desc: "Residencias de Studentski grad a precio bajo; en el mercado privado, un piso de un dormitorio ronda los 520–680 € (Sofia University, 2026)." },
           { label: "Facilidad de búsqueda", score: 7.0, desc: "Imot.bg y grupos de Facebook de exchange students son los canales principales." },
           { label: "Residencias universitarias", score: 6.5, desc: "Sofia University y TU-Sofia ofrecen residencias en Studentski grad, con cupos limitados para exchange students." },
         ],
@@ -4515,12 +4515,12 @@ export const CITY_INSIGHTS = {
         label: "Ubicación y movilidad",
         icon: "🚆",
         score: 7.0,
-        summary: "El monte Vitosha está a solo 30 minutos en transporte público — una de las pocas capitales del mundo donde se puede esquiar el mismo día de clase.",
+        summary: "Al monte Vitosha se llega en transporte público, y se puede esquiar o hacer senderismo sin salir de la ciudad.",
         color: "#F59E0B",
         subcategories: [
           { label: "Transporte público", score: 7.5, desc: "Metro, tram y bus cubren bien la ciudad, con buen descuento estudiantil." },
           { label: "Ciudad caminable", score: 7.0, desc: "El centro histórico es compacto y caminable, con Vitosha visible desde casi cualquier punto." },
-          { label: "Vitosha a 30 minutos", score: 9.0, desc: "Transporte público directo a las pistas de esquí de Vitosha — único caso de capital europea con esta accesibilidad." },
+          { label: "Vitosha en transporte público", score: 9.0, desc: "Al monte Vitosha se llega en transporte público: conviene consultar recorrido y horario." },
           { label: "Conexiones internacionales", score: 6.0, desc: "Vuelos baratos a otras capitales del Este; menos rutas directas que capitales occidentales." },
         ],
       },
@@ -4530,13 +4530,13 @@ export const CITY_INSIGHTS = {
         label: "Estilo de vida y entorno",
         icon: "🏔️",
         score: 7.5,
-        summary: "Más de 7.000 años de historia continua conviviendo con una montaña que ofrece esquí, senderismo y naturaleza a las puertas de la ciudad.",
+        summary: "Miles de años de historia conviviendo con una montaña que ofrece esquí, senderismo y naturaleza a las puertas de la ciudad.",
         color: "#3F7A7D",
         subcategories: [
-          { label: "Naturaleza", score: 9.0, desc: "El monte Vitosha, con esquí en invierno y senderismo en verano, es un parque natural a 30 minutos del centro." },
+          { label: "Naturaleza", score: 9.0, desc: "El monte Vitosha, con esquí en invierno y senderismo en verano, es un parque natural junto a la ciudad." },
           { label: "Clima", score: 6.0, desc: "Continental con veranos calurosos e inviernos fríos con nieve habitual en la montaña." },
-          { label: "Calidad de vida", score: 7.5, desc: "El coste de vida bajísimo permite disfrutar de la ciudad y la montaña sin apenas restricciones." },
-          { label: "Autenticidad local", score: 8.5, desc: "Más de 7.000 años de historia continua, entre las capitales más antiguas de Europa, sin artificio turístico." },
+          { label: "Calidad de vida", score: 7.5, desc: "El coste de vida bajo permite disfrutar de la ciudad y la montaña sin grandes restricciones." },
+          { label: "Autenticidad local", score: 8.5, desc: "Una de las capitales más antiguas de Europa, con la Sérdica romana a la vista en el centro, sin artificio turístico." },
           { label: "Estilo de vida", score: 7.5, desc: "Ritmo tranquilo, con la montaña siempre presente como parte del día a día, incluso entre semana." },
         ],
       },
@@ -5529,10 +5529,10 @@ export const CITY_INSIGHTS = {
     scores: [
       {
         id: "coste", label: "Coste de vida", icon: "💰", score: 5.5,
-        summary: "Coste de vida típico de Suecia, con la ventaja de ser más barata que Estocolmo.",
+        summary: "Lund University calcula unos 11.000 SEK al mes (unos 980 €) sin contar el transporte (2026/27); en bici, el transporte apenas suma.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 5.0, desc: "Habitaciones desde 450–600€, gestionadas en gran parte por AF Bostäder, la cooperativa estudiantil." },
+          { label: "Alojamiento", score: 5.0, desc: "LU Accommodation cobra 4.000–8.000 SEK al mes (unos 355–710 €); AF Bostäder, la fundación de vivienda estudiantil, es la otra gran opción." },
           { label: "Comida y supermercados", score: 6.0, desc: "ICA y Lidl cubren la compra básica; los precios suecos son altos pero manejables con planificación." },
           { label: "Transporte", score: 7.5, desc: "La bici cubre casi toda la ciudad sin coste; Skånetrafiken para salir de Lund tiene tarifa estudiante." },
           { label: "Ocio y gastos diarios", score: 5.0, desc: "Salir de fiesta es caro para estándares europeos, aunque las 'naciones' estudiantiles ofrecen alternativas más baratas." },
@@ -5544,9 +5544,9 @@ export const CITY_INSIGHTS = {
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 5.5, desc: "AF Bostäder gestiona miles de plazas específicas para estudiantes, con proceso de solicitud claro." },
-          { label: "Precio", score: 5.0, desc: "450–600€ de media por habitación en corredor o pequeño estudio estudiantil." },
+          { label: "Precio", score: 5.0, desc: "4.000–8.000 SEK al mes (unos 355–710 €) en LU Accommodation, según el tipo de habitación." },
           { label: "Facilidad de búsqueda", score: 6.0, desc: "El sistema centralizado de AF Bostäder simplifica mucho la búsqueda frente a otras ciudades europeas." },
-          { label: "Residencias universitarias", score: 6.5, desc: "La mayoría de exchange students consigue plaza en residencias específicas para estudiantes internacionales." },
+          { label: "Residencias universitarias", score: 6.5, desc: "Los estudiantes de intercambio pueden solicitar LU Accommodation, normalmente sin garantía de plaza." },
         ],
       },
       {
@@ -5578,8 +5578,8 @@ export const CITY_INSIGHTS = {
         subcategories: [
           { label: "Transporte público", score: 7.5, desc: "Skånetrafiken conecta con toda la región de Escania de forma eficiente." },
           { label: "Ciudad caminable", score: 8.5, desc: "Centro histórico pequeño, recorrible a pie o en bici en minutos." },
-          { label: "Conexiones internacionales", score: 9.0, desc: "Aeropuerto de Copenhague a 45 minutos; Malmö a 15 minutos en tren." },
-          { label: "Escapadas de fin de semana", score: 8.5, desc: "Copenhague a 35 minutos cruzando el puente de Öresund — otro país en menos de una hora." },
+          { label: "Conexiones internacionales", score: 9.0, desc: "Aeropuerto de Copenhague a unos 35–40 minutos en tren; Malmö a unos 15." },
+          { label: "Escapadas de fin de semana", score: 8.5, desc: "Copenhague a unos 50 minutos cruzando el puente de Öresund — otro país en menos de una hora." },
         ],
       },
       {
@@ -5623,25 +5623,25 @@ export const CITY_INSIGHTS = {
     atmosphere: "Innsbruck huele a nieve y a pino en cuanto sales del casco histórico, y suena al eco de los teleféricos subiendo hacia el Nordkette entre las conversaciones de esquiadores y estudiantes.",
     scores: [
       {
-        id: "coste", label: "Coste de vida", icon: "💰", score: 5.8,
-        summary: "Más asequible que Viena o Salzburgo, aunque el equipo y los forfaits de esquí son un gasto añadido a tener en cuenta.",
+        id: "coste", label: "Coste de vida", icon: "💰", score: 3.5,
+        summary: "El MCI calcula 1.370–2.000 € al mes, con 500–1.000 € de alojamiento; el equipo y los forfaits de esquí van aparte.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 5.5, desc: "Habitaciones desde 450–600€; algo más barato que las grandes capitales austriacas." },
+          { label: "Alojamiento", score: 5.5, desc: "500–1.000 € al mes por habitación individual o estudio con suministros, según el MCI." },
           { label: "Comida y supermercados", score: 6.5, desc: "Spar y Hofer (Aldi austriaco) cubren la compra básica a precios razonables." },
-          { label: "Transporte", score: 6.5, desc: "El abono IVB con descuento estudiantil incluye los buses de esquí en temporada." },
+          { label: "Transporte", score: 6.5, desc: "Ticket semestral de IVB para estudiantes: 145,70 € en la ciudad (Universität Innsbruck); los buses de esquí tienen sus propias condiciones." },
           { label: "Ocio y gastos diarios", score: 5.0, desc: "Los forfaits de esquí, aunque con descuento estudiantil, son un gasto recurrente en invierno." },
         ],
       },
       {
-        id: "alojamiento", label: "Alojamiento", icon: "🏠", score: 5.5,
-        summary: "Mercado moderado, con oferta suficiente gracias al tamaño relativamente pequeño de la ciudad.",
+        id: "alojamiento", label: "Alojamiento", icon: "🏠", score: 4.5,
+        summary: "Mercado difícil, sobre todo en invierno: hay que buscar con mucha antelación.",
         color: "#EF4444",
         subcategories: [
-          { label: "Disponibilidad", score: 5.5, desc: "Oferta razonable para una ciudad de este tamaño, aunque limitada en comparación con Viena." },
-          { label: "Precio", score: 5.5, desc: "450–600€ de media por habitación en zonas bien conectadas con el centro." },
+          { label: "Disponibilidad", score: 5.5, desc: "Oferta limitada y mucha demanda, sobre todo en invierno." },
+          { label: "Precio", score: 5.5, desc: "500–1.000 € al mes por habitación individual o estudio con suministros, según el MCI." },
           { label: "Facilidad de búsqueda", score: 5.5, desc: "OeAD y la propia universidad ofrecen listados de alojamiento para estudiantes internacionales." },
-          { label: "Residencias universitarias", score: 6.0, desc: "Varias residencias gestionadas por OeAD con buena disponibilidad para exchange students." },
+          { label: "Residencias universitarias", score: 6.0, desc: "Residencias de OeAD Housing con prioridad para estudiantes de Erasmus+, sin plaza garantizada." },
         ],
       },
       {
@@ -5671,7 +5671,7 @@ export const CITY_INSIGHTS = {
         summary: "Transporte eficiente dentro de la ciudad, con acceso directo a estaciones de esquí y a los Alpes en minutos.",
         color: "#F59E0B",
         subcategories: [
-          { label: "Transporte público", score: 7.5, desc: "IVB cubre la ciudad, con buses específicos a las estaciones de esquí en temporada de invierno." },
+          { label: "Transporte público", score: 7.5, desc: "IVB cubre la ciudad; en invierno hay buses a las estaciones de esquí, con sus propias condiciones." },
           { label: "Ciudad caminable", score: 8.0, desc: "Centro histórico compacto, muy paseable y con los Alpes visibles desde casi cualquier calle." },
           { label: "Conexiones internacionales", score: 7.0, desc: "Aeropuerto propio con vuelos limitados; Múnich a 2 horas en tren para más conexiones." },
           { label: "Escapadas de fin de semana", score: 8.5, desc: "Estaciones de esquí a 20-30 minutos; los lagos y valles tiroleses a un bus de distancia en verano." },
@@ -5684,7 +5684,7 @@ export const CITY_INSIGHTS = {
         subcategories: [
           { label: "Naturaleza", score: 9.8, desc: "Los Alpes literalmente al final de la calle principal, con senderismo en verano y esquí en invierno." },
           { label: "Clima", score: 6.5, desc: "Alpino, con inviernos largos y nevados y veranos suaves; ideal si te gusta la nieve." },
-          { label: "Calidad de vida", score: 9.0, desc: "Ciudad pequeña, ordenada y con una calidad de vida altísima según cualquier ranking europeo." },
+          { label: "Calidad de vida", score: 9.0, desc: "Ciudad pequeña, ordenada y con una calidad de vida muy alta." },
           { label: "Autenticidad local", score: 8.5, desc: "Fuerte identidad tirolesa, con tradiciones de montaña muy presentes en la vida cotidiana." },
           { label: "Estilo de vida", score: 9.5, desc: "Combinar clases universitarias con esquí o senderismo cada semana es la gran singularidad de esta ciudad." },
         ],
@@ -5701,12 +5701,12 @@ export const CITY_INSIGHTS = {
         ],
       },
       {
-        id: "seguridad", label: "Seguridad", icon: "🛡️", score: 9.3,
-        summary: "Una de las ciudades más seguras de Austria, con criminalidad prácticamente inexistente.",
+        id: "seguridad", label: "Seguridad", icon: "🛡️", score: 8.8,
+        summary: "Ciudad tranquila, con un nivel de seguridad alto.",
         color: "#22C55E",
         subcategories: [
           { label: "Seguridad general", score: 9.5, desc: "Criminalidad muy baja, en línea con el resto de ciudades austriacas de tamaño medio." },
-          { label: "Seguridad nocturna", score: 9.0, desc: "Calles seguras y tranquilas a cualquier hora, incluso en el Altstadt de madrugada." },
+          { label: "Seguridad nocturna", score: 9.0, desc: "Calles tranquilas de noche, incluido el Altstadt." },
           { label: "Ambiente de la ciudad", score: 9.5, desc: "Ciudad extremadamente ordenada, limpia y con un ambiente general muy relajado." },
         ],
       },
@@ -6189,15 +6189,15 @@ export const CITY_INSIGHTS = {
   },
   uppsala: {
     heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Uppsala_domkyrka_December_2024_01.jpg/1920px-Uppsala_domkyrka_December_2024_01.jpg",
-    tagline: "La universidad más antigua de Escandinavia y una vida de 'naciones' estudiantiles que no existe en ningún otro lugar.",
+    tagline: "La universidad más antigua de Escandinavia y una vida de 'naciones' estudiantiles que marca toda la ciudad.",
     atmosphere: "Uppsala huele a canela recién horneada (kanelbullar) en cualquier fika, y suena a campanas de catedral gótica mezcladas con el bullicio de las naciones estudiantiles un jueves cualquiera.",
     scores: [
       {
         id: "coste", label: "Coste de vida", icon: "💰", score: 5.5,
-        summary: "Cara como el resto de Suecia, aunque algo más asequible que Estocolmo gracias a su tamaño más manejable.",
+        summary: "Uppsala universitet calcula 9.500–11.600 SEK al mes (unos 845–1.030 €), en un ejemplo que no tiene en cuenta la inflación actual.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 4.5, desc: "Habitación desde 450–600€, con una demanda muy alta frente a la oferta disponible." },
+          { label: "Alojamiento", score: 4.5, desc: "Alquiler de 4.000–6.500 SEK al mes (unos 355–580 €) según la universidad, con una demanda muy alta." },
           { label: "Comida y supermercados", score: 5.5, desc: "Supermercados como Lidl y Willys ayudan a mantener el presupuesto bajo control." },
           { label: "Transporte", score: 6.5, desc: "La bici cubre la mayoría de trayectos; el abono UL sale rentable con descuento de estudiante." },
           { label: "Ocio y gastos diarios", score: 5.5, desc: "Las naciones ofrecen comida y bebida a precio estudiante, mucho más barato que un bar normal." },
@@ -6208,9 +6208,9 @@ export const CITY_INSIGHTS = {
         summary: "El punto débil de Uppsala: la escasez de vivienda estudiantil sueca se nota también aquí, aunque menos que en Estocolmo.",
         color: "#EF4444",
         subcategories: [
-          { label: "Disponibilidad", score: 4.0, desc: "Uppsala Studentbostäder gestiona colas de espera que a veces superan el año." },
-          { label: "Precio", score: 5.0, desc: "450–600€ de media, algo más asequible que Estocolmo pero aún alto para Erasmus estudiantes con presupuesto ajustado." },
-          { label: "Facilidad de búsqueda", score: 4.0, desc: "Registrarse en la cola de Studentbostäder el mismo día de la admisión es clave para tener opciones." },
+          { label: "Disponibilidad", score: 4.0, desc: "La oferta es escasa; los estudiantes de intercambio tienen una convocatoria propia en la Uppsala University Housing Office (UUHO)." },
+          { label: "Precio", score: 5.0, desc: "4.000–6.500 SEK al mes (unos 355–580 €) según la universidad, alto para un presupuesto ajustado." },
+          { label: "Facilidad de búsqueda", score: 4.0, desc: "Solicita en la UUHO en cuanto abra la convocatoria para intercambio: se puede pedir antes de tener la carta de aceptación." },
           { label: "Residencias universitarias", score: 5.0, desc: "Existen plazas reservadas para exchange students a través de la universidad, aunque limitadas." },
         ],
       },
@@ -6222,7 +6222,7 @@ export const CITY_INSIGHTS = {
           { label: "Comunidad Erasmus", score: 8.5, desc: "ESN Uppsala y las propias naciones organizan actividades constantes para internacionales." },
           { label: "Ambiente internacional", score: 8.5, desc: "Alta proporción de estudiantes internacionales gracias a la reputación de la universidad." },
           { label: "Fiesta y vida nocturna", score: 9.0, desc: "Las 13 naciones organizan gasques (cenas de gala) y fiestas temáticas durante todo el año." },
-          { label: "Eventos y actividades", score: 9.0, desc: "Valborg el 30 de abril reúne a decenas de miles de personas en la mayor fiesta de primavera de Suecia." },
+          { label: "Eventos y actividades", score: 9.0, desc: "Valborg, el 30 de abril, es la mayor celebración estudiantil del año en Uppsala." },
         ],
       },
       {
@@ -6266,8 +6266,8 @@ export const CITY_INSIGHTS = {
         subcategories: [
           { label: "Mercado laboral", score: 6.0, desc: "Economía centrada en la universidad, la investigación y el sector salud/biotecnología." },
           { label: "Prácticas", score: 7.0, desc: "Fuerte tradición en medicina, farmacia y ciencias, con conexiones a empresas como GE Healthcare o Cytiva." },
-          { label: "Empresas relevantes", score: 6.5, desc: "Uppsala BIO agrupa un clúster relevante de empresas de biotecnología en la región." },
-          { label: "Oportunidades para estudiantes", score: 6.5, desc: "El sistema sueco facilita compaginar estudios con trabajos a tiempo parcial." },
+          { label: "Empresas relevantes", score: 6.5, desc: "STUNS Life Science agrupa un clúster relevante de empresas de biotecnología en la región." },
+          { label: "Oportunidades para estudiantes", score: 5.5, desc: "Se puede trabajar a tiempo parcial, pero la universidad avisa de que es muy difícil encontrarlo y no conviene contar con él para el presupuesto." },
         ],
       },
       {
@@ -6569,34 +6569,34 @@ export const CITY_INSIGHTS = {
   },
   "cluj-napoca": {
     heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Romania-2382_-_View_from_Hotel_%287794313314%29.jpg/1920px-Romania-2382_-_View_from_Hotel_%287794313314%29.jpg",
-    tagline: "El 'Silicon Valley' rumano con la vida nocturna estudiantil más animada de Europa del Este.",
-    atmosphere: "Cluj-Napoca huele a café de especialidad en Piața Unirii y suena a bajos de festival flotando desde el parque central en verano, mezclados con el bullicio constante de la mayor población universitaria de Rumanía.",
+    tagline: "El 'Silicon Valley' rumano, con una vida nocturna estudiantil muy animada.",
+    atmosphere: "Cluj-Napoca huele a café de especialidad en Piața Unirii y suena a bajos de festival flotando desde el parque central en verano, mezclados con el bullicio constante de sus estudiantes, con la Babeș-Bolyai, la mayor universidad de Rumanía.",
     scores: [
       {
-        id: "coste", label: "Coste de vida", icon: "💰", score: 9.0,
-        summary: "Uno de los costes de vida más bajos de esta guía, similar a Bucarest pero con menos tamaño y caos.",
+        id: "coste", label: "Coste de vida", icon: "💰", score: 8.5,
+        summary: "Coste de vida bajo, aunque el alquiler privado ha subido con el sector tecnológico.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 8.0, desc: "Habitación desde 200–300€, de las más baratas entre las ciudades universitarias grandes de Europa." },
+          { label: "Alojamiento", score: 8.0, desc: "Las residencias de la UBB son muy baratas; el alquiler privado ha subido y pesa más en el presupuesto." },
           { label: "Comida y supermercados", score: 9.0, desc: "Mercados locales y restaurantes tradicionales rumanos son muy económicos." },
           { label: "Transporte", score: 8.5, desc: "El transporte público (bus, tranvía, trolebús) es barato y con buena cobertura." },
-          { label: "Ocio y gastos diarios", score: 9.5, desc: "Salir de bares y clubs en Centru es de lo más barato de toda esta guía." },
+          { label: "Ocio y gastos diarios", score: 9.5, desc: "Salir de bares y clubs en Centru es barato." },
         ],
       },
       {
-        id: "alojamiento", label: "Alojamiento", icon: "🏠", score: 7.8,
-        summary: "Mercado accesible, con precios en aumento por el auge del sector tech pero aún muy por debajo de Europa occidental.",
+        id: "alojamiento", label: "Alojamiento", icon: "🏠", score: 7.3,
+        summary: "Residencias universitarias baratas pero muy solicitadas; el alquiler privado sube por el auge del sector tech.",
         color: "#EF4444",
         subcategories: [
-          { label: "Disponibilidad", score: 7.5, desc: "Buena oferta de pisos compartidos gracias a la enorme población universitaria." },
-          { label: "Precio", score: 8.0, desc: "200–300€ de media, aunque ha subido con el crecimiento del sector tecnológico local." },
+          { label: "Disponibilidad", score: 7.5, desc: "Hay pisos compartidos, pero la demanda de una ciudad tan universitaria hace que convenga buscar con tiempo." },
+          { label: "Precio", score: 8.0, desc: "Residencia de la UBB a precio muy bajo; el piso privado ha subido con el crecimiento del sector tecnológico." },
           { label: "Facilidad de búsqueda", score: 7.0, desc: "Grupos de Facebook y portales locales (OLX) facilitan encontrar piso rápido." },
           { label: "Residencias universitarias", score: 7.5, desc: "La Babeș-Bolyai ofrece residencias muy económicas, aunque con demanda alta." },
         ],
       },
       {
         id: "vida_social", label: "Vida social y ambiente", icon: "🎉", score: 8.8,
-        summary: "Probablemente la vida nocturna estudiantil más intensa de Europa del Este, apoyada en el festival Untold.",
+        summary: "Vida nocturna estudiantil muy intensa, con el festival Untold en verano.",
         color: "#8B5CF6",
         subcategories: [
           { label: "Comunidad Erasmus", score: 8.5, desc: "ESN Cluj-Napoca organiza excursiones a los Cárpatos y a Transilvania constantemente." },
@@ -6672,10 +6672,10 @@ export const CITY_INSIGHTS = {
         summary: "Cara para el estándar europeo, aunque bastante más asequible que Dublín, con la que comparte la crisis nacional de vivienda.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 4.0, desc: "Habitación desde 550–700€, cara para el tamaño de la ciudad debido a la escasez de vivienda irlandesa." },
+          { label: "Alojamiento", score: 4.0, desc: "Alquiler caro para el tamaño de la ciudad, por la escasez de vivienda en Irlanda." },
           { label: "Comida y supermercados", score: 5.5, desc: "Supermercados como Lidl y Aldi ayudan a mantener el gasto en comida bajo control." },
           { label: "Transporte", score: 6.0, desc: "Ciudad compacta y caminable; el bus local cubre lo que quede fuera de alcance a pie." },
-          { label: "Ocio y gastos diarios", score: 4.5, desc: "Una pinta en un pub del centro ronda 5,50–6,50€, en línea con el resto de Irlanda." },
+          { label: "Ocio y gastos diarios", score: 4.5, desc: "Salir de pubs tiene precios en línea con el resto de Irlanda, altos para un estudiante." },
         ],
       },
       {
@@ -6684,7 +6684,7 @@ export const CITY_INSIGHTS = {
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 3.5, desc: "Oferta muy limitada frente a la demanda; muchos estudiantes acaban compartiendo habitación." },
-          { label: "Precio", score: 4.0, desc: "550–700€ de media, alto para el tamaño de la ciudad." },
+          { label: "Precio", score: 4.0, desc: "Alto para el tamaño de la ciudad; las plazas en residencia se agotan pronto." },
           { label: "Facilidad de búsqueda", score: 3.5, desc: "Conviene empezar a buscar con seis meses de antelación como mínimo." },
           { label: "Residencias universitarias", score: 5.0, desc: "La University of Galway ofrece residencias en campus, muy solicitadas por su fiabilidad." },
         ],
@@ -6719,7 +6719,7 @@ export const CITY_INSIGHTS = {
           { label: "Transporte público", score: 5.5, desc: "Bus Éireann cubre la ciudad; suficiente para una ciudad de este tamaño." },
           { label: "Ciudad caminable", score: 8.0, desc: "Centro pequeño y totalmente caminable, con el paseo de Salthill a un paso." },
           { label: "Conexiones internacionales", score: 4.0, desc: "Sin aeropuerto internacional propio relevante; Dublín, a 2h30 en bus, es el hub principal." },
-          { label: "Escapadas de fin de semana", score: 8.5, desc: "Los acantilados de Moher, Connemara y las Islas Aran, todas a menos de una hora y media." },
+          { label: "Escapadas de fin de semana", score: 8.5, desc: "Los acantilados de Moher (hora y media por carretera), Connemara y las Islas Aran (ferry de temporada)." },
         ],
       },
       {
@@ -6854,15 +6854,15 @@ export const CITY_INSIGHTS = {
   },
   malmo: {
     heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Malm%C3%B6%E2%80%93flygbild_06_september_2014.jpg/1920px-Malm%C3%B6%E2%80%93flygbild_06_september_2014.jpg",
-    tagline: "Desayuna en Suecia y cena en Dinamarca: el puente de Öresund lo hace posible en 35 minutos.",
+    tagline: "Desayuna en Suecia y cena en Dinamarca: el puente de Öresund lo hace posible en unos 40 minutos.",
     atmosphere: "Malmö huele a canela y cardamomo en las panaderías de Möllevången, y suena a decenas de idiomas mezclándose en el mercado de Möllevångstorget bajo la silueta torcida del Turning Torso.",
     scores: [
       {
         id: "coste", label: "Coste de vida", icon: "💰", score: 5.8,
-        summary: "Más asequible que Estocolmo, aunque cara según el estándar europeo general, como el resto de Suecia.",
+        summary: "Malmö University calcula unos 11.500 SEK al mes (unos 1.020 €) con alojamiento, comida, transporte y ocio.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 5.0, desc: "Habitación desde 450–600€, algo más asequible que Lund o Estocolmo." },
+          { label: "Alojamiento", score: 5.0, desc: "Malmö University calcula unos 6.200 SEK al mes de alojamiento (unos 550 €)." },
           { label: "Comida y supermercados", score: 5.5, desc: "Supermercados como Lidl y Willys mantienen el gasto en comida razonable para el estándar sueco." },
           { label: "Transporte", score: 7.0, desc: "Ciudad muy ciclable; Skånetrafiken cubre el resto con buen descuento estudiantil." },
           { label: "Ocio y gastos diarios", score: 5.5, desc: "Salir de bares en Suecia tiene precios altos, algo suavizados por la vida social gratuita al aire libre." },
@@ -6874,7 +6874,7 @@ export const CITY_INSIGHTS = {
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 5.0, desc: "MKB y otras gestoras públicas ofrecen colas de vivienda, aunque con menos presión que en Estocolmo." },
-          { label: "Precio", score: 5.5, desc: "450–600€ de media, moderado para el estándar sueco." },
+          { label: "Precio", score: 5.5, desc: "Unos 6.200 SEK al mes (unos 550 €) en el presupuesto de Malmö University." },
           { label: "Facilidad de búsqueda", score: 5.0, desc: "Conviene registrarse en las colas de vivienda en cuanto se confirma la plaza de intercambio." },
           { label: "Residencias universitarias", score: 5.5, desc: "Malmö University ofrece opciones de residencia para exchange students, aunque limitadas." },
         ],
@@ -6903,13 +6903,13 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "movilidad", label: "Ubicación y movilidad", icon: "🚆", score: 8.5,
-        summary: "Posición única en Europa: la única ciudad de esta guía conectada por puente directo con otro país en menos de 40 minutos.",
+        summary: "Conectada por puente y tren directo con Copenhague, a unos 40 minutos.",
         color: "#F59E0B",
         subcategories: [
           { label: "Transporte público", score: 8.0, desc: "Skånetrafiken cubre bus y tren regional con buen descuento de estudiante." },
           { label: "Ciudad caminable/ciclable", score: 8.5, desc: "Ciudad plana y muy ciclable, con infraestructura de bici de nivel escandinavo." },
           { label: "Conexiones internacionales", score: 9.0, desc: "El aeropuerto de Copenhague-Kastrup está a menos de 30 minutos en tren, con vuelos a todo el mundo." },
-          { label: "Escapadas de fin de semana", score: 9.5, desc: "Copenhague a 35 minutos en tren por el puente de Öresund; Lund a 15 minutos." },
+          { label: "Escapadas de fin de semana", score: 9.5, desc: "Copenhague a unos 40 minutos en tren por el puente de Öresund; Lund a unos 15." },
         ],
       },
       {
@@ -6921,7 +6921,7 @@ export const CITY_INSIGHTS = {
           { label: "Clima", score: 6.5, desc: "Oceánico suavizado por el estrecho de Öresund, más templado que el resto de Suecia." },
           { label: "Calidad de vida", score: 8.0, desc: "Ciudad moderna, bien planificada y con inversión constante en espacio público." },
           { label: "Autenticidad local", score: 7.5, desc: "Combina tradición sueca con una identidad multicultural muy propia de Malmö." },
-          { label: "Estilo de vida", score: 8.5, desc: "El acceso diario a dos países distintos hace de Malmö una experiencia de vida única en Europa." },
+          { label: "Estilo de vida", score: 8.5, desc: "El acceso diario a dos países distintos hace de Malmö una experiencia de vida muy particular." },
         ],
       },
       {
@@ -6932,7 +6932,7 @@ export const CITY_INSIGHTS = {
           { label: "Mercado laboral", score: 6.5, desc: "Sector servicios, diseño y tecnología en expansión tras la reconversión del antiguo puerto industrial." },
           { label: "Prácticas", score: 6.5, desc: "Malmö University tiene buena conexión con empresas de la región del Öresund, incluyendo Copenhague." },
           { label: "Empresas relevantes", score: 7.0, desc: "La región de Öresund (Malmö-Copenhague) concentra un clúster relevante de biotech y ciencias de la vida." },
-          { label: "Oportunidades para estudiantes", score: 7.0, desc: "El acceso al mercado laboral danés, a solo 35 minutos, multiplica las oportunidades disponibles." },
+          { label: "Oportunidades para estudiantes", score: 7.0, desc: "El acceso al mercado laboral danés, a unos 40 minutos, multiplica las oportunidades disponibles." },
         ],
       },
       {
@@ -6949,15 +6949,15 @@ export const CITY_INSIGHTS = {
   },
   aarhus: {
     heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Drone_photo_of_Dokk1_in_Aarhus%2C_Denmark.jpg/1920px-Drone_photo_of_Dokk1_in_Aarhus%2C_Denmark.jpg",
-    tagline: "Un cuarto de la población es estudiante en la ciudad danesa más joven y ciclista del país.",
+    tagline: "Una ciudad joven, estudiantil y ciclista, con playas a un paseo en bici.",
     atmosphere: "Aarhus huele a canela y café de especialidad en Latinerkvarteret, y suena a timbres de bici mezclados con el rumor del mar en Tangkrogen cualquier tarde soleada de mayo.",
     scores: [
       {
-        id: "coste", label: "Coste de vida", icon: "💰", score: 4.3,
-        summary: "Cara para el estándar europeo, aunque bastante más asequible que Copenhague.",
+        id: "coste", label: "Coste de vida", icon: "💰", score: 5.0,
+        summary: "Aarhus University calcula unos 1.000 € al mes; sus partidas suman 805–1.055 €, con 350–600 € de alojamiento (2026/27).",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 4.0, desc: "Habitación desde 500–650€, por debajo de Copenhague pero aún alta para el estándar europeo." },
+          { label: "Alojamiento", score: 4.0, desc: "350–600 € al mes de alojamiento según Aarhus University (2026/27)." },
           { label: "Comida y supermercados", score: 5.0, desc: "Netto y Rema 1000 mantienen el gasto en comida algo más controlado que en la capital." },
           { label: "Transporte", score: 6.5, desc: "La bici cubre casi todo; Midttrafik tiene buen descuento estudiantil para el resto." },
           { label: "Ocio y gastos diarios", score: 4.0, desc: "Salir de bares en Dinamarca es caro en cualquier ciudad, Aarhus incluida." },
@@ -6968,8 +6968,8 @@ export const CITY_INSIGHTS = {
         summary: "Mercado tensionado como en toda Dinamarca, aunque algo más accesible que en la capital.",
         color: "#EF4444",
         subcategories: [
-          { label: "Disponibilidad", score: 3.5, desc: "Colegios mayores gestionados por Kollegiernes Kontor con demanda muy alta." },
-          { label: "Precio", score: 4.5, desc: "500–650€ de media, por debajo de Copenhague pero alto para el estándar general." },
+          { label: "Disponibilidad", score: 3.5, desc: "Colegios mayores gestionados por el Kollegiekontoret i Aarhus, con demanda muy alta." },
+          { label: "Precio", score: 4.5, desc: "350–600 € al mes según Aarhus University (2026/27), alto para el estándar general." },
           { label: "Facilidad de búsqueda", score: 4.0, desc: "Conviene registrarse en las colas de vivienda en cuanto se confirma la plaza de intercambio." },
           { label: "Residencias universitarias", score: 4.5, desc: "AU ofrece plazas para exchange students, aunque limitadas y muy solicitadas." },
         ],
@@ -6992,7 +6992,7 @@ export const CITY_INSIGHTS = {
         subcategories: [
           { label: "Nivel de inglés", score: 9.5, desc: "Prácticamente toda la ciudad funciona en inglés sin ningún problema." },
           { label: "Actitud local", score: 8.0, desc: "Daneses relajados y directos, acostumbrados a la enorme comunidad internacional universitaria." },
-          { label: "Integración con locales", score: 7.5, desc: "El sistema de 'buddy' de la universidad conecta a cada exchange student con un local desde el primer día." },
+          { label: "Integración con locales", score: 7.5, desc: "La mayoría de departamentos de la universidad ofrece un mentor o buddy a los estudiantes de intercambio." },
           { label: "Facilidad para hacer amigos", score: 9.0, desc: "El tamaño compacto de la ciudad y la alta proporción de estudiantes facilita mucho el contacto." },
         ],
       },
@@ -11039,10 +11039,10 @@ export const CITY_INSIGHTS = {
     scores: [
       {
         id: "coste", label: "Coste de vida", icon: "💰", score: 4.3,
-        summary: "Cara para el estándar europeo, aunque algo más asequible que Estocolmo.",
+        summary: "La Universidad de Gotemburgo calcula 10.525–17.525 SEK al mes (unos 935–1.560 €), con alojamiento, comida, transporte y otros gastos.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 3.8, desc: "Habitación desde 500–650€, alta aunque por debajo de Estocolmo." },
+          { label: "Alojamiento", score: 3.8, desc: "Según la universidad, 4.000–7.500 SEK al mes (unos 355–670 €) por una vivienda de estudiante individual." },
           { label: "Comida y supermercados", score: 5.5, desc: "Supermercados como Lidl y Willys mantienen el gasto en comida algo más controlado." },
           { label: "Transporte", score: 6.5, desc: "Abono Västtrafik con buen descuento estudiantil para tranvía y bus." },
           { label: "Ocio y gastos diarios", score: 4.5, desc: "Salir de bares tiene precios altos, típicos del estándar sueco." },
@@ -11054,7 +11054,7 @@ export const CITY_INSIGHTS = {
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 3.8, desc: "SGS Studentbostäder gestiona colas de espera, aunque menos saturadas que en Estocolmo." },
-          { label: "Precio", score: 4.0, desc: "500–650€ de media, moderado para el estándar sueco." },
+          { label: "Precio", score: 4.0, desc: "4.000–7.500 SEK al mes (unos 355–670 €) en vivienda de estudiante; el piso privado pequeño, 6.000–10.000 SEK." },
           { label: "Facilidad de búsqueda", score: 3.8, desc: "Conviene registrarse en la cola de vivienda en cuanto se confirma la admisión." },
           { label: "Residencias universitarias", score: 4.5, desc: "Buena oferta de residencias, aunque conviene solicitar con mucha antelación." },
         ],
@@ -11323,11 +11323,11 @@ export const CITY_INSIGHTS = {
     atmosphere: "Turku huele a salmón ahumado en el mercado junto al río Aura, y suena a música flotando desde los bares en barcos reconvertidos que se amontonan en sus orillas cada primavera, en cuanto el hielo empieza a derretirse.",
     scores: [
       {
-        id: "coste", label: "Coste de vida", icon: "💰", score: 5.0,
-        summary: "Más asequible que Helsinki, con un ambiente universitario que muchos consideran el mejor del país.",
+        id: "coste", label: "Coste de vida", icon: "💰", score: 6.0,
+        summary: "La Universidad de Turku calcula 600–1.000 € al mes según el alquiler, sin contar el ocio (2026/27).",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 4.5, desc: "Habitación desde 450–550€, por debajo de Helsinki." },
+          { label: "Alojamiento", score: 4.5, desc: "La universidad calcula 300–500 € al mes en vivienda de estudiante." },
           { label: "Comida y supermercados", score: 5.5, desc: "Supermercados finlandeses estándar mantienen el gasto en comida razonable." },
           { label: "Transporte", score: 6.0, desc: "El bus urbano de Föli cubre bien la ciudad, con descuento estudiantil." },
           { label: "Ocio y gastos diarios", score: 4.5, desc: "Salir de bares tiene precios altos, típicos del norte de Europa, aunque por debajo de Helsinki." },
@@ -11339,7 +11339,7 @@ export const CITY_INSIGHTS = {
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 4.5, desc: "TYS (Turun ylioppilaskyläsäätiö) gestiona buena parte de la vivienda estudiantil de la ciudad." },
-          { label: "Precio", score: 4.5, desc: "450–550€ de media, moderado para el estándar finlandés." },
+          { label: "Precio", score: 4.5, desc: "300–500 € en vivienda de estudiante; una habitación en piso compartido, unos 230–250 €." },
           { label: "Facilidad de búsqueda", score: 4.5, desc: "Conviene registrarse en la cola de TYS en cuanto se confirma la plaza de intercambio." },
           { label: "Residencias universitarias", score: 5.0, desc: "Buena oferta de residencias TYS, con buena reputación entre estudiantes internacionales." },
         ],
@@ -11373,7 +11373,7 @@ export const CITY_INSIGHTS = {
         subcategories: [
           { label: "Transporte público", score: 6.5, desc: "Föli cubre bien la ciudad con bus urbano de buena frecuencia." },
           { label: "Ciudad caminable/ciclable", score: 7.5, desc: "Ciudad compacta y bastante ciclable, con el río Aura como eje central." },
-          { label: "Conexiones internacionales", score: 6.0, desc: "Aeropuerto con oferta limitada; Helsinki, con más vuelos, a menos de dos horas." },
+          { label: "Conexiones internacionales", score: 6.0, desc: "Aeropuerto con oferta limitada; el de Helsinki, con más vuelos, a unas dos horas y media en bus." },
           { label: "Escapadas de fin de semana", score: 8.5, desc: "El archipiélago de Turku, con miles de islas, y ferry a Estocolmo desde el propio puerto." },
         ],
       },
@@ -11604,15 +11604,15 @@ export const CITY_INSIGHTS = {
   },
   kaunas: {
     heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Vytautas_the_Great_Bridge_from_hill%2C_Kaunas%2C_Lithuania_-_Diliff.jpg/1920px-Vytautas_the_Great_Bridge_from_hill%2C_Kaunas%2C_Lithuania_-_Diliff.jpg",
-    tagline: "La mayor colección de arquitectura Art Déco y Bauhaus de Europa del Este.",
-    atmosphere: "Kaunas huele a cepelinai recién servidos en las tabernas de la Laisvės alėja, y suena al eco de pasos por fachadas modernistas de entreguerras que hicieron de esta ciudad, durante dos décadas, la capital provisional de toda Lituania.",
+    tagline: "Arquitectura modernista de entreguerras, Patrimonio de la Humanidad desde 2023.",
+    atmosphere: "Kaunas huele a cepelinai recién servidos en las tabernas de la Laisvės alėja, y suena al eco de pasos por las fachadas modernistas que levantó cuando fue, durante dos décadas de entreguerras, la capital provisional de Lituania.",
     scores: [
       {
-        id: "coste", label: "Coste de vida", icon: "💰", score: 8.5,
-        summary: "Uno de los costes de vida más bajos de esta guía, notablemente por debajo de Vilna.",
+        id: "coste", label: "Coste de vida", icon: "💰", score: 7.0,
+        summary: "La Kaunas University of Technology calcula 450–1.000 € al mes con alojamiento (2026).",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 8.0, desc: "Habitación desde 220–320€, por debajo de Vilna." },
+          { label: "Alojamiento", score: 8.0, desc: "Según KTU (2026), 139–301 € en residencia universitaria y 200–310 € por una habitación compartida en piso privado." },
           { label: "Comida y supermercados", score: 8.5, desc: "Mercados locales y gastronomía lituana son muy económicos." },
           { label: "Transporte", score: 8.0, desc: "El trolebús y bus de Kauno Autobusai cubren bien la ciudad a precio bajo." },
           { label: "Ocio y gastos diarios", score: 9.0, desc: "Salir de bares en la Laisvės alėja es de lo más barato de Europa del Este." },
@@ -11620,11 +11620,11 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "alojamiento", label: "Alojamiento", icon: "🏠", score: 7.8,
-        summary: "Mercado muy accesible, con precios notablemente por debajo de la vecina Vilna.",
+        summary: "Mercado accesible, con residencias universitarias y habitaciones en piso compartido a precios moderados.",
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 7.5, desc: "Buena oferta de pisos compartidos gracias a la población universitaria de la ciudad." },
-          { label: "Precio", score: 8.0, desc: "220–320€ de media, por debajo de Vilna para un tamaño de ciudad similar." },
+          { label: "Precio", score: 8.0, desc: "200–310 € por habitación compartida en piso privado y 300–800 € por un piso entero (KTU, 2026)." },
           { label: "Facilidad de búsqueda", score: 7.5, desc: "Portales locales y grupos de Facebook de Erasmus facilitan encontrar piso rápido." },
           { label: "Residencias universitarias", score: 7.5, desc: "Buena disponibilidad de residencias en Vytautas Magnus University y KTU." },
         ],
@@ -11634,7 +11634,7 @@ export const CITY_INSIGHTS = {
         summary: "Vida universitaria activa, con la Laisvės alėja como epicentro social de la ciudad.",
         color: "#8B5CF6",
         subcategories: [
-          { label: "Comunidad Erasmus", score: 7.5, desc: "ESN Kaunas organiza excursiones por Lituania y eventos culturales constantes." },
+          { label: "Comunidad Erasmus", score: 7.5, desc: "ESN KTU y ESN VMU organizan excursiones por Lituania y eventos culturales constantes." },
           { label: "Ambiente internacional", score: 7.0, desc: "Vytautas Magnus University tiene una comunidad internacional consolidada." },
           { label: "Fiesta y vida nocturna", score: 7.5, desc: "La Laisvės alėja y el casco antiguo concentran bares con ambiente estudiantil." },
           { label: "Eventos y actividades", score: 8.0, desc: "Kaunas 2022 (Capital Europea de la Cultura) dejó un calendario cultural muy activo." },
@@ -11659,7 +11659,7 @@ export const CITY_INSIGHTS = {
           { label: "Transporte público", score: 7.0, desc: "Trolebuses y buses cubren bien la ciudad a precio bajo." },
           { label: "Ciudad caminable", score: 7.5, desc: "El casco antiguo y la Laisvės alėja se recorren fácilmente a pie." },
           { label: "Conexiones internacionales", score: 5.5, desc: "Aeropuerto de Kaunas con oferta de vuelos low-cost limitada pero en crecimiento." },
-          { label: "Escapadas de fin de semana", score: 7.5, desc: "Vilna a poco más de una hora, y el balneario costero de Palanga a un paso." },
+          { label: "Escapadas de fin de semana", score: 7.5, desc: "Vilna a poco más de una hora, y el balneario costero de Palanga, a unos 240 km, para un fin de semana." },
         ],
       },
       {
@@ -11671,7 +11671,7 @@ export const CITY_INSIGHTS = {
           { label: "Clima", score: 5.5, desc: "Continental frío, con inviernos largos y veranos cortos pero agradables." },
           { label: "Calidad de vida", score: 8.5, desc: "Ciudad segura, ordenada y con un ambiente universitario tranquilo." },
           { label: "Autenticidad local", score: 8.5, desc: "Mucho menos turística que Vilna, con identidad histórica y modernista muy propia." },
-          { label: "Estilo de vida", score: 8.5, desc: "Vivir rodeado de la mayor colección de arquitectura Art Déco y Bauhaus de Europa del Este es único." },
+          { label: "Estilo de vida", score: 8.5, desc: "Se vive rodeado de arquitectura modernista de entreguerras, Patrimonio de la Humanidad desde 2023." },
         ],
       },
       {

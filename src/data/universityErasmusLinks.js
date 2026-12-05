@@ -133,12 +133,12 @@ export const UNIVERSITY_ERASMUS_LINKS = {
 
   // ── Oslo ─────────────────────────────────────────────────────────────────
   "University of Oslo (UiO)": "https://www.uio.no/english/studies/admission/exchange/",
-  "BI Norwegian Business School": "https://www.bi.no/en/study-at-bi/resources-and-opportunities/exchange/",
+  "BI Norwegian Business School": "https://www.bi.no/en/programmes-and-individual-courses/exchange-programme/",
   "OsloMet": "https://www.oslomet.no/en/study/admission/admission-international-exchange-students",
 
   // ── Reikiavik ────────────────────────────────────────────────────────────
   "University of Iceland (Háskóli Íslands)": "https://english.hi.is/study/study-abroad/incoming-exchange-students",
-  "Reykjavik University": "https://en.ru.is/studies/exchange-students/1000",
+  "Reykjavik University": "https://www.ru.is/en/namid/nemandinn/althjodaskrifstofa",
 
   // ── Dublín ───────────────────────────────────────────────────────────────
   "Trinity College Dublin (TCD)": "https://www.tcd.ie/global/mobility/inbound/how-to-apply/eu-and-erasmus-exchange/",
@@ -163,7 +163,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "Tallinn University (TLU)": "https://www.tlu.ee/en/exchange",
 
   // ── Vilna ────────────────────────────────────────────────────────────────
-  "Vilnius University (VU)": "https://www.vu.lt/en/studies/exchange-students/how-to-apply",
+  "Vilnius University (VU)": "https://www.vu.lt/en/admissions/for-exchange-and-visiting-students/how-to-apply",
   "Vilnius Gediminas Technical University (VILNIUS TECH)": "https://vilniustech.lt/en/international-students/exchange-students/",
 
   // ── Riga ─────────────────────────────────────────────────────────────────
@@ -180,7 +180,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
 
   // ── Sofía ────────────────────────────────────────────────────────────────
   "Sofia University St. Kliment Ohridski": "https://erasmus.uni-sofia.bg/site/income/",
-  "Technical University of Sofia (TU-Sofia)": "https://tu-sofia.bg/erasmus/erasmus",
+  "Technical University of Sofia (TU-Sofia)": "https://incoming.tu-sofia.bg/",
 
   // ── Ginebra ──────────────────────────────────────────────────────────────
   "Université de Genève (UNIGE)": "https://www.unige.ch/dase/en/echange/incoming/",
@@ -250,7 +250,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "Universidade Politécnica de Coimbra": "https://www.ipc.pt/en/internacional/mobilidade-internacional/erasmus-uniao-europeia/incoming/",
 
   // ── Uppsala ──────────────────────────────────────────────────────────────
-  "Uppsala universitet": "https://www.uu.se/en/students/international-opportunities/exchange-studies-via-university-wide-agreements",
+  "Uppsala universitet": "https://www.uu.se/en/study/exchange-studies",
   "Sveriges lantbruksuniversitet (SLU)": "https://www.slu.se/en/study/exchange-studies/",
 
   // ── Friburgo ─────────────────────────────────────────────────────────────

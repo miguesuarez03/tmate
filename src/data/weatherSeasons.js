@@ -224,7 +224,7 @@ export const CITY_SEASONS = {
     { id: "spring", label: "Primavera", months: "Mar–May", temp: "5–17°C",  emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "El monte Vitosha reverdece y la ciudad recobra vida con clima muy agradable.", tags: ["Vitosha en flor", "Clima ideal", "Terrazas"] },
     { id: "summer", label: "Verano",    months: "Jun–Ago", temp: "15–27°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Calor seco y senderismo constante en Vitosha, con la montaña como refugio del calor de la ciudad.", tags: ["Senderismo", "Calor seco", "Montaña cerca"], highlight: true },
     { id: "autumn", label: "Otoño",     months: "Sep–Nov", temp: "6–17°C",  emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Inicio de curso con colores otoñales espectaculares en las laderas de Vitosha.", tags: ["Inicio Erasmus", "Colores otoñales", "Vitosha en colores"] },
-    { id: "winter", label: "Invierno",  months: "Dic–Feb", temp: "-3–5°C",  emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Nieve habitual en Vitosha — de las pocas capitales del mundo donde se puede esquiar a 30 minutos del centro.", tags: ["Esquí urbano", "Nieve segura", "Vitosha nevado"] },
+    { id: "winter", label: "Invierno",  months: "Dic–Feb", temp: "-3–5°C",  emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Nieve habitual en Vitosha, con esquí junto a la ciudad.", tags: ["Esquí urbano", "Nieve en la montaña", "Vitosha nevado"] },
   ],
   // Ginebra: Genève-Cointrin (OMM 06700), normales 1991–2020 de la OMM publicadas por NOAA/NCEI (16-11-2026).
   ginebra: [

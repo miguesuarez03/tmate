@@ -45,4 +45,6 @@ export const CITY_REVIEWS = {
   ...T("2026-11-27", "bhubaneswar chennai jamshedpur uagadugu abiyan fianarantsoa rabat tegucigalpa caracas willemstad"),
   // Tandas de verificación 14–16 (05-12-2026)
   ...T("2026-12-05", "braga atenas salonica wroclaw gdansk poznan katowice brno bratislava pecs liubliana zagreb split tallin riga"),
+  // Tandas de verificación 17–19 (05-12-2026)
+  ...T("2026-12-05", "vilna kaunas bucarest cluj-napoca sofia oslo reikiavik lund uppsala malmo gotemburgo aarhus turku galway innsbruck"),
 };

@@ -4,6 +4,7 @@
 // Clave: "<hash>/<fichero tal y como aparece en la URL>".
 export const WIKIMEDIA_PHOTOS = {
   "0/02/Den_Haag_Binnenhof_02.jpg": [4538,2203,3906508,"Zairon","CC BY-SA 4.0"],
+  "0/04/View_of_Reykjav%C3%ADk_from_Hallgr%C3%ADmskirkja%2C_20230507_1227_5721.jpg": [5721,3544,16121879,"Jakub Hałun","CC BY-SA 4.0"],
   "0/05/Drone_photo_of_Dokk1_in_Aarhus%2C_Denmark.jpg": [3845,2746,6044818,"SmartDrones Aarhus","CC0"],
   "0/05/World_Trade_Crossing_International_Bridge_in_Laredo%2C_Texas_%2835816573762%29.jpg": [6480,4320,13492735,"U.S. Customs and Border Protection","Public domain"],
   "0/07/Grossm%C3%BCnster_and_Limmat_River%2C_Zurich%2C_20250330_1239_7929.jpg": [4852,3239,17207927,"Jakub Hałun","CC BY 4.0"],
