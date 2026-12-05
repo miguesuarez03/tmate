@@ -95,14 +95,30 @@ test("los meses extremos solo existen para ciudades con bloque de clima y cuadra
 
 test("«Temperatura casi igual todo el año» solo donde la media mensual varía menos de 1,5 °C", () => {
   // Calculado con las 12 medias mensuales de cada fuente (ver VERIFICACION.md, tarea/clima-sin-bloque):
-  // Bogotá 1,28; Medellín 0,82; Cali 0,78; Quito 0,68. Las siguientes ya pasan de 1,5 (Panamá 1,52;
+  // Bogotá 1,28; Medellín 0,82; Cali 0,80 (normal OMM de Palmira); Quito 0,68. Las siguientes ya pasan de 1,5 (Panamá 1,52;
   // Cartagena 1,65; Fortaleza, Guatemala y San José 1,60).
   const flat = Object.entries(CITY_CLIMATE_EXTREMES).filter(([, e]) => e.flat).map(([s]) => s).sort();
   assert.deepEqual(flat, ["bogota", "cali", "medellin", "quito"]);
-  // Cali: ERA5-Land ajustado a la normal OMM 1991–2020 de Palmira (IDEAM 26075040), máx. 30,08 y mín. 18,91 de media.
-  assert.equal(CITY_CLIMATE_EXTREMES.cali.hot.max, 30.83);
-  assert.equal(CITY_CLIMATE_EXTREMES.cali.cold.min, 18.1);
-  assert.equal(climateCaveat(CITY_CLIMATE_EXTREMES.cali), "Estimación aproximada");
+});
+
+test("Cali coincide con la normal OMM 1991–2020 del IDEAM en Palmira (26075040, NOAA-NCEI)", () => {
+  // Aeropuerto_Alfonso_Bonilla_26075040.csv, parámetros 3 (máx.) y 4 (mín.), 30 años en todos los meses.
+  const tx = [30.3, 30.59, 30.24, 29.84, 29.59, 29.81, 30.53, 31.12, 30.64, 29.62, 29.2, 29.48];
+  const tn = [18.87, 19.1, 19.16, 19.27, 19.26, 18.93, 18.63, 18.46, 18.65, 18.74, 18.89, 18.94];
+  const meses = { spring: [2, 3, 4], summer: [5, 6, 7], autumn: [8, 9, 10], winter: [11, 0, 1] };
+  for (const s of CITY_SEASONS.cali) {
+    const media = (serie) => Math.round(meses[s.id].reduce((suma, mes) => suma + serie[mes], 0) / 3);
+    assert.deepEqual(range(s.temp), [media(tn), media(tx)], s.id);
+  }
+  const e = CITY_CLIMATE_EXTREMES.cali;
+  assert.equal(e.cold.min, Math.min(...tn));
+  assert.equal(e.cold.month, tn.indexOf(Math.min(...tn)));
+  assert.equal(e.hot.max, Math.max(...tx));
+  assert.equal(e.hot.month, tx.indexOf(Math.max(...tx)));
+  const medias = tx.map((x, i) => (x + tn[i]) / 2);
+  assert.ok(Math.max(...medias) - Math.min(...medias) < 1.5, "Cali ya no es «casi igual todo el año»");
+  assert.equal(e.reanalysis, undefined);
+  assert.equal(climateCaveat(e), "Estación a 20 km");
 });
 
 test("el aviso de estación lejana o serie incompleta sale de la fuente y del periodo", () => {

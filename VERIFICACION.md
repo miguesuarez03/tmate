@@ -1342,3 +1342,15 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 - **Textos de cada estación:** genéricos y sin lluvias (no se ha descargado la precipitación de ERA5-Land). Cali y Quito tienen el mes más frío y el más cálido en agosto (casi sin estaciones).
 
 **Revisión de Codex (1 ronda, sin nada grave; aplicado):** las condiciones del DMI («Kildeangivelse») piden decir cuándo se obtuvieron los datos: /creditos y el inventario dicen ahora que se descargaron el 04-12-2026. Licencias de DWD y Copernicus, cifras de Kleve, Aarhus y Odense, altitudes y textos, sin más cambios.
+
+## tarea/clima-cali — 05-12-2026: Cali con la normal OMM del IDEAM en Palmira, sin ERA5
+
+**Petición de Miguel:** sustituir la serie ERA5-Land ajustada (ver tarea/clima-sin-bloque) por la normal oficial 1991–2020 tal cual, con el aviso de distancia en vez de «Estimación aproximada».
+
+- **Fuente:** normal OMM 1991–2020 del IDEAM, aeropuerto Alfonso Bonilla Aragón (Palmira, IDEAM 26075040, 3°32′12″ N 76°23′12″ O, 970 m; la ciudad, unos 1000 m), a unos 20 km del centro; 30 años en todos los meses. [CSV de NOAA-NCEI](https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/1.1/data/0-data/Region-3-WMO-Normals-9120/Colombia/CSV/Aeropuerto_Alfonso_Bonilla_26075040.csv) (dominio público), descargado el 05-12-2026.
+- **Máximas (ene–dic):** 30,3 · 30,59 · 30,24 · 29,84 · 29,59 · 29,81 · 30,53 · 31,12 · 30,64 · 29,62 · 29,2 · 29,48. **Mínimas:** 18,87 · 19,1 · 19,16 · 19,27 · 19,26 · 18,93 · 18,63 · 18,46 · 18,65 · 18,74 · 18,89 · 18,94.
+- **Rangos por estación** (media de los 3 meses, redondeada, como Viena): 19–30 °C en las cuatro (antes 19–30 / 18–31 / 19–30 / 19–30). Mínima: agosto 18,46 (antes 18,10); máxima: agosto 31,12 (antes 30,83).
+- **«Temperatura casi igual todo el año»:** se mantiene: la media mensual va de 24,05 (nov) a 24,85 °C (feb), 0,80 °C (< 1,5).
+- **Aviso:** «Estación a 20 km». No se añade «y más baja»: 30 m por debajo de la ciudad no cambia nada (Covilhã o Cusco, cientos de metros).
+- **Copernicus:** Cali ya no lo usa (fuente, `reanalysis` y comentario fuera); quedan 16 fichas con ERA5-Land y corrección por altitud solo en Trento, Génova y Quito. /creditos no nombra ciudades, así que no cambia. El texto de clima de `insights.js` no da cifras y sigue valiendo.
+- **Test:** `climate.test.mjs` comprueba los rangos, los meses extremos, `flat` y el aviso contra los 12 meses del CSV.
