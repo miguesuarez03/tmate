@@ -156,7 +156,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "University of Zagreb": "https://www.unizg.hr/homepage/international-exchange/exchange-students/",
 
   // ── Liubliana ────────────────────────────────────────────────────────────
-  "University of Ljubljana": "https://www.uni-lj.si/en/study/exchanges",
+  "University of Ljubljana": "https://www.uni-lj.si/en/study/exchanges/tuji-studenti",
 
   // ── Tallin ───────────────────────────────────────────────────────────────
   "Tallinn University of Technology (TalTech)": "https://taltech.ee/en/incoming-students",
@@ -168,11 +168,11 @@ export const UNIVERSITY_ERASMUS_LINKS = {
 
   // ── Riga ─────────────────────────────────────────────────────────────────
   "University of Latvia (LU)": "https://www.lu.lv/en/admissions/exchange-studies/",
-  "Riga Technical University (RTU)": "https://www.rtu.lv/en/internationalization/incoming-exchange/erasmus-europe-students",
+  "Riga Technical University (RTU)": "https://incomingexchange.rtu.lv/",
 
   // ── Bratislava ───────────────────────────────────────────────────────────
   "Comenius University in Bratislava (UK)": "https://uniba.sk/en/international-relations/eninternational-relationserasmus/incoming-students/",
-  "Slovak University of Technology (STU)": "https://www.stuba.sk/english/exchange-students/erasmus.html?page_id=13453",
+  "Slovak University of Technology (STU)": "https://www.stuba.sk/en/cooperation/international-activities/exchange-students/application-procedure-for-erasmus-incoming-students",
 
   // ── Bucarest ─────────────────────────────────────────────────────────────
   "University of Bucharest (UB)": "https://unibuc.ro/international/programul-erasmus/studenti-erasmus/?lang=en",
@@ -235,7 +235,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
 
   // ── Salónica ─────────────────────────────────────────────────────────────
   "Aristotle University of Thessaloniki": "https://www.auth.gr/en/erasmus-en/",
-  "University of Macedonia": "https://www.uom.gr/en/erasmus-office/information-for-erasmus-international-students-12796",
+  "University of Macedonia": "https://www.uom.gr/en/erasmus-office/information-package",
 
   // ── Nápoles ──────────────────────────────────────────────────────────────
   "Università degli Studi di Napoli Federico II": "https://www.international.unina.it/students/current-students/erasmus/",
@@ -319,8 +319,8 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "Universität Zürich (UZH)": "https://www.internationals.uzh.ch/en.html",
 
   // ── Brno ─────────────────────────────────────────────────────────────────
-  "Masarykova univerzita (Masaryk University)": "https://czs.muni.cz/en/student-from-abroad",
-  "Vysoké učení technické v Brně (VUT)": "https://www.vut.cz/en/students/going-abroad/contact",
+  "Masarykova univerzita (Masaryk University)": "https://exchange.muni.cz/student-from-abroad.html",
+  "Vysoké učení technické v Brně (VUT)": "https://www.vut.cz/en/international/short",
 
   // ── Estrasburgo ──────────────────────────────────────────────────────────
   "Université de Strasbourg": "https://international-welcome.unistra.fr/apply-to-the-university-of-strasbourg/courses-of-the-university-of-strasbourg-1/translate-to-english-la-mobilite-erasmus/",
@@ -349,7 +349,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "Eberhard Karls Universität Tübingen": "https://uni-tuebingen.de/international/studierende-aus-dem-ausland/erasmus-und-austausch-nach-tuebingen/",
 
   // ── Poznan ───────────────────────────────────────────────────────────────
-  "Uniwersytet im. Adama Mickiewicza (UAM)": "https://erasmus.amu.edu.pl/en/incoming-students",
+  "Uniwersytet im. Adama Mickiewicza (UAM)": "https://erasmus.amu.edu.pl/en/incoming-students2",
   "Poznań University of Technology": "https://put.poznan.pl/en/erasmus-incoming",
 
   // ── Katowice ─────────────────────────────────────────────────────────────

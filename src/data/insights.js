@@ -3439,13 +3439,13 @@ export const CITY_INSIGHTS = {
         label: "Coste de vida",
         icon: "💰",
         score: 8.0,
-        summary: "Una de las capitales más baratas de Europa Occidental. Con 500–800€/mes se vive con comodidad, incluyendo salidas frecuentes.",
+        summary: "Estimación MAbroad de 500–800€/mes: las universidades de Atenas solo publican precios sueltos, no un presupuesto mensual.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 6.5, desc: "Habitaciones desde 250–400€. Los precios han subido con el turismo y los pisos turísticos, pero siguen siendo bajos para Europa Occidental." },
-          { label: "Comida y supermercados", score: 8.5, desc: "Souvlaki callejero por 2-3€, mercados frescos y tabernas económicas por toda la ciudad." },
-          { label: "Transporte", score: 8.0, desc: "Con carné ISIC/ESN el billete baja de 1,40€ a 0,60€. Muy asequible para moverse por toda la ciudad." },
-          { label: "Ocio y gastos diarios", score: 8.5, desc: "Cervezas a 3-4€, entrada a clubs asequible. La vida de terraza mediterránea es barata y constante." },
+          { label: "Alojamiento", score: 6.5, desc: "Los precios han subido con el turismo y los pisos turísticos; Exarchia y Pangrati suelen ser más asequibles que el centro turístico." },
+          { label: "Comida y supermercados", score: 8.5, desc: "Souvlaki callejero, mercados frescos y tabernas económicas por toda la ciudad." },
+          { label: "Transporte", score: 8.0, desc: "Con la Academic ID y la tarjeta ATH.ENA personalizada, el billete baja de 1,20€ a 0,50€ (abono de 30 días: 13,50€)." },
+          { label: "Ocio y gastos diarios", score: 8.5, desc: "La vida de terraza mediterránea es asequible y constante." },
         ],
       },
       // 2. ALOJAMIENTO
@@ -3458,7 +3458,7 @@ export const CITY_INSIGHTS = {
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 6.5, desc: "Oferta razonable, aunque zonas turísticas como Plaka o Koukaki han visto subir precios por los pisos turísticos." },
-          { label: "Precio", score: 7.0, desc: "250–400€ habitación en barrios estudiantiles como Exarchia o Pangrati, de los más bajos de esta guía." },
+          { label: "Precio", score: 7.0, desc: "Barrios estudiantiles como Exarchia o Pangrati suelen tener los alquileres más asequibles del centro." },
           { label: "Facilidad de búsqueda", score: 6.0, desc: "Spitogatos y grupos de Facebook de exchange students son los canales principales de búsqueda." },
           { label: "Residencias universitarias", score: 5.5, desc: "Oferta limitada de residencias oficiales; la mayoría de exchange students buscan piso compartido por su cuenta." },
         ],
@@ -3469,7 +3469,7 @@ export const CITY_INSIGHTS = {
         label: "Vida social y ambiente",
         icon: "🎉",
         score: 8.5,
-        summary: "Vida nocturna y de terrazas mediterránea, intensa y muy asequible. La comunidad Erasmus es de las más activas de Europa del Sur.",
+        summary: "Vida nocturna y de terrazas mediterránea, intensa y muy asequible. La comunidad Erasmus es grande y activa.",
         color: "#8B5CF6",
         subcategories: [
           { label: "Comunidad Erasmus", score: 9.0, desc: "ESN KAPA Athens organiza excursiones a islas, fiestas temáticas y actividades constantes durante todo el semestre." },
@@ -3504,7 +3504,7 @@ export const CITY_INSIGHTS = {
         subcategories: [
           { label: "Transporte público", score: 7.0, desc: "Metro moderno y eficiente en las líneas principales; bus y tranvía completan el resto con menos puntualidad." },
           { label: "Ciudad caminable", score: 6.0, desc: "El centro histórico es caminable, aunque el tráfico y las aceras irregulares pueden ser un reto." },
-          { label: "Playas a un tranvía", score: 8.5, desc: "El tranvía conecta el centro con Vouliagmeni y otras playas de la Riviera de Atenas en menos de una hora." },
+          { label: "Playas a un tranvía", score: 8.5, desc: "El tranvía conecta el centro con las playas de la Riviera de Atenas (Glyfada, Voula); Vouliagmeni queda a un bus más." },
           { label: "Conexiones internacionales", score: 7.0, desc: "El aeropuerto de Atenas conecta bien con toda Europa; ferris a las islas griegas desde el puerto de El Pireo." },
         ],
       },
@@ -3518,7 +3518,7 @@ export const CITY_INSIGHTS = {
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 8.0, desc: "Playas del Egeo a un tranvía, monte Licabeto con vistas panorámicas y las islas griegas a un ferry de distancia." },
-          { label: "Clima", score: 8.5, desc: "Mediterráneo con veranos calurosos e inviernos suaves — de los climas más agradecidos de toda esta guía." },
+          { label: "Clima", score: 8.5, desc: "Mediterráneo, con veranos calurosos e inviernos suaves." },
           { label: "Calidad de vida", score: 8.0, desc: "Ritmo de vida relajado, gastronomía excelente y un coste que permite disfrutar sin grandes preocupaciones económicas." },
           { label: "Autenticidad local", score: 9.0, desc: "Vivir rodeado de historia de 2.500 años, desde el Ágora hasta el Partenón, sin que resulte nunca artificial." },
           { label: "Estilo de vida", score: 8.5, desc: "Café largo en terraza, siesta veraniega y vida social que se alarga hasta bien entrada la noche." },
@@ -3566,13 +3566,13 @@ export const CITY_INSIGHTS = {
         label: "Coste de vida",
         icon: "💰",
         score: 7.5,
-        summary: "Uno de los costes de vida más bajos de esta guía. Con 450–700€/mes se vive con comodidad y margen para viajar por la región.",
+        summary: "Asequible: el portal de la Universidad Loyola calcula unos 450€/mes. La Universidad de Zagreb da unos 600€ con residencia y unos 1.100€ con piso privado.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 7.0, desc: "Habitaciones desde 250–380€. Sin la presión de otras capitales, aunque los precios han subido moderadamente en los últimos años." },
-          { label: "Comida y supermercados", score: 8.0, desc: "Mercado Dolac para producto fresco y económico; menús del día en tabernas desde 6-8€." },
+          { label: "Alojamiento", score: 7.0, desc: "La residencia es lo más barato, pero tiene plazas limitadas; el piso privado sube bastante la cuenta." },
+          { label: "Comida y supermercados", score: 8.0, desc: "Mercado Dolac para producto fresco; los comedores universitarios tienen menús a precio reducido con la tarjeta iksica." },
           { label: "Transporte", score: 8.0, desc: "Abono estudiantil de ZET (tranvía y bus) muy asequible, con buena cobertura de toda la ciudad." },
-          { label: "Ocio y gastos diarios", score: 7.5, desc: "Café en terraza por 1,50-2€, cervezas a 2-3€. La cultura de la terraza hace el ocio diario muy barato." },
+          { label: "Ocio y gastos diarios", score: 7.5, desc: "La cultura del café en terraza hace que el ocio diario salga barato." },
         ],
       },
       // 2. ALOJAMIENTO
@@ -3580,12 +3580,12 @@ export const CITY_INSIGHTS = {
         id: "alojamiento",
         label: "Alojamiento",
         icon: "🏠",
-        score: 7.0,
-        summary: "Mercado tranquilo y accesible, sin la presión que sufren otras capitales de esta guía. Búsqueda relativamente sencilla.",
+        score: 6.0,
+        summary: "Los estudiantes internacionales buscan casi siempre piso privado por su cuenta: las residencias tienen plazas limitadas y no están garantizadas.",
         color: "#EF4444",
         subcategories: [
-          { label: "Disponibilidad", score: 7.0, desc: "Oferta razonable para el tamaño de la comunidad estudiantil, sin escasez severa." },
-          { label: "Precio", score: 7.5, desc: "250–380€ habitación, de los precios más bajos de toda esta guía." },
+          { label: "Disponibilidad", score: 7.0, desc: "Plazas en residencia limitadas y sin garantía para Erasmus; lo normal es el piso privado." },
+          { label: "Precio", score: 7.5, desc: "La residencia es barata, pero escasa; el piso privado cuesta bastante más." },
           { label: "Facilidad de búsqueda", score: 6.5, desc: "Grupos de Facebook de exchange students y portales locales (Njuškalo) son los canales principales." },
           { label: "Residencias universitarias", score: 6.0, desc: "University of Zagreb ofrece plazas en varios halls de residencia, con proceso de solicitud dentro de la aplicación de intercambio." },
         ],
@@ -3602,7 +3602,7 @@ export const CITY_INSIGHTS = {
           { label: "Comunidad Erasmus", score: 7.5, desc: "ESN Zagreb organiza excursiones a la costa, fiestas temáticas y actividades constantes para exchange students." },
           { label: "Ambiente internacional", score: 7.0, desc: "University of Zagreb recibe cientos de exchange students cada semestre, con Welcome Week bien organizada." },
           { label: "Fiesta y vida nocturna", score: 6.5, desc: "Tkalčićeva concentra bares y terrazas con ambiente; la escena de clubs es más modesta que en otras capitales." },
-          { label: "Eventos y actividades", score: 7.5, desc: "El mercado navideño de Zagreb ha sido galardonado varias veces como el mejor de Europa." },
+          { label: "Eventos y actividades", score: 7.5, desc: "El mercado navideño (Advent u Zagrebu) llena el centro de puestos y conciertos en diciembre." },
         ],
       },
       // 4. INTEGRACIÓN INTERNACIONAL
@@ -3626,12 +3626,12 @@ export const CITY_INSIGHTS = {
         label: "Ubicación y movilidad",
         icon: "🚆",
         score: 7.0,
-        summary: "Tranvía y bus cubren bien la ciudad, con la costa adriática y sus islas a un trayecto de autobús para escapadas de fin de semana.",
+        summary: "Tranvía y bus cubren bien la ciudad, con la costa adriática a unas horas en autobús para escapadas de fin de semana.",
         color: "#F59E0B",
         subcategories: [
           { label: "Transporte público", score: 7.5, desc: "Red de tranvías (ZET) cubre bien el centro y barrios cercanos, con frecuencia razonable." },
           { label: "Ciudad caminable", score: 7.5, desc: "Centro compacto y muy caminable, con la Ciudad Alta accesible también por funicular histórico." },
-          { label: "Escapadas de fin de semana", score: 8.0, desc: "Split, Zadar y las islas dálmatas a 4-5 horas en autobús — clásico plan de fin de semana largo." },
+          { label: "Escapadas de fin de semana", score: 8.0, desc: "Split y Zadar en autobús, y desde la costa, las islas en barco: plan clásico de fin de semana largo." },
           { label: "Conexiones internacionales", score: 6.5, desc: "El aeropuerto de Zagreb conecta con Europa, aunque con menos rutas directas que otras capitales de esta guía." },
         ],
       },
@@ -3645,9 +3645,9 @@ export const CITY_INSIGHTS = {
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 7.0, desc: "Parque Maksimir dentro de la ciudad; montaña Medvednica para senderismo a un tranvía del centro." },
-          { label: "Clima", score: 7.0, desc: "Continental con veranos cálidos e inviernos fríos pero secos, sin extremos severos." },
+          { label: "Clima", score: 7.0, desc: "Continental, con veranos cálidos e inviernos fríos." },
           { label: "Calidad de vida", score: 8.0, desc: "Ritmo tranquilo, coste de vida bajo y una ciudad a escala humana fácil de recorrer a pie." },
-          { label: "Autenticidad local", score: 8.5, desc: "La Ciudad Alta conserva su estética austrohúngara intacta, sin la masificación turística de otras capitales." },
+          { label: "Autenticidad local", score: 8.5, desc: "La Ciudad Alta medieval y la Ciudad Baja del siglo XIX, sin la masificación turística de otras capitales." },
           { label: "Estilo de vida", score: 7.5, desc: "Café en terraza, paseos por la Ciudad Alta y escapadas frecuentes a la costa definen el ritmo de vida." },
         ],
       },
@@ -3672,7 +3672,7 @@ export const CITY_INSIGHTS = {
         label: "Seguridad",
         icon: "🛡️",
         score: 8.0,
-        summary: "Una de las capitales más tranquilas y seguras de Europa Central, con un ambiente urbano relajado y poca criminalidad.",
+        summary: "Capital tranquila y segura en general, con un ambiente urbano relajado.",
         color: "#22C55E",
         subcategories: [
           { label: "Seguridad general", score: 8.5, desc: "Índice de criminalidad bajo, con un ambiente urbano generalmente tranquilo y confiado." },
@@ -3684,7 +3684,7 @@ export const CITY_INSIGHTS = {
   },
   liubliana: {
     heroImg: "https://images.unsplash.com/photo-1699870192530-c70781bdea21?w=1600&q=85",
-    tagline: "La capital más verde y peatonal de Europa Central, con un castillo sobre la ciudad y los Alpes Julianos a menos de una hora.",
+    tagline: "Capital Verde Europea 2016, con el centro casi sin coches, un castillo sobre la ciudad y el lago Bled a menos de una hora en coche.",
     atmosphere: "Serena, verde y a escala humana. Liubliana huele a río limpio y castañas asadas en otoño, y suena al eco tranquilo de pasos sobre adoquines en un centro casi sin coches.",
     scores: [
       // 1. COSTE DE VIDA
@@ -3693,12 +3693,12 @@ export const CITY_INSIGHTS = {
         label: "Coste de vida",
         icon: "💰",
         score: 7.0,
-        summary: "Muy asequible, de las capitales más baratas de esta guía. Con 500–750€/mes se vive con comodidad y margen para escapadas.",
+        summary: "Asequible: la Facultad de Economía calcula 500–800€/mes con alojamiento, comida y transporte; la universidad recomienda contar con al menos 700€ para vivir con comodidad.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 6.5, desc: "Habitaciones desde 280–420€. Mercado pequeño y manejable, sin la tensión de otras capitales." },
-          { label: "Comida y supermercados", score: 7.5, desc: "Mercadillo central (Odprta kuhna los viernes) y supermercados asequibles cubren bien el presupuesto." },
-          { label: "Transporte", score: 8.0, desc: "El centro es peatonal, así que apenas se necesita transporte; LPP tiene abono estudiantil muy económico para el resto." },
+          { label: "Alojamiento", score: 6.5, desc: "La universidad da 200–500€ por habitación en piso privado, según tamaño, zona y si se comparte; la residencia doble, 150–190€." },
+          { label: "Comida y supermercados", score: 7.5, desc: "Mercado central (y Odprta kuhna los viernes, de marzo a octubre) y supermercados asequibles cubren bien el presupuesto." },
+          { label: "Transporte", score: 8.0, desc: "El centro es casi peatonal, así que apenas se necesita transporte; el abono de estudiante cuesta 20€ al mes." },
           { label: "Ocio y gastos diarios", score: 7.0, desc: "Café en terraza junto al río por 1,50-2€. Ocio muy asequible comparado con capitales occidentales." },
         ],
       },
@@ -3707,12 +3707,12 @@ export const CITY_INSIGHTS = {
         id: "alojamiento",
         label: "Alojamiento",
         icon: "🏠",
-        score: 7.0,
-        summary: "Mercado pequeño y manejable, sin la presión de otras capitales de esta guía. Búsqueda relativamente sencilla si te mueves con algo de antelación.",
+        score: 6.0,
+        summary: "La universidad avisa de que encontrar piso privado puede ser muy difícil: conviene empezar a buscar con mucha antelación y reservar un hostal la primera semana.",
         color: "#EF4444",
         subcategories: [
-          { label: "Disponibilidad", score: 7.0, desc: "Oferta razonable para el tamaño de la comunidad estudiantil, sin escasez severa." },
-          { label: "Precio", score: 7.0, desc: "280–420€ habitación, de los precios más bajos de esta guía." },
+          { label: "Disponibilidad", score: 7.0, desc: "Pocas plazas y búsqueda difícil según la universidad; ESN ayuda a buscar piso al llegar." },
+          { label: "Precio", score: 7.0, desc: "200–500€ por habitación en piso privado, según la universidad." },
           { label: "Facilidad de búsqueda", score: 6.5, desc: "Grupos de Facebook de exchange students y el portal Nepremicnine.net son los canales principales." },
           { label: "Residencias universitarias", score: 6.5, desc: "University of Ljubljana ofrece plazas en dormitorios estudiantiles, con proceso dentro de la solicitud de intercambio." },
         ],
@@ -3753,12 +3753,12 @@ export const CITY_INSIGHTS = {
         label: "Ubicación y movilidad",
         icon: "🚆",
         score: 7.0,
-        summary: "Centro totalmente peatonal y muy caminable, con el lago Bled y los Alpes Julianos a menos de una hora para escapadas constantes.",
+        summary: "Centro casi totalmente peatonal y muy caminable, con el lago Bled a menos de una hora en coche para escapadas.",
         color: "#F59E0B",
         subcategories: [
           { label: "Ciudad caminable", score: 9.0, desc: "El centro histórico está prácticamente libre de coches — caminar o ir en bici es la forma normal de moverse." },
           { label: "Transporte público", score: 6.5, desc: "LPP (bus) cubre el resto de la ciudad, aunque apenas se necesita dentro del centro." },
-          { label: "Escapadas de fin de semana", score: 8.5, desc: "Lago Bled a 50 minutos, Bohinj y los Alpes Julianos a poco más — de las escapadas más accesibles de esta guía." },
+          { label: "Escapadas de fin de semana", score: 8.5, desc: "Lago Bled a menos de una hora en coche (en bus, algo más); Bohinj y los Alpes Julianos, un poco más lejos." },
           { label: "Conexiones internacionales", score: 6.0, desc: "El aeropuerto de Liubliana tiene menos rutas directas que otras capitales, aunque Venecia y Zagreb quedan cerca en coche." },
         ],
       },
@@ -3768,12 +3768,12 @@ export const CITY_INSIGHTS = {
         label: "Estilo de vida y entorno",
         icon: "🏔️",
         score: 9.0,
-        summary: "La capital más verde de Europa Central, a escala humana y con una calidad de vida altísima para quien busca tranquilidad.",
+        summary: "Capital Verde Europea 2016, a escala humana y con un ritmo tranquilo.",
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 9.5, desc: "Castillo con bosque propio dentro de la ciudad; lago Bled, Bohinj y los Alpes Julianos a un trayecto corto." },
-          { label: "Clima", score: 7.0, desc: "Continental con veranos agradables e inviernos fríos pero manejables, sin extremos severos." },
-          { label: "Calidad de vida", score: 9.0, desc: "Nombrada Capital Verde Europea, con más zonas verdes por habitante que casi cualquier otra capital del continente." },
+          { label: "Clima", score: 7.0, desc: "Continental, con veranos cálidos e inviernos fríos." },
+          { label: "Calidad de vida", score: 9.0, desc: "Capital Verde Europea 2016, con el centro casi sin coches y mucho verde a mano." },
           { label: "Autenticidad local", score: 8.5, desc: "Ciudad pequeña sin masificación turística, donde la vida local y la estudiantil se mezclan con naturalidad." },
           { label: "Estilo de vida", score: 9.0, desc: "Ritmo pausado, mucho contacto con la naturaleza y una ciudad completamente recorrible a pie o en bici." },
         ],
@@ -3799,11 +3799,11 @@ export const CITY_INSIGHTS = {
         label: "Seguridad",
         icon: "🛡️",
         score: 9.0,
-        summary: "Una de las capitales más seguras y tranquilas de toda Europa, con un índice de criminalidad prácticamente residual.",
+        summary: "Capital tranquila y segura en general; como en cualquier ciudad, atención a los hurtos.",
         color: "#22C55E",
         subcategories: [
           { label: "Seguridad general", score: 9.5, desc: "Eslovenia aparece consistentemente entre los países más seguros y pacíficos de Europa." },
-          { label: "Seguridad nocturna", score: 8.5, desc: "Caminar de noche por el centro peatonal es completamente normal y seguro, sin excepción." },
+          { label: "Seguridad nocturna", score: 8.5, desc: "Caminar de noche por el centro peatonal es lo normal y suele ser tranquilo." },
           { label: "Ambiente de la ciudad", score: 9.0, desc: "Ciudad tranquila y ordenada, con un ritmo pausado que se nota en el ambiente general." },
         ],
       },
@@ -3811,7 +3811,7 @@ export const CITY_INSIGHTS = {
   },
   tallin: {
     heroImg: "https://images.unsplash.com/photo-1690310457081-71c3fb276e10?w=1600&q=85",
-    tagline: "Un casco medieval declarado Patrimonio de la Humanidad y la capital más digitalizada de Europa, cuna de Skype.",
+    tagline: "Un casco medieval declarado Patrimonio de la Humanidad en una de las capitales más digitales de Europa, cuna de Skype.",
     atmosphere: "Medieval por fuera, digital por dentro. Tallin huele a mazapán y vino especiado en la plaza del ayuntamiento, y suena al murmullo de estudiantes trabajando en portátiles en cafés con wifi gratuito.",
     scores: [
       // 1. COSTE DE VIDA
@@ -3819,13 +3819,13 @@ export const CITY_INSIGHTS = {
         id: "coste",
         label: "Coste de vida",
         icon: "💰",
-        score: 6.5,
-        summary: "Asequible, de las capitales más baratas de esta guía. Con 500–800€/mes se vive con comodidad.",
+        score: 5.5,
+        summary: "Estimación MAbroad de 650–1.150€/mes con las partidas de TalTech: alojamiento 300–800€, comida desde 300€ y abono 30€.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 6.0, desc: "Habitaciones desde 300–450€. Kalamaja y Kristiine ofrecen los precios más razonables cerca del centro." },
-          { label: "Comida y supermercados", score: 7.0, desc: "Rimi, Selver y Maxima cubren el día a día a precios bajos comparados con el resto de Europa Occidental." },
-          { label: "Transporte", score: 8.5, desc: "Transporte público gratuito para residentes registrados en Tallin — una ventaja única en Europa." },
+          { label: "Alojamiento", score: 6.0, desc: "TalTech da 300–800€ al mes de alojamiento; Kalamaja y Kristiine suelen salir más baratos que el casco antiguo." },
+          { label: "Comida y supermercados", score: 7.0, desc: "Rimi, Selver y Maxima cubren el día a día a precios razonables." },
+          { label: "Transporte", score: 8.5, desc: "Transporte público gratuito si te empadronas en Tallin; mientras tanto, 30€ por 30 días." },
           { label: "Ocio y gastos diarios", score: 6.5, desc: "Cervezas y salidas asequibles; el mercado navideño de invierno es un plan gratuito y muy popular." },
         ],
       },
@@ -3835,13 +3835,13 @@ export const CITY_INSIGHTS = {
         label: "Alojamiento",
         icon: "🏠",
         score: 6.5,
-        summary: "Mercado manejable, con una comunidad estudiantil internacional todavía pequeña que facilita la búsqueda.",
+        summary: "Encontrar alojamiento puede ser difícil y pedir residencia no garantiza plaza: conviene solicitarla pronto.",
         color: "#EF4444",
         subcategories: [
-          { label: "Disponibilidad", score: 6.5, desc: "Oferta razonable para el tamaño de la comunidad Erasmus, sin la presión de otras capitales europeas." },
-          { label: "Precio", score: 7.0, desc: "300–450€ habitación, de los más bajos de toda esta guía." },
+          { label: "Disponibilidad", score: 6.5, desc: "La universidad avisa de que encontrar alojamiento puede ser difícil." },
+          { label: "Precio", score: 7.0, desc: "300–800€ al mes de alojamiento, según TalTech." },
           { label: "Facilidad de búsqueda", score: 6.0, desc: "Academic Hostel y plataformas locales como City24 son los canales principales de búsqueda." },
-          { label: "Residencias universitarias", score: 6.5, desc: "TalTech y TLU ofrecen alojamiento gestionado (Academic Hostel) para exchange students, por orden de solicitud." },
+          { label: "Residencias universitarias", score: 6.5, desc: "TalTech aloja a sus estudiantes de intercambio en el Academic Hostel del campus, por orden de solicitud; TLU tiene sus propias residencias, sin plaza garantizada." },
         ],
       },
       // 3. VIDA SOCIAL Y AMBIENTE
@@ -3854,7 +3854,7 @@ export const CITY_INSIGHTS = {
         color: "#8B5CF6",
         subcategories: [
           { label: "Comunidad Erasmus", score: 6.5, desc: "ESN Tallinn organiza eventos regulares con una comunidad internacional pequeña pero muy cercana." },
-          { label: "Ambiente internacional", score: 6.5, desc: "TalTech y TLU reciben estudiantes de más de 90 países, con buen ambiente internacional en el campus." },
+          { label: "Ambiente internacional", score: 6.5, desc: "TalTech y TLU reciben estudiantes de muchos países, con buen ambiente internacional en el campus." },
           { label: "Fiesta y vida nocturna", score: 6.5, desc: "Casco antiguo y Telliskivi Creative City concentran bares y ambiente joven a precios razonables." },
           { label: "Eventos y actividades", score: 7.0, desc: "Mercados navideños, festivales de música y el distrito creativo de Telliskivi ofrecen planes constantes." },
         ],
@@ -3880,10 +3880,10 @@ export const CITY_INSIGHTS = {
         label: "Ubicación y movilidad",
         icon: "🚆",
         score: 7.5,
-        summary: "Transporte público gratuito para residentes y un ferry directo a Helsinki que convierte la escapada nórdica en algo cotidiano.",
+        summary: "Transporte público gratuito si te empadronas y un ferry directo a Helsinki que convierte la escapada nórdica en algo cotidiano.",
         color: "#F59E0B",
         subcategories: [
-          { label: "Transporte público", score: 8.5, desc: "Gratuito para residentes registrados — tram y bus cubren toda la ciudad sin coste añadido." },
+          { label: "Transporte público", score: 8.5, desc: "Gratuito si te empadronas en Tallin (tarjeta personalizada); tranvía y bus cubren toda la ciudad." },
           { label: "Ciudad caminable", score: 8.0, desc: "El casco antiguo y el centro son totalmente caminables, compactos y bien conectados." },
           { label: "Conexiones internacionales", score: 7.5, desc: "Ferry a Helsinki en 2 horas; vuelos baratos a los países bálticos y nórdicos." },
           { label: "Escapadas de fin de semana", score: 7.0, desc: "Helsinki, Riga y el resto de capitales bálticas a un trayecto corto en ferry o bus." },
@@ -3901,7 +3901,7 @@ export const CITY_INSIGHTS = {
           { label: "Naturaleza", score: 7.0, desc: "Bosques y costa báltica a un trayecto corto; el parque Kadriorg ofrece naturaleza dentro de la propia ciudad." },
           { label: "Clima", score: 6.0, desc: "Báltico con inviernos fríos y oscuros y veranos suaves de días largos — extremos marcados por estación." },
           { label: "Calidad de vida", score: 8.0, desc: "Estonia lidera rankings de digitalización y trámites administrativos, lo que se traduce en una vida diaria muy sencilla." },
-          { label: "Autenticidad local", score: 8.5, desc: "El casco medieval mejor conservado del norte de Europa convive de forma natural con startups y coworkings." },
+          { label: "Autenticidad local", score: 8.5, desc: "Un casco medieval excepcionalmente bien conservado convive de forma natural con startups y coworkings." },
           { label: "Estilo de vida", score: 7.5, desc: "Ritmo tranquilo, mentalidad digital y una identidad de país pequeño con ambición tecnológica grande." },
         ],
       },
@@ -3911,7 +3911,7 @@ export const CITY_INSIGHTS = {
         label: "Empleo y oportunidades",
         icon: "💼",
         score: 7.0,
-        summary: "Cuna de Skype y hogar de uno de los ecosistemas startup más densos de Europa en relación a su población.",
+        summary: "Cuna de Skype y hogar de un ecosistema startup muy activo para el tamaño del país.",
         color: "#8B5CF6",
         subcategories: [
           { label: "Mercado laboral", score: 7.0, desc: "Estonia tiene más unicornios tecnológicos per cápita que casi cualquier otro país europeo." },
@@ -3929,7 +3929,7 @@ export const CITY_INSIGHTS = {
         summary: "Una de las capitales más seguras y tranquilas del Báltico, con un índice de criminalidad muy bajo.",
         color: "#22C55E",
         subcategories: [
-          { label: "Seguridad general", score: 8.5, desc: "Estonia se sitúa consistentemente entre los países más seguros y con menos corrupción de Europa." },
+          { label: "Seguridad general", score: 8.5, desc: "Criminalidad baja en general y un fuerte sentido cívico." },
           { label: "Seguridad nocturna", score: 8.0, desc: "Volver de noche por el casco antiguo o zonas estudiantiles es tranquilo y seguro." },
           { label: "Ambiente de la ciudad", score: 8.5, desc: "Ciudad ordenada y con un fuerte sentido cívico, reflejo de su digitalización administrativa." },
         ],
@@ -4065,7 +4065,7 @@ export const CITY_INSIGHTS = {
   },
   riga: {
     heroImg: "https://images.unsplash.com/photo-1683730796330-06e60e3438d8?w=1600&q=85",
-    tagline: "La mayor colección de arquitectura Art Nouveau de Europa, un casco medieval Patrimonio de la Humanidad y la playa báltica a 30 minutos.",
+    tagline: "La mejor colección de Art Nouveau de Europa según la UNESCO, un casco medieval Patrimonio de la Humanidad y la playa báltica en tren.",
     atmosphere: "Elegante y báltica. Riga huele a pan de centeno recién horneado en el Mercado Central y suena al eco de fachadas Art Nouveau que cuentan la historia de una ciudad que fue, durante un tiempo, la capital cultural del Báltico.",
     scores: [
       // 1. COSTE DE VIDA
@@ -4073,14 +4073,14 @@ export const CITY_INSIGHTS = {
         id: "coste",
         label: "Coste de vida",
         icon: "💰",
-        score: 7.0,
-        summary: "Asequible, de las capitales más baratas de esta guía. Con 500–750€/mes se vive con comodidad.",
+        score: 6.5,
+        summary: "Asequible: la Universidad de Letonia calcula 610–860€/mes (alojamiento, comida, libros y transporte).",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 6.5, desc: "Habitaciones desde 280–420€. El casco antiguo y el barrio Art Nouveau son algo más caros que Āgenskalns." },
+          { label: "Alojamiento", score: 6.5, desc: "La Universidad de Letonia calcula 250–400€ al mes de alojamiento; el casco antiguo y el barrio Art Nouveau suelen ser más caros que Āgenskalns." },
           { label: "Comida y supermercados", score: 7.5, desc: "Rimi y Maxima cubren el día a día; el Mercado Central, en antiguos hangares de zepelines, ofrece producto fresco muy barato." },
           { label: "Transporte", score: 7.0, desc: "Abono estudiantil de tranvía y bus muy asequible para una ciudad de tamaño manejable." },
-          { label: "Ocio y gastos diarios", score: 7.0, desc: "Cervezas y salidas económicas; el tren a Jurmala (playa báltica) cuesta apenas unos euros." },
+          { label: "Ocio y gastos diarios", score: 7.0, desc: "Salir es económico y el tren a Jurmala (playa báltica) es barato." },
         ],
       },
       // 2. ALOJAMIENTO
@@ -4089,11 +4089,11 @@ export const CITY_INSIGHTS = {
         label: "Alojamiento",
         icon: "🏠",
         score: 7.0,
-        summary: "Mercado manejable, sin la presión de otras capitales europeas, con una comunidad Erasmus todavía pequeña.",
+        summary: "Mercado con precios moderados y una comunidad Erasmus todavía pequeña; conviene buscar con antelación.",
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 7.0, desc: "Oferta razonable para el tamaño de la comunidad internacional, especialmente fuera del corazón del Art Nouveau." },
-          { label: "Precio", score: 7.0, desc: "280–420€ habitación, de los más bajos de toda esta guía." },
+          { label: "Precio", score: 7.0, desc: "250–400€ al mes de alojamiento, según la Universidad de Letonia." },
           { label: "Facilidad de búsqueda", score: 6.5, desc: "City24.lv y grupos de Facebook de exchange students son los canales principales." },
           { label: "Residencias universitarias", score: 6.5, desc: "LU y RTU ofrecen residencias con cupos para exchange students, gestionadas por orden de solicitud." },
         ],
@@ -4134,12 +4134,12 @@ export const CITY_INSIGHTS = {
         label: "Ubicación y movilidad",
         icon: "🚆",
         score: 7.0,
-        summary: "Centro caminable y muy bien conectado con Jurmala, la playa báltica de arena fina a solo 30 minutos en tren.",
+        summary: "Centro caminable y bien conectado con Jurmala, la playa báltica de arena fina, en tren de cercanías.",
         color: "#F59E0B",
         subcategories: [
           { label: "Transporte público", score: 7.0, desc: "Tranvía, trolebús y bus cubren bien la ciudad, con buen descuento para estudiantes internacionales." },
           { label: "Ciudad caminable", score: 8.0, desc: "El casco antiguo y el barrio Art Nouveau son totalmente caminables y muy compactos." },
-          { label: "Jurmala a un tren", score: 8.5, desc: "Tren directo a Jurmala en 30 minutos — playa báltica de arena fina, muy popular en verano." },
+          { label: "Jurmala a un tren", score: 8.5, desc: "Tren directo a Jurmala — playa báltica de arena fina, muy popular en verano." },
           { label: "Conexiones internacionales", score: 6.5, desc: "Vuelos baratos a las capitales bálticas y nórdicas; aeropuerto con buena conectividad regional." },
         ],
       },
@@ -4149,13 +4149,13 @@ export const CITY_INSIGHTS = {
         label: "Estilo de vida y entorno",
         icon: "🏔️",
         score: 7.5,
-        summary: "La mayor colección de arquitectura Art Nouveau de Europa conviviendo con un casco medieval Patrimonio de la Humanidad.",
+        summary: "La mejor colección de Art Nouveau de Europa según la UNESCO, junto a un casco medieval Patrimonio de la Humanidad.",
         color: "#3F7A7D",
         subcategories: [
-          { label: "Naturaleza", score: 7.0, desc: "Jurmala y sus playas bálticas a 30 minutos; bosques y parques dentro de la propia ciudad." },
+          { label: "Naturaleza", score: 7.0, desc: "Jurmala y sus playas bálticas en tren; bosques y parques dentro de la propia ciudad." },
           { label: "Clima", score: 6.0, desc: "Continental húmedo con inviernos fríos y veranos suaves — clima báltico típico marcado por estaciones." },
           { label: "Calidad de vida", score: 7.5, desc: "Ciudad tranquila y elegante, con un coste de vida que permite disfrutar sin grandes preocupaciones económicas." },
-          { label: "Autenticidad local", score: 8.5, desc: "El barrio de Alberta iela concentra la mayor densidad de arquitectura Art Nouveau de toda Europa." },
+          { label: "Autenticidad local", score: 8.5, desc: "La calle Alberta iela reúne algunos de los edificios Art Nouveau más conocidos de la ciudad." },
           { label: "Estilo de vida", score: 7.0, desc: "Ritmo tranquilo, mucha vida de café y una identidad báltica elegante que se nota en cada fachada." },
         ],
       },
@@ -4183,7 +4183,7 @@ export const CITY_INSIGHTS = {
         summary: "Segura y tranquila, en línea con el resto de capitales bálticas, con un índice de criminalidad bajo.",
         color: "#22C55E",
         subcategories: [
-          { label: "Seguridad general", score: 8.0, desc: "Letonia se sitúa entre los países más seguros de Europa del Este, con criminalidad baja." },
+          { label: "Seguridad general", score: 8.0, desc: "Criminalidad baja en general, con las precauciones habituales de cualquier capital." },
           { label: "Seguridad nocturna", score: 7.5, desc: "Volver de noche por el casco antiguo o el barrio Art Nouveau es generalmente tranquilo y seguro." },
           { label: "Ambiente de la ciudad", score: 8.0, desc: "Ciudad ordenada y elegante, con un ambiente generalmente relajado y cívico." },
         ],
@@ -4192,7 +4192,7 @@ export const CITY_INSIGHTS = {
   },
   bratislava: {
     heroImg: "https://images.unsplash.com/photo-1665585696602-0259a0d9c32b?w=1600&q=85",
-    tagline: "La única capital del mundo que hace frontera con otras dos capitales — Viena a 1 hora, Budapest a 2,5. La base perfecta para explorar Centroeuropa.",
+    tagline: "Una capital que limita con Austria y Hungría — Viena a 1 hora, Budapest a 2,5. Buena base para explorar Centroeuropa.",
     atmosphere: "Compacta, tranquila y sorprendentemente bien situada. Bratislava huele a pretzel recién horneado en el casco antiguo y suena al murmullo del Danubio bajo el castillo, con Austria visible al otro lado del río.",
     scores: [
       // 1. COSTE DE VIDA
@@ -4201,10 +4201,10 @@ export const CITY_INSIGHTS = {
         label: "Coste de vida",
         icon: "💰",
         score: 7.0,
-        summary: "Asequible, de las capitales más baratas de Centroeuropa. Con 500–750€/mes se vive con comodidad.",
+        summary: "Asequible: el portal de la Universidad Loyola da 500€/mes, o 600€ con residencia.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 6.5, desc: "Habitaciones desde 300–450€. Staré Mesto es algo más caro que Petržalka o Ružinov." },
+          { label: "Alojamiento", score: 6.5, desc: "Staré Mesto suele ser más caro que Petržalka o Ružinov; la residencia es la opción más barata." },
           { label: "Comida y supermercados", score: 7.5, desc: "Lidl, Kaufland y Billa cubren el día a día a precios bajos comparados con Viena o Múnich." },
           { label: "Transporte", score: 7.5, desc: "Abono estudiantil de tranvía y bus muy económico para una ciudad de tamaño compacto." },
           { label: "Ocio y gastos diarios", score: 7.0, desc: "Cervezas y salidas asequibles; escapadas a Viena son el único gasto extra que sube el presupuesto." },
@@ -4220,7 +4220,7 @@ export const CITY_INSIGHTS = {
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 6.5, desc: "Oferta razonable para el tamaño de la comunidad internacional, especialmente en Petržalka y Ružinov." },
-          { label: "Precio", score: 7.0, desc: "300–450€ habitación, de los más bajos de Centroeuropa." },
+          { label: "Precio", score: 7.0, desc: "La residencia es lo más barato; el piso privado depende mucho de la zona." },
           { label: "Facilidad de búsqueda", score: 6.5, desc: "Nehnutelnosti.sk y grupos de Facebook de exchange students son los canales principales." },
           { label: "Residencias universitarias", score: 6.5, desc: "UK y STU ofrecen residencias con cupos para exchange students, gestionadas por orden de solicitud." },
         ],
@@ -4261,10 +4261,10 @@ export const CITY_INSIGHTS = {
         label: "Ubicación y movilidad",
         icon: "🚆",
         score: 8.5,
-        summary: "La mejor base de toda esta guía para explorar Centroeuropa: Viena a 1 hora, Budapest a 2,5, Praga a 4.",
+        summary: "Buena base para explorar Centroeuropa: Viena a 1 hora, Budapest a 2,5, Praga a 4.",
         color: "#F59E0B",
         subcategories: [
-          { label: "Ciudad caminable", score: 9.0, desc: "El casco antiguo se recorre entero caminando en 20 minutos — de las ciudades más compactas de esta guía." },
+          { label: "Ciudad caminable", score: 9.0, desc: "El casco antiguo es pequeño y se recorre entero a pie." },
           { label: "Transporte público", score: 7.5, desc: "Tranvía y bus cubren bien el resto de la ciudad, con buen descuento estudiantil." },
           { label: "Viena a 1 hora", score: 9.5, desc: "Tren directo a Viena en apenas 1 hora — muchos Erasmus hacen escapadas de un día entero sin planificación previa." },
           { label: "Conexiones regionales", score: 8.5, desc: "Budapest a 2,5 horas y Praga a 4 — base perfecta para descubrir Centroeuropa entera durante el semestre." },
@@ -4276,7 +4276,7 @@ export const CITY_INSIGHTS = {
         label: "Estilo de vida y entorno",
         icon: "🏔️",
         score: 7.5,
-        summary: "Ciudad pequeña a orillas del Danubio, con un castillo desde el que se ven tres países a la vez y una vida tranquila pero bien conectada.",
+        summary: "Ciudad pequeña a orillas del Danubio, con un castillo sobre el Danubio y una vida tranquila pero bien conectada.",
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 7.0, desc: "El Danubio atraviesa la ciudad; los Cárpatos Pequeños ofrecen senderismo y viñedos a un trayecto corto." },
@@ -4307,10 +4307,10 @@ export const CITY_INSIGHTS = {
         label: "Seguridad",
         icon: "🛡️",
         score: 8.0,
-        summary: "Capital tranquila y segura, de las más manejables de esta guía por su tamaño reducido y ambiente relajado.",
+        summary: "Capital tranquila y segura en general, manejable por su tamaño reducido y ambiente relajado.",
         color: "#22C55E",
         subcategories: [
-          { label: "Seguridad general", score: 8.0, desc: "Eslovaquia se sitúa entre los países más seguros de Centroeuropa, con criminalidad baja." },
+          { label: "Seguridad general", score: 8.0, desc: "Criminalidad baja en general, con las precauciones habituales de cualquier capital." },
           { label: "Seguridad nocturna", score: 7.5, desc: "Volver de noche por el casco antiguo, tan compacto, es tranquilo y seguro." },
           { label: "Ambiente de la ciudad", score: 8.0, desc: "Ciudad pequeña y ordenada, con un ambiente generalmente relajado y cívico." },
         ],
@@ -5714,7 +5714,7 @@ export const CITY_INSIGHTS = {
   },
   split: {
     heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Muralla_Sur%2C_Split.jpg/1920px-Muralla_Sur%2C_Split.jpg",
-    tagline: "Vive dentro de un palacio romano de 1.700 años, con el Adriático a un paso y las islas a una hora de ferry.",
+    tagline: "Vive dentro de un palacio romano de 1.700 años, con el Adriático a un paso y Brač y Hvar a una hora de barco.",
     atmosphere: "Split huele a sal y a romero desde la Riva, y suena a las campanas de la catedral de San Duje mezcladas con música desde los bares que llenan cada rincón del palacio de Diocleciano.",
     scores: [
       {
@@ -5722,9 +5722,9 @@ export const CITY_INSIGHTS = {
         summary: "Asequible fuera de temporada alta, aunque los precios suben notablemente en los meses de verano por el turismo costero.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 6.5, desc: "Habitaciones desde 300–450€, aunque en verano muchos propietarios prefieren alquiler turístico de corta estancia." },
+          { label: "Alojamiento", score: 6.5, desc: "La guía de alojamiento de la universidad habla de 400–500€ al mes por habitación; en verano muchos propietarios prefieren el alquiler turístico." },
           { label: "Comida y supermercados", score: 7.5, desc: "Supermercados como Konzum y mercados locales de pescado y verdura, muy asequibles fuera de zona turística." },
-          { label: "Transporte", score: 7.5, desc: "El bus urbano Promet tiene tarifa estudiante económica; el centro se recorre andando." },
+          { label: "Transporte", score: 7.5, desc: "Promet tiene abono de estudiante (gratis en 2026/27 para estudiantes a tiempo completo empadronados en Split); el centro se recorre andando." },
           { label: "Ocio y gastos diarios", score: 7.0, desc: "Salir de bares en la Riva es más barato que en Italia o Francia, aunque sube bastante en julio y agosto." },
         ],
       },
@@ -5734,7 +5734,7 @@ export const CITY_INSIGHTS = {
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 6.0, desc: "Buena oferta de septiembre a mayo; en verano muchos propietarios priorizan el alquiler turístico." },
-          { label: "Precio", score: 7.0, desc: "300–450€ de media por habitación fuera de las zonas más turísticas del centro histórico." },
+          { label: "Precio", score: 7.0, desc: "400–500€ al mes por habitación, según la guía de alojamiento de la universidad." },
           { label: "Facilidad de búsqueda", score: 6.5, desc: "La Universidad de Split ofrece listados básicos; los grupos de Facebook locales son muy útiles." },
           { label: "Residencias universitarias", score: 6.0, desc: "Existen residencias, aunque con plazas limitadas para estudiantes de intercambio." },
         ],
@@ -5769,12 +5769,12 @@ export const CITY_INSIGHTS = {
           { label: "Transporte público", score: 6.5, desc: "Promet cubre la ciudad con bus urbano; el centro histórico se recorre a pie sin problema." },
           { label: "Ciudad caminable", score: 8.5, desc: "El casco histórico, dentro del propio palacio de Diocleciano, es totalmente peatonal." },
           { label: "Conexiones internacionales", score: 6.0, desc: "El aeropuerto reduce vuelos fuera de temporada alta; hay que planificar con antelación en invierno." },
-          { label: "Escapadas de fin de semana", score: 8.5, desc: "Ferries a Hvar, Brač y Vis en menos de una hora; Dubrovnik y Zadar a un bus de distancia." },
+          { label: "Escapadas de fin de semana", score: 8.5, desc: "Barcos a Brač y Hvar en torno a una hora y a Vis en unas dos; Dubrovnik y Zadar a un bus de distancia." },
         ],
       },
       {
         id: "estilo_vida", label: "Estilo de vida y entorno", icon: "🏔️", score: 8.8,
-        summary: "Vida de costa mediterránea combinada con un patrimonio histórico único: vivir literalmente dentro de un palacio romano.",
+        summary: "Vida de costa mediterránea combinada con un patrimonio histórico excepcional: vivir dentro de un palacio romano.",
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 9.0, desc: "El Adriático, las islas y el Parque Nacional de Krka a poca distancia." },
@@ -5809,38 +5809,38 @@ export const CITY_INSIGHTS = {
   },
   salonica: {
     heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Thessaloniki_panorama.jpg/1920px-Thessaloniki_panorama.jpg",
-    tagline: "La ciudad estudiantil griega por excelencia: universidad gigante, paseo marítimo y la vida nocturna más barata de esta guía.",
+    tagline: "La ciudad estudiantil griega por excelencia: universidad gigante, paseo marítimo y vida nocturna asequible.",
     atmosphere: "Salónica huele a café griego y bougatsa recién hecha en cualquier esquina del centro, y suena al bullicio constante del paseo marítimo hasta la Torre Blanca al atardecer.",
     scores: [
       {
-        id: "coste", label: "Coste de vida", icon: "💰", score: 8.5,
-        summary: "Una de las ciudades más baratas de esta guía, con un coste de vida muy por debajo de la media europea.",
+        id: "coste", label: "Coste de vida", icon: "💰", score: 7.5,
+        summary: "La Universidad Aristóteles calcula 600–800€/mes, con habitación en piso compartido de 250–400€ y comida de 200–300€.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 7.5, desc: "Habitaciones desde 200–300€, de las más baratas de toda esta guía." },
+          { label: "Alojamiento", score: 7.5, desc: "Habitación en piso compartido de 250–400€, según la Universidad Aristóteles." },
           { label: "Comida y supermercados", score: 8.5, desc: "Mercados como el Modiano y tabernas de barrio permiten comer muy bien por muy poco." },
           { label: "Transporte", score: 8.5, desc: "El bus OASTH tiene tarifa estudiante muy económica; el centro se recorre andando sin problema." },
-          { label: "Ocio y gastos diarios", score: 9.0, desc: "La vida nocturna más barata de esta guía: una copa puede costar 3-4€ en zonas no turísticas." },
+          { label: "Ocio y gastos diarios", score: 9.0, desc: "Vida nocturna asequible, sobre todo fuera de las zonas turísticas." },
         ],
       },
       {
         id: "alojamiento", label: "Alojamiento", icon: "🏠", score: 7.5,
-        summary: "Uno de los mercados de alquiler más baratos de Europa, con oferta amplia gracias al enorme tamaño de la población estudiantil.",
+        summary: "Mercado de alquiler asequible, con oferta amplia gracias al gran tamaño de la población estudiantil.",
         color: "#EF4444",
         subcategories: [
-          { label: "Disponibilidad", score: 7.5, desc: "Oferta amplia gracias a la Universidad Aristóteles, una de las más grandes de Europa." },
-          { label: "Precio", score: 8.0, desc: "200–300€ de media por habitación, de los precios más bajos de toda esta guía." },
+          { label: "Disponibilidad", score: 7.5, desc: "Oferta amplia gracias a la Universidad Aristóteles, la más grande de Grecia." },
+          { label: "Precio", score: 8.0, desc: "250–400€ por habitación en piso compartido, según la Universidad Aristóteles." },
           { label: "Facilidad de búsqueda", score: 7.0, desc: "Portales locales y grupos de Facebook de estudiantes facilitan bastante la búsqueda." },
           { label: "Residencias universitarias", score: 6.5, desc: "Existen residencias, aunque limitadas frente al enorme número de estudiantes de la ciudad." },
         ],
       },
       {
         id: "vida_social", label: "Vida social y ambiente", icon: "🎉", score: 9.0,
-        summary: "Una de las vidas nocturnas más intensas y baratas de Europa, con la Universidad Aristóteles llenando la ciudad de estudiantes.",
+        summary: "Vida nocturna intensa y asequible, con la Universidad Aristóteles llenando la ciudad de estudiantes.",
         color: "#8B5CF6",
         subcategories: [
           { label: "Comunidad Erasmus", score: 8.5, desc: "ESN Thessaloniki organiza eventos constantes y viajes a Meteora, Calcídica o las islas." },
-          { label: "Ambiente internacional", score: 8.0, desc: "La universidad más grande de Grecia y los Balcanes atrae estudiantado de toda la región." },
+          { label: "Ambiente internacional", score: 8.0, desc: "La universidad más grande de Grecia atrae estudiantado de toda la región." },
           { label: "Fiesta y vida nocturna", score: 9.5, desc: "Ladadika y el centro concentran bares y clubes con un ambiente que se extiende toda la semana." },
           { label: "Eventos y actividades", score: 9.0, desc: "Festivales de cine, música y una vida cultural muy activa durante todo el año académico." },
         ],
@@ -6474,18 +6474,18 @@ export const CITY_INSIGHTS = {
   },
   wroclaw: {
     heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/20_Solny_Square_-_12_Market_Square_in_Wroc%C5%82aw%2C_September_2022_01.jpg/1920px-20_Solny_Square_-_12_Market_Square_in_Wroc%C5%82aw%2C_September_2022_01.jpg",
-    tagline: "Más de cien puentes sobre el Óder y cientos de gnomos escondidos, a precio de saldo.",
+    tagline: "Más de cien puentes sobre el Óder y cientos de gnomos escondidos, a precios bajos.",
     atmosphere: "Breslavia huele a pierogi recién hechos en el Rynek y suena al eco de pasos sobre los puentes de Ostrów Tumski, iluminados a mano cada noche con farolas de gas.",
     scores: [
       {
-        id: "coste", label: "Coste de vida", icon: "💰", score: 8.8,
-        summary: "Uno de los costes de vida más bajos de esta guía, comparable a Cracovia o Varsovia.",
+        id: "coste", label: "Coste de vida", icon: "💰", score: 8.0,
+        summary: "La Universidad de Breslavia calcula 2.200–3.500 zł al mes (unos 515–805€) con alojamiento, comida, abono y otros gastos.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 8.0, desc: "Habitación desde 250–350€, de las más baratas entre las grandes ciudades universitarias de Europa." },
+          { label: "Alojamiento", score: 8.0, desc: "El alojamiento es la mayor partida del presupuesto de la universidad; la residencia es lo más barato." },
           { label: "Comida y supermercados", score: 9.0, desc: "Mercados de barrio y bares de leche (bar mleczny) hacen que comer bien cueste muy poco." },
           { label: "Transporte", score: 8.5, desc: "MPK con abono estudiantil muy económico cubre tranvía y bus por toda la ciudad." },
-          { label: "Ocio y gastos diarios", score: 9.0, desc: "Salir de bares en el Rynek es de las opciones más baratas de toda Europa occidental y central." },
+          { label: "Ocio y gastos diarios", score: 9.0, desc: "Salir de bares en el Rynek es barato." },
         ],
       },
       {
@@ -6494,17 +6494,17 @@ export const CITY_INSIGHTS = {
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 8.0, desc: "Amplia oferta de pisos compartidos gracias a la enorme población universitaria de la ciudad." },
-          { label: "Precio", score: 8.0, desc: "250–350€ de media, entre los alquileres más bajos de toda esta guía." },
+          { label: "Precio", score: 8.0, desc: "Alquileres bajos para una gran ciudad universitaria." },
           { label: "Facilidad de búsqueda", score: 7.0, desc: "Portales locales (OLX, otodom) y grupos de Facebook de Erasmus facilitan la búsqueda." },
           { label: "Residencias universitarias", score: 7.5, desc: "Buena disponibilidad de residencias (domy studenckie) a precios muy bajos." },
         ],
       },
       {
         id: "vida_social", label: "Vida social y ambiente", icon: "🎉", score: 8.3,
-        summary: "Comunidad Erasmus grande y muy activa, apoyada en una de las poblaciones universitarias más numerosas de Polonia.",
+        summary: "Comunidad Erasmus grande y muy activa, apoyada en una gran población universitaria.",
         color: "#8B5CF6",
         subcategories: [
-          { label: "Comunidad Erasmus", score: 8.5, desc: "ESN Wrocław, uno de los capítulos más grandes y activos de Polonia, organiza eventos constantes." },
+          { label: "Comunidad Erasmus", score: 8.5, desc: "ESN Wrocław es muy activo y organiza eventos durante todo el semestre." },
           { label: "Ambiente internacional", score: 8.0, desc: "Alta proporción de estudiantes internacionales, especialmente en la Politechnika Wrocławska." },
           { label: "Fiesta y vida nocturna", score: 8.5, desc: "El Rynek y sus alrededores concentran una vida nocturna barata y muy animada." },
           { label: "Eventos y actividades", score: 8.0, desc: "Juwenalia (fiesta universitaria de mayo) reúne a toda la ciudad estudiantil durante días." },
@@ -6534,7 +6534,7 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "estilo_vida", label: "Estilo de vida y entorno", icon: "🏔️", score: 8.3,
-        summary: "Una de las ciudades más bonitas y fotogénicas de Polonia, con un centro histórico reconstruido con mucho mimo tras la guerra.",
+        summary: "Ciudad muy fotogénica, con un centro histórico reconstruido con mucho mimo tras la guerra.",
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 7.0, desc: "Parques a orillas del Óder y las islas del centro ofrecen espacio verde accesible." },
@@ -6557,7 +6557,7 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "seguridad", label: "Seguridad", icon: "🛡️", score: 8.0,
-        summary: "Una de las ciudades más seguras de Polonia, con un ambiente tranquilo pese a su intensa vida nocturna.",
+        summary: "Ciudad tranquila y segura en general, pese a su intensa vida nocturna.",
         color: "#22C55E",
         subcategories: [
           { label: "Seguridad general", score: 8.0, desc: "Criminalidad baja; los hurtos ocasionales en el Rynek son el principal riesgo." },
@@ -7424,18 +7424,18 @@ export const CITY_INSIGHTS = {
   },
   gdansk: {
     heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Old_Town_houses_and_port_crane_along_Mot%C5%82awa%2C_Gda%C5%84sk.jpg/1920px-Old_Town_houses_and_port_crane_along_Mot%C5%82awa%2C_Gda%C5%84sk.jpg",
-    tagline: "Casco histórico hanseático a pie de playa báltica, con precios de los más bajos de Europa.",
+    tagline: "Casco histórico hanseático a pie de playa báltica, con precios bajos para Europa.",
     atmosphere: "Gdansk huele a pierogi recién hechos junto al Motława, y suena a gaviotas y campanas de la Kościół Mariacki mezcladas con el eco industrial del astillero que vio nacer Solidaridad.",
     scores: [
       {
         id: "coste", label: "Coste de vida", icon: "💰", score: 8.5,
-        summary: "Uno de los costes de vida más bajos de esta guía, similar a Cracovia pero con mucho menos turismo.",
+        summary: "Asequible: el portal de la Universidad Loyola da 600–750€/mes (Universidad de Gdansk) y unos 600€ (Politécnica de Gdansk).",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 7.5, desc: "Habitación desde 280–380€, algo más cara que Cracovia por el atractivo turístico de la costa, aunque aún muy baja." },
+          { label: "Alojamiento", score: 7.5, desc: "La residencia es lo más barato; el portal de la Universidad Loyola da unos 170€ de alojamiento con la Politécnica." },
           { label: "Comida y supermercados", score: 8.5, desc: "Mercados de barrio y bares de leche (bar mleczny) hacen que comer bien cueste muy poco." },
           { label: "Transporte", score: 8.5, desc: "ZTM con abono estudiantil muy económico cubre tranvía y bus por toda la ciudad." },
-          { label: "Ocio y gastos diarios", score: 8.5, desc: "Salir de bares en el casco histórico es de las opciones más baratas de toda Europa occidental y central." },
+          { label: "Ocio y gastos diarios", score: 8.5, desc: "Salir de bares en el casco histórico es barato." },
         ],
       },
       {
@@ -7444,7 +7444,7 @@ export const CITY_INSIGHTS = {
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 7.5, desc: "Amplia oferta de pisos compartidos, especialmente en Wrzeszcz, el barrio universitario." },
-          { label: "Precio", score: 7.5, desc: "280–380€ de media, entre los alquileres más bajos de toda esta guía." },
+          { label: "Precio", score: 7.5, desc: "Alquileres bajos para Europa; la residencia sale aún más barata." },
           { label: "Facilidad de búsqueda", score: 7.0, desc: "Portales locales (OLX, otodom) y grupos de Facebook de Erasmus facilitan la búsqueda." },
           { label: "Residencias universitarias", score: 7.0, desc: "Buena disponibilidad de residencias (domy studenckie) a precios muy bajos." },
         ],
@@ -7457,7 +7457,7 @@ export const CITY_INSIGHTS = {
           { label: "Comunidad Erasmus", score: 8.0, desc: "ESN Gdańsk organiza salidas a Sopot y a las playas cercanas constantemente en verano." },
           { label: "Ambiente internacional", score: 7.5, desc: "Alta proporción de estudiantes internacionales, especialmente en la Politechnika Gdańska." },
           { label: "Fiesta y vida nocturna", score: 8.0, desc: "El casco histórico y Wrzeszcz concentran una vida nocturna barata y animada." },
-          { label: "Eventos y actividades", score: 8.5, desc: "El Festival de Santo Domingo en agosto es uno de los mercadillos y ferias urbanas más grandes de Europa." },
+          { label: "Eventos y actividades", score: 8.5, desc: "La Feria de Santo Domingo, en verano, llena el centro de puestos y conciertos." },
         ],
       },
       {
@@ -7484,14 +7484,14 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "estilo_vida", label: "Estilo de vida y entorno", icon: "🏔️", score: 8.5,
-        summary: "Una de las combinaciones de historia y playa más singulares de Europa, con precios que aún no reflejan lo bonita que es.",
+        summary: "Historia hanseática y playa báltica en la misma ciudad, con precios bajos.",
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 8.5, desc: "Las playas del Báltico y los bosques de Trójmiasto están a un tranvía del centro histórico." },
           { label: "Clima", score: 5.5, desc: "Continental báltico, con inviernos fríos y veranos suaves gracias a la brisa marina." },
           { label: "Calidad de vida", score: 8.5, desc: "Ciudad segura, limpia y con un ambiente relajado pese a su historia industrial y bélica." },
           { label: "Autenticidad local", score: 8.5, desc: "Menos masificada turísticamente que Cracovia, con identidad báltica y hanseática muy propia." },
-          { label: "Estilo de vida", score: 9.0, desc: "La combinación de casco histórico reconstruido, historia reciente y playa es única en esta guía." },
+          { label: "Estilo de vida", score: 9.0, desc: "Casco histórico reconstruido, historia reciente y playa en la misma ciudad." },
         ],
       },
       {
@@ -7507,7 +7507,7 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "seguridad", label: "Seguridad", icon: "🛡️", score: 8.3,
-        summary: "Una de las ciudades más seguras de Polonia, con un ambiente tranquilo típico de una ciudad costera del Báltico.",
+        summary: "Ciudad tranquila y segura en general, con el ambiente de una ciudad costera del Báltico.",
         color: "#22C55E",
         subcategories: [
           { label: "Seguridad general", score: 8.5, desc: "Criminalidad baja; los hurtos ocasionales en zonas turísticas son el principal riesgo." },
@@ -7804,27 +7804,27 @@ export const CITY_INSIGHTS = {
   },
   brno: {
     heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Brno_Panorama_Spilberk_2010_02.jpg/1920px-Brno_Panorama_Spilberk_2010_02.jpg",
-    tagline: "La mayor población universitaria de Chequia per cápita, con toda la belleza checa a mitad de precio que Praga.",
+    tagline: "La mayor población universitaria de Chequia per cápita, con la belleza checa a menor precio que Praga.",
     atmosphere: "Brno huele a cerveza moravia recién servida en Zelný trh, y suena al eco de estudiantes subiendo hacia el Špilberk al atardecer, con el sonido lejano de un tranvía cruzando el casco histórico.",
     scores: [
       {
-        id: "coste", label: "Coste de vida", icon: "💰", score: 9.2,
-        summary: "Uno de los costes de vida más bajos de toda esta guía, notablemente por debajo incluso de Praga.",
+        id: "coste", label: "Coste de vida", icon: "💰", score: 8.0,
+        summary: "Asequible: el portal de la Universidad Loyola da unos 680€/mes, con unos 350€ de alojamiento. La Universidad Masaryk calcula 750–850€ para 2026.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 8.5, desc: "Habitación desde 180–280€, de las más baratas entre las grandes ciudades universitarias de Europa." },
+          { label: "Alojamiento", score: 8.5, desc: "Unos 350€ de alojamiento, según la Universidad Loyola; la residencia universitaria sale más barata que el piso privado." },
           { label: "Comida y supermercados", score: 9.5, desc: "Mercados locales y restaurantes tradicionales checos son muy económicos." },
-          { label: "Transporte", score: 9.0, desc: "El tranvía y trolebús de DPMB tienen abono estudiantil de los más baratos de Europa." },
-          { label: "Ocio y gastos diarios", score: 9.5, desc: "Cerveza checa a menos de 1,50€ y salir de bares es de lo más barato de toda esta guía." },
+          { label: "Transporte", score: 9.0, desc: "Abono mensual de estudiante de DPMB (menores de 26) por 275 Kč, unos 11€." },
+          { label: "Ocio y gastos diarios", score: 9.5, desc: "Salir de bares y la cerveza checa son baratos." },
         ],
       },
       {
         id: "alojamiento", label: "Alojamiento", icon: "🏠", score: 8.3,
-        summary: "Mercado muy accesible, con buena oferta tanto de residencias como de pisos compartidos gracias a la enorme población universitaria.",
+        summary: "Mercado accesible, con residencias universitarias y pisos compartidos gracias a la gran población universitaria.",
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 8.5, desc: "Amplia oferta de pisos compartidos, especialmente en Veveří y Královo Pole." },
-          { label: "Precio", score: 8.5, desc: "180–280€ de media, entre los alquileres más bajos de toda esta guía." },
+          { label: "Precio", score: 8.5, desc: "Unos 350€ al mes de alojamiento, según la Universidad Loyola." },
           { label: "Facilidad de búsqueda", score: 7.5, desc: "Portales locales y grupos de Facebook de Erasmus facilitan encontrar piso rápido." },
           { label: "Residencias universitarias", score: 8.0, desc: "Masaryk University y VUT ofrecen residencias muy económicas y con buena disponibilidad." },
         ],
@@ -7837,7 +7837,7 @@ export const CITY_INSIGHTS = {
           { label: "Comunidad Erasmus", score: 8.5, desc: "ESN Brno organiza excursiones a la Moravia rural y a los castillos cercanos constantemente." },
           { label: "Ambiente internacional", score: 8.0, desc: "Masaryk University tiene programas enteros en inglés y una comunidad internacional consolidada." },
           { label: "Fiesta y vida nocturna", score: 8.5, desc: "El centro histórico y Veveří concentran bares y clubs con ambiente hasta tarde entre semana." },
-          { label: "Eventos y actividades", score: 8.5, desc: "Ignis Brunensis, uno de los mayores festivales de fuegos artificiales de Europa, cada primavera." },
+          { label: "Eventos y actividades", score: 8.5, desc: "Ignis Brunensis, festival internacional de fuegos artificiales, cada primavera." },
         ],
       },
       {
@@ -8563,19 +8563,19 @@ export const CITY_INSIGHTS = {
     ],
   },
   poznan: {
-    heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/2022-07-07_Renovation_of_the_Old_Market_Square_in_Pozna%C5%84_06.jpg/1920px-2022-07-07_Renovation_of_the_Old_Market_Square_in_Pozna%C5%84_06.jpg",
+    heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Poznan_10-2013_img13_Old_Market.jpg/1920px-Poznan_10-2013_img13_Old_Market.jpg",
     tagline: "Una de las mayores comunidades Erasmus de Polonia, alrededor de una plaza renacentista de postal.",
     atmosphere: "Poznan huele a pierogi recién hechos en el Stary Rynek, y suena al golpeteo mecánico de las cabras del ayuntamiento embistiéndose cada día a las 12:00 en punto ante una plaza llena de estudiantes.",
     scores: [
       {
         id: "coste", label: "Coste de vida", icon: "💰", score: 8.8,
-        summary: "Uno de los costes de vida más bajos de esta guía, similar a Cracovia pero con menos turismo.",
+        summary: "Coste de vida bajo, con menos turismo que Cracovia.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 8.0, desc: "Habitación desde 250–350€, de las más bajas entre las grandes ciudades universitarias de Europa." },
+          { label: "Alojamiento", score: 8.0, desc: "Habitaciones en piso compartido a precios bajos para Europa; la residencia sale aún más barata." },
           { label: "Comida y supermercados", score: 9.0, desc: "Mercados de barrio y bares de leche (bar mleczny) hacen que comer bien cueste muy poco." },
-          { label: "Transporte", score: 8.5, desc: "MPK con abono estudiantil muy económico cubre tranvía y bus por toda la ciudad." },
-          { label: "Ocio y gastos diarios", score: 9.0, desc: "Salir de bares en el Stary Rynek es de las opciones más baratas de toda Europa occidental y central." },
+          { label: "Transporte", score: 8.5, desc: "Los abonos de ZTM Poznań tienen descuento para estudiantes y cubren tranvía y bus por toda la ciudad." },
+          { label: "Ocio y gastos diarios", score: 9.0, desc: "Salir de bares en el Stary Rynek es barato." },
         ],
       },
       {
@@ -8584,7 +8584,7 @@ export const CITY_INSIGHTS = {
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 8.0, desc: "Amplia oferta de pisos compartidos gracias a su gran población estudiantil." },
-          { label: "Precio", score: 7.5, desc: "250–350€ de media, entre los alquileres más bajos de toda esta guía." },
+          { label: "Precio", score: 7.5, desc: "Alquileres bajos para una gran ciudad universitaria." },
           { label: "Facilidad de búsqueda", score: 7.5, desc: "Portales locales y grupos de Facebook de Erasmus facilitan la búsqueda." },
           { label: "Residencias universitarias", score: 7.5, desc: "Buena disponibilidad de residencias (domy studenckie) a precios muy bajos." },
         ],
@@ -8594,7 +8594,7 @@ export const CITY_INSIGHTS = {
         summary: "Una de las mayores comunidades Erasmus de Polonia, con una vida estudiantil constante alrededor del Stary Rynek.",
         color: "#8B5CF6",
         subcategories: [
-          { label: "Comunidad Erasmus", score: 9.0, desc: "ESN Poznań es uno de los capítulos más grandes y activos de Polonia." },
+          { label: "Comunidad Erasmus", score: 9.0, desc: "ESN Poznań es muy activo y organiza eventos durante todo el semestre." },
           { label: "Ambiente internacional", score: 8.5, desc: "Alta proporción de estudiantes internacionales gracias a UAM y su reputación." },
           { label: "Fiesta y vida nocturna", score: 9.0, desc: "El Stary Rynek concentra bares y clubs con ambiente hasta tarde entre semana." },
           { label: "Eventos y actividades", score: 8.5, desc: "Juwenalia (fiesta universitaria de mayo) reúne a toda la ciudad estudiantil durante días." },
@@ -8616,7 +8616,7 @@ export const CITY_INSIGHTS = {
         summary: "Buena red de tranvía y posición estratégica entre Berlín y Varsovia.",
         color: "#F59E0B",
         subcategories: [
-          { label: "Transporte público", score: 7.5, desc: "MPK cubre bien la ciudad con tranvías y buses frecuentes a precio muy bajo." },
+          { label: "Transporte público", score: 7.5, desc: "Tranvías y buses frecuentes (red de ZTM Poznań, operada sobre todo por MPK) a precio bajo." },
           { label: "Ciudad caminable", score: 7.5, desc: "El Stary Rynek y el centro se recorren fácilmente a pie." },
           { label: "Conexiones internacionales", score: 6.0, desc: "Aeropuerto con vuelos low-cost limitados; Berlín a menos de tres horas en tren o bus." },
           { label: "Escapadas de fin de semana", score: 8.0, desc: "Berlín y Varsovia, ambas a menos de tres horas, y Wrocław a poco más de dos." },
@@ -8624,7 +8624,7 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "estilo_vida", label: "Estilo de vida y entorno", icon: "🏔️", score: 7.8,
-        summary: "Una de las plazas renacentistas más bonitas de Polonia, con tradiciones locales muy singulares.",
+        summary: "Una plaza del mercado muy colorida, con tradiciones locales singulares como las cabras del ayuntamiento.",
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 7.0, desc: "El lago Malta y los parques junto al río Warta ofrecen espacio verde accesible." },
@@ -8647,7 +8647,7 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "seguridad", label: "Seguridad", icon: "🛡️", score: 8.3,
-        summary: "Una de las ciudades más seguras de Polonia, con un ambiente tranquilo pese a su intensa vida nocturna.",
+        summary: "Ciudad tranquila y segura en general, pese a su intensa vida nocturna.",
         color: "#22C55E",
         subcategories: [
           { label: "Seguridad general", score: 8.5, desc: "Criminalidad baja; los hurtos ocasionales en zonas de ocio son el principal riesgo." },
@@ -8664,22 +8664,22 @@ export const CITY_INSIGHTS = {
     scores: [
       {
         id: "coste", label: "Coste de vida", icon: "💰", score: 9.0,
-        summary: "Uno de los costes de vida más bajos de esta guía, similar a Cracovia o Wrocław.",
+        summary: "Coste de vida bajo, en la línea de otras ciudades polacas.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 8.5, desc: "Habitación desde 220–320€, de las más bajas entre las grandes ciudades universitarias de Europa." },
+          { label: "Alojamiento", score: 8.5, desc: "La Academia de Educación Física (AWF) da 600–1.000 zł al mes por habitación, sin gastos." },
           { label: "Comida y supermercados", score: 9.0, desc: "Mercados locales y restaurantes tradicionales de Silesia son muy económicos." },
           { label: "Transporte", score: 8.5, desc: "ZTM Silesia cubre bus y tranvía por toda la conurbación con un único abono económico." },
-          { label: "Ocio y gastos diarios", score: 9.5, desc: "Salir de bares y clubs es de lo más barato de toda esta guía." },
+          { label: "Ocio y gastos diarios", score: 9.5, desc: "Salir de bares y clubs es barato." },
         ],
       },
       {
         id: "alojamiento", label: "Alojamiento", icon: "🏠", score: 8.0,
-        summary: "Mercado muy accesible, con precios entre los más bajos de las ciudades universitarias de esta guía.",
+        summary: "Mercado accesible, con precios bajos.",
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 8.0, desc: "Buena oferta de pisos compartidos gracias al tamaño de la conurbación de Alta Silesia." },
-          { label: "Precio", score: 8.5, desc: "220–320€ de media, de los alquileres más bajos de toda esta guía." },
+          { label: "Precio", score: 8.5, desc: "600–1.000 zł al mes por habitación y 1.500–2.500 zł por piso, según la AWF." },
           { label: "Facilidad de búsqueda", score: 7.5, desc: "Portales locales y grupos de Facebook de Erasmus facilitan encontrar piso rápido." },
           { label: "Residencias universitarias", score: 7.5, desc: "La Universidad de Silesia ofrece residencias muy económicas y con buena disponibilidad." },
         ],
@@ -8689,7 +8689,7 @@ export const CITY_INSIGHTS = {
         summary: "Escena musical y cultural sorprendentemente activa para lo que sugiere su pasado industrial.",
         color: "#8B5CF6",
         subcategories: [
-          { label: "Comunidad Erasmus", score: 7.5, desc: "ESN Katowice organiza excursiones a los Tatras y a Cracovia constantemente." },
+          { label: "Comunidad Erasmus", score: 7.5, desc: "ESN Katowice organiza excursiones, por ejemplo a los Tatras y a Cracovia." },
           { label: "Ambiente internacional", score: 7.0, desc: "Comunidad internacional en crecimiento, aunque menor que en Cracovia o Varsovia." },
           { label: "Fiesta y vida nocturna", score: 8.0, desc: "El centro y Koszutka concentran bares y clubs con ambiente muy asequible." },
           { label: "Eventos y actividades", score: 8.5, desc: "El Spodek acoge conciertos internacionales y festivales de música constantemente." },
@@ -8714,15 +8714,15 @@ export const CITY_INSIGHTS = {
           { label: "Transporte público", score: 8.0, desc: "ZTM Silesia conecta Katowice con toda la conurbación minera vecina con un único abono." },
           { label: "Ciudad caminable", score: 7.0, desc: "El centro se recorre bien a pie, con el Spodek como referencia visual constante." },
           { label: "Conexiones internacionales", score: 6.5, desc: "Aeropuerto de Katowice-Pyrzowice con buena oferta de vuelos low-cost europeos." },
-          { label: "Escapadas de fin de semana", score: 8.0, desc: "Cracovia a poco más de una hora, y los Tatras eslovacos a menos de dos." },
+          { label: "Escapadas de fin de semana", score: 8.0, desc: "Cracovia en torno a una hora en tren, y los Tatras a pocas horas." },
         ],
       },
       {
         id: "estilo_vida", label: "Estilo de vida y entorno", icon: "🏔️", score: 6.8,
-        summary: "Una transformación urbana única en Europa, de ciudad minera a hub cultural en una generación.",
+        summary: "Una gran transformación urbana: de ciudad minera a hub cultural en una generación.",
         color: "#3F7A7D",
         subcategories: [
-          { label: "Naturaleza", score: 6.0, desc: "Parques recuperados de antiguas zonas mineras y los Tatras a un par de horas." },
+          { label: "Naturaleza", score: 6.0, desc: "Parques recuperados de antiguas zonas mineras y los Tatras a pocas horas." },
           { label: "Clima", score: 6.0, desc: "Continental, con inviernos fríos y veranos cálidos, típico del sur de Polonia." },
           { label: "Calidad de vida", score: 7.5, desc: "Ciudad en constante mejora urbana, con inversión activa en espacio público y cultura." },
           { label: "Autenticidad local", score: 8.0, desc: "Identidad minera y de Silesia muy marcada, sin la masificación turística de Cracovia." },
@@ -8742,7 +8742,7 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "seguridad", label: "Seguridad", icon: "🛡️", score: 8.0,
-        summary: "Una de las ciudades más seguras de Polonia, con un ambiente tranquilo y ordenado.",
+        summary: "Ciudad tranquila y segura en general, con un ambiente ordenado.",
         color: "#22C55E",
         subcategories: [
           { label: "Seguridad general", score: 8.0, desc: "Criminalidad baja, típica de una ciudad polaca de tamaño medio." },
@@ -8754,15 +8754,15 @@ export const CITY_INSIGHTS = {
   },
   braga: {
     heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Braga_Panorama.jpg/1920px-Braga_Panorama.jpg",
-    tagline: "La 'Roma portuguesa', con la mayor proporción de estudiantes de todo Portugal.",
+    tagline: "La 'Roma portuguesa', joven y universitaria gracias a la Universidade do Minho.",
     atmosphere: "Braga huele a incienso y pastelería conventual en las escalinatas de Bom Jesus, y suena a campanas de decenas de iglesias barrocas mezcladas con el bullicio joven de una ciudad hecha de universidad.",
     scores: [
       {
         id: "coste", label: "Coste de vida", icon: "💰", score: 8.8,
-        summary: "Uno de los costes de vida más bajos de Portugal, incluso por debajo de Coimbra.",
+        summary: "Asequible: la Universidade do Minho calcula entre 400 y 500€ al mes, según el alojamiento y si cocinas en casa.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 8.5, desc: "Habitación desde 220–320€, de las más bajas de todo Portugal." },
+          { label: "Alojamiento", score: 8.5, desc: "El alojamiento es la partida que más hace variar el presupuesto; la residencia universitaria es lo más barato." },
           { label: "Comida y supermercados", score: 9.0, desc: "Mercados locales y restaurantes tradicionales portugueses son muy económicos." },
           { label: "Transporte", score: 8.0, desc: "Ciudad compacta y caminable; el bus urbano apenas se necesita fuera de días de lluvia." },
           { label: "Ocio y gastos diarios", score: 9.0, desc: "Salir de bares y restaurantes cuesta una fracción de lo que costaría en Lisboa u Oporto." },
@@ -8770,18 +8770,18 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "alojamiento", label: "Alojamiento", icon: "🏠", score: 8.0,
-        summary: "Mercado muy accesible, con precios entre los más bajos de las ciudades universitarias portuguesas.",
+        summary: "Mercado accesible para una ciudad universitaria portuguesa.",
         color: "#EF4444",
         subcategories: [
-          { label: "Disponibilidad", score: 8.0, desc: "Buena oferta de pisos compartidos gracias a la enorme proporción de estudiantes de la ciudad." },
-          { label: "Precio", score: 8.5, desc: "220–320€ de media, de los alquileres más bajos de toda esta guía." },
+          { label: "Disponibilidad", score: 8.0, desc: "Buena oferta de pisos compartidos gracias a la gran población estudiantil." },
+          { label: "Precio", score: 8.5, desc: "Alquileres moderados; el presupuesto total ronda los 400–500€ al mes según la universidad." },
           { label: "Facilidad de búsqueda", score: 7.0, desc: "La Universidade do Minho ofrece listados básicos de alojamiento para exchange students." },
           { label: "Residencias universitarias", score: 7.5, desc: "Buena disponibilidad de residencias universitarias a precios muy bajos." },
         ],
       },
       {
         id: "vida_social", label: "Vida social y ambiente", icon: "🎉", score: 8.3,
-        summary: "La mayor proporción de estudiantes de Portugal da un ambiente universitario muy intenso.",
+        summary: "La Universidade do Minho da a la ciudad un ambiente universitario muy intenso.",
         color: "#8B5CF6",
         subcategories: [
           { label: "Comunidad Erasmus", score: 8.0, desc: "ESN Braga organiza excursiones al Gerês y a la costa cercana constantemente." },
@@ -8798,7 +8798,7 @@ export const CITY_INSIGHTS = {
           { label: "Nivel de inglés", score: 6.0, desc: "Bien hablado entre estudiantes; algo más limitado en comercios tradicionales del centro." },
           { label: "Actitud local", score: 8.0, desc: "Los bracarenses tienen fama de ser cálidos y muy orgullosos de su ciudad." },
           { label: "Integración con locales", score: 7.0, desc: "El tamaño mediano de la ciudad facilita coincidir de forma habitual con la misma gente." },
-          { label: "Facilidad para hacer amigos", score: 7.5, desc: "La enorme proporción de estudiantes hace fácil integrarse rápido." },
+          { label: "Facilidad para hacer amigos", score: 7.5, desc: "La gran población estudiantil hace fácil integrarse rápido." },
         ],
       },
       {
@@ -8821,7 +8821,7 @@ export const CITY_INSIGHTS = {
           { label: "Clima", score: 7.5, desc: "Mediterráneo suave, con veranos cálidos e inviernos templados." },
           { label: "Calidad de vida", score: 8.5, desc: "Ciudad segura, ordenada y con un ritmo de vida muy tranquilo." },
           { label: "Autenticidad local", score: 8.0, desc: "Tradición religiosa barroca genuina, sin la masificación turística de Lisboa u Oporto." },
-          { label: "Estilo de vida", score: 8.0, desc: "La combinación de patrimonio barroco y vida universitaria joven es única en Portugal." },
+          { label: "Estilo de vida", score: 8.0, desc: "Patrimonio barroco y vida universitaria joven en la misma ciudad." },
         ],
       },
       {
@@ -8837,7 +8837,7 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "seguridad", label: "Seguridad", icon: "🛡️", score: 8.8,
-        summary: "Una de las ciudades más seguras de esta guía, típica de una ciudad universitaria portuguesa mediana.",
+        summary: "Ciudad tranquila y segura en general, típica de una ciudad universitaria portuguesa mediana.",
         color: "#22C55E",
         subcategories: [
           { label: "Seguridad general", score: 9.0, desc: "Criminalidad muy baja; la vida gira en torno a la universidad y el ambiente es tranquilo." },
@@ -11509,34 +11509,34 @@ export const CITY_INSIGHTS = {
   },
   pecs: {
     heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/P%C3%A9csSz%C3%A9chenyiSquare2.jpg/1920px-P%C3%A9csSz%C3%A9chenyiSquare2.jpg",
-    tagline: "Ruinas paleocristianas UNESCO y el clima más mediterráneo de Hungría.",
+    tagline: "Ruinas paleocristianas UNESCO y un clima suave para Hungría.",
     atmosphere: "Pécs huele a lángos y goulash en los cafés de la Széchenyi tér, y suena a música flotando desde el Zsolnay Cultural Quarter, una antigua fábrica de cerámica reconvertida en el corazón cultural de la ciudad.",
     scores: [
       {
-        id: "coste", label: "Coste de vida", icon: "💰", score: 9.3,
-        summary: "Uno de los costes de vida más bajos de toda esta guía, incluso por debajo de Budapest.",
+        id: "coste", label: "Coste de vida", icon: "💰", score: 7.0,
+        summary: "La Universidad de Pécs aconseja contar con al menos 250.000 HUF (unos 700€) al mes para alquiler, comida y algo de ocio.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 8.5, desc: "Habitación desde 180–280€, de las más bajas de toda esta guía." },
+          { label: "Alojamiento", score: 8.5, desc: "Residencia unos 180–235€ y piso compartido unos 230–285€, según la universidad." },
           { label: "Comida y supermercados", score: 9.5, desc: "Mercados locales y gastronomía húngara son extraordinariamente baratos." },
-          { label: "Transporte", score: 9.0, desc: "El bus urbano de Tüke Busz cubre bien la ciudad a precios muy bajos." },
+          { label: "Transporte", score: 9.0, desc: "El bus urbano de Tüke Busz cubre bien la ciudad; el abono de estudiante cuesta 4.100 HUF, según la universidad." },
           { label: "Ocio y gastos diarios", score: 9.5, desc: "Salir de bares y restaurantes cuesta una fracción de lo que costaría en Europa occidental." },
         ],
       },
       {
         id: "alojamiento", label: "Alojamiento", icon: "🏠", score: 8.3,
-        summary: "Mercado muy accesible, con precios entre los más bajos de las ciudades universitarias de Europa central.",
+        summary: "Mercado accesible, con residencia y piso compartido a precios moderados.",
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 8.0, desc: "Buena oferta de pisos compartidos gracias al tamaño de la población universitaria." },
-          { label: "Precio", score: 8.5, desc: "180–280€ de media, de los alquileres más bajos de toda esta guía." },
+          { label: "Precio", score: 8.5, desc: "Residencia unos 180–235€ y piso compartido unos 230–285€ al mes, según la universidad." },
           { label: "Facilidad de búsqueda", score: 8.0, desc: "Portales locales y grupos de Facebook de Erasmus facilitan la búsqueda." },
           { label: "Residencias universitarias", score: 8.0, desc: "Buena disponibilidad de residencias a precios muy bajos." },
         ],
       },
       {
         id: "vida_social", label: "Vida social y ambiente", icon: "🎉", score: 8.3,
-        summary: "Una de las comunidades Erasmus más grandes y activas de Hungría, en una ciudad de tamaño manejable.",
+        summary: "Comunidad Erasmus activa, en una ciudad de tamaño manejable.",
         color: "#8B5CF6",
         subcategories: [
           { label: "Comunidad Erasmus", score: 8.5, desc: "ESN Pécs organiza excursiones por la región de Baranya y eventos constantes." },
@@ -11569,11 +11569,11 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "estilo_vida", label: "Estilo de vida y entorno", icon: "🏔️", score: 8.0,
-        summary: "El clima más suave de Hungría, con patrimonio paleocristiano único en Europa central.",
+        summary: "Clima suave para Hungría, con un patrimonio paleocristiano Patrimonio de la Humanidad.",
         color: "#3F7A7D",
         subcategories: [
           { label: "Naturaleza", score: 7.5, desc: "Las colinas de Mecsek, con rutas de senderismo, rodean la ciudad por el norte." },
-          { label: "Clima", score: 8.5, desc: "El clima más suave y casi mediterráneo de Hungría, con inviernos más templados que el resto del país." },
+          { label: "Clima", score: 8.5, desc: "Clima suave para Hungría, protegido por la sierra de Mecsek." },
           { label: "Calidad de vida", score: 8.5, desc: "Ciudad segura, tranquila y con un ambiente universitario muy vivo." },
           { label: "Autenticidad local", score: 8.0, desc: "Menos masificada turísticamente que Budapest, con identidad propia muy marcada." },
           { label: "Estilo de vida", score: 8.5, desc: "La combinación de patrimonio único, clima suave y precios bajísimos es difícil de igualar." },
@@ -11592,10 +11592,10 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "seguridad", label: "Seguridad", icon: "🛡️", score: 8.5,
-        summary: "Una de las ciudades más seguras de Hungría, con un ambiente tranquilo y ordenado.",
+        summary: "Ciudad tranquila y segura en general, con un ambiente ordenado.",
         color: "#22C55E",
         subcategories: [
-          { label: "Seguridad general", score: 8.5, desc: "Criminalidad muy baja, entre las más reducidas de las ciudades universitarias de Europa central." },
+          { label: "Seguridad general", score: 8.5, desc: "Ambiente tranquilo y criminalidad baja en general." },
           { label: "Seguridad nocturna", score: 8.0, desc: "El centro histórico es seguro incluso de madrugada." },
           { label: "Ambiente de la ciudad", score: 8.5, desc: "Ciudad ordenada, limpia y con fuerte ambiente universitario." },
         ],

@@ -43,4 +43,6 @@ export const CITY_REVIEWS = {
   ...T("2026-11-27", "newark omaha syracuse utica seul busan tokio taipei manila sidney"),
   // Fase 2 Loyola, tanda 10 (27-11-2026)
   ...T("2026-11-27", "bhubaneswar chennai jamshedpur uagadugu abiyan fianarantsoa rabat tegucigalpa caracas willemstad"),
+  // Tandas de verificación 14–16 (05-12-2026)
+  ...T("2026-12-05", "braga atenas salonica wroclaw gdansk poznan katowice brno bratislava pecs liubliana zagreb split tallin riga"),
 };

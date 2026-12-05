@@ -1,11 +1,11 @@
-# VERIFICACIÓN DE DESTINOS
+✅ 05-12-2026 |✅ 05-12-2026 |✅ 05-12-2026 |# VERIFICACIÓN DE DESTINOS
 
 Revisión de las 150 fichas, de 5 en 5, con información real y comprobable.
 Claude Code hace cada tanda y Codex la revisa con `codex exec` en solo lectura (ver «Flujo de cada tarea» en CLAUDE.md y AGENTS.md).
 
 ## Dónde vamos
 
-**Siguiente tanda: 14** (Braga, Atenas, Salónica, Breslavia, Gdansk). Rosenheim (tanda 8) espera los datos locales de Miguel: ver «Pendiente de Miguel» al final. (actualizar al cerrar cada tanda).
+**Siguiente tanda: 17** (Vilna, Kaunas, Bucarest, Cluj-Napoca, Sofía). Rosenheim (tanda 8) espera los datos locales de Miguel: ver «Pendiente de Miguel» al final. (actualizar al cerrar cada tanda).
 
 ## Qué se revisa en cada ciudad
 
@@ -58,9 +58,9 @@ Orden: primero los destinos Erasmus+ más demandados por estudiantes españoles 
 | 12 | Trieste (`trieste`), Parma (`parma`), Bérgamo (`bergamo`), Ferrara (`ferrara`), Urbino (`urbino`) | ✅ 13-11-2026 |
 | 13 | Lecce (`lecce`), Catania (`catania`), Palermo (`palermo`), Cagliari (`cagliari`), Verona (`verona`) | ✅ 13-11-2026 |
 | 13b | Fuente del coste de Bolonia (`bolonia`), Roma (`roma`), Milán (`milan`) y Florencia (`florencia`) | ✅ 13-11-2026 (Bolonia, pendiente de fuente) |
-| 14 | Braga (`braga`), Atenas (`atenas`), Salónica (`salonica`), Breslavia (`wroclaw`), Gdansk (`gdansk`) | Pendiente |
-| 15 | Poznan (`poznan`), Katowice (`katowice`), Brno (`brno`), Bratislava (`bratislava`), Pécs (`pecs`) | Pendiente |
-| 16 | Liubliana (`liubliana`), Zagreb (`zagreb`), Split (`split`), Tallin (`tallin`), Riga (`riga`) | Pendiente |
+| 14 | Braga (`braga`), Atenas (`atenas`), Salónica (`salonica`), Breslavia (`wroclaw`), Gdansk (`gdansk`) | ✅ 05-12-2026 |
+| 15 | Poznan (`poznan`), Katowice (`katowice`), Brno (`brno`), Bratislava (`bratislava`), Pécs (`pecs`) | ✅ 05-12-2026 |
+| 16 | Liubliana (`liubliana`), Zagreb (`zagreb`), Split (`split`), Tallin (`tallin`), Riga (`riga`) | ✅ 05-12-2026 |
 | 17 | Vilna (`vilna`), Kaunas (`kaunas`), Bucarest (`bucarest`), Cluj-Napoca (`cluj-napoca`), Sofía (`sofia`) | Pendiente |
 | 18 | Oslo (`oslo`), Reikiavik (`reikiavik`), Lund (`lund`), Uppsala (`uppsala`), Malmö (`malmo`) | Pendiente |
 | 19 | Gotemburgo (`gotemburgo`), Aarhus (`aarhus`), Turku (`turku`), Galway (`galway`), Innsbruck (`innsbruck`) | Pendiente |
@@ -1354,3 +1354,27 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 - **Aviso:** «Estación a 20 km». No se añade «y más baja»: 30 m por debajo de la ciudad no cambia nada (Covilhã o Cusco, cientos de metros).
 - **Copernicus:** Cali ya no lo usa (fuente, `reanalysis` y comentario fuera); quedan 16 fichas con ERA5-Land y corrección por altitud solo en Trento, Génova y Quito. /creditos no nombra ciudades, así que no cambia. El texto de clima de `insights.js` no da cifras y sigue valiendo.
 - **Test:** `climate.test.mjs` comprueba los rangos, los meses extremos, `flat` y el aviso contra los 12 meses del CSV.
+
+## tarea/verificacion-14-16 — 05-12-2026: tandas de verificación 14, 15 y 16
+
+**Ciudades** (de la tabla «Tandas»): 14 Braga, Atenas, Salónica, Breslavia, Gdansk · 15 Poznan, Katowice, Brno, Bratislava, Pécs · 16 Liubliana, Zagreb, Split, Tallin, Riga. Criterios: los de las tandas 1–13 (ver «Cómo se hace una tanda»). El clima de estas fichas ya se verificó en la fase 4 (tandas de clima y `tarea/clima-sin-bloque`): aquí no se toca.
+
+**Auditoría:** las tres de Codex (una por tanda) se cortaron a los pocos minutos por su límite de uso (vuelve a las 17:08). Lo que alcanzó a señalar se pasó como pista a tres agentes `contenido-verificacion` (solo lectura, fuentes oficiales). La revisión de Codex sobre el diff queda para cuando tenga cuota.
+
+**Fotos:** las 15 son de su ciudad. **Poznań** cambiada: la anterior era el Stary Rynek en obras (excavación y excavadora); ahora fachadas del Stary Rynek ([Poznan 10-2013 img13 Old Market](https://commons.wikimedia.org/wiki/File:Poznan_10-2013_img13_Old_Market.jpg), A.Savin, CC BY-SA 3.0, 3456×2304). Flojas pero válidas (**decisión de Miguel** si se cambian): Gdansk (de noche, oscura), Salónica (paseo marítimo con cielo gris) y Brno (panorámica muy apaisada, 10977×2677). `npm run photos:meta` actualiza además dos créditos que cambiaron en Commons: Innsbruck («Wilfredo Rodríguez (Wilfredor)») y Toulouse (ahora CC0).
+
+**Coste (cambia respecto a lo publicado):**
+- Con fuente oficial (`costSource`): Braga 400–500 € (antes 400–650; [UMinho](https://www.uminho.pt/EN/student-life/cost-of-living), «entre 400 y 500 €», sin desglose); Salónica 600–800 € (antes 450–700; [AUTh](https://cese.auth.gr/admissions/living-in-thessaloniki), piso compartido 250–400 € y comida 200–300 €); Breslavia 515–805 € (antes 450–700; [Universidad de Breslavia](https://international.uni.wroc.pl/node/8335), presupuesto bajo y medio de 2.200–3.500 zł, pasado a euros); Liubliana 500–800 € (antes 500–750; [Facultad de Economía](https://fe.uni-lj.si/en/study/international-exchanges/accommodation-transport-costs/); la [universidad](https://www.uni-lj.si/en/study/international-students/accommodation-transport-and-cost-of-living) recomienda al menos 700 €, va en el resumen); Riga 610–860 € (antes 500–750; [Universidad de Letonia](https://www.lu.lv/en/admissions/exchange-studies/)); Pécs ~700 € (antes 350–550; [Universidad de Pécs](https://international.pte.hu/cost_living), «al menos 250.000 HUF», página sin fecha: `costSource` «Universidad de Pécs (sin fecha)»).
+- **Se muestra lo de Loyola** (`costBy: "loyola"`, regla del 26-11): Zagreb ~450 € (antes 450–700; la [Universidad de Zagreb](https://www.unizg.hr/homepage/international-exchange/exchange-students/living-studying-in-zagreb/) da ~600 € con residencia y ~1.100 € con piso privado); Bratislava 500–600 € («500 €/600 € incluyendo residencia», STU; antes 500–750; la [EUBA](https://admission.euba.sk/practical-info/living-costs) da 260–718 €); Gdansk 600–750 € (Universidad de Gdansk; la Politécnica, ~600 € con ~170 € de alojamiento; antes 400–650); Brno ~680 € (Mendel: «aprox. 350 EUR in accommodation, aprox. 680 EUR cost of living»; antes 300–500; la [Masaryk](https://www.fss.muni.cz/en/faculty-of-social-studies/student-life/life-in-brno) calcula 750–850 € para 2026). **Dudoso:** en Brno no queda claro si los 680 € incluyen los 350 € de alojamiento; se muestra como total.
+- Estimación MAbroad: Tallin pasa a 650–1.150 € (antes 500–800) sumando las partidas de [TalTech](https://taltech.ee/en/incoming-students) (alojamiento 300–800, comida «más de 300», abono 30 €): no es `costSource` porque la comida no tiene tope. Atenas (500–800), Poznan (400–650), Katowice (400–600) y Split (500–750) siguen como estimación: sin presupuesto mensual de una universidad de la ciudad (la de la SUM de Katowice sale de Numbeo; la FESB de Split da «desde 300 €»).
+- Notas de coste: Brno 9,2→8,0, Pécs 9,3→7,0, Salónica 8,5→7,5, Breslavia 8,8→8,0, Tallin 6,5→5,5, Riga 7,0→6,5. Alojamiento: Liubliana y Zagreb 7,0→6,0 (las universidades avisan de que el piso privado es difícil o la residencia escasa).
+
+**Corregido lo falso:** Bratislava «única capital que limita con otras dos capitales» (limita con dos países, Austria y Hungría) y «vistas a tres países»; Pécs, la necrópolis está bajo la Dóm tér, no bajo la Széchenyi tér ([pecs.hu](https://pecs.hu/en/cella-septichora-latogatokozpont-es-okereszteny-mauzoleum/)); Atenas, el descuento de transporte es con la Academic ID y la tarjeta ATH.ENA (1,20 → 0,50 €; abono de 30 días 13,50 €, [OASA](https://www.oasa.gr/en/tickets/prices-of-products/)), no con ISIC/ESN, y el tranvía no llega a Vouliagmeni (Glyfada y Voula sí); Tallin, el transporte es gratis si te empadronas, no «para estudiantes de la UE» (mientras, 30 € por 30 días, [TalTech](https://taltech.ee/en/incoming-students)); Split, Brač y Hvar «en torno a una hora» y Vis unas dos ([Jadrolinija](https://www.jadrolinija.hr/en/travel/split_-_supetar_brac)); Liubliana, Bled a menos de una hora en coche (en bus, más); Braga, barrio «Este» → Gualtar (campus) y funicular de 1882 «el primero de la península» ([Bom Jesus](https://bomjesus.pt/bom-jesus/elevator-or-funicular/?lang=en)); Brno, barrio «Staré Město» → Brno-střed, abono de estudiante 275 Kč ([VUT](https://www.vut.cz/en/cooperation/welcome-service/guide/costs)); Riga, Alberta iela es una calle; Poznań, los abonos son de ZTM Poznań (MPK opera); Tallin, el Academic Hostel es de TalTech.
+
+**Fuera superlativos y cifras sin fuente:** Braga «la ciudad más joven de Portugal, con la mayor proporción de estudiantes»; Salónica «la más grande de los Balcanes», «la vida nocturna más barata de esta guía»; Liubliana «la capital más verde» (queda «Capital Verde Europea 2016», [Comisión Europea](https://environment.ec.europa.eu/topics/urban-environment/european-green-capital-award/winning-cities/2016-ljubljana_en)) y «sin excepción»; Tallin «el casco mejor conservado del norte de Europa» y «la capital más digital de Europa»; Riga «la mayor colección de Art Nouveau» (queda «la mejor, según la UNESCO»); Zagreb «estética austrohúngara intacta» y «mercado navideño, el mejor de Europa»; Split «la única ciudad de Europa»; Brno «a mitad de precio que Praga»; Breslavia «más de 600 gnomos»; y en las 15, los «de los más baratos/seguros de esta guía» y los precios sueltos de cervezas, cafés y menús. Alquileres sin fuente sustituidos por los de las universidades (o por lo de Loyola donde manda Loyola). Nieve «segura» en Tallin y Riga, y «calor/frío seco» en Zagreb, Liubliana y Bratislava, reescritos.
+
+**Población (GUS, [BDL](https://bdl.stat.gov.pl/), a 31-12-2025):** Breslavia 672.601 (antes 673.531, 2024), Gdansk 489.328 (antes 487.834, 2024), Poznań 534.239 (antes 546.859, 2021).
+
+**Enlaces Erasmus arreglados:** Universidad de Liubliana (página de entrantes), RTU (portal de solicitud de entrantes), STU (daba 404), University of Macedonia (daba 404; Information Package), Masaryk (redirección), VUT (era la de contactos de salientes; ahora «Short term studies», la página de intercambio entrante está tras inicio de sesión) y UAM (daba 403).
+
+**Dudoso / sin cambiar:** población de Salónica (317.778 frente a 319.044 del censo de ELSTAT 2021 según citypopulation.de: sin la tabla de ELSTAT, no se toca), Tallin (2024), Riga, Liubliana y Bratislava (tablas oficiales no accesibles); tren a Jurmala («30 minutos» quitado: sin horario oficial); coste de Katowice y Split; Brno (ver arriba).
