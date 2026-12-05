@@ -3693,10 +3693,10 @@ export const CITY_INSIGHTS = {
         label: "Coste de vida",
         icon: "💰",
         score: 7.0,
-        summary: "Asequible: la Facultad de Economía calcula 500–800€/mes con alojamiento, comida y transporte; la universidad recomienda contar con al menos 700€ para vivir con comodidad.",
+        summary: "El portal de la Universidad Loyola da 600–800€/mes, con 150–500€ de alojamiento; la Universidad de Liubliana recomienda contar con al menos 700€ para vivir con comodidad.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 6.5, desc: "La universidad da 200–500€ por habitación en piso privado, según tamaño, zona y si se comparte; la residencia doble, 150–190€." },
+          { label: "Alojamiento", score: 6.5, desc: "150–500€ de alojamiento, según la Universidad Loyola; la residencia doble es lo más barato." },
           { label: "Comida y supermercados", score: 7.5, desc: "Mercado central (y Odprta kuhna los viernes, de marzo a octubre) y supermercados asequibles cubren bien el presupuesto." },
           { label: "Transporte", score: 8.0, desc: "El centro es casi peatonal, así que apenas se necesita transporte; el abono de estudiante cuesta 20€ al mes." },
           { label: "Ocio y gastos diarios", score: 7.0, desc: "Café en terraza junto al río por 1,50-2€. Ocio muy asequible comparado con capitales occidentales." },
@@ -3712,7 +3712,7 @@ export const CITY_INSIGHTS = {
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 7.0, desc: "Pocas plazas y búsqueda difícil según la universidad; ESN ayuda a buscar piso al llegar." },
-          { label: "Precio", score: 7.0, desc: "200–500€ por habitación en piso privado, según la universidad." },
+          { label: "Precio", score: 7.0, desc: "150–500€ al mes de alojamiento, según la Universidad Loyola." },
           { label: "Facilidad de búsqueda", score: 6.5, desc: "Grupos de Facebook de exchange students y el portal Nepremicnine.net son los canales principales." },
           { label: "Residencias universitarias", score: 6.5, desc: "University of Ljubljana ofrece plazas en dormitorios estudiantiles, con proceso dentro de la solicitud de intercambio." },
         ],
@@ -6478,11 +6478,11 @@ export const CITY_INSIGHTS = {
     atmosphere: "Breslavia huele a pierogi recién hechos en el Rynek y suena al eco de pasos sobre los puentes de Ostrów Tumski, iluminados a mano cada noche con farolas de gas.",
     scores: [
       {
-        id: "coste", label: "Coste de vida", icon: "💰", score: 8.0,
-        summary: "La Universidad de Breslavia calcula 2.200–3.500 zł al mes (unos 515–805€) con alojamiento, comida, abono y otros gastos.",
+        id: "coste", label: "Coste de vida", icon: "💰", score: 9.0,
+        summary: "El portal de la Universidad Loyola da unos 350€/mes, según el estilo de vida, con unos 116€ por plaza en habitación doble o triple. La Universidad de Breslavia calcula 2.200–3.500 zł al mes (unos 515–805€).",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 8.0, desc: "El alojamiento es la mayor partida del presupuesto de la universidad; la residencia es lo más barato." },
+          { label: "Alojamiento", score: 8.0, desc: "Unos 116€ al mes por plaza en habitación doble o triple, según la Universidad Loyola." },
           { label: "Comida y supermercados", score: 9.0, desc: "Mercados de barrio y bares de leche (bar mleczny) hacen que comer bien cueste muy poco." },
           { label: "Transporte", score: 8.5, desc: "MPK con abono estudiantil muy económico cubre tranvía y bus por toda la ciudad." },
           { label: "Ocio y gastos diarios", score: 9.0, desc: "Salir de bares en el Rynek es barato." },
@@ -7804,7 +7804,7 @@ export const CITY_INSIGHTS = {
   },
   brno: {
     heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Brno_Panorama_Spilberk_2010_02.jpg/1920px-Brno_Panorama_Spilberk_2010_02.jpg",
-    tagline: "La mayor población universitaria de Chequia per cápita, con la belleza checa a menor precio que Praga.",
+    tagline: "Gran ciudad universitaria, con la belleza checa a menor precio que Praga.",
     atmosphere: "Brno huele a cerveza moravia recién servida en Zelný trh, y suena al eco de estudiantes subiendo hacia el Špilberk al atardecer, con el sonido lejano de un tranvía cruzando el casco histórico.",
     scores: [
       {
@@ -7859,7 +7859,7 @@ export const CITY_INSIGHTS = {
           { label: "Transporte público", score: 8.5, desc: "DPMB cubre toda la ciudad con tranvía, trolebús y bus a precios muy bajos y buena frecuencia." },
           { label: "Ciudad caminable", score: 8.0, desc: "El centro histórico se recorre fácilmente a pie, con el Špilberk como referencia visual constante." },
           { label: "Conexiones internacionales", score: 6.5, desc: "Aeropuerto con oferta limitada; Viena, a 90 minutos en bus, es el hub internacional más cercano." },
-          { label: "Escapadas de fin de semana", score: 9.0, desc: "Praga, Viena y Bratislava, las tres a menos de dos horas y media en tren o bus." },
+          { label: "Escapadas de fin de semana", score: 9.0, desc: "Praga, a unas dos horas y media en los trenes rápidos; Viena y Bratislava, también a un trayecto de tren o bus." },
         ],
       },
       {

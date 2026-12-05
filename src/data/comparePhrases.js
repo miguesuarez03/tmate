@@ -295,7 +295,7 @@ export const COMPARE_PHRASES = {
     seguridad: "Capital tranquila y segura en general",
   },
   liubliana: {
-    coste: "Asequible, 500–800€/mes según la universidad",
+    coste: "600–800€/mes según la Universidad Loyola",
     alojamiento: "Piso privado difícil de encontrar: hay que buscar con antelación",
     vida_social: "Tranquila y de escala pequeña, ideal para comunidades muy unidas",
     integracion: "Eslovenos amables y discretos, buen nivel de inglés entre jóvenes",
