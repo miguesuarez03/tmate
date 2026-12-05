@@ -1776,12 +1776,12 @@ export const CITY_SEASONS = {
     { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "10–17°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado al principio, cada vez más frío.", tags: ["Inicio Erasmus","Fresco","Paseos"], highlight: true },
     { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "0–8°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con heladas y nieve.", tags: ["Frío","Heladas","Nieve"] },
   ],
-  // Cali: sin estación válida (ver VERIFICACION.md). Estimación por reanálisis: ERA5-Land de Copernicus (CC BY 4.0), celda de 0,1° 3.4 / -76.5 (a 6 km del centro, a 1028 m; la ciudad, unos 1000 m); corregida por altitud (1028 m la celda, 1000 m la ciudad: −6,5 °C por cada 1.000 m, +0,18 °C). Medias 1991–2020 calculadas por MAbroad con la máxima y la mínima de las 24 temperaturas horarias de cada día (hora local estándar).
+  // Cali: sin estación válida (ver VERIFICACION.md). Estimación por reanálisis: ERA5-Land de Copernicus (CC BY 4.0), celda de 0,1° 3.4 / -76.5 (a 6 km del centro, a 1028 m; la ciudad, unos 1000 m); corregida por altitud (1028 m la celda, 1000 m la ciudad: −6,5 °C por cada 1.000 m, +0,18 °C). Medias 1991–2020 calculadas por MAbroad con la máxima y la mínima de las 24 temperaturas horarias de cada día (hora local estándar). Ajuste de sesgo con la normal OMM 1991–2020 del aeropuerto Alfonso Bonilla Aragón (Palmira, IDEAM 26075040, 970 m, a 20 km; NOAA-NCEI): +5,75 °C a las máximas y +1,38 °C a las mínimas (la diferencia entre las medias anuales), manteniendo la forma del año de ERA5-Land.
   cali: [
-    { id: "spring", label: "Primavera", months: "Mar–May", temp: "18–24°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Cálido de día y templado de noche, casi igual todo el año.", tags: ["Cálido","Estable","Verde"] },
-    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "17–25°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Cálido de día y templado de noche.", tags: ["Cálido","Estable","Sol"] },
-    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "18–24°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Cálido de día y templado de noche.", tags: ["Cálido","Estable","Verde"], highlight: true },
-    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "18–24°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Cálido de día y templado de noche.", tags: ["Cálido","Estable","Sol"] },
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "19–30°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Cálido de día y templado de noche, casi igual todo el año.", tags: ["Cálido","Estable","Verde"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "18–31°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Cálido de día y templado de noche.", tags: ["Cálido","Estable","Sol"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "19–30°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Cálido de día y templado de noche.", tags: ["Cálido","Estable","Verde"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "19–30°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Cálido de día y templado de noche.", tags: ["Cálido","Estable","Sol"] },
   ],
   // Génova: sin estación válida (ver VERIFICACION.md). Estimación por reanálisis: ERA5-Land de Copernicus (CC BY 4.0), celda de 0,1° 44.4 / 9.1 (a 14 km del centro, a 230 m; la ciudad, unos 20 m); corregida por altitud (230 m la celda, 20 m la ciudad: −6,5 °C por cada 1.000 m, +1,36 °C). Medias 1991–2020 calculadas por MAbroad con la máxima y la mínima de las 24 temperaturas horarias de cada día (hora local estándar).
   genova: [
@@ -1805,6 +1805,8 @@ export const CITY_SEASONS = {
 // cálido. low/high (opcionales): media de la temperatura más baja/alta de ese mes, solo si la fuente
 // la publica (los récords absolutos de 30 años no sirven). period: si no es 1991–2020; daysBy: servicio cuyos datos diarios dan «días de hasta». Sin dato oficial, la ciudad no aparece
 // aquí y queda pendiente en VERIFICACION.md.
+// flat: la media mensual ((máx.+mín.)/2) varía menos de 1,5 °C entre el mes más frío y el más
+// cálido; la ficha dice «Temperatura casi igual todo el año» en vez de los meses extremos.
 export const CITY_CLIMATE_EXTREMES = {
   bolonia: { cold: { month: 0, min: 2.1 }, hot: { month: 6, max: 31.5 }, source: "ARPAE, Bologna idrografico (14101)" },
   milan: { cold: { month: 0, min: -0.38 }, hot: { month: 6, max: 30.71 }, source: "OMM, Milano Linate (16080)" },
@@ -1982,7 +1984,7 @@ export const CITY_CLIMATE_EXTREMES = {
   "santiago-de-chile": { cold: { month: 6, min: 3.8 }, hot: { month: 0, max: 30.4 }, source: "OMM, Santiago Quinta Normal (85577)" },
   montreal: { cold: { month: 0, min: -13.5 }, hot: { month: 6, max: 26.7 }, source: "ECCC, aeropuerto Montreal-Trudeau (7025250/7025251), a unos 15 km, con 28 de 30 años de datos" },
   padua: { cold: { month: 0, min: -0.01 }, hot: { month: 6, max: 29.64 }, source: "ARPAV, Legnaro: medias calculadas con sus datos mensuales oficiales, a unos 9 km, con 27 de 30 años de datos" },
-  bogota: { cold: { month: 0, min: 6.41 }, hot: { month: 1, max: 20.18 }, source: "OMM, aeropuerto El Dorado (21205791), a unos 8 km" },
+  bogota: { cold: { month: 0, min: 6.41 }, hot: { month: 1, max: 20.18 }, flat: true, source: "OMM, aeropuerto El Dorado (21205791), a unos 8 km" },
   "ciudad-de-guatemala": { cold: { month: 0, min: 15.3 }, hot: { month: 3, max: 25.2 }, source: "OMM, INSIVUMEH (78640), a unos 5 km" },
   "ciudad-de-mexico": { cold: { month: 0, min: 8.1 }, hot: { month: 3, max: 26.6 }, source: "OMM, Tacubaya (76680), a unos 8 km, con 27 de 30 años de datos" },
   "cordoba-argentina": { cold: { month: 6, min: 5.5 }, hot: { month: 0, max: 31.2 }, source: "OMM, Córdoba Observatorio (87345), con 27 de 30 años de datos" },
@@ -2029,7 +2031,7 @@ export const CITY_CLIMATE_EXTREMES = {
   lund: { cold: { month: 0, min: -1.2 }, hot: { month: 6, max: 23.2 }, source: "OMM, Lund (02631)" },
   malmo: { cold: { month: 0, min: -1 }, hot: { month: 6, max: 22.7 }, source: "OMM, Malmö A (02635), a unos 6 km" },
   manchester: { cold: { month: 1, min: 1.41 }, hot: { month: 6, max: 20.01 }, source: "Met Office, Rochdale, a unos 15 km" },
-  medellin: { cold: { month: 9, min: 17.42 }, hot: { month: 7, max: 28.7 }, source: "OMM, aeropuerto Olaya Herrera (27015330)" },
+  medellin: { cold: { month: 9, min: 17.42 }, hot: { month: 7, max: 28.7 }, flat: true, source: "OMM, aeropuerto Olaya Herrera (27015330)" },
   monterrey: { cold: { month: 0, min: 10 }, hot: { month: 7, max: 36.1 }, source: "OMM, Monterrey (76393), con 29 de 30 años de datos" },
   nicosia: { cold: { month: 0, min: 5.7 }, hot: { month: 6, max: 37.5 }, source: "OMM, Athalassa (17607)" },
   ottawa: { cold: { month: 0, min: -14 }, hot: { month: 6, max: 26.7 }, source: "OMM, Ottawa CDA RCS (71063), con 29 de 30 años de datos" },
@@ -2063,7 +2065,7 @@ export const CITY_CLIMATE_EXTREMES = {
   "rio-de-janeiro": { cold: { month: 6, min: 16.39 }, hot: { month: 1, max: 30.96 }, source: "Copernicus, reanálisis ERA5-Land (celda a 9 km del centro): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: true },
   "la-paz": { cold: { month: 6, min: 1.11 }, hot: { month: 10, max: 16.16 }, source: "Copernicus, reanálisis ERA5-Land (celda a 12 km del centro): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: true },
   trento: { cold: { month: 0, min: -1.55 }, hot: { month: 6, max: 26.35 }, source: "Copernicus, reanálisis ERA5-Land (celda a 4 km del centro, corregida por altitud): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: "aproximada" },
-  cali: { cold: { month: 7, min: 16.72 }, hot: { month: 7, max: 25.08 }, source: "Copernicus, reanálisis ERA5-Land (celda a 6 km del centro, corregida por altitud): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: "aproximada" },
+  cali: { cold: { month: 7, min: 18.1 }, hot: { month: 7, max: 30.83 }, flat: true, source: "Copernicus, reanálisis ERA5-Land (celda a 6 km del centro, corregida por altitud y ajustada a la normal del IDEAM en Palmira): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: "aproximada" },
   genova: { cold: { month: 1, min: 6.02 }, hot: { month: 7, max: 26.55 }, source: "Copernicus, reanálisis ERA5-Land (celda a 14 km del centro, corregida por altitud): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: "aproximada" },
-  quito: { cold: { month: 7, min: 8.92 }, hot: { month: 7, max: 17.51 }, source: "Copernicus, reanálisis ERA5-Land (celda a 4 km del centro, corregida por altitud): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: "aproximada" },
+  quito: { cold: { month: 7, min: 8.92 }, hot: { month: 7, max: 17.51 }, flat: true, source: "Copernicus, reanálisis ERA5-Land (celda a 4 km del centro, corregida por altitud): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: "aproximada" },
 };

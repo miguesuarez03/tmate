@@ -49,6 +49,7 @@ const PAGES = [
   { name: "universidad (Loyola)", path: "/universidades/loyola" },
   { name: "ficha con convenios (Lisboa)", path: "/city/lisboa" },
   { name: "ficha con aviso de clima (Montevideo)", path: "/city/montevideo" },
+  { name: "ficha con clima casi igual todo el año (Cali)", path: "/city/cali" },
 ];
 const WIDTHS = [360, 390, 768, 1024, 1280, 1536, 1920];
 const STATES = [

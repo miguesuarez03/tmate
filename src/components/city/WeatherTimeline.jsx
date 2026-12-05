@@ -47,6 +47,7 @@ export default function WeatherTimeline({ cityName, citySlug }) {
   if (!seasons) return null;
   const extremes = CITY_CLIMATE_EXTREMES[citySlug];
   const caveat = climateCaveat(extremes);
+  // flat: la media mensual cambia menos de 1,5 °C en el año (ver weatherSeasons.js): sin «mes más frío/cálido».
 
   return (
     <section className={styles.weather}>
@@ -84,7 +85,7 @@ export default function WeatherTimeline({ cityName, citySlug }) {
       {extremes && (
         <div className={styles.extremes}>
           <div className={styles.extremesHead}>
-            <h3 className={styles.extremesTitle}>Meses extremos</h3>
+            <h3 className={styles.extremesTitle}>{extremes.flat ? "Temperatura casi igual todo el año" : "Meses extremos"}</h3>
             {caveat && (
               <span className={styles.caveat}>
                 <IconInfo size={12} className={styles.caveatIcon} />
@@ -96,7 +97,7 @@ export default function WeatherTimeline({ cityName, citySlug }) {
             <div className={styles.extreme}>
               <span className={`${styles.extremeIcon} ${styles.extremeIconCold}`}><IconCopo size={22} /></span>
               <div className={styles.extremeBody}>
-                <p className={styles.extremeLabel}>Mes más frío · {MONTHS[extremes.cold.month]}</p>
+                <p className={styles.extremeLabel}>{extremes.flat ? "Mínimas" : `Mes más frío · ${MONTHS[extremes.cold.month]}`}</p>
                 <p className={styles.extremeValue}>
                   <span className={styles.extremeNum}>{deg(extremes.cold.min)}</span> <span className={styles.extremeUnit}>mínima media</span>
                 </p>
@@ -108,7 +109,7 @@ export default function WeatherTimeline({ cityName, citySlug }) {
             <div className={styles.extreme}>
               <span className={`${styles.extremeIcon} ${styles.extremeIconHot}`}><IconSolLinea size={22} /></span>
               <div className={styles.extremeBody}>
-                <p className={styles.extremeLabel}>Mes más cálido · {MONTHS[extremes.hot.month]}</p>
+                <p className={styles.extremeLabel}>{extremes.flat ? "Máximas" : `Mes más cálido · ${MONTHS[extremes.hot.month]}`}</p>
                 <p className={styles.extremeValue}>
                   <span className={styles.extremeNum}>{deg(extremes.hot.max)}</span> <span className={styles.extremeUnit}>máxima media</span>
                 </p>

@@ -93,6 +93,18 @@ test("los meses extremos solo existen para ciudades con bloque de clima y cuadra
   }
 });
 
+test("«Temperatura casi igual todo el año» solo donde la media mensual varía menos de 1,5 °C", () => {
+  // Calculado con las 12 medias mensuales de cada fuente (ver VERIFICACION.md, tarea/clima-sin-bloque):
+  // Bogotá 1,28; Medellín 0,82; Cali 0,78; Quito 0,68. Las siguientes ya pasan de 1,5 (Panamá 1,52;
+  // Cartagena 1,65; Fortaleza, Guatemala y San José 1,60).
+  const flat = Object.entries(CITY_CLIMATE_EXTREMES).filter(([, e]) => e.flat).map(([s]) => s).sort();
+  assert.deepEqual(flat, ["bogota", "cali", "medellin", "quito"]);
+  // Cali: ERA5-Land ajustado a la normal OMM 1991–2020 de Palmira (IDEAM 26075040), máx. 30,08 y mín. 18,91 de media.
+  assert.equal(CITY_CLIMATE_EXTREMES.cali.hot.max, 30.83);
+  assert.equal(CITY_CLIMATE_EXTREMES.cali.cold.min, 18.1);
+  assert.equal(climateCaveat(CITY_CLIMATE_EXTREMES.cali), "Estimación aproximada");
+});
+
 test("el aviso de estación lejana o serie incompleta sale de la fuente y del periodo", () => {
   const E = CITY_CLIMATE_EXTREMES;
   assert.equal(climateCaveat(E.lisboa), null);
