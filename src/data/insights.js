@@ -5808,7 +5808,7 @@ export const CITY_INSIGHTS = {
     ],
   },
   salonica: {
-    heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Thessaloniki_panorama.jpg/1920px-Thessaloniki_panorama.jpg",
+    heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Tessaloniki_BW_2017-10-05_18-22-47.jpg/1920px-Tessaloniki_BW_2017-10-05_18-22-47.jpg",
     tagline: "La ciudad estudiantil griega por excelencia: universidad gigante, paseo marítimo y vida nocturna asequible.",
     atmosphere: "Salónica huele a café griego y bougatsa recién hecha en cualquier esquina del centro, y suena al bullicio constante del paseo marítimo hasta la Torre Blanca al atardecer.",
     scores: [
@@ -7423,7 +7423,7 @@ export const CITY_INSIGHTS = {
     ],
   },
   gdansk: {
-    heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Old_Town_houses_and_port_crane_along_Mot%C5%82awa%2C_Gda%C5%84sk.jpg/1920px-Old_Town_houses_and_port_crane_along_Mot%C5%82awa%2C_Gda%C5%84sk.jpg",
+    heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Calle_Dlugie_Pobrzeze%2C_Gdansk%2C_Polonia%2C_2013-05-20%2C_DD_05.jpg/1920px-Calle_Dlugie_Pobrzeze%2C_Gdansk%2C_Polonia%2C_2013-05-20%2C_DD_05.jpg",
     tagline: "Casco histórico hanseático a pie de playa báltica, con precios bajos para Europa.",
     atmosphere: "Gdansk huele a pierogi recién hechos junto al Motława, y suena a gaviotas y campanas de la Kościół Mariacki mezcladas con el eco industrial del astillero que vio nacer Solidaridad.",
     scores: [
@@ -7808,11 +7808,11 @@ export const CITY_INSIGHTS = {
     atmosphere: "Brno huele a cerveza moravia recién servida en Zelný trh, y suena al eco de estudiantes subiendo hacia el Špilberk al atardecer, con el sonido lejano de un tranvía cruzando el casco histórico.",
     scores: [
       {
-        id: "coste", label: "Coste de vida", icon: "💰", score: 8.0,
-        summary: "Asequible: el portal de la Universidad Loyola da unos 680€/mes, con unos 350€ de alojamiento. La Universidad Masaryk calcula 750–850€ para 2026.",
+        id: "coste", label: "Coste de vida", icon: "💰", score: 7.5,
+        summary: "Estimación MAbroad de 750–850€/mes, lo que calcula la Universidad Masaryk para 2026. El portal de la Universidad Loyola da unos 350€ de alojamiento y unos 680€ de coste de vida.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 8.5, desc: "Unos 350€ de alojamiento, según la Universidad Loyola; la residencia universitaria sale más barata que el piso privado." },
+          { label: "Alojamiento", score: 8.5, desc: "Unos 350€ de alojamiento, según el portal de la Universidad Loyola; la residencia universitaria sale más barata que el piso privado." },
           { label: "Comida y supermercados", score: 9.5, desc: "Mercados locales y restaurantes tradicionales checos son muy económicos." },
           { label: "Transporte", score: 9.0, desc: "Abono mensual de estudiante de DPMB (menores de 26) por 275 Kč, unos 11€." },
           { label: "Ocio y gastos diarios", score: 9.5, desc: "Salir de bares y la cerveza checa son baratos." },
