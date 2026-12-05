@@ -5623,11 +5623,11 @@ export const CITY_INSIGHTS = {
     atmosphere: "Innsbruck huele a nieve y a pino en cuanto sales del casco histórico, y suena al eco de los teleféricos subiendo hacia el Nordkette entre las conversaciones de esquiadores y estudiantes.",
     scores: [
       {
-        id: "coste", label: "Coste de vida", icon: "💰", score: 3.5,
-        summary: "El MCI calcula 1.370–2.000 € al mes, con 500–1.000 € de alojamiento; el equipo y los forfaits de esquí van aparte.",
+        id: "coste", label: "Coste de vida", icon: "💰", score: 5.8,
+        summary: "Estimación MAbroad: la Universität Innsbruck no publica un presupuesto mensual. El equipo y los forfaits de esquí van aparte.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 5.5, desc: "500–1.000 € al mes por habitación individual o estudio con suministros, según el MCI." },
+          { label: "Alojamiento", score: 5.5, desc: "El alquiler es caro para el tamaño de la ciudad; las residencias de OeAD Housing son la opción más asequible." },
           { label: "Comida y supermercados", score: 6.5, desc: "Spar y Hofer (Aldi austriaco) cubren la compra básica a precios razonables." },
           { label: "Transporte", score: 6.5, desc: "Ticket semestral de IVB para estudiantes menores de 27 años; los buses de esquí tienen sus propias condiciones." },
           { label: "Ocio y gastos diarios", score: 5.0, desc: "Los forfaits de esquí, aunque con descuento estudiantil, son un gasto recurrente en invierno." },
@@ -5639,7 +5639,7 @@ export const CITY_INSIGHTS = {
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 5.5, desc: "Oferta limitada y mucha demanda, sobre todo en invierno." },
-          { label: "Precio", score: 5.5, desc: "500–1.000 € al mes por habitación individual o estudio con suministros, según el MCI." },
+          { label: "Precio", score: 5.5, desc: "Alquiler caro para el tamaño de la ciudad, sobre todo en habitación individual o estudio." },
           { label: "Facilidad de búsqueda", score: 5.5, desc: "OeAD y la propia universidad ofrecen listados de alojamiento para estudiantes internacionales." },
           { label: "Residencias universitarias", score: 6.0, desc: "Residencias de OeAD Housing con prioridad para estudiantes de Erasmus+, sin plaza garantizada." },
         ],
