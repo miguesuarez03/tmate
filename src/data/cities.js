@@ -4579,7 +4579,7 @@ export const CITIES = [
     neighborhoods: [
       { name: "Vazzieri", vibe: "Campus y residencia universitaria", price: "€" },
     ],
-    tips: ["Unimol tiene dos residencias en Campobasso: Vazzieri y el Collegio Medico; pregunta por plaza a la oficina internacional","Medicina se estudia en Contrada Tappino, fuera del campus principal","La línea de tren está cortada por obras y la electrificada no se espera antes de finales de 2028 (Cámara de Diputados de Italia): cuenta con ir en autobús","Lleva ropa de abrigo: en invierno la mínima media ronda los 2 °C"],
+    tips: ["Unimol tiene dos residencias en Campobasso: Vazzieri y el Collegio Medico; pregunta por plaza a la oficina internacional","Medicina se estudia en Contrada Tappino, fuera del campus principal","La ciudad sigue sin tren por las obras de electrificación y, según RFI, no volverá antes de finales de 2028: cuenta con el autobús de sustitución","Lleva ropa de abrigo: en invierno la mínima media ronda los 2 °C"],
     experiences: ["erasmus"],
   },
   {

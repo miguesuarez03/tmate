@@ -230,7 +230,7 @@ Software, Matemáticas y Farmacia). Nada de páginas casi iguales.
 ## Vistos en la tanda «textos falsos» (22/12/2026)
 
 1. **«Cerca del mar», a mano**: ahora se buscan palabras completas en los destacados, así que
-   Copenhague, Oslo, Nápoles y Venecia se quedan sin etiqueta (ningún destacado suyo nombra el mar).
+   Copenhague, Oslo, Nápoles, Venecia, Sídney, Portsmouth y Abiyán se quedan sin etiqueta (ningún destacado suyo nombra el mar).
    Lo fiable es marcar en los datos las ciudades con mar.
 2. **Países con otro nombre**: el buscador de la home no entiende «Holanda», «Inglaterra», «EEUU» ni
    «Corea». Bastaría una lista corta de alias junto a `countryKeys` (`src/lib/cities.js`).
