@@ -49,10 +49,10 @@
 export const CITY_EXPERIENCES = {
   roma: [
     {
-      // Consejos que Lucía le pasó a Miguel (noviembre de 2026). Si prefiere
-      // salir sin nombre, cambia `anonymous` a true.
+      // Consejos que Lucía le pasó a Miguel (noviembre de 2026). Sale sin
+      // nombre hasta que confirme que quiere aparecer con él.
       name: "Lucía",
-      anonymous: false,
+      anonymous: true,
       homeUniversity: "Universidad Loyola",
       course: "2026-27",
       tips: [

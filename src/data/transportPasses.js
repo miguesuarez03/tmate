@@ -5,7 +5,7 @@
 // tranvía, metro y regionales de todo el país). Precio en DB Regio
 // (https://regional.bahn.de/tickets/Deutschlandticket, consultado el
 // 20/11/2026): 63 €/mes en 2026 y 66,80 €/mes desde el 1 de enero de 2027.
-// ⚠️ El 1/1/2027 hay que pasar `monthly` a 66.8 (ver PROPUESTAS.md).
+// El precio cambia solo en esa fecha (`next.since`): ver getOfficialTransport.
 //
 // Si la universidad incluye el Deutschlandsemesterticket en la cuota
 // semestral, es la opción más barata: se dice, sin cifra (DB no la publica;
@@ -17,7 +17,7 @@ export const DEUTSCHLAND_TICKET = {
   country: "Alemania",
   name: "Deutschland-Ticket",
   monthly: 63,
-  next: { monthly: 66.8, from: "1 de enero de 2027" },
+  next: { monthly: 66.8, from: "1 de enero de 2027", since: "2027-01-01" },
   source: "https://regional.bahn.de/tickets/Deutschlandticket",
   sourceLabel: "Deutsche Bahn (DB Regio)",
 };

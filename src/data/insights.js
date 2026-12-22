@@ -2555,7 +2555,7 @@ export const CITY_INSIGHTS = {
         subcategories: [
           { label: "Alojamiento", score: 3.0, desc: "Habitaciones desde 500–750€. El coste más alto de la vivienda de toda la guía junto a Londres." },
           { label: "Comida y supermercados", score: 5.5, desc: "ICA y Coop cubren lo básico, pero comer fuera es caro. Lunch menu del mediodía (100–130 SEK) es la opción lista." },
-          { label: "Transporte", score: 6.5, desc: "Abono SL de 30 días: 1.060 SEK (650 SEK reducido para estudiantes acreditados), a mitad de precio de forma temporal hasta diciembre de 2026. Cubre metro, bus, tren de cercanías y ferris a las islas." },
+          { label: "Transporte", score: 6.5, desc: "Abono SL de 30 días: 1.060 SEK (650 SEK reducido para estudiantes acreditados). Cubre metro, bus, tren de cercanías y ferris a las islas." },
           { label: "Ocio y gastos diarios", score: 4.5, desc: "Salir es caro. En el comercio habitual, el alcohol de más de 3,5% solo se vende en Systembolaget." },
         ],
       },
@@ -17344,7 +17344,7 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "movilidad", label: "Ubicación y movilidad", icon: "🚆", score: 5.5,
-        summary: "Ciudad compacta, pero mal conectada: el tren está cortado por obras hasta diciembre de 2026.",
+        summary: "Ciudad compacta, pero mal conectada: el tren está cortado por obras y no se espera antes de finales de 2028.",
         color: "#F59E0B",
         subcategories: [
           { label: "Transporte público", score: 6.0, desc: "Bus urbano y autobús de sustitución del tren." },

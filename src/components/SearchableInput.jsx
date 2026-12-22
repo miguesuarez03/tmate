@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useId } from "react";
 import Flag from "./Flag";
+import { normalizeForSearch } from "../lib/cities";
 
 /**
  * Campo de texto con sugerencias: se escribe y se elige de una lista filtrada.
@@ -43,10 +44,10 @@ export default function SearchableInput({
     setQuery((current) => (next || current === prev ? next : current));
   }, [value]);
 
-  const q = query.toLowerCase();
+  const q = normalizeForSearch(query);
   const filtered = options.filter((o) =>
-    o.label.toLowerCase().includes(q) ||
-    (o.sublabel && o.sublabel.toLowerCase().includes(q))
+    normalizeForSearch(o.label).includes(q) ||
+    (o.sublabel && normalizeForSearch(o.sublabel).includes(q))
   ).slice(0, maxResults);
   const showList = open && filtered.length > 0;
 

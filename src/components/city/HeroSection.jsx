@@ -3,7 +3,7 @@ import Link from "../Link";
 import styles from "./HeroSection.module.css";
 import { getCityWhatsappGroup } from "../../data/cityWhatsappGroups";
 import { getCityHousingLink } from "../../data/cityHousingLinks";
-import { isErasmusEligible, getErasmusTransition, getScoreLevel, isAffordable, getCostSourceLabel, hasOfficialCost, getBecaGapForCity, getBecaGapNote, getNearLine } from "../../lib/cities";
+import { isErasmusEligible, getErasmusTransition, getScoreLevel, getMoodTagKeys, getCostSourceLabel, hasOfficialCost, getBecaGapForCity, getBecaGapNote, getNearLine } from "../../lib/cities";
 import { IconUniversidad, IconIdiomas, IconFiesta, IconBeca, IconSol, IconBici, IconSeguridad, IconComida, IconArte, IconLaptop, IconPlaya, IconFuego, IconComparar } from "../icons";
 import ScoreRing from "../ScoreRing";
 import ScoreBreakdown from "../ScoreBreakdown";
@@ -25,20 +25,6 @@ const MOOD_ICONS = {
   tech:    { Icon: IconLaptop, label: "Tech & startups" },
   playa:   { Icon: IconPlaya, label: "Cerca del mar" },
 };
-
-function getMoodTags(city) {
-  const tags = [];
-  if (city.erasmus >= 90) tags.push("erasmus");
-  if (isAffordable(city)) tags.push("barato");
-  if (city.vibe?.toLowerCase().includes("gastro") || city.highlights?.some(h => h.toLowerCase().includes("pasta") || h.toLowerCase().includes("gastro"))) tags.push("foodie");
-  if (city.weather?.toLowerCase().includes("mediterr") || city.weather?.toLowerCase().includes("sol")) tags.push("sol");
-  if (city.highlights?.some(h => h.toLowerCase().includes("bici") || h.toLowerCase().includes("cicl"))) tags.push("bici");
-  if (city.highlights?.some(h => h.toLowerCase().includes("playa") || h.toLowerCase().includes("mar") || h.toLowerCase().includes("surf"))) tags.push("playa");
-  if (city.vibe?.toLowerCase().includes("cultur") || city.highlights?.some(h => h.toLowerCase().includes("museo") || h.toLowerCase().includes("arte"))) tags.push("arte");
-  if (city.highlights?.some(h => h.toLowerCase().includes("startup") || h.toLowerCase().includes("tech") || h.toLowerCase().includes("fintech"))) tags.push("tech");
-  tags.push("fiesta");
-  return tags.slice(0, 5).map(k => MOOD_ICONS[k]).filter(Boolean);
-}
 
 // ─── MAIN ─────────────────────────────────────────────────────────────────────
 // ─── BURBUJAS FLOTANTES (WhatsApp / alojamiento) ───────────────────────────
@@ -109,7 +95,7 @@ function FloatingActionBubbles({ city, whatsappGroup, housing }) {
 }
 
 export default function HeroSection({ city, overallScore, insights, scoreDetail = null, universityAgreements = null }) {
-  const moodTags = getMoodTags(city);
+  const moodTags = getMoodTagKeys(city).map((k) => MOOD_ICONS[k]);
   const color = getScoreLevel(overallScore).color;
   // Tarjetas «Grupo de WhatsApp» y «Búsqueda de alojamiento»: solo con enlace real.
   const whatsappGroup = getCityWhatsappGroup(city.slug);

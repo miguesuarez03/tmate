@@ -125,6 +125,7 @@ const CCAA_LIST = [
 
 function Calculator() {
   const [months, setMonths] = useState(5);
+  const monthsText = months === 1 ? "1 mes" : `${months} meses`;
   const [menosOport, setMenosOport] = useState(false);
   const [distanceRange, setDistanceRange] = useState("500 – 1.999 km");
   const [eco, setEco] = useState(false);
@@ -276,7 +277,10 @@ function Calculator() {
 
   // Transporte con precio oficial (Alemania: el Deutschland-Ticket): esa
   // partida es fija y el resto del total se reparte entre las demás.
-  const officialTransport = getOfficialTransport(destCity);
+  // El precio depende de la fecha: se lee tras montar, no en el primer render.
+  const [today, setToday] = useState(null);
+  useEffect(() => setToday(new Date()), []);
+  const officialTransport = getOfficialTransport(destCity, today);
   const isTransport = (s) => /transporte/i.test(s.label);
   const expenseBreakdown = costeSubcats.length
     ? (() => {
@@ -336,7 +340,7 @@ function Calculator() {
 
           {/* PRIMERO: selección de ciudades */}
           <div className="beca-calc__field beca-calc__field--highlight">
-            <label className="beca-calc__label" style={{ display: "flex", alignItems: "center", gap: 6 }}><IconPin size={18} /> De dónde sales → adónde vas</label>
+            <span className="beca-calc__label" style={{ display: "flex", alignItems: "center", gap: 6 }}><IconPin size={18} /> De dónde sales → adónde vas</span>
             <div className="beca-distance-calc">
               <div className="beca-distance-calc__row">
                 <SearchableInput
@@ -345,6 +349,7 @@ function Calculator() {
                   onSelect={(opt) => { calcRequest.current += 1; setOriginCity(opt.label); setCalcStatus("idle"); }}
                   options={ORIGIN_CITIES}
                   placeholder="Ciudad de origen (ej. Sevilla)"
+                  inputProps={{ "aria-label": "Ciudad de origen" }}
                 />
                 <SearchableInput
                   value={destCity?.name || ""}
@@ -355,6 +360,7 @@ function Calculator() {
                   onSelect={(opt) => handleDestinationChange(opt.value)}
                   options={destinationOptions}
                   placeholder="Ciudad de destino…"
+                  inputProps={{ "aria-label": "Ciudad de destino" }}
                 />
               </div>
 
@@ -403,20 +409,22 @@ function Calculator() {
           </div>
 
           <div className="beca-calc__field">
-            <label className="beca-calc__label">Duración de la estancia</label>
+            <label className="beca-calc__label" htmlFor="beca-meses">Duración de la estancia</label>
             <div className="beca-calc__slider-row">
               <input
-                type="range" min={1} max={12} value={months}
+                id="beca-meses" type="range" min={1} max={12} value={months}
+                aria-valuetext={monthsText}
                 onChange={(e) => setMonths(Number(e.target.value))}
                 className="beca-calc__slider"
               />
-              <span className="beca-calc__slider-val">{months} meses</span>
+              <span className="beca-calc__slider-val">{monthsText}</span>
             </div>
           </div>
 
           <div className="beca-calc__field">
-            <label className="beca-calc__label" style={{ display: "flex", alignItems: "center", gap: 6 }}><IconViajes size={18} /> Ayuda de viaje — banda de distancia</label>
+            <label className="beca-calc__label" htmlFor="beca-distancia" style={{ display: "flex", alignItems: "center", gap: 6 }}><IconViajes size={18} /> Ayuda de viaje — banda de distancia</label>
             <select
+              id="beca-distancia"
               className="beca-calc__select"
               value={distanceRange}
               onChange={(e) => setDistanceRange(e.target.value)}
@@ -440,7 +448,7 @@ function Calculator() {
           </div>
 
           <div className="beca-calc__field">
-            <label className="beca-calc__label">Otros complementos</label>
+            <span className="beca-calc__label">Otros complementos</span>
             <div className="beca-calc__checks">
               <label className="beca-calc__check">
                 <input type="checkbox" checked={menosOport} onChange={(e) => setMenosOport(e.target.checked)} />
@@ -456,10 +464,10 @@ function Calculator() {
               </label>
               {aut && (
                 <div className="beca-calc__sub-field">
-                  <label className="beca-calc__label">¿Cuánto al mes?</label>
+                  <label className="beca-calc__label" htmlFor="beca-autonomica">¿Cuánto al mes?</label>
                   <div className="beca-calc__slider-row">
                     <input
-                      type="range" min={50} max={500} step={10} value={autAmount}
+                      id="beca-autonomica" type="range" min={50} max={500} step={10} value={autAmount}
                       onChange={(e) => setAutAmount(Number(e.target.value))}
                       className="beca-calc__slider"
                     />
@@ -508,7 +516,7 @@ function Calculator() {
                   <span className="beca-calc__result-val"><Flag emoji={destCity.emoji} /> {destCity.name} — {country} (Grupo {group}{groupIsEstimate && ", estimado"})</span>
                 </div>
                 <div className="beca-calc__result-group">
-                  <span className="beca-calc__result-label">Erasmus base ({months} meses)</span>
+                  <span className="beca-calc__result-label">Erasmus base ({monthsText})</span>
                   <span className="beca-calc__result-val">{baseRate}€ × {months} = <strong>{baseRate * months}€</strong></span>
                 </div>
                 {menosOport && (
@@ -569,7 +577,7 @@ function Calculator() {
                   <span className="beca-expenses__item-label" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
                     {(() => { const ExpIcon = EXPENSE_ICONS[e.label] || IconBeca; return <ExpIcon size={20} />; })()} {e.label}
                   </span>
-                  <span className="beca-expenses__item-amount">{e.source ? "" : "~"}{e.amount}€/mes</span>
+                  <span className="beca-expenses__item-amount">{e.source ? "" : "~"}{e.amount.toLocaleString("es-ES", { minimumFractionDigits: Number.isInteger(e.amount) ? 0 : 2 })}€/mes</span>
                 </div>
                 <p className="beca-expenses__item-desc">
                   {e.desc}

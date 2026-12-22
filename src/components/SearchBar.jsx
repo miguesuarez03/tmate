@@ -23,6 +23,7 @@ export default function SearchBar({ light = false, withUniversity = false }) {
   const inputRef = useRef(null);
   const barRef = useRef(null);
   const listId = useId();
+  const blurTimer = useRef(null);
   const navigate = useNavigate();
   const mobile = useIsMobile();
   const max = mobile ? MAX_SUGGESTIONS.mobile : MAX_SUGGESTIONS.desktop;
@@ -31,10 +32,11 @@ export default function SearchBar({ light = false, withUniversity = false }) {
   const uni = useUniversity();
   const include = uni.filtering ? uni.isIncluded : null;
 
-  const suggestions = query.length > 0 ? searchCities(query, max, include) : [];
-  const showList = focused && suggestions.length > 0;
+  const suggestions = searchCities(query, max, include);
+  // Con algo escrito la lista sale siempre: sin resultados, lo dice.
+  const showList = focused && query.trim().length > 0;
   const pos = useFloatingBelow(barRef, showList);
-  useScrollLock(showList && mobile);
+  useScrollLock(showList && mobile && suggestions.length > 0);
   useEffect(() => setActive(-1), [query]);
 
   const handleSelect = (slug) => {
@@ -43,19 +45,27 @@ export default function SearchBar({ light = false, withUniversity = false }) {
   };
 
   // La marcada con las flechas; si no, la más parecida (tolera errores
-  // tipográficos y tildes, ej. "rama" encuentra "Roma").
+  // tipográficos y tildes, ej. "rama" encuentra "Roma"). Con un país o sin
+  // resultados no se abre ninguna: se queda la lista a la vista.
   const handleSearch = () => {
     const city = suggestions[active] ?? findBestCityMatch(query, include);
     if (city) handleSelect(city.slug);
+    else if (query.trim()) inputRef.current?.focus();
+  };
+
+  // Un país puede traer más ciudades de las que caben: la marcada, a la vista.
+  const move = (next) => {
+    setActive(next);
+    document.getElementById(`${listId}-opt-${next}`)?.scrollIntoView({ block: "nearest" });
   };
 
   const handleKey = (e) => {
     if (e.key === "ArrowDown" && suggestions.length) {
       e.preventDefault();
-      setActive((i) => Math.min(i + 1, suggestions.length - 1));
+      move(Math.min(active + 1, suggestions.length - 1));
     } else if (e.key === "ArrowUp" && suggestions.length) {
       e.preventDefault();
-      setActive((i) => Math.max(i - 1, 0));
+      move(Math.max(active - 1, 0));
     } else if (e.key === "Enter") handleSearch();
     else if (e.key === "Escape") {
       setQuery("");
@@ -72,8 +82,11 @@ export default function SearchBar({ light = false, withUniversity = false }) {
           className="search-bar__input"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setTimeout(() => setFocused(false), 160)}
+          onFocus={() => {
+            clearTimeout(blurTimer.current);
+            setFocused(true);
+          }}
+          onBlur={() => { blurTimer.current = setTimeout(() => setFocused(false), 160); }}
           onKeyDown={handleKey}
           placeholder="¿A dónde quieres ir?"
           aria-label="Buscar ciudad"
@@ -97,6 +110,7 @@ export default function SearchBar({ light = false, withUniversity = false }) {
           <SuggestionList
             id={listId}
             label="Ciudades sugeridas"
+            empty={uni.filtering ? "No está entre tus destinos" : "No tenemos esa ciudad"}
             active={active}
             onHover={setActive}
             onPick={(item) => handleSelect(item.key)}

@@ -94,8 +94,10 @@ y si la persona prefiere salir sin nombre. Mejora futura: campos separados por t
 
 **Pendientes:**
 
-1. **Lucía**: confirmar con ella el texto de sus consejos y si sale con nombre
-   (`anonymous: true` en su entrada para que salga como «Estudiante de Universidad Loyola»).
+1. **Lucía**: confirmar con ella el texto de sus consejos y si quiere salir con nombre. Desde el
+   22/12/2026 sale como «Estudiante de Universidad Loyola» (`anonymous: true`); si confirma, pásalo a
+   `false`. Ojo: el nombre sigue en `src/data/cityExperiences.js`, así que viaja en el JavaScript de la
+   web aunque no se vea; para quitarlo del todo, cambia `name`.
    En la portada, su tarjeta sale en una sección aparte debajo de «Hola, soy Miguel»; las
    tarjetas sustituyen a ese bloque solo desde 6 testimonios publicados
    (`HOME_EXPERIENCES_REPLACE_FOUNDER_AT` en `src/data/cityExperiences.js`).
@@ -104,10 +106,11 @@ y si la persona prefiere salir sin nombre. Mejora futura: campos separados por t
    añádelo a su consejo de ocio.
 3. **San Lorenzo «más barato»**: no se ha dicho del alquiler (immobiliare.it lo da algo por
    encima de la media de Roma); solo «más barato para salir».
-4. **Precios que cambian el 1/1/2027**: Deutschland-Ticket 63 € → 66,80 €; el rebajado de
-   Baviera (Múnich, Rosenheim) 43 € → 46,80 €; el Deutschlandsemesterticket pasa a ~40,08 €/mes,
-   pero muchas universidades solo desde el semestre de invierno 2027/28. Las fichas ya dicen
-   los dos precios; en enero de 2027 se pueden dejar solo los nuevos.
+4. **Precios que cambian el 1/1/2027**: Deutschland-Ticket 63 € → 66,80 € (la calculadora ya cambia
+   sola por fecha); el rebajado de Baviera (Múnich, Rosenheim) 43 € → 46,80 €; el
+   Deutschlandsemesterticket pasa a ~40,08 €/mes, pero muchas universidades solo desde el semestre de
+   invierno 2027/28. Las fichas ya dicen los dos precios; en enero de 2027 se pueden dejar solo los
+   nuevos (también en `getOfficialTransport`).
 5. **Roma, billete sencillo de ATAC**: desde 2025 se habla de subirlo de 1,50 € a 2 €. A
    noviembre de 2026 siguen 35 € (mensual) y 250 € (anual), pero conviene revisarlo.
 6. **Heidelberg**: el VRN prevé retirar la app rnv/VRN Handy-Ticket en primavera de 2027; la
@@ -223,3 +226,14 @@ Software, Matemáticas y Farmacia). Nada de páginas casi iguales.
    sede).
 7. **Requisitos generales** (nota media, créditos, nivel de idioma y certificados aceptados) en un
    documento oficial que podamos citar.
+
+## Vistos en la tanda «textos falsos» (22/12/2026)
+
+1. **«Cerca del mar», a mano**: ahora se buscan palabras completas en los destacados, así que
+   Copenhague, Oslo, Nápoles y Venecia se quedan sin etiqueta (ningún destacado suyo nombra el mar).
+   Lo fiable es marcar en los datos las ciudades con mar.
+2. **Países con otro nombre**: el buscador de la home no entiende «Holanda», «Inglaterra», «EEUU» ni
+   «Corea». Bastaría una lista corta de alias junto a `countryKeys` (`src/lib/cities.js`).
+3. **Comparador y calculadora**: con un país escrito no ordenan por popularidad ni avisan si no hay
+   resultados en la calculadora (`SearchableInput` no tiene texto de «sin resultados»).
+4. **Odense**: la ficha avisa de un cambio de tarifas en enero de 2027; revisar el precio entonces.

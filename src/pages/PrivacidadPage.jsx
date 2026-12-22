@@ -11,7 +11,7 @@ import { CONTACT_EMAIL } from "../data/contact";
 // ─────────────────────────────────────────────────────────────────────────────
 
 const OWNER_NAME = "Miguel Ángel Suárez Álvarez";
-const LAST_UPDATED = "3 de diciembre de 2026";
+const LAST_UPDATED = "22 de diciembre de 2026";
 
 /** Una fila «Etiqueta: texto» de la ficha de cada tratamiento. */
 function Item({ label, children }) {
@@ -329,8 +329,7 @@ export default function PrivacidadPage() {
         <h2>Recomendaciones automáticas</h2>
         <p>
           City Match calcula sus recomendaciones en tu navegador con tus respuestas. Es una sugerencia, no
-          una decisión con efectos sobre ti, y no nos envía tus respuestas (solo aparecen en la dirección de
-          la página que mide la analítica, ver apartado 2).
+          una decisión con efectos sobre ti, y no nos envía tus respuestas.
         </p>
 
         <h2>Cambios en este texto</h2>

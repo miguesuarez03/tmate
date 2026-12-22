@@ -7,6 +7,7 @@ import {
   getAllCities, getScoreMap, getOverallScore, parseMinCost, getProgramLabel, getCompareLeader, buildCompareVerdict, COMPARE_MIN_CATEGORY_GAP,
   getRankingCriteria, getCriterion, rankCities, filterByProgram, formatCriterionValue, getRankingPath, PROGRAM_FILTERS,
   getScoreBreakdown, getBecaGapForCity, getBecaGapNote,
+  normalizeForSearch,
 } from "../lib/cities";
 import { SUBSCORES } from "../lib/scoring";
 import ScoreBreakdown from "../components/ScoreBreakdown";
@@ -823,10 +824,10 @@ export default function ComparePage() {
     return sorted.slice(0, n);
   }, [uni]);
   const filtered = useMemo(() => {
-    const q = search.toLowerCase().trim();
+    const q = normalizeForSearch(search);
     return filterByProgram(ALL_CITIES, program).filter(
       (c) => uni.isIncluded(c.slug) &&
-        (!q || c.name.toLowerCase().includes(q) || c.country.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q))
+        (!q || [c.name, c.country, c.tag].some((text) => normalizeForSearch(text).includes(q)))
     );
   }, [search, program, uni]);
 

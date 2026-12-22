@@ -604,7 +604,7 @@ export const CITIES = [
       { name: "Vasastan", vibe: "Residencial & tranquilo", price: "€€€" },
       { name: "Kungsholmen", vibe: "Verde & familiar", price: "€€" },
     ],
-    tips: ["SL: abono de 30 días a 1.060 SEK (650 SEK reducido para estudiantes con acreditación sueca); rebaja temporal a mitad de precio hasta diciembre de 2026", "Solicita alojamiento estudiantil (SSSB) el primer día — la lista de espera es larga", "La fika (pausa del café) es sagrada — úsala para hacer amigos suecos"],
+    tips: ["SL: abono de 30 días a 1.060 SEK (650 SEK reducido para estudiantes con acreditación sueca)", "Solicita alojamiento estudiantil (SSSB) el primer día — la lista de espera es larga", "La fika (pausa del café) es sagrada — úsala para hacer amigos suecos"],
     experiences: ["erasmus", "internship"],
   },
   {
@@ -4579,7 +4579,7 @@ export const CITIES = [
     neighborhoods: [
       { name: "Vazzieri", vibe: "Campus y residencia universitaria", price: "€" },
     ],
-    tips: ["Unimol tiene dos residencias en Campobasso: Vazzieri y el Collegio Medico; pregunta por plaza a la oficina internacional","Medicina se estudia en Contrada Tappino, fuera del campus principal","Hasta el 12-12-2026 la línea de tren está cortada por obras y Trenitalia pone un autobús de sustitución (RFI)","Lleva ropa de abrigo: en invierno la mínima media ronda los 2 °C"],
+    tips: ["Unimol tiene dos residencias en Campobasso: Vazzieri y el Collegio Medico; pregunta por plaza a la oficina internacional","Medicina se estudia en Contrada Tappino, fuera del campus principal","La línea de tren está cortada por obras y la electrificada no se espera antes de finales de 2028 (Cámara de Diputados de Italia): cuenta con ir en autobús","Lleva ropa de abrigo: en invierno la mínima media ronda los 2 °C"],
     experiences: ["erasmus"],
   },
   {
@@ -6830,7 +6830,7 @@ export const CITIES = [
       { name: "Gwangjin", vibe: "Campus de Konkuk", price: "€€" },
       { name: "Sinchon y Mapo", vibe: "Campus de Sogang", price: "€€" },
     ],
-    tips: ["Para un semestre necesitas el visado de estudiante D-2 (confírmalo con la embajada de Corea); los españoles están exentos de K-ETA hasta el 31-12-2026 y con D-2 el seguro nacional NHIS es obligatorio (79.310 wones al mes en 2026, según Sogang)","Idioma según la Universidad Loyola: Konkuk, inglés B2 sin examen; Sogang, TOEFL iBT 79, IELTS 6.5 o TOPIK 4 (en la web de Sogang los fija la universidad de origen): confírmalo con la Oficina","Según la Universidad Loyola, 1.500.000 wones al mes en Konkuk (con unos 800.000 de alquiler) y 500.000 más 700.000 de alquiler en Sogang: unos 810–1.020 € al cambio del BCE del 26-11-2026; la residencia KU:L House de Konkuk cuesta 2.200.000 wones el semestre, depósito de 200.000 incluido","Plazos: Konkuk, nominación del 30 de marzo al 18 de abril (otoño) o del 30 de septiembre al 18 de octubre (primavera); Sogang, nominación hasta el 15 de mayo o el 15 de noviembre","Sogang: semestres de principios de marzo a finales de junio y de principios de septiembre a finales de diciembre"],
+    tips: ["Para un semestre necesitas el visado de estudiante D-2 (confírmalo con la embajada de Corea); los españoles están exentos de K-ETA hasta el 31-12-2027 y con D-2 el seguro nacional NHIS es obligatorio (79.310 wones al mes en 2026, según Sogang)","Idioma según la Universidad Loyola: Konkuk, inglés B2 sin examen; Sogang, TOEFL iBT 79, IELTS 6.5 o TOPIK 4 (en la web de Sogang los fija la universidad de origen): confírmalo con la Oficina","Según la Universidad Loyola, 1.500.000 wones al mes en Konkuk (con unos 800.000 de alquiler) y 500.000 más 700.000 de alquiler en Sogang: unos 810–1.020 € al cambio del BCE del 26-11-2026; la residencia KU:L House de Konkuk cuesta 2.200.000 wones el semestre, depósito de 200.000 incluido","Plazos: Konkuk, nominación del 30 de marzo al 18 de abril (otoño) o del 30 de septiembre al 18 de octubre (primavera); Sogang, nominación hasta el 15 de mayo o el 15 de noviembre","Sogang: semestres de principios de marzo a finales de junio y de principios de septiembre a finales de diciembre"],
     experiences: ["erasmus"],
   },
   {
@@ -6857,7 +6857,7 @@ export const CITIES = [
     neighborhoods: [
       { name: "Daeyeon (Nam-gu)", vibe: "Campus de Kyungsung", price: "€" },
     ],
-    tips: ["Para un semestre necesitas el visado de estudiante D-2 (confírmalo con la embajada de Corea); los españoles están exentos de K-ETA hasta el 31-12-2026 y con D-2 el seguro nacional NHIS es obligatorio","Idioma según la Universidad Loyola: TOEFL iBT 71, IELTS 5.5, B2, TEPS 600 o TOPIK 3; la hoja de Kyungsung pide el certificado sin fijar mínimo: confírmalo con la Oficina","Según la Universidad Loyola, unos 900.000 wones al mes (unos 610 € al cambio del BCE del 26-11-2026), con 350.000–450.000 de alojamiento; la hoja de otoño de 2026 de Kyungsung da 900.000 (doble) o 700.000 wones (triple) por un semestre de 16 semanas en la residencia Nuri","Otoño de 2026 del 1 de septiembre al 21 de diciembre, con nominación y solicitud hacia el 29 de mayo","El metro ligero Busan–Gimhae enlaza el aeropuerto con el metro (1.600 wones con tarjeta en la primera sección)"],
+    tips: ["Para un semestre necesitas el visado de estudiante D-2 (confírmalo con la embajada de Corea); los españoles están exentos de K-ETA hasta el 31-12-2027 y con D-2 el seguro nacional NHIS es obligatorio","Idioma según la Universidad Loyola: TOEFL iBT 71, IELTS 5.5, B2, TEPS 600 o TOPIK 3; la hoja de Kyungsung pide el certificado sin fijar mínimo: confírmalo con la Oficina","Según la Universidad Loyola, unos 900.000 wones al mes (unos 610 € al cambio del BCE del 26-11-2026), con 350.000–450.000 de alojamiento; la hoja de otoño de 2026 de Kyungsung da 900.000 (doble) o 700.000 wones (triple) por un semestre de 16 semanas en la residencia Nuri","Otoño de 2026 del 1 de septiembre al 21 de diciembre, con nominación y solicitud hacia el 29 de mayo","El metro ligero Busan–Gimhae enlaza el aeropuerto con el metro (1.600 wones con tarjeta en la primera sección)"],
     experiences: ["erasmus"],
   },
   {

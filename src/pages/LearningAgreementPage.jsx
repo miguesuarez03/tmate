@@ -806,7 +806,7 @@ function LAWizard() {
         <p className={styles.wizardPrivacy}>
           Hasta que pulsas «Enviar solicitud», el borrador se guarda solo en este navegador. Al enviarla nos
           llega con Web3Forms. Los datos los usa Miguel Ángel Suárez (MAbroad) solo para prepararte la
-          propuesta y responderte, y los borra 6 meses después.{" "}
+          propuesta y responderte, y los borra en un máximo de 12 meses.{" "}
           <Link to="/privacidad">Privacidad y tus derechos</Link>
         </p>
       </div>

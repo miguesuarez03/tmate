@@ -544,16 +544,20 @@ export function getErasmusRanking(criterionId, limit = RANKING_TOP, include = nu
  * Transporte con precio oficial para el desglose de la beca: en Alemania, el
  * Deutschland-Ticket (con el Deutschlandsemesterticket como opción más barata
  * si la universidad lo incluye). null en el resto de países.
+ * @param {Date | null} [today] fecha para elegir el precio vigente. Sin ella,
+ *   el anterior al cambio: es lo que usa el primer render (hidratación).
  * @returns {{ amount: number, desc: string, source: string, sourceLabel: string } | null}
  */
-export function getOfficialTransport(city) {
+export function getOfficialTransport(city, today = null) {
   if (!city || city.country !== DEUTSCHLAND_TICKET.country) return null;
   const t = DEUTSCHLAND_TICKET;
   const fmt = (n) => n.toLocaleString("es-ES", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2 });
   const base = `${t.name}: ${fmt(t.monthly)} €/mes (${fmt(t.next.monthly)} € desde el ${t.next.from}), bus, tranvía, metro y regionales de toda Alemania.`;
   const semester = SEMESTER_TICKET_CITIES[city.slug];
+  // Medianoche local del día del cambio.
+  const changed = today && today >= new Date(`${t.next.since}T00:00:00`);
   return {
-    amount: t.monthly,
+    amount: changed ? t.next.monthly : t.monthly,
     desc: semester
       ? `${base} Más barato: ${semester} incluye el Deutschlandsemesterticket en la cuota semestral.`
       : base,
@@ -960,8 +964,9 @@ export const CITY_COUNT = CITIES.length;
 // falta, para un dataset de este tamaño la búsqueda es instantánea).
 
 /** Quita tildes/diacríticos y normaliza mayúsculas para comparar sin errores
- *  de ortografía tipo "Munchen" vs "Múnich". */
-function normalizeForSearch(str) {
+ *  de ortografía tipo "Munchen" vs "Múnich". La usan los tres buscadores
+ *  (home, comparador y SearchableInput). */
+export function normalizeForSearch(str) {
   return str
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
@@ -987,45 +992,118 @@ function levenshtein(a, b) {
   return prev[n];
 }
 
+/** «Escocia (Reino Unido)» se encuentra por «escocia» y por «reino unido». */
+const countryKeys = (city) => normalizeForSearch(city.country).split(/[()]/).map((k) => k.trim()).filter(Boolean);
+
+/** Letras a partir de las que el principio de un país ya cuenta («ital»). */
+const COUNTRY_MIN_PREFIX = 4;
+
+const byPopularity = (a, b) => (b.erasmus ?? 0) - (a.erasmus ?? 0) || a.name.localeCompare(b.name, 'es');
+
 /**
- * Busca ciudades por nombre tolerando tildes/mayúsculas y errores
- * tipográficos (ej. "rama" encuentra "Roma"). Prioriza, en orden:
- * coincidencia exacta > empieza por > contiene > distancia de edición corta.
- * @param {string} query
- * @param {number} limit
- * @returns {City[]}
+ * Sugerencias de la home y la ciudad que se abriría sin elegir ninguna.
+ * Por nombre: exacta > empieza por > contiene. El país va antes que las
+ * erratas: salen todas sus ciudades, las más populares primero (sin límite) y
+ * no se abre ninguna. Si es un país, o una ciudad que no está entre tus
+ * destinos, no se toleran erratas.
+ * `include(slug)`: modo «Mi universidad», solo tus destinos.
  */
-export function searchCities(query, limit = 6, include = null) {
+function matchCities(query, limit, include) {
   const q = normalizeForSearch(query);
-  if (!q) return [];
-  // `include(slug)`: modo «Mi universidad», solo tus destinos.
+  if (!q) return { list: [], best: null };
+  const allowed = include ? CITIES.filter((c) => include(c.slug)) : CITIES;
 
-  const threshold = q.length <= 3 ? 1 : q.length <= 6 ? 2 : 3;
   const scored = [];
-
-  for (const city of CITIES) {
-    if (include && !include(city.slug)) continue;
+  for (const city of allowed) {
     const name = normalizeForSearch(city.name);
-    let score;
-    if (name === q) score = 0;
-    else if (name.startsWith(q)) score = 1;
-    else if (name.includes(q)) score = 2;
-    else {
-      const dist = levenshtein(q, name);
-      if (dist > threshold) continue;
-      score = 3 + dist;
+    if (name === q) scored.push({ city, score: 0 });
+    else if (name.startsWith(q)) scored.push({ city, score: 1 });
+    else if (name.includes(q)) scored.push({ city, score: 2 });
+  }
+
+  // Se mira en todas las ciudades, no solo en las tuyas: si buscas una ciudad
+  // o un país que no está entre tus destinos, no se propone otro parecido.
+  const exactName = CITIES.some((c) => normalizeForSearch(c.name) === q);
+  const fullCountry = !exactName && CITIES.some((c) => countryKeys(c).includes(q));
+  const inCountry = (key) => fullCountry ? key === q : key.startsWith(q);
+  const isCountry = fullCountry || (q.length >= COUNTRY_MIN_PREFIX && CITIES.some((c) => countryKeys(c).some(inCountry)));
+
+  const hiddenExact = exactName && !scored.some((s) => s.score === 0);
+  if (!isCountry && !hiddenExact) {
+    const threshold = q.length <= 3 ? 1 : q.length <= 6 ? 2 : 3;
+    const found = new Set(scored.map((s) => s.city));
+    for (const city of allowed) {
+      if (found.has(city)) continue;
+      const dist = levenshtein(q, normalizeForSearch(city.name));
+      if (dist <= threshold) scored.push({ city, score: 3 + dist });
     }
-    scored.push({ city, score });
   }
 
   scored.sort((a, b) => a.score - b.score || a.city.name.length - b.city.name.length);
-  return scored.slice(0, limit).map(s => s.city);
+  const byName = scored.slice(0, limit).map((s) => s.city);
+  if (!isCountry) return { list: byName, best: byName[0] ?? null };
+
+  const ofCountry = allowed.filter((c) => countryKeys(c).some(inCountry)).sort(byPopularity);
+  // País entero («México»): primero sus ciudades. A medio escribir, primero
+  // los nombres que coinciden («aust»: Austin antes que Austria).
+  const list = fullCountry ? [...new Set([...ofCountry, ...byName])] : [...new Set([...byName, ...ofCountry])];
+  return { list, best: fullCountry ? null : byName[0] ?? null };
 }
 
-/** Coincidencia única "más probable" para navegación directa (Enter / botón
- *  buscar) — exacta si existe, si no la mejor coincidencia fuzzy. */
+/**
+ * Busca ciudades por nombre o país tolerando tildes/mayúsculas y errores
+ * tipográficos (ej. "rama" encuentra "Roma").
+ * @param {string} query
+ * @param {number} limit  tope de coincidencias por nombre (las de un país salen todas)
+ * @returns {City[]}
+ */
+export function searchCities(query, limit = 6, include = null) {
+  return matchCities(query, limit, include).list;
+}
+
+/** Ciudad que abre Enter / «Explorar» sin elegir sugerencia: exacta si
+ *  existe, si no la más parecida. Ninguna si lo escrito es un país. */
 export function findBestCityMatch(query, include = null) {
-  return searchCities(query, 1, include)[0] ?? null;
+  return matchCities(query, 1, include).best;
+}
+
+// ─── ETIQUETAS DE LA CABECERA DE LA FICHA ───────────────────────────────────
+
+// Palabras completas y sin tildes: buscando trozos, «marzo», «Markt» o
+// «Comarca» daban «Cerca del mar», y «cuarta parte», «Cultural».
+const MOOD_WORDS = {
+  foodie: ['gastro', 'gastronomia', 'gastronomico', 'gastronomica', 'gastronomicos', 'gastronomicas', 'pasta'],
+  sol: ['sol', 'soleado', 'soleada', 'mediterraneo', 'mediterranea'],
+  bici: ['bici', 'bicis', 'bicicleta', 'bicicletas', 'ciclable', 'ciclables', 'ciclista', 'ciclistas'],
+  playa: ['playa', 'playas', 'mar', 'maritimo', 'maritima', 'lungomare', 'beach', 'surf', 'surferas'],
+  cultura: ['cultura', 'cultural', 'culturales'],
+  arte: ['arte', 'artes', 'museo', 'museos'],
+  tech: ['tech', 'startup', 'startups', 'fintech', 'technology', 'technologies'],
+};
+const LAKE_WORDS = ['lago', 'lagos'];
+
+const wordsOf = (text) => normalizeForSearch(text || '').split(/[^a-z0-9]+/);
+const hasWord = (text, list) => wordsOf(text).some((w) => list.includes(w));
+
+/** Nota de vida social a partir de la que sale «Gran vida social». */
+export const SOCIAL_TAG_MIN = 8;
+
+/** Claves de las etiquetas de la cabecera (como mucho 5), por orden. */
+export function getMoodTagKeys(city) {
+  const highlights = city.highlights || [];
+  const inHighlights = (list) => highlights.some((h) => hasWord(h, list));
+  const tags = [];
+  if (city.erasmus >= 90) tags.push('erasmus');
+  if (isAffordable(city)) tags.push('barato');
+  if (hasWord(city.vibe, MOOD_WORDS.foodie) || inHighlights(MOOD_WORDS.foodie)) tags.push('foodie');
+  if (hasWord(city.weather, MOOD_WORDS.sol)) tags.push('sol');
+  if (inHighlights(MOOD_WORDS.bici)) tags.push('bici');
+  // Un lago no es mar: «playas del lago Michigan» no cuenta.
+  if (highlights.some((h) => hasWord(h, MOOD_WORDS.playa) && !hasWord(h, LAKE_WORDS))) tags.push('playa');
+  if (hasWord(city.vibe, MOOD_WORDS.cultura) || inHighlights(MOOD_WORDS.arte)) tags.push('arte');
+  if (inHighlights(MOOD_WORDS.tech)) tags.push('tech');
+  if ((getScoreMap(city.slug).vida_social?.score ?? 0) >= SOCIAL_TAG_MIN) tags.push('fiesta');
+  return tags.slice(0, 5);
 }
 
 // ─── COMPARADOR ─────────────────────────────────────────────────────────────
