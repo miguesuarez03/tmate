@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { CITIES } from "../src/data/cities.js";
+import { COASTAL_CITIES } from "../src/data/coastalCities.js";
 import {
   getMoodTagKeys, getScoreMap, SOCIAL_TAG_MIN, normalizeForSearch,
   searchCities, findBestCityMatch, getOfficialTransport, getCityBySlug,
@@ -10,9 +11,19 @@ import {
 const tagsOf = (slug) => getMoodTagKeys(CITIES.find((c) => c.slug === slug));
 const slugs = (list) => list.map((c) => c.slug);
 
-test("«Cerca del mar»: ni ciudades de interior ni de lago; la costa la conserva", () => {
-  for (const slug of ["austin", "colonia", "chicago"]) assert.ok(!tagsOf(slug).includes("playa"), slug);
-  assert.ok(tagsOf("cagliari").includes("playa"));
+test("«Cerca del mar»: ni ciudades de interior ni de lago; la costa sí", () => {
+  for (const slug of ["austin", "colonia", "chicago", "milwaukee"]) assert.ok(!tagsOf(slug).includes("playa"), slug);
+  for (const slug of ["napoles", "venecia", "copenhague", "oslo", "sidney", "portsmouth", "abiyan", "cagliari"]) {
+    assert.ok(tagsOf(slug).includes("playa"), slug);
+  }
+});
+
+test("la lista de ciudades con mar: todos los slugs existen y todas enseñan la etiqueta", () => {
+  for (const slug of COASTAL_CITIES) {
+    assert.ok(CITIES.some((c) => c.slug === slug), `no existe: ${slug}`);
+    // La cabecera enseña como mucho 5 etiquetas: que esta no se quede fuera.
+    assert.ok(tagsOf(slug).includes("playa"), slug);
+  }
 });
 
 test("«Gran vida social» solo desde la nota mínima", () => {

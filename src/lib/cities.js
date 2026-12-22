@@ -17,6 +17,7 @@ import { RANKING_CRITERIA, RANKING_TOP } from '../data/rankings';
 import { MAP_COUNTRIES } from '../data/mapCountries';
 import { DEUTSCHLAND_TICKET, SEMESTER_TICKET_CITIES } from '../data/transportPasses';
 import { CITY_REVIEWS } from '../data/cityReviews';
+import { COASTAL_CITIES } from '../data/coastalCities';
 import { CITY_SIZE_LIMITS, costSourceLabel } from './cityMetrics';
 import { SUBSCORES, EXTRA_SCORES } from './scoring';
 import { DEFAULT_OG_IMAGE, getCityOgImage } from './seo';
@@ -1069,18 +1070,16 @@ export function findBestCityMatch(query, include = null) {
 
 // ─── ETIQUETAS DE LA CABECERA DE LA FICHA ───────────────────────────────────
 
-// Palabras completas y sin tildes: buscando trozos, «marzo», «Markt» o
-// «Comarca» daban «Cerca del mar», y «cuarta parte», «Cultural».
+// Palabras completas y sin tildes: buscando trozos, «cuarta parte» daba
+// «Cultural». «Cerca del mar» no sale de los textos: ver data/coastalCities.js.
 const MOOD_WORDS = {
   foodie: ['gastro', 'gastronomia', 'gastronomico', 'gastronomica', 'gastronomicos', 'gastronomicas', 'pasta'],
   sol: ['sol', 'soleado', 'soleada', 'mediterraneo', 'mediterranea'],
   bici: ['bici', 'bicis', 'bicicleta', 'bicicletas', 'ciclable', 'ciclables', 'ciclista', 'ciclistas'],
-  playa: ['playa', 'playas', 'mar', 'maritimo', 'maritima', 'lungomare', 'beach', 'surf', 'surferas'],
   cultura: ['cultura', 'cultural', 'culturales'],
   arte: ['arte', 'artes', 'museo', 'museos'],
   tech: ['tech', 'startup', 'startups', 'fintech', 'technology', 'technologies'],
 };
-const LAKE_WORDS = ['lago', 'lagos'];
 
 const wordsOf = (text) => normalizeForSearch(text || '').split(/[^a-z0-9]+/);
 const hasWord = (text, list) => wordsOf(text).some((w) => list.includes(w));
@@ -1098,8 +1097,7 @@ export function getMoodTagKeys(city) {
   if (hasWord(city.vibe, MOOD_WORDS.foodie) || inHighlights(MOOD_WORDS.foodie)) tags.push('foodie');
   if (hasWord(city.weather, MOOD_WORDS.sol)) tags.push('sol');
   if (inHighlights(MOOD_WORDS.bici)) tags.push('bici');
-  // Un lago no es mar: «playas del lago Michigan» no cuenta.
-  if (highlights.some((h) => hasWord(h, MOOD_WORDS.playa) && !hasWord(h, LAKE_WORDS))) tags.push('playa');
+  if (COASTAL_CITIES.has(city.slug)) tags.push('playa');
   if (hasWord(city.vibe, MOOD_WORDS.cultura) || inHighlights(MOOD_WORDS.arte)) tags.push('arte');
   if (inHighlights(MOOD_WORDS.tech)) tags.push('tech');
   if ((getScoreMap(city.slug).vida_social?.score ?? 0) >= SOCIAL_TAG_MIN) tags.push('fiesta');

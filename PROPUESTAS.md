@@ -94,10 +94,8 @@ y si la persona prefiere salir sin nombre. Mejora futura: campos separados por t
 
 **Pendientes:**
 
-1. **Lucía**: confirmar con ella el texto de sus consejos y si quiere salir con nombre. Desde el
-   22/12/2026 sale como «Estudiante de Universidad Loyola» (`anonymous: true`); si confirma, pásalo a
-   `false`. Ojo: el nombre sigue en `src/data/cityExperiences.js`, así que viaja en el JavaScript de la
-   web aunque no se vea; para quitarlo del todo, cambia `name`.
+1. **Lucía**: sale con su nombre (`anonymous: false`), decidido por Miguel el 22-12-2026. Queda
+   confirmar con ella el texto de sus consejos.
    En la portada, su tarjeta sale en una sección aparte debajo de «Hola, soy Miguel»; las
    tarjetas sustituyen a ese bloque solo desde 6 testimonios publicados
    (`HOME_EXPERIENCES_REPLACE_FOUNDER_AT` en `src/data/cityExperiences.js`).
@@ -229,11 +227,8 @@ Software, Matemáticas y Farmacia). Nada de páginas casi iguales.
 
 ## Vistos en la tanda «textos falsos» (22/12/2026)
 
-1. **«Cerca del mar», a mano**: ahora se buscan palabras completas en los destacados, así que
-   Copenhague, Oslo, Nápoles, Venecia, Sídney, Portsmouth y Abiyán se quedan sin etiqueta (ningún destacado suyo nombra el mar).
-   Lo fiable es marcar en los datos las ciudades con mar.
-2. **Países con otro nombre**: el buscador de la home no entiende «Holanda», «Inglaterra», «EEUU» ni
+1. **Países con otro nombre**: el buscador de la home no entiende «Holanda», «Inglaterra», «EEUU» ni
    «Corea». Bastaría una lista corta de alias junto a `countryKeys` (`src/lib/cities.js`).
-3. **Comparador y calculadora**: con un país escrito no ordenan por popularidad ni avisan si no hay
+2. **Comparador y calculadora**: con un país escrito no ordenan por popularidad ni avisan si no hay
    resultados en la calculadora (`SearchableInput` no tiene texto de «sin resultados»).
-4. **Odense**: la ficha avisa de un cambio de tarifas en enero de 2027; revisar el precio entonces.
+3. **Odense**: la ficha avisa de un cambio de tarifas en enero de 2027; revisar el precio entonces.
