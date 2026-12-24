@@ -238,7 +238,7 @@ Consultado el 24-12-2026. No he editado nada del repo. En el scratchpad quedó u
 - Sencillo en efectivo o tarjeta bancaria (hoy): 1,95 € de día, 2,65 € de noche — https://dbus.eus/en/travelling-by-dbus/fares-and-prices
 - Mugi anónima 0,78 €; personalizada 0,59 € (viajes 1-20), 0,48 (21-50), 0,12 (51+); joven 0 € desde el viaje 51 — misma URL
 - Mugi joven: de 6 años hasta cumplir 25, con 25 % de bonificación en la recarga; no hay abono mensual — https://www.mugi.eus/index.php/es/tarjetas
-- CLAVE: las tarjetas personalizadas (incluida la joven) exigen empadronamiento en Gipuzkoa — https://www.mugi.eus/index.php/es/tarjetas y https://solicitudes.atgipuzkoa.eus/
+- CLAVE (corregido en la revisión): solo las tarjetas bonificadas o de colectivo (incluida la joven) exigen empadronamiento en Gipuzkoa; la ordinaria personalizada pide foto y DNI, pasaporte o NIE — https://www.mugi.eus/index.php/es/tarjetas y https://solicitudes.atgipuzkoa.eus/
 - Descuento temporal 2026 (RD-ley): 50 % en títulos joven, 20 % en multiviaje — https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/12/16/c2608022.htm
 - 2027: fuente oficial no encontrada. Solo prensa (no válida para publicar): descuentos mantenidos, aprobado el 30-11-2026 — https://www.europapress.es/euskadi/noticia-gipuzkoa-seguira-disfrutando-2027-descuentos-transporte-publico-20261130115257.html ; tarifas nuevas a votar el 30-12-2026 — https://diariovasco.com/gipuzkoa/gipuzkoa-ampliara-descuentos-tarjeta-mugi-viajes-realicen-20261219000242-nt.html
 5. Aeropuerto de San Sebastián (en Hondarribia): autobús Lurraldebus (Ekialdebus) a Donostia; distancia y precio oficiales no encontrados — https://www.aena.es/es/san-sebastian/como-llegar/autobus.html

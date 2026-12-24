@@ -21,7 +21,7 @@ Reglas: commit y push al cerrar cada bloque y cada grupo de ciudades. Por bloque
 |---|---|---|---|
 | 1 | `tarea/erasmus-2027` | ✅ Hecho | https://tmate-git-tarea-erasmus-2027-miguelsuarez-tmate.vercel.app |
 | 2 | `tarea/sicue-base` | ✅ Hecho | https://tmate-git-tarea-sicue-base-miguelsuarez-tmate.vercel.app |
-| 3 | `tarea/sicue-resto` | En revisión | https://tmate-git-tarea-sicue-resto-miguelsuarez-tmate.vercel.app |
+| 3 | `tarea/sicue-resto` | ✅ Hecho | https://tmate-git-tarea-sicue-resto-miguelsuarez-tmate.vercel.app |
 | 4 | `tarea/loyola-febrero` | Pendiente | — |
 | 5 | `tarea/verificacion-loyola` | Pendiente | — |
 | 6 | `tarea/accesibilidad` | Pendiente | — |
@@ -108,3 +108,5 @@ Reglas: commit y push al cerrar cada bloque y cada grupo de ciudades. Por bloque
 - **Clima de Béjar:** no hay estación; estimación con Copernicus, como en Trento o Génova. Usé la clave que ya tienes en `~/.cdsapirc`, solo contra Copernicus.
 - **Zamora y Béjar** llevan el coste general de la Universidad de Salamanca (800–1.000 €), y la ficha dice que no es específico. Burgos, Cáceres y Úbeda son estimación de MAbroad.
 - **Úbeda:** SAFA es un centro adscrito, así que no se le suma el puesto de la Universidad de Jaén en THE.
+
+**Revisor**: primera ronda con un hallazgo grave (la ficha de San Sebastián decía que toda Mugi con datos pide empadronamiento; solo lo piden las bonificadas, como la joven) y cuatro menores (las residencias de Cáceres guardan solo 2 camas para movilidad, horario a Madrid y frases sin fuente en Béjar y Cáceres). Corregidos.

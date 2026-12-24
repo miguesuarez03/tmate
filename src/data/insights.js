@@ -27460,7 +27460,7 @@ export const CITY_INSIGHTS = {
   },
   caceres: {
     heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Ciudad_Monumental_de_C%C3%A1ceres.JPG/1920px-Ciudad_Monumental_de_C%C3%A1ceres.JPG",
-    tagline: "Casco medieval, ambiente de campus y precios bajos.",
+    tagline: "Casco medieval, ambiente de campus y distancias cortas.",
     atmosphere: "Cáceres combina una ciudad antigua de piedra con vida de estudiantes. Las distancias son cortas y el ritmo, tranquilo.",
     scores: [
       {
@@ -27482,7 +27482,7 @@ export const CITY_INSIGHTS = {
           { label: "Disponibilidad", score: 7.5, desc: "Ciudad universitaria, con mucho piso de estudiantes." },
           { label: "Precio", score: 8.5, desc: "Residencias públicas a 460 € al mes, con comidas." },
           { label: "Facilidad de búsqueda", score: 6.5, desc: "La universidad no tiene buscador de pisos y recomienda pedir ayuda a ESN." },
-          { label: "Residencias universitarias", score: 7.5, desc: "Dos residencias de la Junta, con plazas reservadas para movilidad." },
+          { label: "Residencias universitarias", score: 7.5, desc: "Dos residencias de la Junta, con solo 2 camas para movilidad en cada una." },
         ],
       },
       {
@@ -27848,7 +27848,7 @@ export const CITY_INSIGHTS = {
         summary: "Entre 800 y 1.000 € al mes, según la Universidad de Salamanca; es su cifra general, no una específica de Béjar.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 8.0, desc: "Ciudad pequeña de interior, con alquileres bajos." },
+          { label: "Alojamiento", score: 8.0, desc: "Sin precio publicado de los pisos en Béjar; valoración de MAbroad para una ciudad pequeña de interior." },
           { label: "Comida y supermercados", score: 7.5, desc: "Precios de ciudad pequeña; sin comedor universitario." },
           { label: "Transporte", score: 8.0, desc: "Casi todo se hace a pie." },
           { label: "Ocio y gastos diarios", score: 8.0, desc: "Pocos gastos en el día a día." },
@@ -27856,13 +27856,13 @@ export const CITY_INSIGHTS = {
       },
       {
         id: "alojamiento", label: "Alojamiento", icon: "🏠", score: 5.8,
-        summary: "Solo piso: no hay residencia universitaria.",
+        summary: "Solo piso: la Universidad de Salamanca no tiene residencia aquí.",
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 6.0, desc: "Mercado pequeño: empieza pronto." },
-          { label: "Precio", score: 8.0, desc: "Alquileres de ciudad pequeña." },
+          { label: "Precio", score: 8.0, desc: "Sin precio publicado; valoración de MAbroad para una ciudad pequeña." },
           { label: "Facilidad de búsqueda", score: 6.5, desc: "Buscador de alojamiento de la Universidad de Salamanca." },
-          { label: "Residencias universitarias", score: 2.5, desc: "No hay residencia ni colegio mayor en Béjar." },
+          { label: "Residencias universitarias", score: 2.5, desc: "La universidad no tiene residencia ni colegio mayor en Béjar." },
         ],
       },
       {

@@ -7388,7 +7388,7 @@ export const CITIES = [
       { name: "Gros", vibe: "Joven y surfero, junto a la playa de la Zurriola", price: "€€€" },
       { name: "Antiguo", vibe: "Al lado de la playa de Ondarreta", price: "€€€" },
     ],
-    tips: ["La tarjeta Mugi personalizada, también la joven, pide estar empadronado en Gipuzkoa; con la anónima el viaje en Dbus sale a 0,78 € (tarifa de 2026)","Deusto no tiene residencia propia aquí: enlaza residencias colaboradoras y una plataforma para buscar piso","En la residencia Livensa Living, la habitación estándar cuesta 897 € al mes para el curso 2026-27; Deusto tiene descuento","Busca con tiempo: es una ciudad cara y con mucho turismo"],
+    tips: ["La tarjeta Mugi joven pide estar empadronado en Gipuzkoa; la ordinaria con tus datos, solo foto y DNI o NIE: cada viaje en Dbus sale a 0,59 € (tarifa de 2026)","Deusto no tiene residencia propia aquí: enlaza residencias colaboradoras y una plataforma para buscar piso","En la residencia Livensa Living, la habitación estándar cuesta 897 € al mes para el curso 2026-27; Deusto tiene descuento","Busca con tiempo: es una ciudad cara y con mucho turismo"],
     experiences: ["sicue"],
   },
   {
@@ -7438,14 +7438,14 @@ export const CITIES = [
     language: "Español",
     img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Ciudad_Monumental_de_C%C3%A1ceres.JPG/1920px-Ciudad_Monumental_de_C%C3%A1ceres.JPG",
     heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Ciudad_Monumental_de_C%C3%A1ceres.JPG/1920px-Ciudad_Monumental_de_C%C3%A1ceres.JPG",
-    description: "Cáceres tiene una ciudad antigua amurallada, Patrimonio Mundial desde 1986, y uno de los campus de la Universidad de Extremadura, donde están Formación del Profesorado y Ciencias del Deporte. Es una ciudad manejable y con precios bajos, con dehesa alrededor y tren directo a Madrid y a Sevilla.",
+    description: "Cáceres tiene una ciudad antigua amurallada, Patrimonio Mundial desde 1986, y uno de los campus de la Universidad de Extremadura, donde están Formación del Profesorado y Ciencias del Deporte. Es una ciudad manejable, con dehesa alrededor y tren directo a Madrid y a Sevilla.",
     highlights: ["Ciudad antigua amurallada, Patrimonio Mundial desde 1986","Cueva de Maltravieso, con 61 manos prehistóricas en negativo","Museo de Cáceres, en el Palacio de las Veletas","Los Barruecos, monumento natural con el Museo Vostell, en Malpartida de Cáceres"],
     universities: ["Universidad de Extremadura (campus de Cáceres)"],
     neighborhoods: [
       { name: "Centro", vibe: "Entre la ciudad antigua y las tiendas", price: "€€" },
       { name: "Campus universitario", vibe: "A las afueras, con apartamentos para estudiantes y autobús", price: "€€" },
     ],
-    tips: ["El abono mensual del autobús cuesta 14,50 € a cualquier edad, también en 2027; la página de tarifas pide foto y DNI, no empadronamiento","Al campus van las líneas LC, RG, RM y 3","Las residencias de la Junta reservan plazas para estudiantes de movilidad: 460 € al mes con comidas (2026-27), y se piden a través del Vicerrectorado de la Universidad de Extremadura","Mira el campus de tu convenio: la Universidad de Extremadura también da grados en Badajoz, Mérida y Plasencia"],
+    tips: ["El abono mensual del autobús cuesta 14,50 € a cualquier edad, también en 2027; la página de tarifas pide foto y DNI, no empadronamiento","Al campus van las líneas LC, RG, RM y 3","Las dos residencias de la Junta cuestan 460 € al mes con comidas los días lectivos (2026-27), pero guardan muy poco sitio para movilidad (2 camas en cada una): se pide a través de la Universidad de Extremadura","Mira el campus de tu convenio: la Universidad de Extremadura también da grados en Badajoz, Mérida y Plasencia"],
     experiences: ["sicue"],
   },
   {
@@ -7554,14 +7554,14 @@ export const CITIES = [
     language: "Español",
     img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Panor%C3%A1mica_de_B%C3%A9jar_desde_La_Hoya.jpg/1920px-Panor%C3%A1mica_de_B%C3%A9jar_desde_La_Hoya.jpg",
     heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Panor%C3%A1mica_de_B%C3%A9jar_desde_La_Hoya.jpg/1920px-Panor%C3%A1mica_de_B%C3%A9jar_desde_La_Hoya.jpg",
-    description: "Béjar es una ciudad pequeña de la provincia de Salamanca, a unos 950 metros de altitud y al pie de la sierra. Aquí está la Escuela Técnica Superior de Ingeniería Industrial de la Universidad de Salamanca. Es el destino para quien busca clases con poca gente, montaña y tranquilidad.",
+    description: "Béjar es una ciudad pequeña de la provincia de Salamanca, a unos 950 metros de altitud y al pie de la sierra. Aquí está la Escuela Técnica Superior de Ingeniería Industrial de la Universidad de Salamanca. Es el destino para quien busca montaña y tranquilidad.",
     highlights: ["El Bosque, villa renacentista con jardín del siglo XVI","Murallas medievales, con paseo por el adarve","Museo Judío David Melul","Museo de Escultura Mateo Hernández"],
     universities: ["Universidad de Salamanca (Ingeniería Industrial, Béjar)"],
     neighborhoods: [
       { name: "Avenida Fernando Ballesteros", vibe: "La zona de la escuela de ingeniería", price: "€" },
       { name: "Casco antiguo", vibe: "Murallas, museos y comercio", price: "€" },
     ],
-    tips: ["No hay residencia ni comedor universitario en Béjar: busca piso con el servicio de la Universidad de Salamanca, poniendo «Béjar» como localidad","El autobús a Salamanca tarda entre 1 h 05 min y 1 h 30 min, con varias salidas los laborables","A Madrid hay autobús directo: menos de 3 horas y 18,51 € (diciembre de 2026)","El autobús de la ciudad funciona de lunes a viernes; en BUSCyL, viajar gratis exige estar empadronado en Castilla y León"],
+    tips: ["La Universidad de Salamanca no tiene residencia ni comedor en Béjar: busca piso con su servicio de alojamiento, poniendo «Béjar» como localidad","El autobús a Salamanca tarda entre 1 h 05 min y 1 h 30 min, con varias salidas los laborables","A Madrid hay autobús directo: unas 3 horas y 18,51 € (diciembre de 2026)","El autobús de la ciudad funciona de lunes a viernes; en BUSCyL, viajar gratis exige estar empadronado en Castilla y León"],
     experiences: ["sicue"],
   },
 ];

@@ -1481,7 +1481,7 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 
 **Población:** padrón a 1-1-2026; Úbeda y Béjar, del [INE](https://www.ine.es/jaxiT3/Tabla.htm?t=2891).
 
-**Avisos que llevan las fichas:** Mugi personalizada (San Sebastián) y abono joven de Zamora piden empadronamiento; en Burgos y Cáceres, los requisitos publicados no lo piden; en Girona solo lo piden las BUS 18 y 25; el catalán es la lengua habitual de la UdG; no hay ESN en Úbeda, Zamora, Girona ni Béjar; Béjar no tiene residencia ni comedor universitario, y el Ministerio no publica su criminalidad (menos de 20.000 habitantes).
+**Avisos que llevan las fichas:** la Mugi joven y las demás bonificadas (San Sebastián) y el abono joven de Zamora piden empadronamiento; la Mugi ordinaria con datos, no ([Mugi](https://www.mugi.eus/index.php/es/tarjetas)); en Burgos y Cáceres, los requisitos publicados no lo piden; en Girona solo lo piden las BUS 18 y 25; el catalán es la lengua habitual de la UdG; no hay ESN en Úbeda, Zamora, Girona ni Béjar; Béjar no tiene residencia ni comedor universitario, y el Ministerio no publica su criminalidad (menos de 20.000 habitantes).
 
 **THE:** Burgos y Girona, su universidad; San Sebastián, Zamora y Béjar, como campus fuera de la sede (`satellite`); la UEx no sale en THE y SAFA es un centro adscrito: vacías.
 
