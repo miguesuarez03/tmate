@@ -53,6 +53,7 @@ const STATS = [
 
 
 
+// Selección editorial hecha a mano, no un dato de popularidad.
 const TRENDING = ["Bolonia", "Lisboa", "Berlín", "Praga", "Viena"];
 
 // Subconjunto de NAV_LINKS para los accesos rápidos del hero en móvil —
@@ -369,7 +370,7 @@ function HeroBackground() {
 }
 
 const VIBE_FILTERS = [
-  { key: "fiesta",  label: "Fiesta",   Icon: IconFiesta, tags: ["Ciudad universitaria", "Ruin bars", "Oktoberfest", "Arte & Libertad", "Trending"] },
+  { key: "fiesta",  label: "Fiesta",   Icon: IconFiesta, tags: ["Ciudad universitaria", "Ruin bars", "Oktoberfest", "Arte & Libertad", "Fado & Miradores"] },
   { key: "cultura", label: "Cultura",  Icon: IconEdificio, tags: ["Historia viva", "Joya medieval", "Capital diplomática", "Arquitectura radical", "La ciudad luz", "Capital global", "Capital de Europa", "Fotogénica", "Gran calidad de vida"] },
   { key: "barato",  label: "Barato",   Icon: IconBeca, tags: ["Muy barata", "Pueblo & Naturaleza", "Gema oculta"] },
 ];
@@ -464,7 +465,7 @@ function FAQSection() {
     <section className="faq-section">
       <div className="faq-inner">
         <div className="faq-header">
-          <SectionLabel color="var(--color-primary)">Preguntas frecuentes</SectionLabel>
+          <SectionLabel color="var(--color-primary-text)">Preguntas frecuentes</SectionLabel>
           <h2 className="section__title">Todo lo que necesitas saber.</h2>
           <p className="faq-subtitle">
             Las dudas más habituales antes de empezar tu Erasmus, resueltas.
@@ -688,7 +689,7 @@ export default function HomePage() {
           </div>
 
           <div className="hero__trending fade-up-5">
-            <span className="hero__trending-label">Trending:</span>
+            <span className="hero__trending-label">Nuestra selección:</span>
             {TRENDING.map((name) => {
               const city = ALL_CITIES.find((c) => c.name === name);
               return city ? (

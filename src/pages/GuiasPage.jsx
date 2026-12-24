@@ -15,7 +15,7 @@ export default function GuiasPage() {
 
       <header className={styles.hero}>
         <div className={styles.heroInner}>
-          <SectionLabel color="var(--color-primary)">Guías Erasmus</SectionLabel>
+          <SectionLabel color="var(--color-primary-text)">Guías Erasmus</SectionLabel>
           <h1 className={styles.title}>Todo lo que tienes que saber, explicado a fondo</h1>
           <p className={styles.sub}>
             Beca, Learning Agreement, elección de destino y papeles, con los datos oficiales enlazados en cada

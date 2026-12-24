@@ -255,7 +255,7 @@ function Checklist() {
           </div>
         </div>
         <div className={styles.checklistPctWrap}>
-          <span className={styles.checklistPct} style={{ color }}>{pct}%</span>
+          <span className={styles.checklistPct} style={{ color: pct === 100 ? color : "var(--color-primary-text)" }}>{pct}%</span>
           <span className={styles.checklistCount}>{done}/{total}</span>
         </div>
       </div>

@@ -54,7 +54,6 @@ export default function WeatherTimeline({ cityName, citySlug }) {
       <div className={styles.header}>
         <p className={styles.eyebrow}>Clima anual</p>
         <h2 className={styles.title}>Las cuatro estaciones en {cityName}</h2>
-        <p className={styles.sub}>Primavera y otoño son los momentos estrella del Erasmus</p>
       </div>
       <div className={styles.grid}>
         {seasons.map(s => (

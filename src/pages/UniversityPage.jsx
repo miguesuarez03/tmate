@@ -156,7 +156,7 @@ export default function UniversityPage() {
             <Link to={UNIVERSITIES_PATH}>Universidades</Link> <span aria-hidden="true">›</span>{" "}
             <span aria-current="page">{name}</span>
           </nav>
-          <SectionLabel color="var(--color-primary)">Destinos de intercambio</SectionLabel>
+          <SectionLabel color="var(--color-primary-text)">Destinos de intercambio</SectionLabel>
           <h1 className={styles.title}>Destinos Erasmus de la {entry.name}</h1>
           <p className={styles.sub}>
             Todos los convenios de intercambio de {name} fuera de España, por grado y por país, con el idioma que pide

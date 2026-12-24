@@ -1,6 +1,5 @@
 import { useState, useRef } from "react";
 import Link from "./Link";
-import { IconFuego } from "./icons";
 import { isErasmusEligible, getErasmusTransition, getOverallScore } from "../lib/cities";
 import ScoreRing from "./ScoreRing";
 import PhotoCredit from "./PhotoCredit";
@@ -94,7 +93,7 @@ export default function CityCard({ city }) {
           las tarjetas estrechas del móvil): tag, programa y convenios. */}
       <div className="city-card__tags">
         <span className="city-card__tag">
-          {city.tag === "Trending" && <IconFuego size={16} />} {city.tag}
+          {city.tag}
         </span>
 
         {/* Programa: destinos no-Erasmus y los que entran en Erasmus+ en un

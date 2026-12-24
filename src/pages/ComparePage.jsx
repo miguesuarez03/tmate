@@ -46,7 +46,7 @@ const RESULT_HERO_SLOTS = [
   [null, "50vw", 2.2],
 ];
 
-// Mismo top trending que la home — cuando no hay nada seleccionado, se usa
+// La misma selección a mano que la home — cuando no hay nada seleccionado, se usa
 // como bloque destacado en vez de empezar directo con la sopa de acordeones.
 const TRENDING_SLUGS = ["bolonia", "lisboa", "berlin", "praga", "viena"];
 
@@ -1287,7 +1287,7 @@ export default function ComparePage() {
             activo se ocultan: lo que manda es la lista filtrada. */}
         {!hasFilters && featured.length > 0 && (
           <section className={styles.selectedSection}>
-            <h2 className={styles.groupTitle}>Destinos con más tirón ahora mismo</h2>
+            <h2 className={styles.groupTitle}>Nuestra selección</h2>
             <div className={styles.featuredGrid}>
               {featured.map((city) => {
                 const slug = city.slug;

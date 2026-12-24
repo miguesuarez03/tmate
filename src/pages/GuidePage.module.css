@@ -5,7 +5,7 @@
 .header { margin-bottom: 1.8rem; }
 .crumbs { font-size: 0.85rem; color: var(--color-muted); margin-bottom: 1rem; }
 .crumbs a { color: var(--color-slate); text-decoration: none; }
-.crumbs a:hover { color: var(--color-primary); text-decoration: underline; }
+.crumbs a:hover { color: var(--color-primary-text); text-decoration: underline; }
 .title {
   font-family: var(--font-display); font-weight: 800;
   font-size: clamp(1.9rem, 4.2vw, 2.7rem); line-height: 1.12; letter-spacing: -0.5px;
@@ -23,7 +23,7 @@
 .tocTitle { margin: 0 0 0.5rem; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-dark); }
 .toc ol { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.3rem; }
 .toc a { font-size: 0.95rem; color: var(--color-slate); text-decoration: none; }
-.toc a:hover { color: var(--color-primary); text-decoration: underline; }
+.toc a:hover { color: var(--color-primary-text); text-decoration: underline; }
 
 .section { scroll-margin-top: 88px; margin-bottom: 2.2rem; }
 .h2 {

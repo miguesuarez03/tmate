@@ -103,13 +103,13 @@ Lo importante: mantén contacto con tu ORI y responde rápido si te ofrecen plaz
 · Te envía documentación a firmar (acuerdo bilateral, carta de compromiso)
 · Empieza a gestionar tu beca Erasmus+
 
-La beca ronda los 300–500€/mes según país y universidad, pero el primer pago puede tardar semanas o meses — ten un colchón económico para los primeros meses, porque nadie lo adelanta.
+La beca está entre 250 y 674 € al mes, según el país y tu universidad, pero el primer pago puede tardar semanas o meses — ten un colchón económico para los primeros meses, porque nadie lo adelanta.
 
 Si aún no has buscado piso ni vuelos, hazlo ahora sin falta.`,
     shortContent: [
       "Tu uni comunica tu nominación a la universidad de destino.",
       "Te envía documentos a firmar (acuerdo bilateral, carta de compromiso).",
-      "Empieza la gestión de la beca Erasmus+ (300–500€/mes aprox).",
+      "Empieza la gestión de la beca Erasmus+ (entre 250 y 674 € al mes, según el país y tu universidad).",
       "El primer pago puede tardar — ten un colchón económico.",
     ],
   },

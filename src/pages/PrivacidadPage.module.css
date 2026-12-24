@@ -49,5 +49,5 @@
 .content ul { margin: 0 0 12px; padding-left: 20px; }
 .content li { margin-bottom: 6px; }
 .content strong { color: var(--color-dark); }
-.content a { color: var(--color-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.content a { color: var(--color-primary-text); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .updated { font-size: 13px; color: var(--color-muted); }

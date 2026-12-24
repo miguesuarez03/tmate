@@ -7,13 +7,14 @@
   --color-amber: #F5963A;   /* Orange — alias de --color-primary */
   --color-sky: #A6D5DB;     /* Light Blue — fondos suaves, superficies */
   --color-primary: #F5963A; /* Orange — acento principal, CTAs, estados activos */
+  --color-primary-text: #A94D07; /* Naranja para TEXTO sobre fondo claro (4,5:1); botones, iconos y fondos oscuros, --color-primary */
   --color-teal: #3F7A7D;    /* Teal Blue — elementos secundarios/informativos */
   --color-emerald: #10B981;
   --color-dark: #2F5073;    /* Deep Blue como color de texto principal */
   --color-dark-mid: #3D5C7D;
   --color-slate: #56708C;
-  --color-slate-light: #7691AC;
-  --color-muted: #9AAFC2;
+  --color-slate-light: #56708C;
+  --color-muted: #56708C;
   --color-border: #DCE6EC;
   --color-surface: #F5F9FA;
   --surface-2: #EDF3F5;
@@ -92,13 +93,14 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --color-primary: #F5963A;  /* mismo acento naranja que en light mode */
+  --color-primary-text: #F5963A;
   --color-teal: #4FA3A6;     /* Teal Blue aclarado para contraste sobre fondo oscuro */
   --color-emerald: #34D399;
   --color-dark: #EAEFF2;     /* Off White */
   --color-dark-mid: #C9D6DE;
   --color-slate: #A8BAC9;
-  --color-slate-light: #7F98AC;
-  --color-muted: #5E7A90;
+  --color-slate-light: #93A9BB;
+  --color-muted: #93A9BB;
   --color-border: rgba(234,239,242,0.12);
   --color-surface: #0F1E2D;  /* Dark Navy */
   --surface-2: #16364D;      /* Dark Teal */
@@ -273,7 +275,8 @@ a { text-decoration: none; color: inherit; }
 }
 .navbar--overlay .navbar__city-breadcrumb { color: rgba(255,255,255,0.75); }
 .navbar--overlay .navbar__crumb-current { color: #fff; }
-.navbar__crumb-link { cursor: pointer; color: var(--color-primary); }
+.navbar__crumb-link { cursor: pointer; color: var(--color-primary-text); }
+.navbar--overlay .navbar__crumb-link { color: var(--color-primary); }
 .navbar__crumb-current { color: var(--color-dark); font-weight: 600; transition: color 0.45s var(--ease-hover); }
 .navbar__logo {
   display: flex; align-items: center; gap: 9px;
@@ -299,7 +302,7 @@ a { text-decoration: none; color: inherit; }
 .navbar__link {
   background: var(--color-white); border: 1.5px solid var(--color-primary);
   padding: 7px 15px; font-size: 14.5px; font-weight: 600; border-radius: var(--radius-full);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   text-decoration: none; white-space: nowrap;
   transition: background 0.3s var(--ease-hover), color 0.3s var(--ease-hover), border-color 0.3s var(--ease-hover);
 }
@@ -370,7 +373,7 @@ a { text-decoration: none; color: inherit; }
   display: inline-flex; align-items: center; gap: 6px; position: relative;
   min-height: 44px; max-width: 220px; padding: 0 12px;
   border-radius: var(--radius-full); border: 1.5px solid var(--color-primary);
-  background: var(--color-white); color: var(--color-primary);
+  background: var(--color-white); color: var(--color-primary-text);
   font: 700 13px var(--font-body); cursor: pointer;
   transition: background var(--transition-fast), color var(--transition-fast);
 }
@@ -656,7 +659,7 @@ a { text-decoration: none; color: inherit; }
 .hero__quicklinks { display: none; }
 .hero__quicklink {
   background: var(--color-white); border: 1.5px solid var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-family: var(--font-body); font-size: 12px; font-weight: 700;
   text-decoration: none; white-space: nowrap;
   padding: 6px 12px; border-radius: var(--radius-full);
@@ -768,7 +771,7 @@ a { text-decoration: none; color: inherit; }
   border: 1px solid transparent; transition: border-color var(--transition-fast), background var(--transition-fast);
 }
 .search-bar__uni-chip:hover, .search-bar__uni-chip:focus-within { border-color: var(--color-teal); }
-.search-bar__uni-chip--on { background: var(--surface-tint-primary); color: var(--color-primary); border-color: color-mix(in srgb, var(--color-primary) 45%, transparent); }
+.search-bar__uni-chip--on { background: var(--surface-tint-primary); color: var(--color-primary-text); border-color: color-mix(in srgb, var(--color-primary) 45%, transparent); }
 .search-bar__uni-btn {
   display: inline-flex; align-items: center; gap: 6px; min-width: 0; min-height: 40px; padding: 0 12px;
   border: 0; background: none; color: inherit; cursor: pointer; font: 600 13px var(--font-body); white-space: nowrap;
@@ -1021,11 +1024,11 @@ a.btn-primary, a.btn-ghost { display: inline-block; line-height: normal; text-al
 .footer__nav a { font-size: 13px; color: rgba(255,255,255,0.7); text-decoration: none; }
 .footer__nav a:hover { color: var(--color-primary); }
 .footer__nav a:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 2px; }
-.footer__copy { font-size: 12px; color: rgba(255,255,255,0.28); }
+.footer__copy { font-size: 12px; color: rgba(255,255,255,0.55); }
 .footer__link { color: rgba(255,255,255,0.6); text-decoration: underline; text-underline-offset: 2px; }
 .footer__link:hover { color: var(--color-primary); }
 /* Aviso de independencia: discreto, a todo el ancho bajo el logo y el copy. */
-.footer__independence { flex-basis: 100%; margin: 0; font-size: 11px; line-height: 1.5; color: rgba(255,255,255,0.32); max-width: 760px; }
+.footer__independence { flex-basis: 100%; margin: 0; font-size: 11px; line-height: 1.5; color: rgba(255,255,255,0.55); max-width: 760px; }
 /* Modo «Mi universidad»: procedencia de las plazas (solo con el modo activo). */
 .footer__uni-note { flex-basis: 100%; margin: 0; font-size: 12px; line-height: 1.5; color: rgba(255,255,255,0.6); max-width: 760px; }
 
@@ -1062,7 +1065,7 @@ a.btn-primary, a.btn-ghost { display: inline-block; line-height: normal; text-al
 .tab-nav__inner { max-width: 1160px; margin: 0 auto; padding: 0 var(--section-px); display: flex; overflow-x: auto; scrollbar-width: none; }
 .tab-nav__inner::-webkit-scrollbar { display: none; }
 .tab-nav__btn { background: transparent; border: none; border-bottom: 2.5px solid transparent; padding: 16px 20px; font-size: 13px; font-weight: 500; color: var(--color-slate-light); cursor: pointer; transition: all 0.2s ease; white-space: nowrap; margin-bottom: -1px; }
-.tab-nav__btn--active { border-bottom-color: var(--color-primary); color: var(--color-primary); font-weight: 700; }
+.tab-nav__btn--active { border-bottom-color: var(--color-primary); color: var(--color-primary-text); font-weight: 700; }
 
 /* ─── SCORE CARDS ────────────────────────────────────────────────────────── */
 .scores-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
@@ -1173,7 +1176,7 @@ a.btn-primary, a.btn-ghost { display: inline-block; line-height: normal; text-al
 .uni-item__icon { width: 44px; height: 44px; border-radius: 12px; background: var(--gradient-brand); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
 .uni-item__name { font-size: 15px; font-weight: 700; color: var(--color-dark); margin-bottom: 2px; }
 .uni-item__sub { font-size: 12px; color: var(--color-muted); }
-.uni-item__link { font-size: 13px; font-weight: 600; color: var(--color-primary); margin-left: auto; white-space: nowrap; }
+.uni-item__link { font-size: 13px; font-weight: 600; color: var(--color-primary-text); margin-left: auto; white-space: nowrap; }
 
 /* ─── TIPS ───────────────────────────────────────────────────────────────── */
 .tips-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -1406,7 +1409,7 @@ a.btn-primary, a.btn-ghost { display: inline-block; line-height: normal; text-al
 .show-more-btn {
   background: transparent;
   border: 2px solid var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   border-radius: var(--radius-full);
   padding: 12px 32px;
   font-size: 15px; font-weight: 700;
@@ -1778,12 +1781,12 @@ a.btn-primary, a.btn-ghost { display: inline-block; line-height: normal; text-al
   border-top: 1px solid var(--color-border);
 }
 .proceso-nav-btn {
-  font-size: 12px; font-weight: 600; color: var(--color-primary);
+  font-size: 12px; font-weight: 600; color: var(--color-primary-text);
   background: none; border: none; cursor: pointer; padding: 6px 0;
   transition: opacity var(--transition-fast);
 }
 .proceso-nav-btn:disabled { color: var(--color-muted); cursor: default; }
-.proceso-nav-btn--next { color: var(--color-primary); }
+.proceso-nav-btn--next { color: var(--color-primary-text); }
 .proceso-nav-count { font-size: 12px; color: var(--color-muted); }
 
 /* Progress bar */
@@ -2399,7 +2402,7 @@ a.btn-primary, a.btn-ghost { display: inline-block; line-height: normal; text-al
   font-family: var(--font-display);
   font-size: 18px;
   font-weight: 800;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   min-width: 72px;
   text-align: right;
 }
@@ -2588,7 +2591,7 @@ a.btn-primary, a.btn-ghost { display: inline-block; line-height: normal; text-al
 .beca-expenses__item-label { font-size: 14px; font-weight: 700; color: var(--color-dark); }
 .beca-expenses__item-amount {
   font-family: var(--font-display); font-weight: 800; font-size: 15px;
-  color: var(--color-primary); white-space: nowrap;
+  color: var(--color-primary-text); white-space: nowrap;
 }
 .beca-expenses__item-desc { font-size: 12.5px; color: var(--color-slate-light); line-height: 1.5; }
 
@@ -2750,9 +2753,9 @@ a.btn-primary, a.btn-ghost { display: inline-block; line-height: normal; text-al
 /* ─── Enlaces a las guías desde las herramientas ───────────────────────────── */
 .guide-link { margin: 20px 0 0; font-size: 14.5px; color: var(--color-slate); }
 .guide-link a { color: var(--color-teal); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
-.guide-link a:hover { color: var(--color-primary); }
+.guide-link a:hover { color: var(--color-primary-text); }
 .guide-link-inline { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
-.guide-link-inline:hover { color: var(--color-primary); }
+.guide-link-inline:hover { color: var(--color-primary-text); }
 
 /* ─── Directorio «Todos los destinos» (home) ───────────────────────────────
    Lista compacta de enlaces a TODAS las fichas, agrupadas por región: sirve
@@ -2794,7 +2797,7 @@ a.btn-primary, a.btn-ghost { display: inline-block; line-height: normal; text-al
   font-size: 13.5px; line-height: 1.3; color: var(--color-slate);
   text-decoration: none;
 }
-.city-directory__list a:hover { color: var(--color-primary); text-decoration: underline; text-underline-offset: 2px; }
+.city-directory__list a:hover { color: var(--color-primary-text); text-decoration: underline; text-underline-offset: 2px; }
 .city-directory__list a:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 2px; }
 
 /* ─── FAQ Section ─────────────────────────────────────────────── */
@@ -2889,7 +2892,7 @@ a.btn-primary, a.btn-ghost { display: inline-block; line-height: normal; text-al
 }
 
 .faq-item__answer a { color: var(--color-teal); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-.faq-item__answer a:hover { color: var(--color-primary); }
+.faq-item__answer a:hover { color: var(--color-primary-text); }
 
 @keyframes faqFadeIn {
   from { opacity: 0; transform: translateY(-6px); }
@@ -2929,7 +2932,7 @@ a.btn-primary, a.btn-ghost { display: inline-block; line-height: normal; text-al
 /* Fecha de revisión de la ficha: siempre visible, bajo el botón (cerrado o abierto). */
 .trust-note__review { padding: 0 20px 12px; margin: -4px 0 0; }
 .trust-note__feedback { font-size: 12.5px; color: var(--color-muted); margin: 0; }
-.trust-note__feedback a { color: var(--color-primary); font-weight: 600; }
+.trust-note__feedback a { color: var(--color-primary-text); font-weight: 600; }
 
 /* ─── RANKINGS ───────────────────────────────────────────────────────────── */
 .rankings-section {
@@ -2979,7 +2982,7 @@ a.btn-primary, a.btn-ghost { display: inline-block; line-height: normal; text-al
 .rankings-row__bar-fill { height: 100%; background: var(--gradient-brand); border-radius: var(--radius-full); }
 .rankings-row__score {
   font-family: var(--font-display); font-weight: 800; font-size: 15px;
-  color: var(--color-primary); text-align: right;
+  color: var(--color-primary-text); text-align: right;
 }
 
 /* «Más baratas» enseña el rango en euros («600–900€/mes»), no una nota. */
@@ -3004,14 +3007,14 @@ a.btn-primary, a.btn-ghost { display: inline-block; line-height: normal; text-al
 .rankings-more__fold > summary::-webkit-details-marker { display: none; }
 .rankings-more__fold > summary::after { content: "▾"; margin-left: 5px; font-size: 11px; }
 .rankings-more__fold[open] > summary::after { content: "▴"; }
-.rankings-more__fold > summary:hover { color: var(--color-primary); }
+.rankings-more__fold > summary:hover { color: var(--color-primary-text); }
 .rankings-more__fold[open] { flex-basis: 100%; }
 .rankings-more__all {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px;
   font-size: 13px;
 }
 .rankings-more__all a { display: inline-flex; align-items: center; min-height: 28px; color: var(--color-slate-light); text-decoration: underline; text-underline-offset: 2px; }
-.rankings-more__all a:hover { color: var(--color-primary); }
+.rankings-more__all a:hover { color: var(--color-primary-text); }
 
 @media (max-width: 560px) {
   .rankings-row { grid-template-columns: 26px 1fr 44px; }
@@ -3061,7 +3064,7 @@ a.btn-primary, a.btn-ghost { display: inline-block; line-height: normal; text-al
 
 /* ─── HOVER UNIFICADO ────────────────────────────────────────────────────────
    Un solo efecto para tarjetas e imágenes en toda la web (los CSS modules
-   de RelatedCities, BentoHighlights y ComparePage usan los mismos tokens):
+   de RelatedCities y ComparePage usan los mismos tokens):
    - La foto se amplía a --hover-zoom DENTRO de su contenedor (overflow:hidden
      + isolation:isolate), así no hay saltos de layout ni esquinas que asoman.
    - Misma curva (--ease-hover) y duración (--hover-duration) para la foto y

@@ -25,7 +25,7 @@ export default function UniversidadesPage() {
           <nav aria-label="Migas de pan" className={styles.crumbs}>
             <Link to="/">Inicio</Link> <span aria-hidden="true">›</span> <span aria-current="page">Universidades</span>
           </nav>
-          <SectionLabel color="var(--color-primary)">Mi universidad</SectionLabel>
+          <SectionLabel color="var(--color-primary-text)">Mi universidad</SectionLabel>
           <h1 className={styles.title}>Destinos Erasmus por universidad</h1>
           <p className={styles.sub}>
             Los convenios de intercambio de cada universidad, por grado y por país, con el idioma que pide cada

@@ -4,7 +4,7 @@ import styles from "./HeroSection.module.css";
 import { getCityWhatsappGroup } from "../../data/cityWhatsappGroups";
 import { getCityHousingLink } from "../../data/cityHousingLinks";
 import { isErasmusEligible, getErasmusTransition, getScoreLevel, getMoodTagKeys, getCostSourceLabel, hasOfficialCost, getBecaGapForCity, getBecaGapNote, getNearLine } from "../../lib/cities";
-import { IconUniversidad, IconIdiomas, IconFiesta, IconBeca, IconSol, IconBici, IconSeguridad, IconComida, IconArte, IconLaptop, IconPlaya, IconFuego, IconComparar } from "../icons";
+import { IconUniversidad, IconIdiomas, IconFiesta, IconBeca, IconSol, IconBici, IconSeguridad, IconComida, IconArte, IconLaptop, IconPlaya, IconComparar } from "../icons";
 import ScoreRing from "../ScoreRing";
 import ScoreBreakdown from "../ScoreBreakdown";
 import { heroImage } from "../../lib/images";
@@ -233,7 +233,7 @@ export default function HeroSection({ city, overallScore, insights, scoreDetail 
             <div>
               <p className={styles.heroCardCity}>{city.name}</p>
               <p className={styles.heroCardTag} style={{ display: "flex", alignItems: "center", gap: 5 }}>
-                {city.tag === "Trending" && <IconFuego size={14} />} {city.tag}
+                {city.tag}
               </p>
             </div>
             <span className={styles.heroCardFlag}><Flag emoji={city.emoji} /></span>

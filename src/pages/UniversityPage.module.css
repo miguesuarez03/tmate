@@ -73,7 +73,7 @@
   padding: 2px 9px; border-radius: var(--radius-full);
   background: var(--surface-tint-teal); color: var(--color-teal); font: 700 11px var(--font-body);
 }
-.rri { font: 600 12px var(--font-body); color: var(--color-primary); }
+.rri { font: 600 12px var(--font-body); color: var(--color-primary-text); }
 
 .other { margin-top: 28px; font: 400 14px/1.55 var(--font-body); color: var(--color-slate); }
 .other > summary {

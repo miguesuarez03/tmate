@@ -111,7 +111,7 @@
 .starInput { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
 .star:has(.starInput:focus-visible) { outline: 2px solid var(--color-primary); outline-offset: -4px; border-radius: 10px; }
 
-.ratingWord { font-size: 13px; font-weight: 700; color: var(--color-primary); margin-left: 6px; }
+.ratingWord { font-size: 13px; font-weight: 700; color: var(--color-primary-text); margin-left: 6px; }
 .clearRating {
   margin-left: 10px;
   background: none; border: none; padding: 8px 4px;

@@ -30,7 +30,7 @@
 
 .city { font-weight: 700; color: var(--color-dark); }
 .city a { color: var(--color-dark); text-decoration: none; }
-.city a:hover { color: var(--color-primary); text-decoration: underline; }
+.city a:hover { color: var(--color-primary-text); text-decoration: underline; }
 .country { display: block; font-size: 12px; font-weight: 500; color: var(--color-muted); }
 
 /* Móvil: cada foto es una ficha (ciudad arriba; autor, licencia y enlace debajo). */

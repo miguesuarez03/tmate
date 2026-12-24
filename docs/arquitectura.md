@@ -55,6 +55,8 @@ Students pick their home university + degree (+ campus) and the site shows only 
 
 Mix of a global stylesheet (`src/styles/global.css`, CSS variables) and CSS Modules (`ComponentName.module.css`) for individual components/pages — check which pattern a neighboring file uses before adding new styles.
 
+**Orange text**: `--color-primary-text` on page backgrounds, `--color-primary` for buttons, fills, icons and text on always-dark backgrounds, and `#FFC95E` for small orange text on `#2F5073`. `tests/contraste.test.mjs` enforces 4.5:1 for these and for the grey text tokens in both themes.
+
 **Reduced motion is tiered** (see "MOVIMIENTO REDUCIDO POR NIVELES" in `global.css`): under `prefers-reduced-motion: reduce` a global net cuts every animation/transition to ~0 by default. Small, slow, in-place, user-initiated effects (photo hover zoom inside its frame, opacity fades) opt out by declaring `--motion-safe-duration` next to their `transition`. The hero video keeps playing (it has a pause button; only `saveData` drops it to the poster). Don't gate hover zoom on `prefers-reduced-motion: no-preference` — the `--hover-*` tokens already soften it (1.07/650ms/6px lift normally; 1.04/800ms/no lift with reduced motion).
 
 ### Icons

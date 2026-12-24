@@ -1,12 +1,12 @@
 /* Bloques de contenido de las guías (ver GuideBlock.jsx). */
 .p { margin: 0 0 1rem; font-size: 1.02rem; line-height: 1.75; color: var(--color-slate); }
 .p a, .ul a, .ol a, .checklist a, .table a, .note a { color: var(--color-teal); text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
-.p a:hover, .ul a:hover, .ol a:hover, .checklist a:hover, .table a:hover, .note a:hover { color: var(--color-primary); }
+.p a:hover, .ul a:hover, .ol a:hover, .checklist a:hover, .table a:hover, .note a:hover { color: var(--color-primary-text); }
 .p strong, .ul strong, .ol strong { color: var(--color-dark); }
 
 .ul, .ol { margin: 0 0 1.1rem; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.5rem; }
 .ul li, .ol li { font-size: 1.02rem; line-height: 1.7; color: var(--color-slate); padding-left: 0.2rem; }
-.ol li::marker { color: var(--color-primary); font-weight: 800; }
+.ol li::marker { color: var(--color-primary-text); font-weight: 800; }
 .ul li::marker { color: var(--color-teal); }
 
 .checklist { list-style: none; margin: 0 0 1.1rem; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; }

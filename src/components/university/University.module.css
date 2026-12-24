@@ -199,7 +199,7 @@
 }
 .inviteText { min-width: 0; }
 .inviteText strong { font-weight: 700; }
-.inviteCta { color: var(--color-primary); font-weight: 700; white-space: nowrap; }
+.inviteCta { color: var(--color-primary-text); font-weight: 700; white-space: nowrap; }
 .inviteMain:hover .inviteCta, .inviteMain:focus-visible .inviteCta { text-decoration: underline; text-underline-offset: 3px; }
 .inviteClose {
   flex-shrink: 0; width: 44px; height: 44px; border: 0; border-radius: 50%;
@@ -211,7 +211,7 @@
   color: #fff; background: rgba(255,255,255,0.1);
   border: 1.5px solid rgba(245,150,58,0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
-.inviteDark .inviteCta { color: #FDBA74; }
+.inviteDark .inviteCta { color: #FFC95E; }
 /* Sobre el fondo de la página. */
 .inviteLight {
   color: var(--color-dark); background: var(--surface-tint-primary);
@@ -265,7 +265,7 @@
   font: 600 12px var(--font-body);
 }
 .pickerAll:hover, .pickerAll:focus-visible { border-color: var(--color-teal); color: var(--color-teal); }
-.pickerAllOn { border-color: var(--color-primary); color: var(--color-primary); }
+.pickerAllOn { border-color: var(--color-primary); color: var(--color-primary-text); }
 .picker :global(.search-bar__list) { border-radius: 10px; border: 1px solid var(--color-border); overflow: hidden; background: var(--color-white); }
 .pickerStep { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
 .pickerBack {

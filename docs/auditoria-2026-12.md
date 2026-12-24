@@ -16,12 +16,12 @@ La web ya está publicada y Google puede indexarla. Por eso «bloquea abrir al p
 | Bloquea abrir al público | Gravedad | Esfuerzo |
 |---|---|---|
 | 1. Suiza sale como «pendiente» y ya está aprobada | Alta | M |
-| 2. Texto y fotos de relleno en las 260 fichas | Alta | M |
+| 2. Texto y fotos de relleno en las 260 fichas ✅ | Alta | M |
 | 3. Etiquetas falsas en la cabecera de las fichas ✅ | Alta | S |
 | 4. Los buscadores fallan con países y con tildes ✅ | Alta | S |
 | 5. Datos de ciudades que ya son falsos hoy ✅ | Alta | S |
 | 6. Privacidad: dos textos que se contradicen ✅ | Alta | S |
-| 7. Texto gris y naranja demasiado claro | Alta | M |
+| 7. Texto gris y naranja demasiado claro ✅ | Alta | M |
 | 8. Calculadora de beca sin etiquetas ✅ | Media | S |
 | 9. Textos de la convocatoria 2026, con la de 2027 ya publicada | Media | M |
 
@@ -41,7 +41,7 @@ La web ya está publicada y Google puede indexarla. Por eso «bloquea abrir al p
 - **Arreglo:** seguir el recordatorio 1 de `PROPUESTAS.md`. Hay que cambiar `programType` **y** `erasmusStatus`; con uno solo no basta. El recordatorio habla de 5 ciudades y son 6: falta Brugg. Actualizar también `tests/erasmus-transition.test.mjs`.
 - **Ojo:** solo está aprobado 2027, el último año del programa actual. El texto no debe prometer más cursos.
 
-### 2. Texto y fotos de relleno en las 260 fichas
+### 2. Texto y fotos de relleno en las 260 fichas — ✅ hecho
 
 - **Gravedad:** alta · **Esfuerzo:** M
 - **Dónde:** `src/components/city/BentoHighlights.jsx:45-47` (texto) y `34-40, 78` (fotos).
@@ -93,7 +93,7 @@ La web ya está publicada y Google puede indexarla. Por eso «bloquea abrir al p
   - La política dice que las respuestas de City Match «aparecen en la dirección de la página que mide la analítica». No es verdad: el código las quita, como explica el apartado 2. Parece que se recogen más datos de los reales.
 - **Arreglo:** poner 12 meses en el formulario, que es lo decidido en `docs/registro-tratamientos.md:79`, y borrar el paréntesis de City Match.
 
-### 7. Texto gris y naranja demasiado claro
+### 7. Texto gris y naranja demasiado claro — ✅ hecho
 
 - **Gravedad:** alta · **Esfuerzo:** M
 - **Dónde:** `src/styles/global.css:9, 15, 16` (colores comunes), `101` (tema oscuro), `1024` y `1028` (pie).
@@ -151,7 +151,7 @@ La web ya está publicada y Google puede indexarla. Por eso «bloquea abrir al p
 - **Cómo afecta:** el estudiante pulsa «Info para estudiantes de intercambio» y llega a un error 404. En Londres fallan cuatro de las cinco universidades.
 - **Arreglo:** buscar la página nueva o quitar el enlace; la tarjeta ya funciona sin él. Otros 27 enlaces rechazan comprobaciones automáticas: hay que abrirlos a mano.
 
-**13. Frases que no encajan** — baja · S
+**13. Frases que no encajan** — baja · S — ✅ hecho el 24-12-2026
 - `src/pages/ProcesoPage.jsx:106, 112`: «la beca ronda los 300–500 €/mes». El rango oficial va de 250 a 674 €.
 - `src/components/city/WeatherTimeline.jsx:57`: «Primavera y otoño son los momentos estrella» sale en todas las ciudades, también donde la propia ficha destaca otra estación (Sídney, Buenos Aires).
 - `src/pages/ComparePage.jsx:50, 1289` y `src/pages/HomePage.jsx:56, 691`: «Destinos con más tirón ahora mismo» y «Trending» son listas hechas a mano. «Nuestra selección» sería exacto.
@@ -163,7 +163,7 @@ La web ya está publicada y Google puede indexarla. Por eso «bloquea abrir al p
 
 ### Accesibilidad
 
-**14. Ventanas emergentes sin cierre por teclado** — media · S
+**14. Ventanas emergentes sin cierre por teclado** — media · S — a medias: la de las fichas ya no existe (24-12-2026); **queda la del Learning Agreement**
 - **Dónde:** `src/components/city/BentoHighlights.jsx:93-130` y `src/pages/LearningAgreementPage.jsx:161-190`.
 - **Cómo afecta:** con teclado o lector de pantalla no se nota que se han abierto, y Escape no las cierra.
 - **Arreglo:** copiar lo que ya hacen `FeedbackWidget` y `ShareExperienceModal`.

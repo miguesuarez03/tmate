@@ -354,7 +354,7 @@ export const CITIES = [
     emoji: "🇵🇹",
     programType: "erasmus",
     region: "Europa del Sur",
-    tag: "Trending",
+    tag: "Fado & Miradores",
     phrase: "Donde el sol da todo el año y el fado suena en las calles",
     costDetail: "800–1.000€/mes",
     costSource: "ISCTE – Instituto Universitário de Lisboa",

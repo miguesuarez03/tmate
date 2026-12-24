@@ -31,7 +31,7 @@ export default function GuidePage() {
           <nav className={styles.crumbs} aria-label="Migas de pan">
             <Link to="/">Inicio</Link> <span aria-hidden="true">›</span> <Link to={GUIDES_PATH}>Guías</Link>
           </nav>
-          <SectionLabel color="var(--color-primary)">Guía Erasmus</SectionLabel>
+          <SectionLabel color="var(--color-primary-text)">Guía Erasmus</SectionLabel>
           <h1 className={styles.title}>{guide.title}</h1>
           <p className={styles.meta}>
             Revisada el <time dateTime={guide.dateModified}>{formatGuideDate(guide.dateModified)}</time>
