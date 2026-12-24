@@ -57,6 +57,7 @@ const OFF = {
   allPlacesFor: () => [],
   otherPlacesFor: () => [],
   bilateralOnly: () => false,
+  isErasmusPlace: () => true,
 };
 
 const UniversityContext = createContext(OFF);
@@ -225,6 +226,10 @@ export function UniversityProvider({ children }) {
     const filtering = active && !showAll;
     const inCity = (slug) => (data?.relations ?? []).filter((r) => mapping?.[r.relationId] === slug);
     const studyIn = (slug) => inCity(slug).filter((r) => isStudyRelation(r, entry));
+    const isIncluded = (slug) => !filtering || view.slugs.has(slug);
+    // ¿Tu universidad solo tiene convenio bilateral en esa ciudad (para tu
+    // grado, o para cualquiera si el tuyo no sale)? No se promete beca Erasmus+.
+    const bilateralOnly = (slug) => isBilateralOnly(view?.bySlug.get(slug) ?? studyIn(slug));
     return {
       ...base,
       uniId: entry.id,
@@ -241,16 +246,16 @@ export function UniversityProvider({ children }) {
       retry,
       showAll,
       setShowAll,
-      isIncluded: (slug) => !filtering || view.slugs.has(slug),
+      isIncluded,
       // Convenios de estudios para el grado elegido en esa ciudad.
       placesFor: (slug) => (view?.bySlug.get(slug) ?? []),
       // Todos los convenios de estudios de la ciudad, de cualquier titulación (ficha: «ver todas»).
       allPlacesFor: studyIn,
       // Convenios de otros programas (MAGIS…) en la ciudad: aparte y plegados.
       otherPlacesFor: (slug) => inCity(slug).filter((r) => !isStudyRelation(r, entry)),
-      // ¿Tu universidad solo tiene convenio bilateral en esa ciudad (para tu
-      // grado, o para cualquiera si el tuyo no sale)? No se promete beca Erasmus+.
-      bilateralOnly: (slug) => isBilateralOnly(view?.bySlug.get(slug) ?? studyIn(slug)),
+      bilateralOnly,
+      // Rankings «con beca Erasmus+»: fuera tus destinos con convenio solo bilateral.
+      isErasmusPlace: (slug) => isIncluded(slug) && !bilateralOnly(slug),
     };
   }, [sel, ready, inviteDismissed, dismissInvite, loaded, failedId, retry, showAll, setUniversity, setDegree, setCampus, clear]);
 

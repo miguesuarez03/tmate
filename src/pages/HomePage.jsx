@@ -517,7 +517,7 @@ function RankingsSection() {
   // Modo «Mi universidad»: el top 5 sale solo de tus destinos.
   const uni = useUniversity();
   const ranked = useMemo(
-    () => getErasmusRanking(active, 5, uni.filtering ? uni.isIncluded : null),
+    () => getErasmusRanking(active, 5, uni.active ? uni.isErasmusPlace : null),
     [active, uni]
   );
 
@@ -530,7 +530,7 @@ function RankingsSection() {
           <p className="rankings-subtitle">
             Destinos con beca Erasmus+, con los mismos datos que ves en cada ficha de ciudad y en el comparador.
           </p>
-          <UniversityBanner count={uni.filtering ? getErasmusCityCount(uni.isIncluded) : 0} lead="Ranking entre" />
+          <UniversityBanner count={uni.filtering ? getErasmusCityCount(uni.isErasmusPlace) : 0} lead="Ranking entre" />
         </div>
 
         <div className="rankings-tabs">

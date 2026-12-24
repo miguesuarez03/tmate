@@ -14,7 +14,7 @@ import styles from "./TiposDeIntercambioPage.module.css";
 // UE/AELC, 06/07/2026), Ministerio de Exteriores de Türkiye (información de
 // visados), UDI noruega (registro UE/EEE) y SEPIE (convocatorias 2026 y 2027,
 // KA131 y KA171; aclaraciones sobre Suiza y Reino Unido, 17/09/2026:
-// http://sepie.es/doc/comunicacion/prensa/2026/nota_aclaraciones_uk_suiza.pdf).
+// https://www.sepie.es/doc/comunicacion/prensa/2026/nota_aclaraciones_uk_suiza.pdf).
 // Lo que no se ha podido verificar para cada caso remite al consulado.
 const PROGRAM_TYPES = [
   {
@@ -33,7 +33,7 @@ const PROGRAM_TYPES = [
     color: "#3F7A7D",
     title: "Reino Unido",
     tag: "Erasmus+ desde 2027-28",
-    what: "Reino Unido salió de Erasmus+ con el Brexit, pero el 17 de diciembre de 2025 la UE y Reino Unido cerraron el acuerdo para que vuelva al programa en 2027. Las plazas en Londres, Edimburgo, Mánchester y el resto de ciudades británicas pasan a ser Erasmus+ desde el curso 2027-28, con Learning Agreement como en el resto de Europa. Si te vas antes (curso 2026-27), tu plaza todavía es un convenio bilateral que tu universidad firma directamente con la británica.",
+    what: "Reino Unido salió de Erasmus+ con el Brexit, pero el 17 de diciembre de 2025 la UE y Reino Unido cerraron el acuerdo para que vuelva al programa en 2027. Desde el curso 2027-28 puede haber plazas Erasmus+ en Londres, Edimburgo, Mánchester y el resto de ciudades británicas, con Learning Agreement como en el resto de Europa. Mira qué convenio tiene tu universidad: si es bilateral, no lleva beca Erasmus+. Si te vas antes (curso 2026-27), tu plaza todavía es un convenio bilateral que tu universidad firma directamente con la británica.",
     visa: "Depende de la duración. Para estudiar hasta 6 meses puedes entrar como visitante (Standard Visitor); con pasaporte europeo, normalmente necesitas una ETA, una autorización electrónica de viaje de pago. Para más de 6 meses necesitas el visado de estudiante (Student visa). Confírmalo en GOV.UK antes de aceptar la plaza.",
     financing: "Desde el curso 2027-28, beca Erasmus+ como en el resto de destinos si tu plaza es Erasmus+: la convocatoria 2027 del SEPIE pone a Reino Unido en el grupo 1 (entre 350 y 674 € al mes, según tu universidad). En el curso 2026-27 siguen los convenios bilaterales: becas de tu universidad o comunidad autónoma, fondos Erasmus+ para países no asociados si tu universidad los tiene (pregunta en tu oficina de relaciones internacionales) o financiación propia.",
   },

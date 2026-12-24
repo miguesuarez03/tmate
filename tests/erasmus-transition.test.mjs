@@ -80,3 +80,13 @@ test("la calculadora de beca tiene coordenadas de todos los destinos Erasmus+", 
   const missing = CITIES.filter(isErasmusEligible).filter((c) => !CITY_COORDS[c.slug]).map((c) => c.slug);
   assert.deepEqual(missing, []);
 });
+
+test("con Loyola, los rankings con beca dejan fuera los destinos solo bilaterales", () => {
+  const read = (f) => JSON.parse(readFileSync(new URL(`../src/data/universities/${f}`, import.meta.url), "utf8"));
+  const view = buildUniversityView(read("loyola.json"), read("loyola.cities.json"), null, getUniversityEntry("loyola"));
+  const include = (slug) => view.slugs.has(slug) && !isBilateralOnly(view.bySlug.get(slug));
+  const slugs = getErasmusRanking("nota", Infinity, include).map((r) => r.city.slug);
+  assert.ok(slugs.length > 0);
+  for (const slug of ["ginebra", "zurich", "londres"]) assert.ok(!slugs.includes(slug), slug);
+  assert.ok(slugs.includes("brugg"));
+});

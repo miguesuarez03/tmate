@@ -51,7 +51,7 @@ function RankingDetail({ criterion }) {
   const uni = useUniversity();
   const allEntries = useMemo(() => getErasmusRanking(criterion.id), [criterion]);
   const entries = useMemo(
-    () => (uni.filtering ? getErasmusRanking(criterion.id, undefined, uni.isIncluded) : allEntries),
+    () => (uni.active ? getErasmusRanking(criterion.id, undefined, uni.isErasmusPlace) : allEntries),
     [criterion, uni, allEntries]
   );
   const jsonLd = useMemo(() => getRankingJsonLd(criterion, allEntries), [criterion, allEntries]);
@@ -81,7 +81,7 @@ function RankingDetail({ criterion }) {
       </header>
 
       <main className={styles.main}>
-        <UniversityBanner count={uni.filtering ? getErasmusCityCount(uni.isIncluded) : 0} lead="Ranking entre" />
+        <UniversityBanner count={uni.filtering ? getErasmusCityCount(uni.isErasmusPlace) : 0} lead="Ranking entre" />
         <h2 className={styles.listTitle}>Top {entries.length}: {criterion.label.toLowerCase()}</h2>
         <ol className={styles.list}>
           {entries.map((e) => (
@@ -177,7 +177,7 @@ function RankingsIndex() {
   useSEO({ ...RANKINGS_INDEX_META, jsonLd: INDEX_JSON_LD });
   // Modo «Mi universidad»: los podios salen solo de tus destinos.
   const uni = useUniversity();
-  const include = uni.filtering ? uni.isIncluded : null;
+  const include = uni.active ? uni.isErasmusPlace : null;
 
   return (
     <div className={styles.page}>
@@ -199,7 +199,7 @@ function RankingsIndex() {
       </header>
 
       <main className={styles.main}>
-        <UniversityBanner count={include ? getErasmusCityCount(include) : 0} lead="Rankings entre" />
+        <UniversityBanner count={uni.filtering ? getErasmusCityCount(include) : 0} lead="Rankings entre" />
         <ul className={styles.indexGrid}>
           {CRITERIA.map((c) => {
             const Icon = getCriterionIcon(c);

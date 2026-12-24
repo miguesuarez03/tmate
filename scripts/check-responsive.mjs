@@ -22,6 +22,7 @@
 // Uso:  npm run build && npm run check:responsive
 //       npm run check:responsive -- --capturas   (guarda captura de cada fallo
 //                                                  en tmp/responsive/)
+//       npm run check:responsive -- --anchos=360,768   (solo esos anchos)
 // Navegador: el Chrome instalado (PW_CHANNEL=chrome por defecto) o
 // CHROME_PATH=ruta/al/chrome. No descarga navegadores (playwright-core).
 // ─────────────────────────────────────────────────────────────────────────────
@@ -51,7 +52,14 @@ const PAGES = [
   { name: "ficha con aviso de clima (Montevideo)", path: "/city/montevideo" },
   { name: "ficha con clima casi igual todo el año (Cali)", path: "/city/cali" },
 ];
-const WIDTHS = [360, 390, 768, 1024, 1280, 1536, 1920];
+const ALL_WIDTHS = [360, 390, 768, 1024, 1280, 1536, 1920];
+// `--anchos=360,768`: solo esos anchos, para repartir la pasada entre varios procesos.
+const only = process.argv.find((a) => a.startsWith("--anchos="))?.slice(9).split(",").map(Number);
+const WIDTHS = only ? ALL_WIDTHS.filter((w) => only.includes(w)) : ALL_WIDTHS;
+if (!WIDTHS.length) {
+  console.error(`✖ --anchos: elige entre ${ALL_WIDTHS.join(", ")}`);
+  process.exit(2);
+}
 const STATES = [
   { name: "sin universidad", saved: null },
   { name: "con universidad", saved: { uni: "loyola", grado: "ade", campus: null } },

@@ -26,7 +26,7 @@ const SRC = {
   govukErasmus2027: "https://www.gov.uk/government/news/uk-and-eu-finalise-agreement-to-bring-uk-into-erasmus-in-2027",
   sepieFinanciacion2027: "https://www.sepie.es/doc/convocatoria/2027/info_financiacion_eplus27_v1.pdf",
   suizaErasmus2027: "https://www.sbfi.admin.ch/en/newnsb/QgsBY3QXtZfB",
-  sepieUkSuiza: "http://sepie.es/doc/comunicacion/prensa/2026/nota_aclaraciones_uk_suiza.pdf",
+  sepieUkSuiza: "https://www.sepie.es/doc/comunicacion/prensa/2026/nota_aclaraciones_uk_suiza.pdf",
   // Guía 2027 (español). p. 86: ayuda de viaje en educación superior; p. 90: beca cero; p. 517 (glosario): viaje ecológico.
   programmeGuide2027Travel: "https://erasmus-plus.ec.europa.eu/sites/default/files/2026-11/programme-guide-erasmus-27_es.pdf#page=86",
   programmeGuide2026: "https://erasmus-plus.ec.europa.eu/sites/default/files/2025-11/programme-guide-2026_en.pdf",

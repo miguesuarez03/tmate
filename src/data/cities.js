@@ -5260,7 +5260,7 @@ export const CITIES = [
     img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Brugg_AG_Altstadt_mit_Aare.jpg/1920px-Brugg_AG_Altstadt_mit_Aare.jpg",
     heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Brugg_AG_Altstadt_mit_Aare.jpg/1920px-Brugg_AG_Altstadt_mit_Aare.jpg",
     description: "Brugg, en el cantón de Argovia, es una ciudad pequeña con casco antiguo sobre el río Aar. Junto a su estación, en el municipio vecino de Windisch, está el campus Brugg-Windisch de la FHNW (Universidad de Ciencias Aplicadas del Noroeste de Suiza), donde la escuela de empresa imparte, entre otros, Business Administration en inglés.",
-    highlights: ["Campus Brugg-Windisch de la FHNW, a 2 minutos a pie de la estación","Business Administration (International Management) en inglés","Basilea, Berna y Zúrich a menos de una hora","Suiza entra en Erasmus+ en 2027-28: con convenio Erasmus+, hay beca"],
+    highlights: ["Campus Brugg-Windisch de la FHNW, a 2 minutos a pie de la estación","Business Administration (International Management) en inglés","Basilea, Berna y Zúrich a menos de una hora","Suiza entra en Erasmus+ en 2027-28: la beca depende de tu convenio"],
     universities: ["FHNW Fachhochschule Nordwestschweiz"],
     neighborhoods: [
       { name: "Brugg-Windisch", vibe: "Campus junto a la estación", price: "€€€" },

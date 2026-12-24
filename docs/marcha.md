@@ -47,7 +47,7 @@ Reglas: commit y push al cerrar cada bloque y cada grupo de ciudades. Por bloque
 
 - La regla de los bilaterales es general, no solo para Suiza: en Loyola también afecta a casi todo Reino Unido (salvo Leicester).
 - La etiqueta de Suiza es «Erasmus+ en 2027-28» y no «desde»: solo está aprobado 2027.
-- Los rankings por beca siguen incluyendo los destinos bilaterales de tu universidad; el aviso sale en la ficha.
+- Los rankings «con beca Erasmus+» dejan fuera los destinos en los que tu universidad solo tiene convenio bilateral (lo pidió el revisor).
 - El Deutschland-Ticket no se toca: 63 € hasta el 31-12 y 66,80 € desde enero, y la web ya da los dos.
 
 **Dudas para Miguel**
