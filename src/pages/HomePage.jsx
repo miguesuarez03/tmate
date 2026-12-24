@@ -3,14 +3,15 @@ import { useNavigate, useSearchParams } from "react-router";
 import Link from "../components/Link";
 import {
   formatScore,
-  getAllCities, findBestCityMatch, getCitiesGroupedByRegion,
+  getAllCities, getAbroadCities, isSicue, findBestCityMatch, getCitiesGroupedByRegion,
   getRankingCriteria, getCriterion, getErasmusRanking, getErasmusCityCount, formatCriterionValue, getRankingPath, RANKING_TOP,
 } from "../lib/cities";
 import { getCriterionIcon } from "../lib/categoryIcons";
 import { HOME_FAQS } from "../data/faqs";
 import { CITY_MATCH_QUESTION_COUNT } from "../data/cityMatch";
 import { Navbar, Footer, SectionLabel, MASymbol, NAV_LINKS } from "../components/Layout";
-import { IconCityMatch, IconComparar, IconBeca, IconMedalla, IconEdificio, IconFiesta, IconPausa, IconReproducir } from "../components/icons";
+import { IconCityMatch, IconComparar, IconBeca, IconMedalla, IconEdificio, IconFiesta, IconPausa, IconPin, IconReproducir } from "../components/icons";
+import { SICUE } from "../data/sicue";
 import SearchBar from "../components/SearchBar";
 import CityCard from "../components/CityCard";
 import Flag from "../components/Flag";
@@ -43,7 +44,8 @@ const HERO_WORDS = [
 ];
 
 const STATS = [
-  { val: String(ALL_CITIES.length), label: "Destinos" },
+  // Sin España (SICUE): esas fichas van aparte, con su filtro.
+  { val: String(getAbroadCities().length), label: "Destinos" },
   // Comisión Europea, informe anual Erasmus+ 2024 (publicado el 14/11/2025):
   // «casi 1,5 millones» de participantes en movilidad (estudiantes, docentes,
   // formadores y jóvenes), no solo estudiantes.
@@ -369,10 +371,14 @@ function HeroBackground() {
   );
 }
 
+// Intercambio entre universidades españolas: sin universidad elegida, estas
+// ciudades solo salen con este filtro (?region=sicue).
+const SICUE_FILTER = "sicue";
 const VIBE_FILTERS = [
   { key: "fiesta",  label: "Fiesta",   Icon: IconFiesta, tags: ["Ciudad universitaria", "Ruin bars", "Oktoberfest", "Arte & Libertad", "Fado & Miradores"] },
   { key: "cultura", label: "Cultura",  Icon: IconEdificio, tags: ["Historia viva", "Joya medieval", "Capital diplomática", "Arquitectura radical", "La ciudad luz", "Capital global", "Capital de Europa", "Fotogénica", "Gran calidad de vida"] },
   { key: "barato",  label: "Barato",   Icon: IconBeca, tags: ["Muy barata", "Pueblo & Naturaleza", "Gema oculta"] },
+  { key: SICUE_FILTER, label: "España (SICUE)", Icon: IconPin },
 ];
 
 const CITY_PILLS = [
@@ -616,13 +622,14 @@ export default function HomePage() {
 
   // Filtro de vibe (se aplica encima del hook, que ya ignora región cuando es un vibe key)
   const activeVibe = VIBE_FILTERS.find(f => f.key === region);
-  const vibeFiltered = activeVibe
-    ? hookCities.filter(c => activeVibe.tags.includes(c.tag))
-    : hookCities;
+  const onlySicue = region === SICUE_FILTER;
+  const vibeFiltered = onlySicue
+    ? hookCities.filter(isSicue)
+    : activeVibe ? hookCities.filter(c => activeVibe.tags.includes(c.tag)) : hookCities;
   // Modo «Mi universidad»: solo destinos con convenio para el grado elegido.
-  // Apagado (sin universidad) no quita nada.
+  // Apagado (sin universidad), solo quita los SICUE si no se han pedido.
   const uni = useUniversity();
-  const filtered = uni.filtering ? vibeFiltered.filter(c => uni.isIncluded(c.slug)) : vibeFiltered;
+  const filtered = onlySicue && !uni.filtering ? vibeFiltered : vibeFiltered.filter(c => uni.isIncluded(c.slug));
   const totalCount = filtered.length;
 
   // SEO dinámico
@@ -738,7 +745,7 @@ export default function HomePage() {
             <span className="section__count">{totalCount} ciudad{totalCount !== 1 ? 'es' : ''}</span>
           </div>
         </div>
-        {/* Cuenta las fichas y las «en preparación»; España (SICUE) no, va como «próximamente». */}
+        {/* Cuenta las fichas y los destinos que aún no la tienen. */}
         <UniversityBanner count={filtered.length + (uni.filtering ? uni.view.pending.length : 0)} />
         <div className="filters">
           {VIBE_FILTERS.map((f) => (
@@ -751,6 +758,14 @@ export default function HomePage() {
             </button>
           ))}
         </div>
+        {onlySicue && (
+          <p className="filters-note">
+            SICUE es el intercambio entre universidades españolas: sin beca Erasmus+ y según los convenios de tu
+            universidad. Para {SICUE.course} se pide {SICUE.window}, según la{" "}
+            <a href={SICUE.callUrl} target="_blank" rel="noopener noreferrer">convocatoria de Crue ↗</a>.{" "}
+            <Link to="/tipos-de-intercambio#sicue">Requisitos y beca</Link>
+          </p>
+        )}
         <div className="cities-grid">
           {displayedCities.map((city) => <CityCard key={city.slug} city={city} />)}
         </div>

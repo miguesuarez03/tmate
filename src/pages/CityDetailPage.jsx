@@ -1,5 +1,5 @@
 import { useParams } from "react-router";
-import { getCityBySlug, getRelatedCities, getOverallScore, getCityReview } from "../lib/cities";
+import { getCityBySlug, getRelatedCities, getOverallScore, getCityReview, isSicue } from "../lib/cities";
 import { useCityDetail } from "../hooks/useCityDetail";
 import { getCityJsonLd, getBreadcrumbJsonLd } from "../lib/seo";
 import { useSEO } from "../hooks/useSEO";
@@ -68,10 +68,10 @@ export default function CityDetailPage() {
       <div className="cdp-divider" />
 
       {/* 5. Tips insider — premium dark section */}
-      <TipsSection tips={city.tips} cityName={city.name} />
+      <TipsSection tips={city.tips} cityName={city.name} sicue={isSicue(city)} />
 
       {/* 6. Lo que dicen los que viven allí — consejos reales de estudiantes */}
-      <CityExperiences citySlug={slug} cityName={city.name} />
+      <CityExperiences citySlug={slug} cityName={city.name} sicue={isSicue(city)} />
 
       {/* 7. Universities */}
       <NeighborhoodSlider universities={city.universities} />

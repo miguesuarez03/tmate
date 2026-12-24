@@ -3,6 +3,7 @@ import Flag from "../Flag";
 import styles from "./RelatedCities.module.css";
 import { IconComparar } from "../icons";
 import { responsiveImage } from "../../lib/images";
+import { isSicue } from "../../lib/cities";
 import PhotoCredit from "../PhotoCredit";
 
 // Tarjetas apaisadas de 220px de alto: 4 columnas (~300px), 2 hasta 1100px
@@ -65,7 +66,7 @@ export default function RelatedCities({ relatedCities = [], currentCity }) {
             <span className={styles.convEmoji} aria-hidden="true"><IconComparar size={32} /></span>
             <div>
               <h2 className={styles.convTitle}>¿Esta es tu ciudad?</h2>
-              <p className={styles.convSub}>Compárala con otros destinos y toma la mejor decisión para tu Erasmus</p>
+              <p className={styles.convSub}>Compárala con otros destinos y toma la mejor decisión para tu {isSicue(currentCity) ? "intercambio" : "Erasmus"}</p>
             </div>
           </div>
           <div className={styles.convActions}>

@@ -7,7 +7,7 @@ import { buildCityData } from "../scripts/city-data.mjs";
 import { UNIVERSITY_REGISTRY } from "../src/data/universities/registry.js";
 import {
   buildUniversityPageView, getDegreeSummaries, getUniversityFaqs, getUniversityPageMeta, getUniversityPageJsonLd,
-  isStudyRelation, relationMatchesDegree, countryAnchor, DOMESTIC_COUNTRY_CODE,
+  isStudyRelation, relationMatchesDegree, countryAnchor,
 } from "../src/lib/universities.js";
 
 const { details, universityPages } = buildCityData();
@@ -17,23 +17,22 @@ for (const entry of UNIVERSITY_REGISTRY) {
   const data = readJson(entry.file);
   const mapping = readJson(`${entry.id}.cities.json`);
   const page = universityPages[entry.id];
-  const abroad = data.relations.filter((r) => r.countryCode !== DOMESTIC_COUNTRY_CODE);
+  const { relations } = data;
 
-  test(`${entry.id}: la página tiene todos los convenios fuera de España y ninguno de España (SICUE)`, () => {
-    assert.equal(page.relations.length, abroad.length);
-    assert.ok(page.relations.every((r) => r.countryCode !== DOMESTIC_COUNTRY_CODE));
-    const study = abroad.filter((r) => isStudyRelation(r, entry));
+  test(`${entry.id}: la página tiene todos los convenios, también los de España (SICUE)`, () => {
+    assert.equal(page.relations.length, relations.length);
+    const study = relations.filter((r) => isStudyRelation(r, entry));
     assert.equal(page.totals.agreements, study.length);
     assert.equal(page.totals.countries, new Set(study.map((r) => r.countryCode)).size);
     // Los de otros programas (MAGIS…) van aparte.
     const view = buildUniversityPageView(page);
-    assert.equal(view.other.reduce((n, o) => n + o.count, 0), abroad.length - study.length);
+    assert.equal(view.other.reduce((n, o) => n + o.count, 0), relations.length - study.length);
     assert.equal(view.countries.reduce((n, c) => n + c.count, 0), study.length);
   });
 
   test(`${entry.id}: filtrar por grado da los mismos convenios que el modo «Mi universidad»`, () => {
     for (const d of entry.degrees.slice(0, 6)) {
-      const expected = abroad.filter((r) => isStudyRelation(r, entry) && relationMatchesDegree(r, d.id)).length;
+      const expected = relations.filter((r) => isStudyRelation(r, entry) && relationMatchesDegree(r, d.id)).length;
       assert.equal(buildUniversityPageView(page, d.id).totals.agreements, expected, d.id);
     }
     const summaries = getDegreeSummaries(entry, page);
@@ -45,7 +44,7 @@ for (const entry of UNIVERSITY_REGISTRY) {
 
   test(`${entry.id}: cada ficha lleva sus convenios en su chunk, con las observaciones ya separadas`, () => {
     const bySlug = {};
-    for (const r of abroad) if (mapping[r.relationId]) (bySlug[mapping[r.relationId]] ??= []).push(r);
+    for (const r of relations) if (mapping[r.relationId]) (bySlug[mapping[r.relationId]] ??= []).push(r);
     for (const [slug, rels] of Object.entries(bySlug)) {
       const a = details[slug].universityAgreements?.find((x) => x.id === entry.id);
       assert.ok(a, `${slug} sin convenios en su chunk`);

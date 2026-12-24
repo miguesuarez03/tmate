@@ -29,6 +29,7 @@ export const MAP_COUNTRIES = {
   "Dinamarca":       { label: [9.3, 56.0],   center: [10.5, 56],    zoom: 4.5 },
   "Eslovaquia":      { label: [19.5, 48.7],  center: [19.5, 48.7],  zoom: 5.0 },
   "Eslovenia":       { label: [14.8, 46.2],  center: [14.8, 46.1],  zoom: 6.0 },
+  "España":          { label: [-3.7, 40.0],  center: [-3.5, 40],    zoom: 3.4 },
   "Estonia":         { label: [25.8, 58.7],  center: [25.5, 58.7],  zoom: 5.0 },
   "Finlandia":       { label: [26.0, 62.8],  center: [25, 62],      zoom: 3.0 },
   "Francia":         { label: [2.5, 46.5],   center: [2.5, 46],     zoom: 3.2 },

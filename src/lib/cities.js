@@ -96,6 +96,28 @@ export function isErasmusEligible(city) {
 }
 
 /**
+ * Destino SICUE: intercambio entre universidades españolas. No es Erasmus+ (sin
+ * esa beca) y va aparte: sin universidad elegida solo sale con el filtro
+ * «España (SICUE)»; con «Mi universidad», si tiene convenio allí, es un destino
+ * más (ver isIncluded en hooks/useUniversity.jsx).
+ */
+export function isSicue(city) {
+  return city?.programType === 'sicue';
+}
+
+const SICUE_SLUGS = new Set(CITIES.filter(isSicue).map((c) => c.slug));
+
+/** ¿Es un destino SICUE? Por slug, para los filtros. */
+export function isSicueSlug(slug) {
+  return SICUE_SLUGS.has(slug);
+}
+
+/** Destinos fuera de España: los que se cuentan y se listan sin universidad elegida. */
+export function getAbroadCities() {
+  return CITIES.filter((c) => !isSicue(c));
+}
+
+/**
  * Ciudades que City Match puede sugerir: todas menos las marcadas con
  * `matchExcluded` (Exteriores desaconseja viajar). Estas siguen visibles en el
  * listado, la ficha, el mapa y el comparador.
@@ -132,12 +154,11 @@ export function getNearLine(city) {
 
 /**
  * Etiqueta corta del programa para tablas y tarjetas: «Erasmus+»,
- * «Erasmus+ desde 2027-28», «Bilateral · Erasmus+ 2027 (pendiente)» o «Bilateral».
+ * «Erasmus+ desde 2027-28», «SICUE» o «Bilateral».
  */
 export function getProgramLabel(city) {
-  const t = getErasmusTransition(city);
-  if (isErasmusEligible(city)) return t ? t.label : 'Erasmus+';
-  return t ? `Bilateral · ${t.short}` : 'Bilateral';
+  if (isErasmusEligible(city)) return getErasmusTransition(city)?.label ?? 'Erasmus+';
+  return isSicue(city) ? 'SICUE' : 'Bilateral';
 }
 
 // ─── PAÍSES (mapa, beca) ──────────────────────────────────────────────────────
@@ -510,19 +531,20 @@ export function rankCities(criterionId, { cities = CITIES } = {}) {
 }
 
 /** Filtros por programa del comparador (?programa=). */
-export const PROGRAM_FILTERS = ['todos', 'erasmus', 'otros'];
+export const PROGRAM_FILTERS = ['todos', 'erasmus', 'otros', 'sicue'];
 
 /**
  * @param {CityIndexEntry[]} cities
  * @param {ProgramFilter} program  'erasmus' (con Reino Unido y Suiza en 2027-28),
- *   'otros' (convenios bilaterales, fuera de Erasmus+) o 'todos'.
+ *   'otros' (convenios bilaterales, fuera de Erasmus+), 'sicue' (España) o 'todos'.
  * @param {(slug: string) => boolean} [bilateral]  con «Mi universidad»: ciudades
  *   Erasmus+ en las que tu universidad solo tiene convenio bilateral.
  */
 export function filterByProgram(cities, program = 'todos', bilateral = () => false) {
   const erasmus = (c) => isErasmusEligible(c) && !bilateral(c.slug);
   if (program === 'erasmus') return cities.filter(erasmus);
-  if (program === 'otros') return cities.filter((c) => !erasmus(c));
+  if (program === 'otros') return cities.filter((c) => !erasmus(c) && !isSicue(c));
+  if (program === 'sicue') return cities.filter(isSicue);
   return cities;
 }
 
@@ -625,9 +647,10 @@ export function getRelatedCities(city, limit = 4, include = null) {
   const baseSize = getCitySize(city);
   const baseExperiences = city.experiences || [];
 
+  // Una ficha SICUE se parece a otras SICUE, y las demás no las enseñan.
   // `include(slug)`: modo «Mi universidad», solo destinos de tu universidad y grado.
   const scored = CITIES
-    .filter((c) => c.slug !== city.slug && (!include || include(c.slug)))
+    .filter((c) => c.slug !== city.slug && (include ? include(c.slug) : isSicue(c) === isSicue(city)))
     .map((c) => {
       let score = 0;
       if (c.programType === city.programType) score += 4;
@@ -648,7 +671,7 @@ export function getRelatedCities(city, limit = 4, include = null) {
   const result = [];
   const perCountry = {};
   for (const { c } of scored) {
-    if ((perCountry[c.country] ?? 0) >= SIMILAR_MAX_PER_COUNTRY) continue;
+    if (!isSicue(city) && (perCountry[c.country] ?? 0) >= SIMILAR_MAX_PER_COUNTRY) continue;
     result.push(c);
     perCountry[c.country] = (perCountry[c.country] ?? 0) + 1;
     if (result.length === limit) break;
@@ -657,14 +680,15 @@ export function getRelatedCities(city, limit = 4, include = null) {
 }
 
 /**
- * Todas las ciudades agrupadas por región (orden alfabético dentro de cada
- * una), para el directorio «Todos los destinos» de la home: garantiza que
- * cada ficha tenga al menos un enlace interno rastreable.
+ * Todas las ciudades fuera de España agrupadas por región (orden alfabético
+ * dentro de cada una), para el directorio «Todos los destinos» de la home:
+ * garantiza que cada ficha tenga al menos un enlace interno rastreable (las
+ * SICUE lo tienen en /universidades/<id>).
  * @returns {Array<{ region: string, cities: City[] }>}
  */
 export function getCitiesGroupedByRegion() {
   const groups = {};
-  for (const c of CITIES) (groups[c.region] ??= []).push(c);
+  for (const c of getAbroadCities()) (groups[c.region] ??= []).push(c);
   return Object.keys(groups)
     .sort((a, b) => a.localeCompare(b, "es"))
     .map((region) => ({
@@ -874,13 +898,13 @@ function buildCityTitle(city, type) {
 
 export function getCityMeta(city, overallScore) {
   const eligible = isErasmusEligible(city);
-  const type = eligible ? 'Erasmus' : 'Intercambio';
+  const type = eligible ? 'Erasmus' : isSicue(city) ? 'SICUE' : 'Intercambio';
   return {
     title: buildCityTitle(city, type),
     description: `Todo sobre ${eligible ? 'el Erasmus' : 'estudiar'} en ${city.name}: coste de vida ${city.costDetail}, scores por categoría, barrios, universidades y consejos. Puntuación MAbroad: ${formatScore(overallScore)}/10.`,
     keywords: eligible
       ? `Erasmus ${city.name}, ${city.nameEn} Erasmus, estudiar en ${city.country}, ${city.tag}`
-      : `Estudiar en ${city.name}, ${city.nameEn} intercambio, estudiar en ${city.country}, ${city.tag}`,
+      : `Estudiar en ${city.name}, ${city.nameEn} ${isSicue(city) ? 'SICUE' : 'intercambio'}, estudiar en ${city.country}, ${city.tag}`,
     ogImage: getCityOgImage(city),
   };
 }
@@ -891,7 +915,7 @@ export function getCityMeta(city, overallScore) {
 export function getHomeMeta() {
   return {
     title: 'MAbroad — Descubre y compara tu ciudad Erasmus ideal',
-    description: `Tu guía para elegir ciudad Erasmus: ${CITIES.length} destinos con scores por categoría, comparador y guías locales. Gratis.`,
+    description: `Tu guía para elegir ciudad Erasmus: ${getAbroadCities().length} destinos con scores por categoría, comparador y guías locales. Gratis.`,
     keywords: 'Erasmus ciudades, mejores destinos Erasmus, guía Erasmus Europa, MAbroad',
     ogImage: DEFAULT_OG_IMAGE,
   };
@@ -1006,12 +1030,13 @@ const byPopularity = (a, b) => (b.erasmus ?? 0) - (a.erasmus ?? 0) || a.name.loc
  * erratas: salen todas sus ciudades, las más populares primero (sin límite) y
  * no se abre ninguna. Si es un país, o una ciudad que no está entre tus
  * destinos, no se toleran erratas.
- * `include(slug)`: modo «Mi universidad», solo tus destinos.
+ * `include(slug)`: modo «Mi universidad», solo tus destinos. Sin él, todas
+ * menos las SICUE.
  */
 function matchCities(query, limit, include) {
   const q = normalizeForSearch(query);
   if (!q) return { list: [], best: null };
-  const allowed = include ? CITIES.filter((c) => include(c.slug)) : CITIES;
+  const allowed = include ? CITIES.filter((c) => include(c.slug)) : getAbroadCities();
 
   const scored = [];
   for (const city of allowed) {

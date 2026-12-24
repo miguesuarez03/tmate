@@ -809,6 +809,9 @@ a { text-decoration: none; color: inherit; }
 .filters {
   display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 36px;
 }
+/* Explicación del filtro «España (SICUE)», entre los filtros y las tarjetas. */
+.filters-note { max-width: 70ch; margin: -16px 0 24px; font-size: 14px; line-height: 1.6; color: var(--color-slate); }
+.filters-note a { color: var(--color-teal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 600px) {
   .filters {
     flex-wrap: nowrap;

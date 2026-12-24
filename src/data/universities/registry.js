@@ -49,6 +49,7 @@
 
 // Grados (id + nombre): generados por `npm run universities:match`.
 import loyolaDegrees from "./loyola.degrees.js";
+import { applyCampus } from "../../lib/universityCampus.js";
 
 const LOYOLA_INTERCAMBIO = "https://www.uloyola.es/servicios/oficina-internacional/intercambio-de-estudios/como-funciona-el-intercambio";
 const LOYOLA_OUTGOING = "https://www.uloyola.es/servicios/oficina-internacional/intercambio-de-estudios/estudiantes-de-intercambio";
@@ -89,9 +90,10 @@ export const UNIVERSITY_REGISTRY = [
       ],
     },
     // <id>.notes.json: observaciones separadas a mano (ver getRelationNotes()).
+    // <id>.campus.json: ciudad del campus cuando el portal da la de la sede (ver applyCampus()).
     load: () =>
-      Promise.all([import("./loyola.json"), import("./loyola.cities.json"), import("./loyola.notes.json")])
-        .then(([d, m, n]) => [{ ...d.default, notesOverrides: n.default }, m.default]),
+      Promise.all([import("./loyola.json"), import("./loyola.cities.json"), import("./loyola.notes.json"), import("./loyola.campus.json")])
+        .then(([d, m, n, c]) => [{ ...applyCampus(d.default, c.default), notesOverrides: n.default }, m.default]),
   },
 ];
 

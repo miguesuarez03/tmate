@@ -4,7 +4,8 @@ import styles from "./HeroSection.module.css";
 import { getCityWhatsappGroup } from "../../data/cityWhatsappGroups";
 import { getCityHousingLink } from "../../data/cityHousingLinks";
 import { useUniversity } from "../../hooks/useUniversity";
-import { isErasmusEligible, getErasmusTransition, getScoreLevel, getMoodTagKeys, getCostSourceLabel, hasOfficialCost, getBecaGapForCity, getBecaGapNote, getNearLine } from "../../lib/cities";
+import { SICUE } from "../../data/sicue";
+import { isErasmusEligible, isSicue, getErasmusTransition, getScoreLevel, getMoodTagKeys, getCostSourceLabel, hasOfficialCost, getBecaGapForCity, getBecaGapNote, getNearLine } from "../../lib/cities";
 import { IconUniversidad, IconIdiomas, IconFiesta, IconBeca, IconSol, IconBici, IconSeguridad, IconComida, IconArte, IconLaptop, IconPlaya, IconComparar } from "../icons";
 import ScoreRing from "../ScoreRing";
 import ScoreBreakdown from "../ScoreBreakdown";
@@ -155,8 +156,17 @@ export default function HeroSection({ city, overallScore, insights, scoreDetail 
               ? `🌍 Convenio bilateral en ${uni.entry.shortName}, no Erasmus+ · Pregunta por las ayudas en tu ${uni.entry.official.office}`
               : erasmusEligible
                 ? `✅ ${transition ? transition.label : "Destino Erasmus+"} · Beca si tu universidad tiene convenio Erasmus+`
-                : "🌍 Intercambio fuera de Erasmus+ · Según los convenios de tu universidad"}
+                : isSicue(city)
+                  ? "📍 Destino SICUE: intercambio en España, sin beca Erasmus+ · Según los convenios de tu universidad"
+                  : "🌍 Intercambio fuera de Erasmus+ · Según los convenios de tu universidad"}
           </p>
+
+          {isSicue(city) && (
+            <p className={styles.heroNear}>
+              Solicitud para {SICUE.course}: {SICUE.window}, en tu universidad.{" "}
+              <Link to="/tipos-de-intercambio#sicue">Requisitos y beca</Link>
+            </p>
+          )}
 
           <p className={styles.heroTagline}>
             {insights?.tagline || city.phrase}
@@ -205,7 +215,7 @@ export default function HeroSection({ city, overallScore, insights, scoreDetail 
                   <span className={styles.heroBigLinkIcon}><WhatsappIcon size={26} /></span>
                   <span className={styles.heroBigLinkText}>
                     <span className={styles.heroBigLinkTitle}>Grupo de WhatsApp</span>
-                    <span className={styles.heroBigLinkSub}>Erasmus en {city.name} — únete ahora</span>
+                    <span className={styles.heroBigLinkSub}>{isSicue(city) ? "Intercambio" : "Erasmus"} en {city.name} — únete ahora</span>
                   </span>
                   <span className={styles.heroBigLinkArrow}>→</span>
                 </a>

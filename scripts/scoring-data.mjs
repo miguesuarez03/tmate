@@ -63,6 +63,8 @@ export const COUNTRY_ISO = {
   "Taiwán": ["TW", "TWN"], "Filipinas": ["PH", "PHL"], "Australia": ["AU", "AUS"], "Marruecos": ["MA", "MAR"],
   "Burkina Faso": ["BF", "BFA"], "Costa de Marfil": ["CI", "CIV"], "Madagascar": ["MG", "MDG"], "Honduras": ["HN", "HND"],
   "Venezuela": ["VE", "VEN"], "Curazao (Países Bajos)": ["CW", "CUW"],
+  // Destinos SICUE.
+  "España": ["ES", "ESP"],
 };
 
 /** Universidades de cada ciudad, con su nombre exacto en la tabla de THE

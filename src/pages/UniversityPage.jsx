@@ -22,8 +22,8 @@ import styles from "./UniversityPage.module.css";
    deja el grado en la URL: /universidades/loyola#ade), un bloque por país
    (programa, idioma requerido, ficha de la ciudad), un resumen con ancla por
    grado, la Oficina (registro → official) y preguntas frecuentes con fuente.
-   «Convenios», nunca «plazas». Los destinos en España (SICUE) no salen; los
-   de otros programas (MAGIS…), plegados.
+   «Convenios», nunca «plazas». España (SICUE) es un país más; los de otros
+   programas (MAGIS…), plegados.
    Primer render = HTML prerenderizado (todos los grados); el grado del
    hash o el elegido en «Mi universidad» se aplican en un efecto.
    ───────────────────────────────────────────────────────────────────────── */
@@ -159,7 +159,7 @@ export default function UniversityPage() {
           <SectionLabel color="var(--color-primary-text)">Destinos de intercambio</SectionLabel>
           <h1 className={styles.title}>Destinos Erasmus de la {entry.name}</h1>
           <p className={styles.sub}>
-            Todos los convenios de intercambio de {name} fuera de España, por grado y por país, con el idioma que pide
+            Todos los convenios de intercambio de {name}, por grado y por país (también en España, con SICUE), con el idioma que pide
             cada universidad de destino y la ficha de la ciudad. Cada convenio es un acuerdo con una universidad, no
             un número de plazas.
           </p>

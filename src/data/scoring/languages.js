@@ -58,6 +58,7 @@ export const COUNTRY_LANGUAGE = {
   "Estados Unidos": { native: "inglés" },
   "Canadá": { native: "inglés" },
   // Lengua oficial y mayoritaria española
+  "España": { native: "español" },
   "México": { native: "español" },
   "Colombia": { native: "español" },
   "Perú": { native: "español" },

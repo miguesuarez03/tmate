@@ -4,7 +4,7 @@ import { useSearchParams } from "react-router";
 import Link from "../components/Link";
 import {
   formatScore,
-  getAllCities, getScoreMap, getOverallScore, parseMinCost, getProgramLabel, isErasmusEligible, getCompareLeader, buildCompareVerdict, COMPARE_MIN_CATEGORY_GAP,
+  getAllCities, getScoreMap, getOverallScore, parseMinCost, getProgramLabel, isErasmusEligible, isSicue, getCompareLeader, buildCompareVerdict, COMPARE_MIN_CATEGORY_GAP,
   getRankingCriteria, getCriterion, rankCities, filterByProgram, formatCriterionValue, getRankingPath, PROGRAM_FILTERS,
   getScoreBreakdown, getBecaGapForCity, getBecaGapNote,
   normalizeForSearch,
@@ -60,7 +60,8 @@ const SORT_CRITERIA = getRankingCriteria();
 // Reino Unido entra en «erasmus» (Erasmus+ desde 2027-28, acuerdo cerrado).
 // Se nombran por lo que son, sin afirmar que nunca haya Erasmus+: depende de
 // la convocatoria de cada universidad.
-const PROGRAM_LABELS = { todos: "Todos", erasmus: "Erasmus+ (UE y asociados)", otros: "Fuera de Erasmus+" };
+// «sicue» = España: sin universidad, solo salen con este filtro.
+const PROGRAM_LABELS = { todos: "Todos", erasmus: "Erasmus+ (UE y asociados)", otros: "Fuera de Erasmus+", sicue: "España (SICUE)" };
 
 // Texto guía del selector según cuántas ciudades hay elegidas (0–3).
 const SELECTION_HINTS = [
@@ -110,7 +111,10 @@ function useProgram() {
   return {
     label: (c) => (bilateral(c) ? `Convenio bilateral en ${uni.entry.shortName}` : getProgramLabel(c)),
     gap: (c) => (bilateral(c) ? null : getBecaGapForCity(c.slug)),
-    gapNote: (c) => (bilateral(c) ? "convenio bilateral: pregunta por las ayudas" : getBecaGapNote(getBecaGapForCity(c.slug))),
+    gapNote: (c) => {
+      if (bilateral(c)) return "convenio bilateral: pregunta por las ayudas";
+      return isSicue(c) ? "SICUE: sin beca Erasmus+" : getBecaGapNote(getBecaGapForCity(c.slug));
+    },
   };
 }
 
@@ -843,8 +847,10 @@ export default function ComparePage() {
   }, [uni]);
   const filtered = useMemo(() => {
     const q = normalizeForSearch(search);
+    // «España (SICUE)» sin filtro de universidad: todas las que tienen ficha.
+    const include = program === "sicue" && !uni.filtering ? () => true : uni.isIncluded;
     return filterByProgram(ALL_CITIES, program, uni.bilateralOnly).filter(
-      (c) => uni.isIncluded(c.slug) &&
+      (c) => include(c.slug) &&
         (!q || [c.name, c.country, c.tag].some((text) => normalizeForSearch(text).includes(q)))
     );
   }, [search, program, uni]);

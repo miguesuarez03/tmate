@@ -13,7 +13,8 @@ export type ExperienceType = 'erasmus' | 'internship' | 'work-travel' | 'volunte
 // Reino Unido y Suiza son 'erasmus' con erasmusFrom "2027-28" (Suiza, además, con
 // erasmusUntil: solo está aprobado ese curso).
 // study_abroad_world: convenios bilaterales en Asia, África y Oceanía.
-export type ProgramType = 'erasmus' | 'study_abroad_usa_canada' | 'study_abroad_latam' | 'study_abroad_world';
+// sicue: intercambio entre universidades españolas (sin beca Erasmus+).
+export type ProgramType = 'erasmus' | 'sicue' | 'study_abroad_usa_canada' | 'study_abroad_latam' | 'study_abroad_world';
 
 // ── Región geográfica ─────────────────────────────────────────────────────────
 export type Region =
@@ -263,7 +264,7 @@ export interface RankedEntry {
 }
 
 /** Filtro por programa del comparador (?programa=). */
-export type ProgramFilter = 'todos' | 'erasmus' | 'otros';
+export type ProgramFilter = 'todos' | 'erasmus' | 'otros' | 'sicue';
 
 export interface RankedCity extends City {
   rank: number;

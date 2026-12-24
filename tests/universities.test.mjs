@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { CITIES } from "../src/data/cities.js";
 import { UNIVERSITY_REGISTRY } from "../src/data/universities/registry.js";
 import { matchRelation } from "../scripts/match-university-cities.mjs";
+import { applyCampus } from "../src/lib/universityCampus.js";
 import {
   buildUniversityView,
   relationMatchesDegree,
@@ -16,9 +17,11 @@ import {
 
 const SLUGS = new Set(CITIES.map((c) => c.slug));
 const readJson = (file) => JSON.parse(readFileSync(new URL(`../src/data/universities/${file}`, import.meta.url), "utf8"));
+/** Convenios con la ciudad del campus corregida, como los carga la web. */
+const readRelations = (entry) => applyCampus(readJson(entry.file), readJson(`${entry.id}.campus.json`));
 
 for (const entry of UNIVERSITY_REGISTRY) {
-  const data = readJson(entry.file);
+  const data = readRelations(entry);
   const mapping = readJson(`${entry.id}.cities.json`);
 
   test(`${entry.id}: el mapeo está al día (npm run universities:match) y solo apunta a fichas que existen`, () => {
@@ -35,7 +38,7 @@ for (const entry of UNIVERSITY_REGISTRY) {
     const degree = data.degrees[0].id;
     const view = buildUniversityView(data, mapping, degree);
     const all = [...view.bySlug.values()].flat()
-      .concat(view.pending.flatMap((g) => g.relations), view.domestic.flatMap((g) => g.relations));
+      .concat(view.pending.flatMap((g) => g.relations));
     assert.ok(all.length > 0);
     for (const rel of all) assert.ok(rel.degreesUnspecified || rel.degreeIds.includes(degree), rel.relationId);
     // Las ciudades sin ficha no aparecen en bySlug y viceversa.
@@ -43,11 +46,20 @@ for (const entry of UNIVERSITY_REGISTRY) {
     // Sin grado, todas las plazas.
     const full = buildUniversityView(data, mapping, null);
     const count = (groups) => groups.reduce((n, g) => n + g.relations.length, 0);
-    const total = [...full.bySlug.values()].flat().length + count(full.pending) + count(full.domestic);
+    const total = [...full.bySlug.values()].flat().length + count(full.pending);
     assert.equal(total, data.relations.length);
-    // España (SICUE) va aparte, nunca como «ficha en preparación».
-    for (const g of full.pending) assert.ok(g.relations.every((r) => r.countryCode !== "ES"), g.city);
-    for (const g of full.domestic) assert.ok(g.relations.every((r) => r.countryCode === "ES"), g.city);
+  });
+
+  test(`${entry.id}: la ciudad del campus se corrige sin tocar el resto del convenio`, () => {
+    const raw = readJson(entry.file);
+    const campus = readJson(`${entry.id}.campus.json`);
+    const byId = new Map(raw.relations.map((r) => [r.relationId, r]));
+    for (const [id, fix] of Object.entries(campus)) {
+      assert.ok(byId.has(id), `${id} ya no está en ${entry.file}`);
+      assert.notEqual(byId.get(id).city, fix.city, `${id}: el portal ya dice ${fix.city}, sobra la corrección`);
+      assert.deepEqual(data.relations.find((r) => r.relationId === id), { ...byId.get(id), ...fix });
+    }
+    for (const r of data.relations) if (!(r.relationId in campus)) assert.deepEqual(r, byId.get(r.relationId));
   });
 }
 
@@ -81,7 +93,7 @@ for (const entry of UNIVERSITY_REGISTRY) {
     const mapping = readJson(`${entry.id}.cities.json`);
     const view = buildUniversityView(data, mapping, null, entry);
     const counted = [...view.bySlug.values()].flat()
-      .concat(view.pending.flatMap((g) => g.relations), view.domestic.flatMap((g) => g.relations));
+      .concat(view.pending.flatMap((g) => g.relations));
     for (const rel of counted) assert.ok(isStudyRelation(rel, entry), `${rel.relationId} (${rel.agreementType}) cuenta y no es de estudios`);
     const other = view.other.flatMap((o) => o.relations);
     for (const rel of other) assert.ok(!isStudyRelation(rel, entry), rel.relationId);

@@ -13,7 +13,7 @@ const INITIAL_VISIBLE = 4;
  * aprobado a mano). En Rosenheim, la del fundador va primera. Sin ninguna, la
  * invitación a contar la suya con el formulario «Comparte tu experiencia».
  */
-export default function CityExperiences({ citySlug, cityName }) {
+export default function CityExperiences({ citySlug, cityName, sicue = false }) {
   const [shareOpen, setShareOpen] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const titleId = useId();
@@ -44,7 +44,7 @@ export default function CityExperiences({ citySlug, cityName }) {
               </button>
             )}
             <div className={styles.cityShare}>
-              <p><strong>¿Estás de Erasmus en {cityName}?</strong> Cuéntanos tus consejos para el siguiente que llegue.</p>
+              <p><strong>¿Estás de {sicue ? "intercambio" : "Erasmus"} en {cityName}?</strong> Cuéntanos tus consejos para el siguiente que llegue.</p>
               <button type="button" className={styles.secondaryBtn} onClick={() => setShareOpen(true)}>
                 Compartir mis consejos
               </button>
@@ -53,7 +53,7 @@ export default function CityExperiences({ citySlug, cityName }) {
         ) : (
           <div className={styles.empty}>
             <span className={styles.emptyIcon}><IconLapiz size={44} /></span>
-            <p className={styles.emptyTitle}>¿Estás de Erasmus en {cityName}? Cuéntanos tus consejos.</p>
+            <p className={styles.emptyTitle}>¿Estás de {sicue ? "intercambio" : "Erasmus"} en {cityName}? Cuéntanos tus consejos.</p>
             <p className={styles.emptyText}>
               Transporte, barrios, dónde comprar, sitios baratos… Lo que a ti te habría gustado saber al llegar.
             </p>

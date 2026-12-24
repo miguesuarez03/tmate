@@ -273,9 +273,10 @@ test("las notas provisionales no entran en los rankings", () => {
   assert.ok(getErasmusRanking("nota").every((r) => !getScoreBreakdown(r.city.slug).provisional));
 });
 
-test("te faltan tras la beca: mínimo del SEPIE en Erasmus+ y 0 € fuera", () => {
+test("te faltan tras la beca: mínimo del SEPIE en Erasmus+ y 0 € fuera; en SICUE no se calcula", () => {
   for (const c of INDEX) {
     const g = getBecaGapForCity(c.slug);
+    if (c.programType === "sicue") { assert.equal(g, null, c.slug); continue; }
     assert.ok(g, c.slug);
     assert.equal(g.gap, Math.max(0, Math.round(getCostMidpoint(c.costDetail) - g.beca)), c.slug);
     if (c.programType === "erasmus") {

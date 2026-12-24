@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { useLocation, useNavigate } from "react-router";
 import { useIsoLayoutEffect } from "./useIsoLayoutEffect";
 import { getUniversityEntry } from "../data/universities/registry";
+import { isSicueSlug } from "../lib/cities";
 import { buildUniversityView, getCampus, getDegreeName, isBilateralOnly, isStudyRelation } from "../lib/universities";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -17,7 +18,9 @@ import { buildUniversityView, getCampus, getDegreeName, isBilateralOnly, isStudy
 // prerenderizado— y lo guardado se aplica en un layout effect, antes de pintar:
 // así se hidrata sin desajustes y la URL no cambia lo que se prerenderiza.
 // Sin universidad elegida, `filtering` es false y nada filtra ni añade
-// distintivos: la web queda exactamente como sin este modo.
+// distintivos: la web queda exactamente como sin este modo. Los destinos SICUE
+// (España) solo salen si tu universidad tiene convenio allí, también con «Ver
+// todos»; sin universidad, solo con el filtro «España (SICUE)».
 //
 // Invitación «¿Eres de…?»: se puede cerrar y no vuelve en la sesión
 // (sessionStorage). El HTML prerenderizado la trae siempre; para que no
@@ -52,7 +55,7 @@ const OFF = {
   setDegree: () => {},
   setCampus: () => {},
   clear: () => {},
-  isIncluded: () => true,
+  isIncluded: (slug) => !isSicueSlug(slug),
   placesFor: () => [],
   allPlacesFor: () => [],
   otherPlacesFor: () => [],
@@ -226,7 +229,7 @@ export function UniversityProvider({ children }) {
     const filtering = active && !showAll;
     const inCity = (slug) => (data?.relations ?? []).filter((r) => mapping?.[r.relationId] === slug);
     const studyIn = (slug) => inCity(slug).filter((r) => isStudyRelation(r, entry));
-    const isIncluded = (slug) => !filtering || view.slugs.has(slug);
+    const isIncluded = (slug) => (filtering || isSicueSlug(slug) ? Boolean(view?.slugs.has(slug)) : true);
     // ¿Tu universidad solo tiene convenio bilateral en esa ciudad (para tu
     // grado, o para cualquiera si el tuyo no sale)? No se promete beca Erasmus+.
     const bilateralOnly = (slug) => isBilateralOnly(view?.bySlug.get(slug) ?? studyIn(slug));

@@ -41,7 +41,9 @@ const WANT_SHOTS = process.argv.includes("--capturas");
 const PAGES = [
   { name: "home", path: "/" },
   { name: "home (todos los destinos)", path: "/?ver=todo" },
+  { name: "home (España, SICUE)", path: "/?region=sicue" },
   { name: "ficha (Trento)", path: "/city/trento" },
+  { name: "ficha SICUE (Bilbao)", path: "/city/bilbao" },
   { name: "comparador", path: "/comparar" },
   { name: "City Match", path: "/city-match" },
   { name: "beca", path: "/beca-erasmus" },
@@ -293,7 +295,8 @@ async function main() {
   const failures = [];
   let checks = 0;
 
-  for (const state of STATES) {
+  // Con y sin universidad, a la vez: cada pasada tiene su propio contexto.
+  await Promise.all(STATES.map(async (state) => {
     for (const width of WIDTHS) {
       const height = width < 768 ? 780 : 900;
       const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce", deviceScaleFactor: 1 });
@@ -404,7 +407,7 @@ async function main() {
       }
       await context.close();
     }
-  }
+  }));
 
   await browser.close();
   server.close();

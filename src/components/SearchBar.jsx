@@ -28,9 +28,9 @@ export default function SearchBar({ light = false, withUniversity = false }) {
   const mobile = useIsMobile();
   const max = mobile ? MAX_SUGGESTIONS.mobile : MAX_SUGGESTIONS.desktop;
 
-  // Modo «Mi universidad»: con universidad elegida, solo tus destinos.
-  const uni = useUniversity();
-  const include = uni.filtering ? uni.isIncluded : null;
+  // Modo «Mi universidad»: con universidad elegida, solo tus destinos. Las
+  // ciudades SICUE solo salen si tu universidad tiene convenio allí.
+  const { isIncluded: include } = useUniversity();
 
   const suggestions = searchCities(query, max, include);
   // Con algo escrito la lista sale siempre: sin resultados, lo dice.

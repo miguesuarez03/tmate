@@ -10,7 +10,7 @@ const TIP_COLORS = [
   { bg: "#FDE0F0", accent: "#DB2777", text: "#0F1E2D", Icon: IconFiesta },
 ];
 
-export default function TipsSection({ tips = [], cityName }) {
+export default function TipsSection({ tips = [], cityName, sicue = false }) {
   if (!tips.length) return null;
   return (
     <section className={styles.tips}>
@@ -18,7 +18,7 @@ export default function TipsSection({ tips = [], cityName }) {
         <div className={styles.header}>
           <p className={styles.eyebrow}>Consejos exclusivos</p>
           <h2 className={styles.title}>Tips insider para {cityName}</h2>
-          <p className={styles.sub}>Lo que los Erasmus desearían haber sabido antes de llegar</p>
+          <p className={styles.sub}>{sicue ? "Lo que conviene saber antes de llegar" : "Lo que los Erasmus desearían haber sabido antes de llegar"}</p>
         </div>
 
         <div className={styles.grid}>

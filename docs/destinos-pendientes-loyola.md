@@ -2,34 +2,32 @@
 
 Generado por `scripts/match-university-cities.mjs` a partir de `src/data/universities/loyola.json` (portal de movilidad, extraído el 2026-11-13). No editar a mano: vuelve a lanzar `npm run universities:match`.
 
-Es la cola de trabajo para añadir fichas: 0 ciudades con 0 convenios de estudios (de 418 fuera de España) que todavía no casan con ninguna ciudad de MAbroad (mismo país y nombre/alias, o universidad a ≤ 15 km). Ordenadas por número de convenios. No cuentan los destinos en España (SICUE) ni los de otros programas (MAGIS (red jesuita)): van aparte, al final. Las coordenadas son las de la primera universidad de cada ciudad en el portal (algunas son aproximadas).
+Es la cola de trabajo para añadir fichas: 11 ciudades con 44 convenios de estudios (de 462) que todavía no casan con ninguna ciudad de MAbroad (mismo país y nombre/alias, o universidad a ≤ 15 km). Ordenadas por número de convenios. No cuentan los de otros programas (MAGIS (red jesuita)): van aparte, al final. Las coordenadas son las de la primera universidad de cada ciudad en el portal (algunas son aproximadas).
 
 | # | Ciudad | País | Convenios | Coordenadas (lat, lng) | Universidades |
 |---|---|---|---|---|---|
-
-## Destinos en España (SICUE): fuera por ahora
-
-MAbroad todavía no tiene fichas de ciudades españolas. En «Mi universidad» salen agrupados como «Destinos en España (SICUE): próximamente», sin ficha: 9 ciudades con 47 convenios.
-
-| Ciudad | Convenios | Universidades |
-|---|---|---|
-| Bilbao | 13 | Escuela Universitaria Begoñako Andra Mari BAM - Deusto (2); Universidad de Deusto (11) |
-| Salamanca | 11 | Universidad de Salamanca (9); Universidad Pontificia de Salamanca (2) |
-| Madrid | 7 | Universidad Carlos III de Madrid; Universidad Francisco de Vitoria; Universidad Pontificia Comillas, Madrid (5) |
-| Barcelona | 6 | IQS (Universitat Ramon Llull) (6) |
-| Palma | 3 | Comillas - Centro de Estudios Superiores Alberta Giménez CESAG (Campus Palma de Mallorca) (3) |
-| Badajoz | 2 | Universidad de Extremadura (2) |
-| Burgos | 2 | Universidad de Burgos (2) |
-| Jaén | 2 | Universidad de Jaén - Centro Universitario Sagrada Familia-Úbeda (2) |
-| Gerona | 1 | Universitat de Girona |
+| 1 | Bilbao | España | 10 | 43.2620, -2.9350 | Escuela Universitaria Begoñako Andra Mari BAM - Deusto (2); Universidad de Deusto (8) |
+| 2 | Salamanca | España | 10 | 40.9615, -5.6670 | Universidad de Salamanca (8); Universidad Pontificia de Salamanca (2) |
+| 3 | Madrid | España | 6 | 40.3336, -3.7664 | Universidad Carlos III de Madrid; Universidad Francisco de Vitoria; Universidad Pontificia Comillas, Madrid (4) |
+| 4 | Barcelona | España | 5 | 41.4113, 2.1313 | IQS (Universitat Ramon Llull) (5) |
+| 5 | Palma | España | 3 | 39.5900, 2.6460 | Comillas - Centro de Estudios Superiores Alberta Giménez CESAG (Campus Palma de Mallorca) (3) |
+| 6 | Burgos | España | 2 | 42.3406, -3.7277 | Universidad de Burgos (2) |
+| 7 | Cáceres | España | 2 | 39.4753, -6.3724 | Universidad de Extremadura (2) |
+| 8 | San Sebastián | España | 2 | 43.3183, -1.9812 | Universidad de Deusto (2) |
+| 9 | Úbeda | España | 2 | 38.0134, -3.3705 | Universidad de Jaén - Centro Universitario Sagrada Familia-Úbeda (2) |
+| 10 | Gerona | España | 1 | 41.9858, 2.8273 | Universitat de Girona |
+| 11 | Zamora | España | 1 | 41.5033, -5.7446 | Universidad de Salamanca |
 
 ## Otros programas (MAGIS (red jesuita)): no cuentan
 
-No son intercambios de estudios de un cuatrimestre o un curso: en la web van plegados y fuera de los totales, así que no piden ficha. Sin ficha: 10 ciudades con 10 convenios.
+No son intercambios de estudios de un cuatrimestre o un curso: en la web van plegados y fuera de los totales, así que no piden ficha. Sin ficha: 13 ciudades con 13 convenios.
 
 | Ciudad | País | Convenios | Universidades |
 |---|---|---|---|
 | Pekín | China | 1 | The Beijing Center |
+| Barcelona | España | 1 | IQS (Universitat Ramon Llull) |
+| Bilbao | España | 1 | Universidad de Deusto |
+| Madrid | España | 1 | Universidad Pontificia Comillas, Madrid |
 | Denver | Estados Unidos | 1 | Regis University |
 | Kansas City | Estados Unidos | 1 | Rockhurst University |
 | Scranton | Estados Unidos | 1 | University of Scranton |

@@ -175,8 +175,7 @@ function groupByCity(relations) {
 /**
  * Convenios de la universidad que valen para el grado:
  *   · bySlug    convenios de estudios en ciudades con ficha
- *   · pending   de estudios, fuera de España, en ciudades sin ficha
- *   · domestic  de estudios en España (SICUE): «próximamente», sin ficha
+ *   · pending   de estudios, en ciudades sin ficha
  *   · other     de programas que no son de estudios (MAGIS…), agrupados por
  *               tipo; no cuentan en contadores, mapa, comparador ni City Match
  * @param {any} data      <id>.json
@@ -203,11 +202,7 @@ export function buildUniversityView(data, mapping, degreeId, entry = null) {
       unmatched.push(rel);
     }
   }
-  const groups = groupByCity(unmatched);
-  // España (sobre todo SICUE) queda fuera de MAbroad por ahora: no son
-  // «fichas en preparación», sino un bloque aparte «próximamente».
-  const pending = groups.filter((g) => !isDomesticGroup(g));
-  const domestic = groups.filter(isDomesticGroup);
+  const pending = groupByCity(unmatched);
   const other = [...otherByType.entries()].map(([type, relations]) => ({
     type,
     label: getAgreementLabel(type),
@@ -215,15 +210,7 @@ export function buildUniversityView(data, mapping, degreeId, entry = null) {
     relations,
     groups: groupByCity(relations),
   }));
-  return { bySlug, slugs: new Set(bySlug.keys()), pending, domestic, other };
-}
-
-/** País de los destinos nacionales (SICUE): MAbroad todavía no tiene fichas en España. */
-export const DOMESTIC_COUNTRY_CODE = "ES";
-
-/** ¿El grupo de convenios es de una ciudad española? */
-export function isDomesticGroup(group) {
-  return group.relations.some((r) => r.countryCode === DOMESTIC_COUNTRY_CODE);
+  return { bySlug, slugs: new Set(bySlug.keys()), pending, other };
 }
 
 /** Resumen para el distintivo de una tarjeta: nº de convenios y tipos. */
@@ -547,9 +534,8 @@ export function getUniversityShareUrl(origin, uniId, degreeId, cities = []) {
 // prerenderizado sin cargar el <id>.json completo (≈ 650 kB):
 //   · en la ficha de cada ciudad (generated/cities/<slug>.js), sus convenios
 //     con lo que pinta la tarjeta (idioma, coste, observaciones ya separadas);
-//   · en generated/universities/<id>.js, todos sus convenios fuera de España en
-//     versión ligera, para /universidades/<id>.
-// Los de España (SICUE) no salen en ninguna de las dos.
+//   · en generated/universities/<id>.js, todos sus convenios en versión
+//     ligera, para /universidades/<id>.
 
 /** Quita los campos vacíos (los chunks van al navegador). */
 function compact(obj) {
@@ -586,7 +572,7 @@ export function buildCityAgreements(universities) {
     const bySlug = {};
     for (const rel of data.relations) {
       const slug = mapping[rel.relationId];
-      if (!slug || rel.countryCode === DOMESTIC_COUNTRY_CODE) continue;
+      if (!slug) continue;
       const b = (bySlug[slug] ??= { study: [], other: [] });
       (isStudyRelation(rel, entry) ? b.study : b.other).push(cardRelation(rel, notes));
     }
@@ -615,13 +601,12 @@ export function countAgreements(relations) {
 }
 
 /**
- * Datos de /universidades/<id>: convenios fuera de España, ligeros.
+ * Datos de /universidades/<id>: todos sus convenios, ligeros.
  * @param {{ entry: any, data: any, mapping: Record<string, string | null> }} u
  * @param {Record<string, string>} [cityNames]  slug → nombre en MAbroad
  */
 export function buildUniversityPageData({ entry, data, mapping }, cityNames = {}) {
   const relations = data.relations
-    .filter((rel) => rel.countryCode !== DOMESTIC_COUNTRY_CODE)
     .map((rel) => {
       const slug = mapping[rel.relationId] ?? null;
       const language = cleanPortalText(rel.languageRequirement);
@@ -746,10 +731,10 @@ export function getUniversityPath(id) {
   return `/universidades/${id}`;
 }
 
-/** Tipos de convenio de estudios fuera de España, en texto («Erasmus+ y convenios bilaterales»). */
+/** Tipos de convenio de estudios, en texto («Erasmus+, convenios bilaterales y SICUE»). */
 function studyTypesText(page) {
   const types = [...new Set((page?.relations ?? []).filter((r) => r.study).map((r) => r.agreementType))];
-  const PLURAL = { "Erasmus-SMS": "Erasmus+", "Bilateral studies": "convenios bilaterales" };
+  const PLURAL = { "Erasmus-SMS": "Erasmus+", "Bilateral studies": "convenios bilaterales", SICUE: "SICUE, dentro de España" };
   const names = types.map((t) => PLURAL[t] ?? page.agreementTypes?.[t] ?? t);
   return names.length > 1 ? `${names.slice(0, -1).join(", ")} y ${names.at(-1)}` : names[0] ?? "";
 }
@@ -769,7 +754,7 @@ export function getUniversityFaqs(entry, page) {
   const faqs = [
     {
       q: `¿Cuántos convenios de intercambio tiene la ${entry.name}?`,
-      a: `Según su portal de movilidad (datos del ${date}), tiene ${formatTotals(t)} fuera de España (${studyTypesText(page)}), para estudiar un cuatrimestre o un curso. No se cuentan los destinos en España (SICUE)${others.length ? ` ni los de otros programas (${others.join(", ")})` : ""}.`,
+      a: `Según su portal de movilidad (datos del ${date}), tiene ${formatTotals(t)} (${studyTypesText(page)}), para estudiar un cuatrimestre o un curso.${others.length ? ` No se cuentan los de otros programas (${others.join(", ")}).` : ""}`,
       source: page.source,
     },
     {

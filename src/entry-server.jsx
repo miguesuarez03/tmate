@@ -120,9 +120,9 @@ const STATIC_PAGE_META = {
     jsonLd: BECA_JSON_LD,
   },
   "/tipos-de-intercambio": {
-    title: "Tipos de intercambio: Erasmus+, UK y Suiza | MAbroad",
+    title: "Tipos de intercambio: Erasmus+, UK, Suiza y SICUE | MAbroad",
     description:
-      "Erasmus+, Reino Unido y Suiza explicados con detalle: qué es cada programa, si necesitas visado y cómo funciona la financiación en cada caso.",
+      "Erasmus+, Reino Unido, Suiza y SICUE explicados con detalle: qué es cada programa, si necesitas visado y cómo funciona la financiación en cada caso.",
     changefreq: "monthly",
     priority: 0.6,
   },

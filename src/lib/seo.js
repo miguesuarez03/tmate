@@ -305,7 +305,7 @@ export function getCityJsonLd(city) {
     "@context": "https://schema.org",
     "@type": "TouristDestination",
     name: `${city.name}, ${city.country}`,
-    description: city.phrase || `Guía Erasmus de ${city.name}: coste de vida, vida social, seguridad y más.`,
+    description: city.phrase || `Guía de ${city.name}: coste de vida, vida social, seguridad y más.`,
     url: `${SITE_URL}/city/${city.slug}`,
     ...(city.heroImg || city.img ? { image: getCityOgImage(city) } : {}),
     containedInPlace: {

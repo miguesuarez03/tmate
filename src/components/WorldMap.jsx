@@ -68,7 +68,6 @@ const VIBE_FILTERS = [
   { key: "barato",   label: "Barato",   Icon: IconBeca, desc: "Coste de vida bajo" },
 ];
 
-const ALL_COUNTRIES = ["Todos", ...MAP_COUNTRY_LIST.map(c => c.name)];
 
 // ─── HELPERS ──────────────────────────────────────────────────────────────────
 const scoreColor = (score) => getScoreLevel(score).color;
@@ -125,6 +124,10 @@ export default function WorldMap() {
   const [vibeFilter, setVibeFilter] = useSessionState("mapa:filtro", null); // null | "fiesta"|"cultura"|"economia"|"dinero"
   const containerRef              = useRef(null);
   const uni                       = useUniversity();
+
+  // País con algún destino que se vea: España (SICUE) solo sale si tu
+  // universidad tiene convenio allí.
+  const hasCities = (name) => CITIES.some(c => c.country === name && uni.isIncluded(c.slug));
 
   const handleMoveEnd = useCallback(pos => setPosition(pos), []);
 
@@ -183,8 +186,9 @@ export default function WorldMap() {
             value={country}
             onChange={e => setCountry(e.target.value)}
           >
-            {ALL_COUNTRIES.map(c => (
-              <option key={c} value={c}>{c}</option>
+            <option value="Todos">Todos</option>
+            {MAP_COUNTRY_LIST.filter(c => c.name !== "España" || hasCities(c.name)).map(c => (
+              <option key={c.name} value={c.name}>{c.name}</option>
             ))}
           </select>
         </div>
@@ -253,7 +257,7 @@ export default function WorldMap() {
             {MAP_COUNTRY_LIST.map(c => {
               // Modo «Mi universidad»: sin bandera ni nombre en los países
               // donde no tienes destinos con tu grado.
-              if (uni.filtering && !CITIES.some(city => city.country === c.name && uni.isIncluded(city.slug))) return null;
+              if (!hasCities(c.name)) return null;
               const base = 1 / zoom;
               const fontSize = Math.max(4, Math.min(10, base * 10));
               const emojiSize = Math.max(7, Math.min(18, base * 16));

@@ -1030,7 +1030,7 @@ export default function CityMatchPage() {
               <ul className={styles.introFacts}>
                 <li><strong>{CITY_MATCH_QUESTION_COUNT}</strong><span>preguntas</span></li>
                 <li><strong>~2</strong><span>minutos</span></li>
-                <li><strong>{uni.filtering ? MATCH_CITIES.filter((c) => uni.isIncluded(c.slug)).length : MATCH_CITIES.length}</strong><span>destinos</span></li>
+                <li><strong>{MATCH_CITIES.filter((c) => uni.isIncluded(c.slug)).length}</strong><span>destinos</span></li>
               </ul>
               {/* Modo «Mi universidad»: invitación o aviso del filtro. */}
               <UniversityInvite className={styles.uniInvite} />

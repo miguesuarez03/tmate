@@ -1,6 +1,7 @@
 import Link from "../components/Link";
 import { Navbar, Footer, SectionLabel } from "../components/Layout";
-import { IconGlobo, IconBeca, IconDocumento, IconMaleta, IconViajes } from "../components/icons";
+import { IconGlobo, IconBeca, IconDocumento, IconMaleta, IconPin, IconViajes } from "../components/icons";
+import { SICUE } from "../data/sicue";
 import { useSEO } from "../hooks/useSEO";
 import styles from "./TiposDeIntercambioPage.module.css";
 
@@ -48,6 +49,22 @@ const PROGRAM_TYPES = [
     financing: "En el curso 2027-28, beca Erasmus+ si tu plaza es Erasmus+: la convocatoria 2027 del SEPIE pone a Suiza en el grupo 1 (entre 350 y 674 € al mes, según tu universidad). En el curso 2026-27, o si tu plaza es un convenio bilateral, no cuentes con ella: Suiza suele compensar con sus propias ayudas, a veces gestionadas por la universidad de destino, y algunas universidades españolas usan fondos Erasmus+ para países no asociados. Pregunta en tu oficina de relaciones internacionales.",
   },
   {
+    // Fuentes: src/data/sicue.js (Crue, BOE y Ministerio de Ciencia).
+    id: "sicue",
+    Icon: IconPin,
+    color: "#B45309",
+    title: "España",
+    tag: "SICUE",
+    what: `El intercambio entre universidades españolas: estudias medio curso o un curso entero en otra universidad y te cuenta en tu grado, según el acuerdo académico que firmas antes de irte. Se pide en tu universidad: para el curso ${SICUE.course}, el plazo nacional es ${SICUE.window}. Hay que tener superados al menos 45 créditos y estar matriculado en otros 30, y tu universidad puede pedir más.`,
+    visa: "No necesitas ninguno: no sales de España.",
+    financing: "No lleva beca Erasmus+. La ayuda estatal es la beca Luisa de Medrano: en el curso 2026-27 da 900 € al mes a quien tiene plaza SICUE y al menos 60 créditos superados, con un número limitado de ayudas. Sus bases piden estar matriculado en una universidad española, sin distinguir entre públicas y privadas. La convocatoria del curso 2027-28 todavía no ha salido: no cuentes con ella hasta que se publique.",
+    links: [
+      { label: "Convocatoria SICUE 2027-28 (Crue)", url: SICUE.callUrl },
+      { label: "Bases de la beca Luisa de Medrano (BOE)", url: SICUE.medranoUrl },
+      { label: "Convocatoria 2026-27 de la beca (Ministerio de Ciencia)", url: SICUE.medranoCallUrl },
+    ],
+  },
+  {
     id: "international",
     Icon: IconViajes,
     color: "#2F5073",
@@ -64,8 +81,8 @@ const PROGRAM_TYPES = [
 export default function TiposDeIntercambioPage() {
 
   useSEO({
-    title: "Tipos de intercambio: Erasmus+, UK y Suiza | MAbroad",
-    description: "Erasmus+, Reino Unido y Suiza explicados con detalle: qué es cada programa, si necesitas visado y cómo funciona la financiación en cada caso.",
+    title: "Tipos de intercambio: Erasmus+, UK, Suiza y SICUE | MAbroad",
+    description: "Erasmus+, Reino Unido, Suiza y SICUE explicados con detalle: qué es cada programa, si necesitas visado y cómo funciona la financiación en cada caso.",
   });
 
   return (
@@ -86,7 +103,7 @@ export default function TiposDeIntercambioPage() {
       <section className={styles.section}>
         <div className={styles.grid}>
           {PROGRAM_TYPES.map((p) => (
-            <div key={p.id} className={styles.card} style={{ "--accent": p.color }}>
+            <div key={p.id} id={p.id} className={styles.card} style={{ "--accent": p.color }}>
               <div className={styles.cardHead}>
                 <span className={styles.cardIcon} style={{ background: p.color }}>
                   <p.Icon size={24} />
@@ -112,6 +129,13 @@ export default function TiposDeIntercambioPage() {
                   <IconBeca size={16} /> Financiación
                 </h3>
                 <p className={styles.cardBlockText}>{p.financing}</p>
+                {p.links && (
+                  <ul className={styles.cardLinks}>
+                    {p.links.map((l) => (
+                      <li key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer">{l.label} ↗</a></li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </div>
           ))}

@@ -6,7 +6,7 @@ import { IconUniversidad, IconEdificio, IconGlobo, IconManos, IconAmigos, IconLi
 import { useSEO } from "../hooks/useSEO";
 import { useStoredState } from "../hooks/useStoredState";
 import { useCityDetails } from "../hooks/useCityDetail";
-import { getAllCities, isErasmusEligible } from "../lib/cities";
+import { getAllCities, getAbroadCities, isErasmusEligible } from "../lib/cities";
 import SearchableInput from "../components/SearchableInput";
 import styles from "./LearningAgreementPage.module.css";
 import { CONTACT_EMAIL } from "../data/contact";
@@ -291,8 +291,9 @@ function Checklist() {
 }
 
 // Destinos del formulario, por orden alfabético, para el buscador de ciudad
-// (antes un <select> con las 150 en el orden del fichero de datos).
-const WIZARD_CITY_OPTIONS = [...ALL_CITIES]
+// (antes un <select> con las 150 en el orden del fichero de datos). Sin las
+// SICUE: en España se firma un «acuerdo académico», no un Learning Agreement.
+const WIZARD_CITY_OPTIONS = getAbroadCities()
   .sort((a, b) => a.name.localeCompare(b.name, "es"))
   .map((c) => ({ value: c.slug, label: c.name, sublabel: c.country, emoji: c.emoji }));
 
@@ -645,7 +646,7 @@ function LAWizard() {
                   la universidad: la lista depende de la ciudad. */}
               <div className={styles.wizardLabel}>
                 <label htmlFor="la-ciudad-destino">Ciudad de destino</label>
-                <span className={styles.wizardHint}>Escribe para buscar entre los {ALL_CITIES.length} destinos y elige uno de la lista.</span>
+                <span className={styles.wizardHint}>Escribe para buscar entre los {WIZARD_CITY_OPTIONS.length} destinos y elige uno de la lista.</span>
                 <SearchableInput
                   value={destinoCity?.name || ""}
                   onChange={(text) => {

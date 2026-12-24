@@ -11,6 +11,9 @@
 // Si hay varias candidatas gana la coincidencia de nombre y, si no, la más
 // cercana.
 //
+// Antes se corrige la ciudad de los convenios que el portal sitúa en la sede y
+// no en su campus (<id>.campus.json).
+//
 // Escribe:
 //   · src/data/universities/<id>.cities.json  { relationId: citySlug | null }
 //   · docs/destinos-pendientes-<id>.md         ciudades SIN ficha, ordenadas
@@ -21,12 +24,13 @@
 //      node --import ./tests/resolve-hook.mjs scripts/match-university-cities.mjs loyola
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { CITIES } from "../src/data/cities.js";
 import { CITY_COORDS } from "../src/lib/cityCoords.js";
 import { UNIVERSITY_REGISTRY } from "../src/data/universities/registry.js";
+import { applyCampus } from "../src/lib/universityCampus.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const MAX_KM = 15;
@@ -108,27 +112,25 @@ function groupPending(relations) {
 const unisText = (r) => [...r.universities.entries()].map(([u, n]) => (n > 1 ? `${u} (${n})` : u)).join("; ").replace(/\|/g, "/");
 
 function pendingMarkdown(data, mapping, entry) {
-  // La cola solo cuenta convenios de estudios fuera de España. España (SICUE)
-  // y los programas que no son de estudios (MAGIS…) van en listas aparte que
-  // no cuentan (igual que en la web, ver lib/universities.js).
+  // La cola cuenta los convenios de estudios, España (SICUE) incluida. Los
+  // programas que no son de estudios (MAGIS…) van en una lista aparte que no
+  // cuenta (igual que en la web, ver lib/universities.js).
   const isStudy = (rel) => !entry.studyAgreementTypes || entry.studyAgreementTypes.includes(rel.agreementType);
   const unmatched = data.relations.filter((rel) => !mapping[rel.relationId]);
-  const abroadOther = unmatched.filter((r) => r.countryCode !== "ES" && !isStudy(r));
-  const rows = groupPending(unmatched.filter((r) => r.countryCode !== "ES" && isStudy(r)));
-  const domestic = groupPending(unmatched.filter((r) => r.countryCode === "ES"));
-  const other = groupPending(abroadOther);
-  const otherTypes = [...new Set(abroadOther.map((r) => data.agreementTypes?.[r.agreementType] ?? r.agreementType))];
+  const otherRels = unmatched.filter((r) => !isStudy(r));
+  const rows = groupPending(unmatched.filter(isStudy));
+  const other = groupPending(otherRels);
+  const otherTypes = [...new Set(otherRels.map((r) => data.agreementTypes?.[r.agreementType] ?? r.agreementType))];
   const total = rows.reduce((n, r) => n + r.count, 0);
-  const domesticTotal = domestic.reduce((n, r) => n + r.count, 0);
-  const otherTotal = abroadOther.length;
-  const studyAbroad = data.relations.filter((r) => r.countryCode !== "ES" && isStudy(r)).length;
+  const otherTotal = otherRels.length;
+  const studyTotal = data.relations.filter(isStudy).length;
   const fmt = (n) => n.toFixed(4);
   const lines = [
     `# Destinos de ${data.university.name} sin ficha en MAbroad`,
     "",
     `Generado por \`scripts/match-university-cities.mjs\` a partir de \`src/data/universities/${data.university.id}.json\` (portal de movilidad, extraído el ${data.university.extractedAt}). No editar a mano: vuelve a lanzar \`npm run universities:match\`.`,
     "",
-    `Es la cola de trabajo para añadir fichas: ${rows.length} ciudades con ${total} convenios de estudios (de ${studyAbroad} fuera de España) que todavía no casan con ninguna ciudad de MAbroad (mismo país y nombre/alias, o universidad a ≤ ${MAX_KM} km). Ordenadas por número de convenios. No cuentan los destinos en España (SICUE) ni los de otros programas${otherTypes.length ? ` (${otherTypes.join(", ")})` : ""}: van aparte, al final. Las coordenadas son las de la primera universidad de cada ciudad en el portal (algunas son aproximadas).`,
+    `Es la cola de trabajo para añadir fichas: ${rows.length} ciudades con ${total} convenios de estudios (de ${studyTotal}) que todavía no casan con ninguna ciudad de MAbroad (mismo país y nombre/alias, o universidad a ≤ ${MAX_KM} km). Ordenadas por número de convenios. No cuentan los de otros programas${otherTypes.length ? ` (${otherTypes.join(", ")})` : ""}: van aparte, al final. Las coordenadas son las de la primera universidad de cada ciudad en el portal (algunas son aproximadas).`,
     "",
     "| # | Ciudad | País | Convenios | Coordenadas (lat, lng) | Universidades |",
     "|---|---|---|---|---|---|",
@@ -138,18 +140,6 @@ function pendingMarkdown(data, mapping, entry) {
     }),
     "",
   ];
-  if (domestic.length) {
-    lines.push(
-      "## Destinos en España (SICUE): fuera por ahora",
-      "",
-      `MAbroad todavía no tiene fichas de ciudades españolas. En «Mi universidad» salen agrupados como «Destinos en España (SICUE): próximamente», sin ficha: ${domestic.length} ciudades con ${domesticTotal} convenios.`,
-      "",
-      "| Ciudad | Convenios | Universidades |",
-      "|---|---|---|",
-      ...domestic.map((r) => `| ${r.city} | ${r.count} | ${unisText(r)} |`),
-      "",
-    );
-  }
   if (other.length) {
     lines.push(
       `## Otros programas (${otherTypes.join(", ")}): no cuentan`,
@@ -164,14 +154,19 @@ function pendingMarkdown(data, mapping, entry) {
   }
   return {
     md: lines.join("\n"), cities: rows.length, relations: total,
-    domesticCities: domestic.length, domesticRelations: domesticTotal, otherCities: other.length, otherRelations: otherTotal,
+    otherCities: other.length, otherRelations: otherTotal,
   };
 }
 
 function run(id) {
   const entry = UNIVERSITY_REGISTRY.find((u) => u.id === id);
   if (!entry) throw new Error(`Universidad desconocida: ${id}`);
-  const data = JSON.parse(readFileSync(join(ROOT, "src/data/universities", entry.file), "utf8"));
+  const dir = join(ROOT, "src/data/universities");
+  const campus = join(dir, `${id}.campus.json`);
+  const data = applyCampus(
+    JSON.parse(readFileSync(join(dir, entry.file), "utf8")),
+    existsSync(campus) ? JSON.parse(readFileSync(campus, "utf8")) : null
+  );
   const mapping = {};
   for (const rel of data.relations) mapping[rel.relationId] = matchRelation(rel);
   writeFileSync(join(ROOT, "src/data/universities", `${id}.cities.json`), `${JSON.stringify(mapping, null, 1)}\n`);
@@ -193,13 +188,13 @@ function run(id) {
     join(ROOT, "src/data/universities", `${id}.degrees.js`),
     `// Generado por scripts/match-university-cities.mjs a partir de ${entry.file} — no editar a mano.\nexport default ${JSON.stringify(degrees, null, 1)};\n`
   );
-  const { md, cities, relations, domesticCities, domesticRelations, otherCities, otherRelations } = pendingMarkdown(data, mapping, entry);
+  const { md, cities, relations, otherCities, otherRelations } = pendingMarkdown(data, mapping, entry);
   mkdirSync(join(ROOT, "docs"), { recursive: true });
   writeFileSync(join(ROOT, "docs", `destinos-pendientes-${id}.md`), md);
   const matched = Object.values(mapping).filter(Boolean);
   console.log(
     `${id}: ${matched.length}/${data.relations.length} convenios casan con ${new Set(matched).size} ciudades de MAbroad; ` +
-      `quedan ${relations} convenios de estudios internacionales en ${cities} ciudades sin ficha; aparte, ${domesticRelations} en ${domesticCities} ciudades de España (SICUE) y ${otherRelations} de otros programas en ${otherCities} ciudades ` +
+      `quedan ${relations} convenios de estudios en ${cities} ciudades sin ficha; aparte, ${otherRelations} de otros programas en ${otherCities} ciudades ` +
       `(docs/destinos-pendientes-${id}.md).`
   );
 }

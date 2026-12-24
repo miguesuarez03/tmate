@@ -91,15 +91,15 @@
 .extraFold[open] > summary { margin-bottom: 8px; }
 .extraNote { margin: 0 0 8px; font-size: 13px; }
 
-/* ── Listas de ciudades (España, otros programas) ── */
-.domesticList { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
-.domesticItem {
+/* ── Listas de ciudades (otros programas) ── */
+.placeList { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.placeItem {
   display: inline-flex; align-items: center; gap: 6px; min-width: 0;
   padding: 4px 10px; border-radius: var(--radius-full);
   border: 1px dashed var(--color-border); background: var(--color-white);
 }
-.domesticCity { font: 700 13px var(--font-body); color: var(--color-dark); }
-.domesticPlaces { font: 600 12px var(--font-body); color: var(--color-slate); }
+.placeCity { font: 700 13px var(--font-body); color: var(--color-dark); }
+.placeCount { font: 600 12px var(--font-body); color: var(--color-slate); }
 
 /* ── Ficha: convenios de intercambio ── */
 .places { padding: clamp(20px, 3vw, 32px) var(--section-px); background: var(--color-surface); scroll-margin-top: 72px; }

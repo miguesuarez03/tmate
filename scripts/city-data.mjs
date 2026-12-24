@@ -13,8 +13,8 @@
 //   · cities/<slug>.js   Ficha completa de UNA ciudad (datos + insights + los
 //                        convenios de cada universidad del registro allí). Se
 //                        carga con import() solo al abrir esa ciudad.
-//   · universities/<id>.js  Convenios de una universidad fuera de España, en
-//                        versión ligera, para /universidades/<id>.
+//   · universities/<id>.js  Convenios de una universidad, en versión ligera,
+//                        para /universidades/<id>.
 //   · universityIndex.js Cifras de cada universidad, para /universidades.
 //
 // Lo ejecuta el plugin de vite.config.js al empezar cada build y `vite dev`
@@ -39,6 +39,7 @@ import { COUNTRY_LANGUAGE, CITY_LANGUAGE_PENDING } from "../src/data/scoring/lan
 import * as BECA_DATA from "../src/data/becaGroups.js";
 import { UNIVERSITY_REGISTRY } from "../src/data/universities/registry.js";
 import { buildCityAgreements, buildUniversityPageData } from "../src/lib/universities.js";
+import { applyCampus } from "../src/lib/universityCampus.js";
 
 const HEADER = "// Generado por scripts/city-data.mjs a partir de src/data/ — no editar a mano.\n";
 
@@ -53,11 +54,12 @@ const INDEX_FIELDS = [
 function readUniversities() {
   const dir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "data", "universities");
   const read = (f) => JSON.parse(readFileSync(join(dir, f), "utf-8"));
+  const optional = (f) => (existsSync(join(dir, f)) ? read(f) : null);
   return UNIVERSITY_REGISTRY.map((entry) => ({
     entry,
-    data: read(entry.file),
+    data: applyCampus(read(entry.file), optional(`${entry.id}.campus.json`)),
     mapping: read(`${entry.id}.cities.json`),
-    notes: existsSync(join(dir, `${entry.id}.notes.json`)) ? read(`${entry.id}.notes.json`) : null,
+    notes: optional(`${entry.id}.notes.json`),
   }));
 }
 

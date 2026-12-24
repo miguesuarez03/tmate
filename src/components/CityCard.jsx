@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import Link from "./Link";
-import { isErasmusEligible, getErasmusTransition, getOverallScore } from "../lib/cities";
+import { isErasmusEligible, getErasmusTransition, getOverallScore, isSicue } from "../lib/cities";
 import ScoreRing from "./ScoreRing";
 import PhotoCredit from "./PhotoCredit";
 import Flag from "./Flag";
@@ -39,7 +39,8 @@ export default function CityCard({ city }) {
   // convenio bilateral, no se anuncia Erasmus+.
   const transition = getErasmusTransition(city);
   const eligible = isErasmusEligible(city) && !uni.bilateralOnly(city.slug);
-  const programTag = !eligible || Boolean(transition);
+  // SICUE: con convenio de tu universidad ya lo dice su etiqueta («… · SICUE»).
+  const programTag = isSicue(city) ? places.length === 0 : !eligible || Boolean(transition);
 
   // Entrada suave al hacer scroll — una sola vez, con IntersectionObserver
   // en vez de un listener de scroll propio. prefers-reduced-motion ya se
@@ -100,7 +101,7 @@ export default function CityCard({ city }) {
         {/* Programa: destinos no-Erasmus y los que entran en Erasmus+ en 2027-28. */}
         {programTag && (
           <span className="city-card__tag city-card__tag--program">
-            {eligible ? "✅" : "🌍"} {eligible ? transition.label : "No Erasmus"}
+            {eligible ? "✅" : isSicue(city) ? "📍" : "🌍"} {eligible ? transition.label : isSicue(city) ? "SICUE" : "No Erasmus"}
           </span>
         )}
 

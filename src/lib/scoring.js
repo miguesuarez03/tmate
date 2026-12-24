@@ -219,14 +219,15 @@ export function computeScore(subs, weights = SCORING_WEIGHTS) {
 /**
  * Beca mensual de referencia y lo que falta para cubrir el coste medio.
  * Erasmus+: mínimo del SEPIE del grupo del país (Reino Unido: grupo estimado).
- * Fuera de Erasmus+: 0 €, porque no hay beca común.
+ * Fuera de Erasmus+: 0 €, porque no hay beca común. SICUE (España): null, no
+ * entra en este cálculo.
  * @param {{ programType: string, country: string }} city
  * @param {number} monthlyMid
  * @param {{ GROUP1: string[], GROUP2: string[], GROUP3: string[], SEPIE_NAMES: object, SEPIE_MIN_MONTHLY: object }} becaData
  * @returns {{ beca: number, gap: number, kind: "erasmus" | "none", group?: number } | null}
  */
 export function getBecaGap(city, monthlyMid, becaData) {
-  if (!isNum(monthlyMid) || monthlyMid <= 0) return null;
+  if (!isNum(monthlyMid) || monthlyMid <= 0 || city.programType === "sicue") return null;
   const { GROUP1, GROUP2, GROUP3, SEPIE_NAMES, SEPIE_MIN_MONTHLY } = becaData;
   const gap = (beca) => Math.max(0, Math.round(monthlyMid - beca));
   if (city.programType === "erasmus") {
