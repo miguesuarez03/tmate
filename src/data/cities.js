@@ -7388,7 +7388,7 @@ export const CITIES = [
       { name: "Gros", vibe: "Joven y surfero, junto a la playa de la Zurriola", price: "€€€" },
       { name: "Antiguo", vibe: "Al lado de la playa de Ondarreta", price: "€€€" },
     ],
-    tips: ["La tarjeta Mugi joven pide estar empadronado en Gipuzkoa; la ordinaria con tus datos, solo foto y DNI o NIE: cada viaje en Dbus sale a 0,59 € (tarifa de 2026)","Deusto no tiene residencia propia aquí: enlaza residencias colaboradoras y una plataforma para buscar piso","En la residencia Livensa Living, la habitación estándar cuesta 897 € al mes para el curso 2026-27; Deusto tiene descuento","Busca con tiempo: es una ciudad cara y con mucho turismo"],
+    tips: ["La tarjeta Mugi joven pide estar empadronado en Gipuzkoa; la ordinaria con tus datos, solo foto y DNI o NIE: en Dbus, los 20 primeros viajes del mes salen a 0,59 € y luego bajan (tarifa de 2026)","Deusto no tiene residencia propia aquí: enlaza residencias colaboradoras y una plataforma para buscar piso","En la residencia Livensa Living, la habitación estándar cuesta 897 € al mes para el curso 2026-27; Deusto tiene descuento","Busca con tiempo: es una ciudad cara y con mucho turismo"],
     experiences: ["sicue"],
   },
   {
