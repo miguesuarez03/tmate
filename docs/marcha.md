@@ -130,7 +130,7 @@ npm run universities:portal -- --escribir --febrero
 npm run universities:match
 ```
 
-Si no falta ningún convenio, el primer comando se niega a marcar nada.
+Si faltan menos de 10 convenios, el primer comando no marca nada: puede ser solo limpieza del portal. Si aun así es la lista de febrero, añade `--confirmar`.
 
 **Qué probar**
 
@@ -145,5 +145,8 @@ Si no falta ningún convenio, el primer comando se niega a marcar nada.
 
 **Dudas para Miguel**
 
-- **Búfalo:** el portal dice «1200-1600» al mes y «850» de alquiler, sin moneda. No lo uso. ¿Lo aclara la Oficina?
+- **Febrero:** la web de Loyola dice que su mapa ya está filtrado con los destinos disponibles para febrero, y también que en febrero faltan los que se agotan. Pero el mapa enseña hoy los mismos 502 convenios de noviembre. ¿Puede confirmar la Oficina si de verdad están todos libres? Si es así, ejecuta los dos comandos con `--confirmar`.
+- **Búfalo:** el portal dice «1200-1600» al mes y «850» de alquiler, sin moneda. Sale tal cual en el convenio, pero no lo uso en el coste de la ficha. ¿Lo aclara la Oficina?
 - **Chía (Colombia):** destino nuevo sin ficha, apuntado en `PROPUESTAS.md`.
+
+**Revisor**: una ronda sin nada grave y cinco menores, corregidos: el aviso de febrero, Palacký salía en dos filas, las notas sobre Búfalo, la barra «Comparar» tapaba el final del pie y `--febrero` se fiaba con un solo convenio de menos.

@@ -211,8 +211,8 @@ Software, Matemáticas y Farmacia). Nada de páginas casi iguales.
 
 1. **Chía (Colombia)**: destino nuevo de Loyola (Universidad de La Sabana, Psicología) sin ficha. Es el
    único convenio de estudios pendiente.
-2. **Búfalo (1541)**: el portal da ahora «1200-1600» y «850» sin moneda ni periodo. No se usa en la ficha;
-   preguntar a Loyola.
+2. **Búfalo (1541)**: el portal da ahora «1200-1600» y «850» sin moneda ni periodo. Sale tal cual en su
+   convenio, pero no en el coste de la ficha; preguntar a Loyola.
 
 ## Vistos en la tanda «textos falsos» (22/12/2026)
 

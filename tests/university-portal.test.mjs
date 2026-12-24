@@ -29,11 +29,13 @@ test("nunca borra un convenio y actualiza lo que cambia", () => {
   assert.deepEqual(report.errors, []);
 });
 
-test("febrero: marca los que siguen y no los que faltan; si no falta ninguno, se niega", () => {
-  const ok = mergePortal(base([rel("1"), rel("2", { february: true })]), [row("1")], { date, february: true });
+test("febrero: marca los que siguen y no los que faltan; si faltan pocos, se niega", () => {
+  const ok = mergePortal(base([rel("1"), rel("2", { february: true })]), [row("1")], { date, february: true, sure: true });
   assert.deepEqual(ok.data.relations.map((r) => r.february), [true, undefined]);
   assert.deepEqual(ok.report.errors, []);
-  assert.equal(mergePortal(base([rel("1")]), [row("1")], { date, february: true }).report.errors.length, 1);
+  assert.match(mergePortal(base([rel("1"), rel("2")]), [row("1")], { date, february: true }).report.errors.join(), /solo faltan 1/);
+  const many = Array.from({ length: 11 }, (_, n) => rel(String(n + 1)));
+  assert.deepEqual(mergePortal(base(many), [row("1")], { date, february: true }).report.errors, []);
   // Una pasada normal quita la marca del curso anterior.
   assert.equal(mergePortal(base([rel("1", { february: true })]), [row("1")], { date }).data.relations[0].february, undefined);
 });

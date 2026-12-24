@@ -212,7 +212,7 @@ export default function UniversityPage() {
   };
 
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page}${picked.length > 0 ? ` ${styles.pageWithBar}` : ""}`}>
       <Navbar />
 
       <header className={styles.hero}>
@@ -269,7 +269,7 @@ export default function UniversityPage() {
             <div className={styles.february}>
               <p>
                 <strong>Convocatoria de febrero.</strong> {february.text}{" "}
-                {!page.february && "El portal todavía no dice qué destinos quedan libres. "}
+                {!page.february && "La lista de esta página no distingue cuáles siguen libres. "}
                 <a href={february.source} target="_blank" rel="noopener noreferrer" className={styles.source}>Fuente ↗</a>
               </p>
               {page.february && (

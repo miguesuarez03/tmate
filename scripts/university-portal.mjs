@@ -12,8 +12,9 @@
 // Reglas:
 //   · Nunca borra un convenio: los que ya no salen se quedan como estaban.
 //   · Si la respuesta no es completa o no cuadra, no toca nada y sale con error.
-//   · `--febrero` se niega si no falta ningún convenio: la universidad dice que
-//     en la extraordinaria no abren todos, así que esa lista no es la de febrero.
+//   · `--febrero` se niega si faltan menos de 10 convenios: la universidad dice
+//     que en la extraordinaria no abren todos, y uno o dos menos puede ser solo
+//     limpieza. Si aun así es la lista de febrero, añade `--confirmar`.
 //   · No trae datos personales: los campos de KEEP están recortados a mano y se
 //     conservan, y si otro texto cambia y trae un correo, se para para revisarlo.
 //   · Deja fuera los convenios de personal («STA») y los de la propia universidad.
@@ -38,6 +39,8 @@ const FIELDS = {
 const KEEP = {
   loyola: { 236: ["notes"], 558: ["monthlyCost"], 562: ["monthlyCost"], 567: ["monthlyCost"], 1102: ["notes"] },
 };
+/** Con menos ausentes, la lista no parece la reducida de febrero. */
+const MIN_MISSING = 10;
 const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/;
 
 const ENTITIES = { "&amp;": "&", "&quot;": '"', "&#039;": "'", "&#39;": "'", "&lt;": "<", "&gt;": ">", "&nbsp;": " " };
@@ -81,7 +84,7 @@ export function learnDegrees(relations) {
  * @param {any[]} rows `labelvalue` del portal
  * @param {{ cities?: Record<string, string>, february?: boolean, date: string }} opts
  */
-export function mergePortal(data, rows, { cities = {}, february = false, date }) {
+export function mergePortal(data, rows, { cities = {}, february = false, sure = false, date }) {
   const report = { added: [], changed: [], missing: [], skipped: [], kept: [], errors: [] };
   const keep = KEEP[data.university.id] ?? {};
   const byId = new Map(rows.map((r) => [String(r.relation_id), r]));
@@ -177,8 +180,8 @@ export function mergePortal(data, rows, { cities = {}, february = false, date })
     relations.splice(after >= 0 ? after + 1 : first >= 0 ? first : relations.length, 0, rel);
   }
 
-  if (february && !report.missing.length) {
-    report.errors.push("--febrero: no falta ningún convenio, así que el portal todavía los enseña todos. No se marca nada.");
+  if (february && report.missing.length < MIN_MISSING && !sure) {
+    report.errors.push(`--febrero: solo faltan ${report.missing.length} convenios, así que no parece la lista de febrero. No se marca nada (si lo es, añade --confirmar).`);
   }
   return { data: { ...data, university: { ...data.university, extractedAt: date }, relations }, report };
 }
@@ -210,7 +213,7 @@ async function main() {
   const data = JSON.parse(text);
   const rows = await download(data.university.source);
   const date = new Date().toISOString().slice(0, 10);
-  const { data: next, report } = mergePortal(data, rows, { cities, february: args.includes("--febrero"), date });
+  const { data: next, report } = mergePortal(data, rows, { cities, february: args.includes("--febrero"), sure: args.includes("--confirmar"), date });
 
   const cut = (s) => (s == null ? "—" : String(s).replace(/\s+/g, " ").slice(0, 110));
   console.log(`${id}: ${rows.length} convenios en el portal; teníamos ${data.relations.length}.`);

@@ -1,5 +1,7 @@
 /* /universidades y /universidades/:id */
 .page { background: var(--color-white); min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+/* Hueco para que la barra «Comparar» no tape el final del pie. */
+.pageWithBar { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 
 .hero { background: var(--color-surface); padding: 120px var(--section-px) 40px; border-bottom: 1px solid var(--color-border); }
 .heroInner { max-width: 960px; margin: 0 auto; }
