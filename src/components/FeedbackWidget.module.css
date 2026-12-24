@@ -36,7 +36,7 @@
 .fabIcon { display: inline-flex; color: var(--color-primary); }
 
 /* Formato icono (44×44, nombre accesible en aria-label): en móvil siempre, y
-   en City Match / comparador / fichas también en desktop para no competir
+   en City Match / comparador / fichas / universidades también en desktop para no competir
    con el quiz, la barra de comparar ni las burbujas de la ficha. */
 .fabCompact { width: 44px; padding: 0; justify-content: center; }
 .fabCompact .fabLabel { display: none; }

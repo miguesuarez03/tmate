@@ -32,6 +32,11 @@
  * @property {string} url
  * @property {string} desc
  *
+ * @typedef {object} UniversityFebruary  convocatoria extraordinaria
+ * @property {string} text
+ * @property {string} source                 URL oficial donde se dice
+ * @property {string[]} secondSemesterOnly   países (ISO) solo para el segundo semestre
+ *
  * @typedef {object} UniversityEntry
  * @property {string} id         también es el valor de ?uni= en la URL
  * @property {string} name
@@ -41,7 +46,7 @@
  *   estudios (cuatrimestre o curso). Los demás (p. ej. MAGIS) van aparte, en
  *   «Otros programas», y no cuentan en contadores, mapa, comparador ni City Match.
  * @property {UniversityCampus[]} campuses
- * @property {{ office: string, facts: UniversityFact[], links: UniversityLink[] }} official
+ * @property {{ office: string, facts: UniversityFact[], links: UniversityLink[], february?: UniversityFebruary }} official
  *   Información oficial de movilidad saliente para el bloque «En <universidad>»
  *   de Proceso y Learning Agreement. Solo con fuente oficial.
  * @property {() => Promise<[any, any]>} load  [convenios, mapeo relationId → slug]
@@ -79,10 +84,17 @@ export const UNIVERSITY_REGISTRY = [
       office: "Oficina Internacional",
       facts: [
         { q: "¿Cómo se solicita el intercambio?", text: "La solicitud se presenta online, dentro del plazo de cada convocatoria.", source: LOYOLA_INTERCAMBIO },
-        { q: "¿Cuándo es la convocatoria?", text: "Hay una convocatoria ordinaria en otoño y una extraordinaria en febrero; en la extraordinaria no se ofrecen todos los destinos.", source: LOYOLA_INTERCAMBIO },
+        { q: "¿Cuándo es la convocatoria?", text: "Hay una convocatoria ordinaria en otoño y una extraordinaria en febrero, que en 2027 abre el 4 de febrero. En la extraordinaria no se ofrecen todos los destinos; la fecha de cierre está en la web de la universidad.", source: LOYOLA_INTERCAMBIO },
+        { q: "¿Puedo ir a Canadá, Estados Unidos, Japón o Australia con la convocatoria de febrero?", text: "Solo para el segundo semestre del curso siguiente: en la extraordinaria no se asignan estancias de primer semestre ni de curso completo en esos cuatro países.", source: LOYOLA_INTERCAMBIO },
         { q: "¿Qué nivel de idioma piden?", text: "Para destinos de países no hispanohablantes se pide como mínimo un B1 acreditado con certificado oficial; cada destino puede exigir un nivel más alto.", source: LOYOLA_INTERCAMBIO },
         { q: "¿Qué pasa después de la adjudicación?", text: "Tras la adjudicación aceptas (o rechazas) tu destino en la plataforma MoveOn; al aceptarlo se te asigna un tutor académico que te ayuda a preparar el Learning Agreement.", source: LOYOLA_OUTGOING },
       ],
+      // Aviso de la extraordinaria en /universidades/loyola. El cierre no se publica: está en la web.
+      february: {
+        text: "La convocatoria extraordinaria abre el 4 de febrero de 2027 y no ofrece todos los destinos. La fecha de cierre está en la web de Loyola.",
+        source: LOYOLA_INTERCAMBIO,
+        secondSemesterOnly: ["CA", "US", "JP", "AU"],
+      },
       links: [
         { label: "Cómo funciona el intercambio", url: LOYOLA_INTERCAMBIO, desc: "Convocatorias, requisitos y baremo" },
         { label: "Estudiantes de intercambio", url: LOYOLA_OUTGOING, desc: "Qué hacer después de la asignación" },

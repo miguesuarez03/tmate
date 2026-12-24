@@ -25375,7 +25375,7 @@ export const CITY_INSIGHTS = {
     scores: [
       {
         id: "coste", label: "Coste de vida", icon: "💰", score: 7.0,
-        summary: "Según la Universidad Loyola, unos 900.000 wones al mes.",
+        summary: "Según la Universidad Loyola, unos 1,1 millones de wones al mes.",
         color: "#B45309",
         subcategories: [
           { label: "Alojamiento", score: 7.5, desc: "Residencia barata." },

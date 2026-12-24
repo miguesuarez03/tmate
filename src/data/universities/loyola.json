@@ -4,7 +4,7 @@
   "name": "Universidad Loyola Andalucía",
   "shortName": "Loyola",
   "source": "https://uloyola.adv-pub.moveonfr.com/report-page-1608/",
-  "extractedAt": "2026-11-13"
+  "extractedAt": "2026-12-24"
  },
  "degrees": [
   {
@@ -1380,8 +1380,8 @@
    "agreementName": "OUT - Universidad de San Isidro \"Dr. Plácido Marín\" - COM / PER / PUB / CADV",
    "agreementType": "Bilateral studies",
    "languageRequirement": null,
-   "monthlyCost": null,
-   "rentPrice": null,
+   "monthlyCost": "It varies so we cannot estimate.",
+   "rentPrice": "Variable depending on location.",
    "major": null,
    "notes": null,
    "factsheets": [],
@@ -1522,7 +1522,7 @@
    "lng": 151.207114,
    "agreementName": "OUT - Australian Catholic University - ADE / ECO/ DER / GEI / GEP / RRII / PSI / CAFD / DAN",
    "agreementType": "Bilateral studies",
-   "languageRequirement": "Para obtener esta plaza hay que tener un B2 de inglés certificado. Sin embargo, esta universidad solo acepta los siguientes certificados de inglés de menos de 2 años antes del comienzo del intercambio: CAE con 176 puntos y un mínimo de 169 puntos cada parte;  IELTS: 6.0; 6.0 for Writing and Speaking, 5.5 for Reading and Listening ; TOEFL IBT: 60; 21 in Writing, 18 in Speaking, 8 in Reading and 7 in Listening. Estudiantes de ADE bilingüe pueden ser admitidos sin certificado oficial.",
+   "languageRequirement": "Para obtener esta plaza hay que tener un C1 de inglés certificado. Sin embargo, esta universidad solo acepta los siguientes certificados de inglés de menos de 2 años antes del comienzo del intercambio: C1 advanced. IELTS 6.0, PTE academic 50, TOEFL 60, ACU English language test 60-62%. Estudiantes de ADE bilingüe pueden ser admitidos sin certificado oficial.",
    "monthlyCost": "Refer to link below",
    "rentPrice": "Refer to link below",
    "major": "Mención medios para alumnos de comunicación",
@@ -2731,8 +2731,8 @@
    "agreementName": "OUT - Universidad Alberto Hurtado - ADE / ECO / DER / COMU / GEI / GEP / PSI / RRII",
    "agreementType": "Bilateral studies",
    "languageRequirement": null,
-   "monthlyCost": "700€",
-   "rentPrice": null,
+   "monthlyCost": "$500.000 to $1.000.000 CLP",
+   "rentPrice": "$320.000 or $450.000 CLP",
    "major": null,
    "notes": "En comunicación, solo para la mención de periodismo.\nPara información detallada: https://internacional.uahurtado.cl/int-programa-de-intercambio-presencial-uah/\n\nAlumno que ha hecho movilidad en esta universidad: \"en santiago las zonas en las que hay que quedarse ( por seguridad) son Las condes, Vitacura o providencia.\"",
    "factsheets": [
@@ -3028,12 +3028,7 @@
    "rentPrice": "https://www.numbeo.com/cost-of-living/in/Bogota",
    "major": null,
    "notes": "Buena opción para movilidad en 4º de RRII.",
-   "factsheets": [
-    {
-     "id": "199183",
-     "title": "Factsheet 2026-2027"
-    }
-   ],
+   "factsheets": [],
    "regionalAssociation": null,
    "city": "Bogotá",
    "degreeIds": [
@@ -3096,10 +3091,6 @@
     {
      "id": "189807",
      "title": "Fact Sheet 2025/26"
-    },
-    {
-     "id": "199183",
-     "title": "Factsheet 2026-2027"
     }
    ],
    "regionalAssociation": "AUSJAL (Latin America)",
@@ -3160,12 +3151,7 @@
    "rentPrice": "300 USD",
    "major": null,
    "notes": "Se ofrece la opción de prácticas dentro de diferentes departamentos de la universidad: Ingeniería, Estudios Culturales, Comunicación, Oficina Internacional, Ciencias Políticas, Filosofía, Emprendimiento o Economía. \n\nPara estudiantes de intercambio excelentes se da la opción de una beca de alojamiento.",
-   "factsheets": [
-    {
-     "id": "199183",
-     "title": "Factsheet 2026-2027"
-    }
-   ],
+   "factsheets": [],
    "regionalAssociation": null,
    "city": "Cali",
    "degreeIds": [
@@ -3216,12 +3202,7 @@
    "rentPrice": "$200/month",
    "major": null,
    "notes": "Las plazas MAGIS asignadas en la convocatoria extraordinaria deberán ser para el 2º semestre obligatoriamente.",
-   "factsheets": [
-    {
-     "id": "199183",
-     "title": "Factsheet 2026-2027"
-    }
-   ],
+   "factsheets": [],
    "regionalAssociation": "AUSJAL (Latin America)",
    "city": "Cali",
    "degreeIds": [
@@ -3254,6 +3235,35 @@
     "Grado en Matemática Aplicada - Plan 2020",
     "Grado en Educación Primaria - Plan 2023",
     "Bachelors's degree in Biomedical Engineering - Grado en Ingeniería Biomédica - Plan 2025"
+   ]
+  },
+  {
+   "relationId": "3668",
+   "institutionId": "1374",
+   "countryCode": "CO",
+   "country": "Colombia",
+   "university": "Universidad de La Sabana",
+   "universityEn": "University of the Savannah",
+   "erasmusCode": null,
+   "url": "http://www.unisabana.edu.co/",
+   "lat": 4.861375,
+   "lng": -74.064423,
+   "agreementName": "OUT - Universidad de la Sabana - PSI",
+   "agreementType": "Bilateral studies",
+   "languageRequirement": null,
+   "monthlyCost": null,
+   "rentPrice": null,
+   "major": null,
+   "notes": null,
+   "factsheets": [],
+   "regionalAssociation": null,
+   "city": "Chía",
+   "degreeIds": [
+    "psicologia"
+   ],
+   "degreesUnspecified": false,
+   "degreesRaw": [
+    "Grado en Psicología - Plan 2014"
    ]
   },
   {
@@ -3327,8 +3337,8 @@
    "agreementName": "OUT - Kyungsung University - ADE",
    "agreementType": "Bilateral studies",
    "languageRequirement": "TOEFL 530 (CBT 197, iBT 71) or IELTS 5.5 or CEFR B2 or TEPS 600 or Proficiency in Korean (TOPIK) level 3",
-   "monthlyCost": "Aprox. 900,000KRW || Accomodation: Aprox. 350,000 KRW - 450,000 KRW (up to room condition)",
-   "rentPrice": null,
+   "monthlyCost": "1,100,000 KRW per month",
+   "rentPrice": "500,000 KRW per month",
    "major": null,
    "notes": null,
    "factsheets": [
@@ -5562,8 +5572,8 @@
    "agreementName": "OUT - Canisius College - ADE / RRII / COM / PER / CADV / GEP / ECO / PSI / CAFD / CVAD",
    "agreementType": "Bilateral studies",
    "languageRequirement": "Para obtener la plaza habrá que demostrar un B2 de inglés pero la universidad te exigirá para tu admisión lo siguiente: TOEFL iBT - 79+, TOEFL PBT - 550+, IELTS - 6.5+ overall.",
-   "monthlyCost": null,
-   "rentPrice": null,
+   "monthlyCost": "1200-1600",
+   "rentPrice": "850",
    "major": "Mención medios para alumnos de comunicación",
    "notes": "6,5 nota media mínima para acceder a este destino.",
    "factsheets": [
@@ -5786,8 +5796,8 @@
    "agreementName": "OUT - Florida International University - ADE / RRII / COM / PER / PUB / PSI / GMA / IINFTV / IS / CAFD / AEC / CVAD",
    "agreementType": "Bilateral studies",
    "languageRequirement": "Para obtener la plaza habrá que demostrar un B2 de inglés pero la universidad te exigirá para tu admisión lo siguiente: TOEFL: IBT minimum score: 80 or PBT minimum score 550 IELTS: Minimum score 6.5",
-   "monthlyCost": null,
-   "rentPrice": "1500€",
+   "monthlyCost": "https://housing.fiu.edu/rates-payments/rental-rates/index.html",
+   "rentPrice": "https://housing.fiu.edu/rates-payments/rental-rates/index.html",
    "major": null,
    "notes": "Es necesario un 7 de media para este destino.\n\nAlumnos de Loyola que han hecho movilidad en esta Universidad: \"La universidad tiene varias residencias dentro del campus, dónde todos los estudiantes (tanto internacionales como nacionales) pueden alojarse.  Yo recomiendo el de University Towers y Tamiami.\" \n\nSobre el hospedaje, estudiante dice: ¨Lo recomiendo totalmente, vivir en el campus de FIU¨\n\nEstudiante menciona: ¨Todo fortalezas menos la complejidad para convalidar¨",
    "factsheets": [
@@ -6070,7 +6080,7 @@
    "lng": -90.121407,
    "agreementName": "OUT - Loyola University New Orleans - ADE / ECO / RRII / PSI / CRI / COM / PER / PUB / MAT / CPM / CVAD",
    "agreementType": "Bilateral studies",
-   "languageRequirement": "Para obtener la plaza habrá que demostrar un B2 de inglés pero la universidad te exigirá para tu admisión lo siguiente:  TOEFL: 79 en IBT, 213 en CBT o\t550 en PBT IELTS: 6.5 Duolingo:\t105\t para programa piloto: TOEFL: 61\ten IBT, 173 en CBT o 500 en PBT IELTS: 5.5 Duolingo: 90",
+   "languageRequirement": "Para obtener la plaza habrá que demostrar un B2 de inglés pero la universidad te exigirá para tu admisión lo siguiente: TOEFL: 79 on the IBT, 213 on the CBT, or 550 on the PBT IELTS: 6.5 Duolingo: 115 For Pilot Program (2 language courses for credit and 2-3 academic courses): TOEFL: 61 on the IBT, 173 on the CBT or 500 on the PBT IELTS: 5.5 Duolingo: 100 The language requirement is waived for students whose native language is English, for those completing their entire degree in English, and for students who have successfully studied at a post-secondary institution where English is the primary language of instruction.",
    "monthlyCost": "Please see factsheet available online at https://cie.loyno.edu/exchange-students",
    "rentPrice": "https://studentaffairs.loyno.edu/res-life/prospective-residents/explore-your-living-options/campus-housing",
    "major": null,
@@ -6178,8 +6188,8 @@
    "agreementName": "OUT - Marquette University - ADE / ECO / COM / PUB / GEI / GEP / IEM / IOI / PSI / CRI / RRII / IINFTV / IS / GITI / GMA / CAFD / DAN",
    "agreementType": "Bilateral studies",
    "languageRequirement": "a.   Internet TOEFL (iBT) score of 80 or higher, with minimum score of 18 in each section b.   IELTS score, minimum overall band of 6.5, with no section lower than 6.5 c.   Institutional TOEFL (ITP) score of 550 or higher, with minimum score of 50 in each section d.  Cambridge English B2 First (FCE ), C1 Advanced (CAE), or C2  Advanced (CPE) with minimum English Scale scores of: Reading – 180, Listening – 180, Speaking – 180, Writing – 175 e.   Duolingo English Test overall score of 115 with minimum subscore of 110 f.    Documentation from the applicant’s home university that 50% or more of the applicant’s university-level coursework has been instructed in English g.   Documentation from the applicant’s home university that provides evidence of an objective measurement by which English proficiency has been determined – this will be considered on a case by case basis h.   English is the applicant’s first language",
-   "monthlyCost": "The $9,000 includes everything. (Housing, food estimate, insurance, etc)",
-   "rentPrice": "We haven't received the cost for the 2026-2027 academic year, but would plan on about $9,000 per semester",
+   "monthlyCost": "I would plan for a total of $9,000 for the semester, which includes the cost of insurance",
+   "rentPrice": "I would plan for a total of $9,000 for the semester, which includes the cost of insurance",
    "major": "Mención jurídica para los alumnos de criminología",
    "notes": "6,5 nota media mínima para acceder a este destino.\n\nAlumnos que ya han hecho movilidad en esta institución: \"La universidad tiene un programa de alojamiento para los estudiantes de intercambios que esta genial. El programa se llama Global Village y está súper bien porque tienes alguien de 3/4to curso que te ayuda las primeras semanas, te guía y te adentra en el ambiente americano.\"",
    "factsheets": [
@@ -6711,12 +6721,7 @@
    "rentPrice": "N/A",
    "major": null,
    "notes": "6,5 nota media mínima para acceder a este destino.",
-   "factsheets": [
-    {
-     "id": "189792",
-     "title": "Fact Sheet 2025/26"
-    }
-   ],
+   "factsheets": [],
    "regionalAssociation": null,
    "city": "Cincinnati",
    "degreeIds": [
@@ -8698,9 +8703,9 @@
    "lng": 9.163559,
    "agreementName": "OUT - Libera Università di Lingue e Comunicazione 'IULM' di Milano - COM / PER / PUB / CADV",
    "agreementType": "Erasmus-SMS",
-   "languageRequirement": "B2 en inglés para asignaturas en inglés / B2 italiano para asignaturas del grado de Interpreting and Communication and Languages, Culture and Digital Communication y del máster Specialized Translation and Conference Interpreting / B1 italiano para el resto de los programas en italiano",
-   "monthlyCost": "Incoming students can apply for a place in our university Residence Santander, which consists of 20-m2 double rooms with private bathroom. All rooms are equipped with 2 single beds, 2 wardrobes, 2 desks, a shelf and satellite TV. On their arrival, students will receive sheets and blankets. In the common areas of the Residence there are a TV room, a computer room with Internet connection, a coin-operated laundry. The rent is € 450/month/person, to be paid at the beginning of each month, plus a € 500 cautionary deposit to secure the booking. Deposit will be refunded back after departure.",
-   "rentPrice": "450",
+   "languageRequirement": "Inglés B2 o Italiano B2",
+   "monthlyCost": "Incoming students can apply for a place in our University Residence, though places are very limited and we usually have a huge number of requests. The accommodation consists of 20-m2 double rooms with private bathrooms. The total rent for one semester is € 2,884 (amount to be confirmed before the opening of the application), plus a € 500 cautionary deposit to secure the booking. The deposit will be refunded within 60 days after departure if the room is left properly, without damage.",
+   "rentPrice": null,
    "major": null,
    "notes": "Asignaturas en Inglés, aunque la mayoría son impartidas en italiano.",
    "factsheets": [
@@ -8726,7 +8731,7 @@
     },
     {
      "id": "193503",
-     "title": "Factsheet 2026-2027"
+     "title": "Factsheet 2027-28"
     }
    ],
    "regionalAssociation": null,
@@ -8743,6 +8748,52 @@
     "Grado en Periodismo - Plan 2023",
     "Grado en Publicidad- Plan 2023",
     "Grado en Comunicación Audiovisual - CADV"
+   ]
+  },
+  {
+   "relationId": "1441",
+   "institutionId": "279",
+   "countryCode": "IT",
+   "country": "Italia",
+   "university": "Libera Università Internazionale degli Studi Sociali (LUISS) ‘Guido Carli’",
+   "universityEn": "Free International University for Social Studies Guido Carli",
+   "erasmusCode": "I ROMA03",
+   "url": "http://www.luiss.it",
+   "lat": 41.895466,
+   "lng": 12.482324,
+   "agreementName": "OUT - LUISS; Libera Università Internazionale degli Studi Sociali; Guido Carli - ADE / ECO / RRII / DAN",
+   "agreementType": "Erasmus-SMS",
+   "languageRequirement": null,
+   "monthlyCost": null,
+   "rentPrice": null,
+   "major": null,
+   "notes": null,
+   "factsheets": [
+    {
+     "id": "5059",
+     "title": "FactSheet LUISS 2018/2019"
+    },
+    {
+     "id": "94888",
+     "title": "Factsheet 23-24"
+    }
+   ],
+   "regionalAssociation": null,
+   "city": "Roma",
+   "degreeIds": [
+    "ade",
+    "economia",
+    "rrii",
+    "datos"
+   ],
+   "degreesUnspecified": false,
+   "degreesRaw": [
+    "Grado en ADE - Plan 2013",
+    "Grado en Economía - Plan 2013",
+    "Bachelor's Degree in International Relations - Grado en Relaciones Internacionales - Plan 2014",
+    "Grado en Datos y Analítica de Negocio - Plan 2022",
+    "Grado en Relaciones Internacionales - Plan 2014 Versión 2021",
+    "Grado en ADE - Plan 2022"
    ]
   },
   {
@@ -8938,7 +8989,7 @@
    "lng": 14.243158,
    "agreementName": "OUT - Università degli Studi 'Suor Orsola Benincasa' - EDU",
    "agreementType": "Erasmus-SMS",
-   "languageRequirement": "Inglés o italiano B2",
+   "languageRequirement": "Inglés B1/Italiano B1 recomendado",
    "monthlyCost": "800€/1000€ con alojamiento",
    "rentPrice": null,
    "major": null,
@@ -8968,7 +9019,7 @@
    "lng": 14.243158,
    "agreementName": "OUT - Università degli Studi 'Suor Orsola Benincasa' - DER",
    "agreementType": "Erasmus-SMS",
-   "languageRequirement": "B2 de Inglés o Italiano",
+   "languageRequirement": "Inglés B1/Italiano B1 recomendado",
    "monthlyCost": "800€/1000€ con alojamiento",
    "rentPrice": null,
    "major": null,
@@ -8997,7 +9048,7 @@
    "lng": 14.243158,
    "agreementName": "OUT - Università degli Studi 'Suor Orsola Benincasa' - ADE",
    "agreementType": "Erasmus-SMS",
-   "languageRequirement": "B2 inglés o italiano",
+   "languageRequirement": "Inglés B1/Italiano B1 recomendado",
    "monthlyCost": "800€/1000€ con alojamiento",
    "rentPrice": null,
    "major": null,
@@ -9027,7 +9078,7 @@
    "lng": 14.243158,
    "agreementName": "OUT - Università degli Studi 'Suor Orsola Benincasa' - PSI",
    "agreementType": "Erasmus-SMS",
-   "languageRequirement": "Inglés o Italiano B2",
+   "languageRequirement": "Inglés B1/Italiano B1 recomendado",
    "monthlyCost": "800€/1000€ con alojamiento",
    "rentPrice": null,
    "major": null,
@@ -9056,7 +9107,7 @@
    "lng": 14.243158,
    "agreementName": "OUT - Università degli Studi 'Suor Orsola Benincasa' - COM / PER / PUB",
    "agreementType": "Erasmus-SMS",
-   "languageRequirement": "Inglés o italiano B2",
+   "languageRequirement": "Inglés B1/Italiano B1 recomendado",
    "monthlyCost": "800€/1000€ con alojamiento",
    "rentPrice": null,
    "major": null,
@@ -13963,11 +14014,11 @@
    "lng": 4.911598,
    "agreementName": "OUT - University of Applied Sciences Amsterdam - CAFD",
    "agreementType": "Erasmus-SMS",
-   "languageRequirement": null,
+   "languageRequirement": "B2 inglés",
    "monthlyCost": null,
    "rentPrice": null,
    "major": null,
-   "notes": "B2 inglés\n\nSobre el alojamiento el estudiante dice: ¨El sorteo que realiza la universidad de destino es de gran utilidad, teniendo un gran número de plazas por lo que merece la pena pagarlo ya que toca casi seguro. En general sin esta opción es muy complicado encontrar alojamiento en Ámsterdam.¨",
+   "notes": "Sobre el alojamiento el estudiante dice: ¨El sorteo que realiza la universidad de destino es de gran utilidad, teniendo un gran número de plazas por lo que merece la pena pagarlo ya que toca casi seguro. En general sin esta opción es muy complicado encontrar alojamiento en Ámsterdam.¨",
    "factsheets": [
     {
      "id": "185221",
@@ -17998,6 +18049,35 @@
    ]
   },
   {
+   "relationId": "2840",
+   "institutionId": "551",
+   "countryCode": "CZ",
+   "country": "República Checa",
+   "university": "Palacký University Olomouc",
+   "universityEn": null,
+   "erasmusCode": "CZ OLOMOUC01",
+   "url": "https://www.upol.cz/en",
+   "lat": 49.595211,
+   "lng": 17.258763,
+   "agreementName": "OUT - Palacký University Olomouc - DER",
+   "agreementType": "Erasmus-SMS",
+   "languageRequirement": "Inglés B2",
+   "monthlyCost": null,
+   "rentPrice": null,
+   "major": null,
+   "notes": null,
+   "factsheets": [],
+   "regionalAssociation": null,
+   "city": "Olomouc",
+   "degreeIds": [
+    "derecho"
+   ],
+   "degreesUnspecified": false,
+   "degreesRaw": [
+    "Grado en Derecho - Plan 2013"
+   ]
+  },
+  {
    "relationId": "1821",
    "institutionId": "551",
    "countryCode": "CZ",
@@ -18729,7 +18809,7 @@
    "universityEn": null,
    "erasmusCode": "TR ISTANBU12",
    "url": "http://www.dogus.edu.tr/en/",
-   "lat": 41.0,
+   "lat": 41,
    "lng": 29.048,
    "agreementName": "OUT - T.C. Dogus Üniversitesi - PSI",
    "agreementType": "Erasmus-SMS",
@@ -18763,7 +18843,7 @@
    "universityEn": null,
    "erasmusCode": "TR ISTANBU12",
    "url": "http://www.dogus.edu.tr/en/",
-   "lat": 41.0,
+   "lat": 41,
    "lng": 29.048,
    "agreementName": "OUT - T.C. Dogus Üniversitesi - COM",
    "agreementType": "Erasmus-SMS",
@@ -18797,7 +18877,7 @@
    "universityEn": null,
    "erasmusCode": "TR ISTANBU12",
    "url": "http://www.dogus.edu.tr/en/",
-   "lat": 41.0,
+   "lat": 41,
    "lng": 29.048,
    "agreementName": "OUT - T.C. Dogus Üniversitesi - ADE",
    "agreementType": "Erasmus-SMS",
@@ -18837,8 +18917,8 @@
    "agreementName": "OUT - Universidad Católica del Uruguay - ADE / ECO / DER / COM / PER / PUB / CADV / GEI / GEP / IEM / IINFTV / PSI / IOI / RRII / GITI / AEC / NUT / IBIO",
    "agreementType": "Bilateral studies",
    "languageRequirement": "Español B1",
-   "monthlyCost": "$800 - $1000/month",
-   "rentPrice": "USD 400",
+   "monthlyCost": "800 USD",
+   "rentPrice": "400 USD",
    "major": null,
    "notes": "Para el Grado de Artes Escénicas y Cinematográficas se recomienda el intercambio de un cuatrimestre.\n\nAlumno que hizo movilidad en esta universidad: \"Che bo Residence\"",
    "factsheets": [

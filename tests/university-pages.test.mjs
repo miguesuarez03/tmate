@@ -28,6 +28,12 @@ for (const entry of UNIVERSITY_REGISTRY) {
     const view = buildUniversityPageView(page);
     assert.equal(view.other.reduce((n, o) => n + o.count, 0), relations.length - study.length);
     assert.equal(view.countries.reduce((n, c) => n + c.count, 0), study.length);
+    // Una fila por universidad y ciudad, sin perder convenios.
+    const rows = view.countries.flatMap((c) => c.rows);
+    assert.equal(rows.reduce((n, r) => n + r.count, 0), study.length);
+    assert.ok(rows.length < study.length);
+    // «Disponible en febrero» solo si el portal ha publicado esa lista.
+    assert.equal(page.february, relations.some((r) => r.february));
   });
 
   test(`${entry.id}: filtrar por grado da los mismos convenios que el modo «Mi universidad»`, () => {

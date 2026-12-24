@@ -6829,7 +6829,7 @@ export const CITIES = [
     region: "Asia",
     tag: "Gran puerto de Corea",
     phrase: "La segunda ciudad de Corea del Sur, con playas, montañas y el mayor puerto del país",
-    costDetail: "~610 €/mes",
+    costDetail: "~770 €/mes",
     costBy: "loyola",
     vibe: "Costera & Universitaria",
     erasmus: 74,
@@ -6843,7 +6843,7 @@ export const CITIES = [
     neighborhoods: [
       { name: "Daeyeon (Nam-gu)", vibe: "Campus de Kyungsung", price: "€" },
     ],
-    tips: ["Para un semestre necesitas el visado de estudiante D-2 (confírmalo con la embajada de Corea); los españoles están exentos de K-ETA hasta el 31-12-2027 y con D-2 el seguro nacional NHIS es obligatorio","Idioma según la Universidad Loyola: TOEFL iBT 71, IELTS 5.5, B2, TEPS 600 o TOPIK 3; la hoja de Kyungsung pide el certificado sin fijar mínimo: confírmalo con la Oficina","Según la Universidad Loyola, unos 900.000 wones al mes (unos 610 € al cambio del BCE del 26-11-2026), con 350.000–450.000 de alojamiento; la hoja de otoño de 2026 de Kyungsung da 900.000 (doble) o 700.000 wones (triple) por un semestre de 16 semanas en la residencia Nuri","Otoño de 2026 del 1 de septiembre al 21 de diciembre, con nominación y solicitud hacia el 29 de mayo","El metro ligero Busan–Gimhae enlaza el aeropuerto con el metro (1.600 wones con tarjeta en la primera sección)"],
+    tips: ["Para un semestre necesitas el visado de estudiante D-2 (confírmalo con la embajada de Corea); los españoles están exentos de K-ETA hasta el 31-12-2027 y con D-2 el seguro nacional NHIS es obligatorio","Idioma según la Universidad Loyola: TOEFL iBT 71, IELTS 5.5, B2, TEPS 600 o TOPIK 3; la hoja de Kyungsung pide el certificado sin fijar mínimo: confírmalo con la Oficina","Según la Universidad Loyola, unos 1.100.000 wones al mes (unos 770 € al cambio del BCE del 24-12-2026), con unos 500.000 de alojamiento; la hoja de otoño de 2026 de Kyungsung da 900.000 (doble) o 700.000 wones (triple) por un semestre de 16 semanas en la residencia Nuri","Otoño de 2026 del 1 de septiembre al 21 de diciembre, con nominación y solicitud hacia el 29 de mayo","El metro ligero Busan–Gimhae enlaza el aeropuerto con el metro (1.600 wones con tarjeta en la primera sección)"],
     experiences: ["erasmus"],
   },
   {
@@ -6950,7 +6950,7 @@ export const CITIES = [
       { name: "North Sydney", vibe: "Campus de ACU, al otro lado del puente", price: "€€€" },
       { name: "Strathfield", vibe: "Campus de ACU, al oeste", price: "€€" },
     ],
-    tips: ["Para un semestre necesitas el visado de estudiante (subclass 500) y el seguro OSHC durante todo el visado; Loyola da 1.600 AUD de tasa, pero desde el 1-7-2026 la general es de 2.500 AUD (los cursos sin título, como el intercambio, siguen con la anterior actualizada): confírmalo con la Oficina","Idioma según la Universidad Loyola: B2 certificado de menos de 2 años: CAE 176 (169 por parte), IELTS 6.0 (6.0 en Writing y Speaking) o TOEFL iBT 60; nota media de 6,5","1 ECTS equivale a 1,33 créditos australianos y puedes mezclar asignaturas de distintas facultades; según Loyola, hay unos 45 minutos en transporte público del alojamiento al campus de Sídney","Semestres de 2027: del 1 de marzo al 27 de junio y del 2 de agosto al 28 de noviembre","ACU también tiene campus en Melbourne y Brisbane, y el convenio permite elegir cualquiera"],
+    tips: ["Para un semestre necesitas el visado de estudiante (subclass 500) y el seguro OSHC durante todo el visado; Loyola da 1.600 AUD de tasa, pero desde el 1-7-2026 la general es de 2.500 AUD (los cursos sin título, como el intercambio, siguen con la anterior actualizada): confírmalo con la Oficina","Idioma según la Universidad Loyola: C1 certificado de menos de 2 años: C1 Advanced, IELTS 6.0, PTE Academic 50, TOEFL 60 o el examen de ACU (60–62 %); nota media de 6,5","1 ECTS equivale a 1,33 créditos australianos y puedes mezclar asignaturas de distintas facultades; según Loyola, hay unos 45 minutos en transporte público del alojamiento al campus de Sídney","Semestres de 2027: del 1 de marzo al 27 de junio y del 2 de agosto al 28 de noviembre","ACU también tiene campus en Melbourne y Brisbane, y el convenio permite elegir cualquiera"],
     experiences: ["erasmus"],
   },
   {

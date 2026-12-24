@@ -15,6 +15,7 @@
 //   · bloque de clima: la etiqueta de aviso no pisa el título ni la línea central;
 //   · el birrete de la cabecera, en todas las páginas, con y sin universidad
 //     y también tras deslizar; sin universidad, su menú («Tu uni y grado»).
+//   · la página de una universidad: países plegados en móvil y barra «Comparar».
 // En home (también con todos los destinos, ?ver=todo), una ficha con convenios, comparador, City Match, beca, proceso y
 // Learning Agreement; a 360, 390, 768, 1024, 1280, 1536 y 1920 px; sin
 // universidad y con una elegida. Solo imprime los fallos (y una línea final).
@@ -364,6 +365,34 @@ async function main() {
             await page.keyboard.press("Escape");
             await page.waitForTimeout(150);
             if (await page.$(".search-bar__uni-panel")) found.push("Escape no cierra el desplegable «Tu uni y grado»");
+            checks += 3;
+          }
+          if (p.path.startsWith("/universidades/")) {
+            // Países: plegados en el móvil y abiertos en escritorio; al tocar uno
+            // se abre, y con dos destinos marcados sale la barra «Comparar».
+            const shown = () => page.evaluate(() => [...document.querySelectorAll("section[id^='pais-'] ul")].filter((u) => u.offsetHeight > 0).length);
+            const total = await page.locator("section[id^='pais-']").count();
+            const open = await shown();
+            if (open !== (width <= 720 ? 0 : total)) found.push(`${open} de ${total} países abiertos al llegar`);
+            const country = page.locator("section[id='pais-italia']");
+            if (width <= 720) await country.locator("h3 button").click();
+            const boxes = country.locator("input[type='checkbox']");
+            await boxes.first().check();
+            await country.locator("input[type='checkbox']:not(:checked)").first().check();
+            await page.waitForTimeout(200);
+            found.push(...(await page.evaluate(layoutChecks)).map((x) => `con un país abierto y la barra «Comparar», ${x}`));
+            found.push(...(await page.evaluate(() => {
+              const bar = document.querySelector("[data-bottom-bar]");
+              const link = bar?.querySelector("a");
+              if (!link) return ["no sale la barra «Comparar» con dos destinos marcados"];
+              const r = link.getBoundingClientRect();
+              const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+              const bad = [];
+              if (r.right > window.innerWidth || r.bottom > window.innerHeight) bad.push("el botón «Comparar» se sale de la pantalla");
+              if (!link.contains(top)) bad.push("algo tapa el botón «Comparar»");
+              if (!/cities=[^&]+,[^&]+/.test(link.getAttribute("href"))) bad.push("el botón «Comparar» no lleva los dos destinos");
+              return bad;
+            })));
             checks += 3;
           }
           if (state.saved) {

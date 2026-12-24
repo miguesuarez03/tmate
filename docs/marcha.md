@@ -22,7 +22,7 @@ Reglas: commit y push al cerrar cada bloque y cada grupo de ciudades. Por bloque
 | 1 | `tarea/erasmus-2027` | ✅ Hecho | https://tmate-git-tarea-erasmus-2027-miguelsuarez-tmate.vercel.app |
 | 2 | `tarea/sicue-base` | ✅ Hecho | https://tmate-git-tarea-sicue-base-miguelsuarez-tmate.vercel.app |
 | 3 | `tarea/sicue-resto` | ✅ Hecho | https://tmate-git-tarea-sicue-resto-miguelsuarez-tmate.vercel.app |
-| 4 | `tarea/loyola-febrero` | Pendiente | — |
+| 4 | `tarea/loyola-febrero` | ✅ Hecho | https://tmate-git-tarea-loyola-febrero-miguelsuarez-tmate.vercel.app |
 | 5 | `tarea/verificacion-loyola` | Pendiente | — |
 | 6 | `tarea/accesibilidad` | Pendiente | — |
 | 7 | `tarea/verificacion-resto` | Pendiente | — |
@@ -110,3 +110,40 @@ Reglas: commit y push al cerrar cada bloque y cada grupo de ciudades. Por bloque
 - **Úbeda:** SAFA es un centro adscrito, así que no se le suma el puesto de la Universidad de Jaén en THE.
 
 **Revisor**: primera ronda con un hallazgo grave (la ficha de San Sebastián decía que toda Mugi con datos pide empadronamiento; solo lo piden las bonificadas, como la joven) y cuatro menores (las residencias de Cáceres guardan solo 2 camas para movilidad, horario a Madrid y frases sin fuente en Béjar y Cáceres). Corregidos. Segunda ronda: solo un matiz en el precio de la Mugi, corregido.
+
+## Bloque 4 · `tarea/loyola-febrero`
+
+**Hecho**
+
+- `/universidades/loyola`: una fila por universidad con sus grados e idiomas, países plegados en el móvil, casilla «Comparar» en cada destino con ficha (hasta 3) y barra inferior para abrir el comparador.
+- Convenios sacados otra vez del portal, sin iniciar sesión (`npm run universities:portal`): 505, con 3 nuevos (La Sabana en Chía, LUISS en Roma y Palacký en Olomouc) y ninguno perdido.
+- Aviso de la convocatoria de febrero: abre el 4 de febrero, el cierre está en la web de Loyola, y Canadá, EE. UU., Japón y Australia son solo para el segundo semestre.
+- Fichas al día con el portal: coste de Busan (~770 €/mes) e inglés de Sídney (ahora C1).
+- Home en el móvil: con «próxima aventura» el titular pasaba a tres líneas y toda la página saltaba cada pocos segundos. Ahora la letra es algo más pequeña y no salta.
+
+**Falta: «Disponible en febrero»**
+
+La marca y el filtro están hechos, pero no se ven todavía. El portal sigue enseñando todos los convenios de noviembre y Loyola dice que en febrero no abren todos, así que hoy no se sabe cuáles quedan. Cuando el portal enseñe la lista reducida (como tarde, el 4 de febrero):
+
+```bash
+npm run universities:portal -- --escribir --febrero
+npm run universities:match
+```
+
+Si no falta ningún convenio, el primer comando se niega a marcar nada.
+
+**Qué probar**
+
+- `/universidades/loyola` en el móvil: países plegados, y se abren al tocarlos.
+- `/universidades/loyola#pais-italia`: Italia ya abierta. `/universidades/loyola#ade`: solo ADE.
+- Marcar dos o tres destinos y pulsar «Comparar».
+
+**Decisiones**
+
+- El portal da convenios de personal (STA) y uno de la propia Loyola: no se guardan.
+- Las casillas van por ciudad: si marcas una, se marcan todas las universidades de esa ciudad.
+
+**Dudas para Miguel**
+
+- **Búfalo:** el portal dice «1200-1600» al mes y «850» de alquiler, sin moneda. No lo uso. ¿Lo aclara la Oficina?
+- **Chía (Colombia):** destino nuevo sin ficha, apuntado en `PROPUESTAS.md`.

@@ -624,6 +624,7 @@ export function buildUniversityPageData({ entry, data, mapping }, cityNames = {}
         language: language ? clipText(language, 90) : null,
         degreeIds: rel.degreeIds,
         degreesUnspecified: rel.degreesUnspecified,
+        february: rel.february,
       });
     });
   return {
@@ -632,6 +633,8 @@ export function buildUniversityPageData({ entry, data, mapping }, cityNames = {}
     extractedAt: data.university.extractedAt,
     agreementTypes: data.agreementTypes ?? {},
     totals: countAgreements(relations.filter((r) => r.study)),
+    // ¿Algún convenio marcado «Disponible en febrero»? (universities:portal --febrero)
+    february: relations.some((r) => r.february),
     relations,
   };
 }
@@ -641,6 +644,43 @@ export function buildUniversityPageData({ entry, data, mapping }, cityNames = {}
 /** Ancla de un país: «pais-reino-unido». */
 export function countryAnchor(country) {
   return `pais-${fold(country).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+}
+
+/**
+ * Convenios de estudios en filas: una por universidad de destino (y ciudad),
+ * con sus programas, grados e idiomas juntos.
+ *   · degreeIds    grados que indica el portal, sin repetir;
+ *   · unspecified  algún convenio no dice para qué grados es;
+ *   · languages    [{ text, degreeIds }]: un elemento si el requisito es el mismo
+ *                  en todos; si cambia, cada uno con sus grados. `text` null = el
+ *                  portal no lo indica;
+ *   · february     sigue en el portal en la convocatoria extraordinaria.
+ * @param {any[]} relations
+ */
+export function groupByUniversityRow(relations = []) {
+  const rows = new Map();
+  for (const rel of relations) {
+    const key = `${fold(rel.university)}|${rel.slug ?? rel.city}`;
+    if (!rows.has(key)) {
+      rows.set(key, { key, university: rel.university, city: rel.city, slug: rel.slug ?? null, types: [], degreeIds: [], unspecified: false, february: false, count: 0, languages: new Map() });
+    }
+    const row = rows.get(key);
+    row.count += 1;
+    const type = getAgreementLabel(rel.agreementType);
+    if (!row.types.includes(type)) row.types.push(type);
+    if (rel.degreesUnspecified) row.unspecified = true;
+    if (rel.february) row.february = true;
+    const langKey = fold(rel.language).replace(/[^a-z0-9]+/g, " ").trim();
+    if (!row.languages.has(langKey)) row.languages.set(langKey, { text: rel.language ?? null, degreeIds: [] });
+    const lang = row.languages.get(langKey);
+    for (const id of rel.degreeIds ?? []) {
+      if (!row.degreeIds.includes(id)) row.degreeIds.push(id);
+      if (!lang.degreeIds.includes(id)) lang.degreeIds.push(id);
+    }
+  }
+  return [...rows.values()]
+    .map((r) => ({ ...r, languages: [...r.languages.values()] }))
+    .sort((a, b) => a.city.localeCompare(b.city, "es") || a.university.localeCompare(b.university, "es"));
 }
 
 /** Agrupa convenios por país → ciudad (los dos por número de convenios). */
@@ -665,13 +705,14 @@ function groupByCountry(relations) {
 /**
  * Lo que pinta /universidades/<id> para un grado (o todos):
  *   · totals     convenios de estudios, países y ciudades
- *   · countries  por país → ciudad → convenios (con su ancla)
+ *   · countries  por país (con su ancla) → `rows`, una fila por universidad, y ciudades
  *   · other      otros programas (MAGIS…), por tipo, plegados en la página
  * @param {ReturnType<typeof buildUniversityPageData>} page
  * @param {string | null} degreeId
+ * @param {{ februaryOnly?: boolean }} [options]  solo los de la convocatoria extraordinaria
  */
-export function buildUniversityPageView(page, degreeId = null) {
-  const rels = (page?.relations ?? []).filter((r) => relationMatchesDegree(r, degreeId));
+export function buildUniversityPageView(page, degreeId = null, { februaryOnly = false } = {}) {
+  const rels = (page?.relations ?? []).filter((r) => relationMatchesDegree(r, degreeId) && (!februaryOnly || r.february));
   const study = rels.filter((r) => r.study);
   const otherByType = new Map();
   for (const r of rels.filter((x) => !x.study)) {
@@ -680,7 +721,7 @@ export function buildUniversityPageView(page, degreeId = null) {
   }
   return {
     totals: countAgreements(study),
-    countries: groupByCountry(study),
+    countries: groupByCountry(study).map((c) => ({ ...c, rows: groupByUniversityRow(c.cities.flatMap((x) => x.relations)) })),
     other: [...otherByType.entries()].map(([type, relations]) => ({
       type,
       label: getAgreementLabel(type),

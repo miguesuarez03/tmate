@@ -207,6 +207,13 @@ Software, Matemáticas y Farmacia). Nada de páginas casi iguales.
 7. **Requisitos generales** (nota media, créditos, nivel de idioma y certificados aceptados) en un
    documento oficial que podamos citar.
 
+### Vistos al volver a sacar el portal (24/12/2026)
+
+1. **Chía (Colombia)**: destino nuevo de Loyola (Universidad de La Sabana, Psicología) sin ficha. Es el
+   único convenio de estudios pendiente.
+2. **Búfalo (1541)**: el portal da ahora «1200-1600» y «850» sin moneda ni periodo. No se usa en la ficha;
+   preguntar a Loyola.
+
 ## Vistos en la tanda «textos falsos» (22/12/2026)
 
 1. **Países con otro nombre**: el buscador de la home no entiende «Holanda», «Inglaterra», «EEUU» ni

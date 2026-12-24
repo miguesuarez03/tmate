@@ -1,11 +1,12 @@
 # Destinos de Universidad Loyola Andalucía sin ficha en MAbroad
 
-Generado por `scripts/match-university-cities.mjs` a partir de `src/data/universities/loyola.json` (portal de movilidad, extraído el 2026-11-13). No editar a mano: vuelve a lanzar `npm run universities:match`.
+Generado por `scripts/match-university-cities.mjs` a partir de `src/data/universities/loyola.json` (portal de movilidad, extraído el 2026-12-24). No editar a mano: vuelve a lanzar `npm run universities:match`.
 
-Es la cola de trabajo para añadir fichas: 0 ciudades con 0 convenios de estudios (de 462) que todavía no casan con ninguna ciudad de MAbroad (mismo país y nombre/alias, o universidad a ≤ 15 km). Ordenadas por número de convenios. No cuentan los de otros programas (MAGIS (red jesuita)): van aparte, al final. Las coordenadas son las de la primera universidad de cada ciudad en el portal (algunas son aproximadas).
+Es la cola de trabajo para añadir fichas: 1 ciudades con 1 convenios de estudios (de 465) que todavía no casan con ninguna ciudad de MAbroad (mismo país y nombre/alias, o universidad a ≤ 15 km). Ordenadas por número de convenios. No cuentan los de otros programas (MAGIS (red jesuita)): van aparte, al final. Las coordenadas son las de la primera universidad de cada ciudad en el portal (algunas son aproximadas).
 
 | # | Ciudad | País | Convenios | Coordenadas (lat, lng) | Universidades |
 |---|---|---|---|---|---|
+| 1 | Chía | Colombia | 1 | 4.8614, -74.0644 | Universidad de La Sabana |
 
 ## Otros programas (MAGIS (red jesuita)): no cuentan
 

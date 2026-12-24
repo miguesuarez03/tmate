@@ -19,9 +19,10 @@ import styles from "./UniversityPage.module.css";
 /* ─────────────────────────────────────────────────────────────────────────
    /universidades/:id — los convenios de intercambio de una universidad del
    registro, prerenderizados: cifras, selector de grado (filtra al momento y
-   deja el grado en la URL: /universidades/loyola#ade), un bloque por país
-   (programa, idioma requerido, ficha de la ciudad), un resumen con ancla por
-   grado, la Oficina (registro → official) y preguntas frecuentes con fuente.
+   deja el grado en la URL: /universidades/loyola#ade), un bloque por país con
+   una fila por universidad (programa, grados, idioma requerido, ficha de la
+   ciudad y casilla para compararla), un resumen con ancla por grado, la
+   Oficina (registro → official) y preguntas frecuentes con fuente.
    «Convenios», nunca «plazas». España (SICUE) es un país más; los de otros
    programas (MAGIS…), plegados.
    Primer render = HTML prerenderizado (todos los grados); el grado del
@@ -53,40 +54,86 @@ function Stats({ totals }) {
   );
 }
 
-function CountrySection({ country }) {
-  const flag = flagFor(country.code);
+/** Un convenio puede valer para 18 grados: a partir de aquí se pliegan. */
+const MAX_INLINE_DEGREES = 6;
+/** Tope del comparador. */
+const MAX_PICKED = 3;
+
+function DegreeList({ ids, names }) {
+  if (!ids.length) return null;
+  const text = ids.map((id) => names.get(id) ?? id).join(", ");
+  if (ids.length <= MAX_INLINE_DEGREES) return <p className={styles.rowText}><span className={styles.rowLabel}>Grados:</span> {text}</p>;
   return (
-    <section id={country.anchor} className={styles.country} aria-labelledby={`${country.anchor}-t`}>
-      <h3 id={`${country.anchor}-t`} className={styles.countryTitle}>
-        {flag && <Flag emoji={flag} />} {country.name}
-        <span className={styles.countryCount}>{formatAgreementCount(country.count)}</span>
-      </h3>
-      <ul className={styles.cities}>
-        {country.cities.map((c) => (
-          <li key={c.key} className={styles.city}>
-            <div className={styles.cityHead}>
-              <h4 className={styles.cityName}>{c.name}</h4>
-              {c.slug ? (
-                <Link to={`/city/${c.slug}`} className={styles.cityLink}>Ver ficha de {c.name} →</Link>
-              ) : (
-                <span className={styles.cityPending}>Ficha en preparación</span>
-              )}
-            </div>
-            <ul className={styles.rels}>
-              {c.relations.map((r) => (
-                <li key={r.relationId} className={styles.rel}>
-                  <span className={styles.relUni}>{r.university}</span>
-                  <span className={styles.tag}>{getAgreementLabel(r.agreementType)}</span>
-                  <span className={styles.relLang}>
-                    {r.language ? <>Idioma: {r.language}</> : "Idioma: el portal no lo indica"}
-                  </span>
-                  {r.degreesUnspecified && <span className={styles.rri}>Consulta en tu oficina de RRII</span>}
-                </li>
-              ))}
-            </ul>
-          </li>
+    <details className={styles.degreesMore}>
+      <summary><span className={styles.rowLabel}>Grados:</span> {ids.length}</summary>
+      <p className={styles.rowText}>{text}</p>
+    </details>
+  );
+}
+
+/** Una universidad de destino, con sus grados e idiomas juntos. */
+function UniversityRow({ row, names, byDegree, picked, onPick }) {
+  const full = !picked.includes(row.slug) && picked.length >= MAX_PICKED;
+  return (
+    <li className={styles.row}>
+      <div className={styles.rowMain}>
+        <h4 className={styles.rowUni}>{row.university}</h4>
+        <p className={styles.rowCity}>
+          {row.slug ? <Link to={`/city/${row.slug}`}>{row.city}</Link> : <>{row.city} <span className={styles.cityPending}>(ficha en preparación)</span></>}
+          {row.types.map((t) => <span key={t} className={styles.tag}>{t}</span>)}
+          {row.february && <span className={styles.tagFebruary}>Disponible en febrero</span>}
+        </p>
+      </div>
+      <div className={styles.rowInfo}>
+        {!byDegree && <DegreeList ids={row.degreeIds} names={names} />}
+        {row.unspecified && <p className={styles.rri}>El portal no dice para qué grados: consulta en tu oficina de RRII</p>}
+        {row.languages.map((l) => (
+          <p key={l.text ?? ""} className={styles.rowText}>
+            <span className={styles.rowLabel}>Idioma:</span> {l.text ?? "el portal no lo indica"}
+            {!byDegree && row.languages.length > 1 && l.degreeIds.length > 0 && (
+              <span className={styles.rowFor}> ({l.degreeIds.map((id) => names.get(id) ?? id).join(", ")})</span>
+            )}
+          </p>
         ))}
-      </ul>
+      </div>
+      {row.slug && (
+        <label className={styles.pick} data-full={full || undefined}>
+          <input
+            type="checkbox"
+            checked={picked.includes(row.slug)}
+            disabled={full}
+            onChange={() => onPick(row.slug)}
+            aria-label={`Comparar ${row.city}`}
+          />
+          <span aria-hidden="true">Comparar</span>
+        </label>
+      )}
+    </li>
+  );
+}
+
+/**
+ * Un país y sus universidades. `state`: «open» o «closed» si lo has tocado; sin
+ * tocar, lo decide el CSS (abierto en pantallas anchas, plegado en el móvil),
+ * así el HTML prerenderizado vale para las dos.
+ */
+function CountrySection({ country, state, wide, onToggle, note, ...row }) {
+  const flag = flagFor(country.code);
+  const expanded = state ? state === "open" : wide;
+  return (
+    <section id={country.anchor} className={styles.country} data-state={state} aria-labelledby={`${country.anchor}-t`}>
+      <h3 id={`${country.anchor}-t`} className={styles.countryTitle}>
+        <button type="button" className={styles.countryBtn} aria-expanded={expanded} aria-controls={`${country.anchor}-l`} onClick={() => onToggle(country.anchor, expanded ? "closed" : "open")}>
+          {flag && <Flag emoji={flag} />} {country.name}{" "}
+          <span className={styles.countryCount}>{formatAgreementCount(country.count)}</span>
+        </button>
+      </h3>
+      <div id={`${country.anchor}-l`} className={styles.panel}>
+        {note && <p className={styles.countryNote}>{note}</p>}
+        <ul className={styles.rows}>
+          {country.rows.map((r) => <UniversityRow key={r.key} row={r} {...row} />)}
+        </ul>
+      </div>
     </section>
   );
 }
@@ -97,12 +144,18 @@ export default function UniversityPage() {
   const page = useUniversityPage(id);
   const uni = useUniversity();
   const [degreeId, setDegreeId] = useState(null);
+  const [februaryOnly, setFebruaryOnly] = useState(false);
+  const [picked, setPicked] = useState([]); // slugs para comparar (máx. 3)
+  const [countryState, setCountryState] = useState({}); // ancla → «open» | «closed»
+  const [wide, setWide] = useState(true); // mismo corte que el CSS de los países
 
   const meta = entry && page ? getUniversityPageMeta(entry, page) : null;
   const jsonLd = useMemo(() => (entry && page ? getUniversityPageJsonLd(entry, page) : null), [entry, page]);
   const faqs = useMemo(() => getUniversityFaqs(entry, page), [entry, page]);
   const degrees = useMemo(() => getDegreeSummaries(entry, page), [entry, page]);
-  const view = useMemo(() => (page ? buildUniversityPageView(page, degreeId) : null), [page, degreeId]);
+  const view = useMemo(() => (page ? buildUniversityPageView(page, degreeId, { februaryOnly }) : null), [page, degreeId, februaryOnly]);
+  const names = useMemo(() => new Map((entry?.degrees ?? []).map((d) => [d.id, getDegreeShortName(d.name, d.id)])), [entry]);
+  const cityNames = useMemo(() => new Map((page?.relations ?? []).filter((r) => r.slug).map((r) => [r.slug, r.city])), [page]);
   useSEO(meta ? { ...meta, jsonLd } : {});
 
   // Grado de la URL (#ade) o, si no hay, el elegido en «Mi universidad».
@@ -117,6 +170,8 @@ export default function UniversityPage() {
         return; // hash mal formado (#%): se ignora
       }
       if (known.has(h)) setDegreeId(h);
+      // Enlace a un país (#pais-italia): en el móvil está plegado.
+      else if (h.startsWith("pais-")) setCountryState((s) => ({ ...s, [h]: "open" }));
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
@@ -127,6 +182,14 @@ export default function UniversityPage() {
       setDegreeId(uni.degreeId);
     }
   }, [uni.uniId, uni.degreeId, id, known]);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 721px)");
+    const update = () => setWide(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
 
   if (!entry || !page) return <NotFoundPage />;
 
@@ -140,6 +203,9 @@ export default function UniversityPage() {
     const url = `${window.location.pathname}${window.location.search}${next ? `#${next}` : ""}`;
     window.history.replaceState(window.history.state, "", url);
   };
+  const pick = (slug) =>
+    setPicked((p) => (p.includes(slug) ? p.filter((s) => s !== slug) : p.length < MAX_PICKED ? [...p, slug] : p));
+  const february = entry.official?.february;
   const showCountries = (next) => {
     chooseDegree(next);
     document.getElementById("destinos")?.scrollIntoView({ block: "start" });
@@ -196,14 +262,43 @@ export default function UniversityPage() {
           <p className={styles.lead}>
             {degree
               ? `${formatTotals(view.totals)} para ${degree.name}. Incluye los convenios para los que el portal no dice el grado («Consulta en tu oficina de RRII»).`
-              : `${formatTotals(view.totals)}. Elige tu grado arriba para ver solo los tuyos.`}
+              : `${formatTotals(view.totals)}. Elige tu grado arriba para ver solo los tuyos.`}{" "}
+            Marca hasta {MAX_PICKED} destinos para compararlos.
           </p>
+          {february && (
+            <div className={styles.february}>
+              <p>
+                <strong>Convocatoria de febrero.</strong> {february.text}{" "}
+                {!page.february && "El portal todavía no dice qué destinos quedan libres. "}
+                <a href={february.source} target="_blank" rel="noopener noreferrer" className={styles.source}>Fuente ↗</a>
+              </p>
+              {page.february && (
+                <label className={styles.februaryFilter}>
+                  <input type="checkbox" checked={februaryOnly} onChange={(e) => setFebruaryOnly(e.target.checked)} />
+                  Ver solo los disponibles en febrero
+                </label>
+              )}
+            </div>
+          )}
           <ul className={styles.chips} aria-label="Países">
             {view.countries.map((c) => (
               <li key={c.code}><a href={`#${c.anchor}`}>{c.name} <span>{c.count}</span></a></li>
             ))}
           </ul>
-          {view.countries.map((c) => <CountrySection key={c.code} country={c} />)}
+          {view.countries.map((c) => (
+            <CountrySection
+              key={c.code}
+              country={c}
+              state={countryState[c.anchor]}
+              wide={wide}
+              onToggle={(anchor, next) => setCountryState((s) => ({ ...s, [anchor]: next }))}
+              note={february?.secondSemesterOnly.includes(c.code) ? "En la convocatoria de febrero, solo para el segundo semestre." : null}
+              names={names}
+              byDegree={Boolean(degree)}
+              picked={picked}
+              onPick={pick}
+            />
+          ))}
 
           {view.other.map((o) => (
             <details key={o.type} className={styles.other}>
@@ -271,6 +366,21 @@ export default function UniversityPage() {
           Oficina de Relaciones Internacionales.
         </p>
       </main>
+
+      {picked.length > 0 && (
+        <div className={styles.compareBar} data-bottom-bar>
+          <div className={styles.compareInner}>
+            <p className={styles.compareInfo} role="status">
+              {picked.map((s) => cityNames.get(s) ?? s).join(", ")}
+              {picked.length === 1 && " · elige otro destino para comparar"}
+            </p>
+            <button type="button" className={styles.compareClear} aria-label="Quitar los destinos elegidos" onClick={() => setPicked([])}>Quitar</button>
+            {picked.length > 1 && (
+              <Link to={`/comparar?cities=${picked.join(",")}&view=compare`} className={styles.compareBtn}>Comparar {picked.length}</Link>
+            )}
+          </div>
+        </div>
+      )}
 
       <Footer />
     </div>

@@ -13,7 +13,7 @@ export default [
  {
   "id": "derecho",
   "name": "Derecho",
-  "destinations": 52
+  "destinations": 53
  },
  {
   "id": "rrii",
@@ -113,7 +113,7 @@ export default [
  {
   "id": "datos",
   "name": "Datos y Analítica de Negocio",
-  "destinations": 22
+  "destinations": 23
  },
  {
   "id": "videojuegos",

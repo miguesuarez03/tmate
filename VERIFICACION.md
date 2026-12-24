@@ -1488,3 +1488,22 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 **Descartado:** lo que solo estaba en prensa (precio del autobús de Zamora en 2025, tarifas de Mugi para 2027, zona de baño del Duero, residencia cerrada del IES de Béjar) y los tiempos de tren sin fuente de Renfe.
 
 **Fotos:** las siete miradas una a una. En Girona se ha elegido la de las casas del Onyar en vez de la panorámica de tejados.
+
+## tarea/loyola-febrero — 24-12-2026: convenios de Loyola, otra vez desde el portal
+
+**Extracción:** [portal público](https://uloyola.adv-pub.moveonfr.com/home-page-1606/), sin iniciar sesión, con `npm run universities:portal`. Pedido dos veces, con la misma respuesta: 508 convenios, los mismos que cuenta su página. Quedan 505 en los datos (465 de estudios); fuera 2380 y 3677 (convenios de personal, STA) y 1663 (la propia Loyola). No falta ninguno de los 502 que ya había.
+
+**Febrero:** la [web de Loyola](https://www.uloyola.es/servicios/oficina-internacional/intercambio-de-estudios/como-funciona-el-intercambio) dice que la extraordinaria no abre con todos los destinos, porque siempre hay algunos que se agotan. Como el portal sigue enseñando los 502 de noviembre, su lista de hoy no es la de febrero: **no se marca ningún convenio**.
+
+**Nuevos:** 3668 (La Sabana, Chía), 1441 (LUISS, Roma) y 2840 (Palacký, Olomouc).
+
+**Cambios del portal que afectan a una ficha:**
+- **Busan (1099):** 1.100.000 wones al mes y 500.000 de alojamiento (antes, 900.000 y 350.000–450.000). A 1.427,52 KRW/€ (BCE, 24-12-2026), unos 770 € y 350 €.
+- **Sídney (1054):** el inglés pasa de B2 a C1 certificado, con C1 Advanced, IELTS 6.0, PTE Academic 50, TOEFL 60 o el examen de ACU (60–62 %).
+- **Milwaukee (1193):** otra redacción, los mismos 9.000 USD por semestre. La ficha no cambia.
+
+**Cambios que solo se ven en los convenios:** idioma en Milán (429), Nápoles (2384, 2385, 2388, 2390 y 2393), Nueva Orleans (1494) y Ámsterdam (3447); costes en Milán, Santiago (1078), Miami (1775), Montevideo (1165) y Buenos Aires (3075). Las fichas de Nueva Orleans, Santiago, Miami, Montevideo y Buenos Aires se revisan en «tarea/verificacion-loyola».
+
+**No se usa:** Búfalo (1541), «1200-1600» y «850», sin moneda ni periodo.
+
+**Datos personales:** cinco textos del portal nombran a personas o dan su correo (236, 558, 562, 567 y 1102). Se conserva la versión recortada a mano.

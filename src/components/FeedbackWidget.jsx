@@ -64,6 +64,7 @@ export default function FeedbackWidget() {
   // apilan encima). En móvil es siempre icono (ver CSS).
   const compact = location.pathname === "/city-match"
     || location.pathname === "/comparar"
+    || location.pathname.startsWith("/universidades/")
     || location.pathname.startsWith("/city/");
 
   // Al cambiar de página se cierra el panel (y el botón vuelve a verse).

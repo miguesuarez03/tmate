@@ -10,6 +10,7 @@
     "photos:meta": "node scripts/wikimedia-photos.mjs",
     "flags:sprite": "node scripts/build-flags.mjs",
     "scoring:data": "node --import ./tests/resolve-hook.mjs scripts/scoring-data.mjs",
+    "universities:portal": "node scripts/university-portal.mjs",
     "universities:match": "node --import ./tests/resolve-hook.mjs scripts/match-university-cities.mjs",
     "licenses": "node scripts/third-party-licenses.mjs",
     "build": "npm run build:client && npm run build:ssr && npm run prerender",
