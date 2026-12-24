@@ -85,4 +85,6 @@ Reglas: commit y push al cerrar cada bloque y cada grupo de ciudades. Por bloque
 
 - **1461 (Ingeniería Electromecánica, Salamanca):** la USAL no tiene ese grado. Lo más parecido, Eléctrica y su doble con Mecánica, está en Béjar; Mecánica sola, también en Zamora. ¿Lo confirma la Oficina de Loyola?
 - **1352 (Psicología en Deusto):** el portal dice «aproximadamente 3000€» sin decir de cuánto tiempo. No lo enseño como coste mensual.
-- **Magisterio en BAM (Bilbao):** muchas clases son en euskera. La ficha lo avisa; quizá la Oficina quiera decirlo también.
+- **Magisterio en BAM (Bilbao):** muchas clases son en euskera y el centro está hoy en Derio (prevé pasar a Bilbao en septiembre de 2027). La ficha lo avisa; quizá la Oficina quiera decirlo también.
+
+**Revisor**: primera ronda con tres hallazgos graves (la lista de universidades decía «fuera de España» con la cifra que ya la incluye; el total del mapa contaba las fichas de España; la ficha de Bilbao no decía que BAM está en Derio) y dos menores (requisitos de la Luisa de Medrano y el título de `/universidades/loyola`). Corregidos los cinco.

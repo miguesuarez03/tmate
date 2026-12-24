@@ -42,7 +42,7 @@ export default function UniversidadesPage() {
               <li key={u.id}>
                 <Link to={getUniversityPath(u.id)} className={styles.card}>
                   <h2 className={styles.cardTitle}>{u.name}</h2>
-                  {t && <p className={styles.cardText}>{formatTotals(t.totals)} fuera de España.</p>}
+                  {t && <p className={styles.cardText}>{formatTotals(t.totals)}.</p>}
                   {u.campuses?.length > 0 && (
                     <p className={styles.cardText}>Campus: {u.campuses.map((c) => c.name).join(", ")}</p>
                   )}

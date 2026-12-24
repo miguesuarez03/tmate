@@ -156,8 +156,8 @@ export default function UniversityPage() {
             <Link to={UNIVERSITIES_PATH}>Universidades</Link> <span aria-hidden="true">›</span>{" "}
             <span aria-current="page">{name}</span>
           </nav>
-          <SectionLabel color="var(--color-primary-text)">Destinos de intercambio</SectionLabel>
-          <h1 className={styles.title}>Destinos Erasmus de la {entry.name}</h1>
+          <SectionLabel color="var(--color-primary-text)">Universidades</SectionLabel>
+          <h1 className={styles.title}>Destinos de intercambio de la {entry.name}</h1>
           <p className={styles.sub}>
             Todos los convenios de intercambio de {name}, por grado y por país (también en España, con SICUE), con el idioma que pide
             cada universidad de destino y la ficha de la ciudad. Cada convenio es un acuerdo con una universidad, no

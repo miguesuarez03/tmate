@@ -7244,7 +7244,7 @@ export const CITIES = [
       { name: "Deusto", vibe: "Residencial, junto a la universidad y con metro", price: "€€" },
       { name: "Casco Viejo", vibe: "Las Siete Calles: peatonal, tiendas y bares", price: "€€" },
     ],
-    tips: ["El abono joven Gazte de la tarjeta Barik (menores de 26) pide estar empadronado en Bizkaia","El Colegio Mayor Deusto admite a estudiantes de cualquier universidad y tiene tarifa de intercambio: 50 € al día más IVA, con pensión completa (2026-27)","En Begoñako Andra Mari (Magisterio) muchas clases son en euskera y su nivel de referencia es un B2: pregunta en tu universidad antes de elegirla","El aeropuerto está a 12 km: el Bizkaibus A3247 va directo por 5 €"],
+    tips: ["El abono joven Gazte de la tarjeta Barik (menores de 26) pide estar empadronado en Bizkaia","El Colegio Mayor Deusto admite a estudiantes de cualquier universidad y tiene tarifa de intercambio: 50 € al día más IVA, con pensión completa (2026-27)","Begoñako Andra Mari (Magisterio) está hoy en Derio, a las afueras, y prevé pasar al centro de Bilbao en septiembre de 2027: confírmalo antes de buscar piso. Muchas clases son en euskera, con un B2 de referencia","El aeropuerto está a 12 km: el Bizkaibus A3247 va directo por 5 €"],
     experiences: ["sicue"],
   },
   {

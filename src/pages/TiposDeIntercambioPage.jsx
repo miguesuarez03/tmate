@@ -57,7 +57,7 @@ const PROGRAM_TYPES = [
     tag: "SICUE",
     what: `El intercambio entre universidades españolas: estudias medio curso o un curso entero en otra universidad y te cuenta en tu grado, según el acuerdo académico que firmas antes de irte. Se pide en tu universidad: para el curso ${SICUE.course}, el plazo nacional es ${SICUE.window}. Hay que tener superados al menos 45 créditos y estar matriculado en otros 30, y tu universidad puede pedir más.`,
     visa: "No necesitas ninguno: no sales de España.",
-    financing: "No lleva beca Erasmus+. La ayuda estatal es la beca Luisa de Medrano: en el curso 2026-27 da 900 € al mes a quien tiene plaza SICUE y al menos 60 créditos superados, con un número limitado de ayudas. Sus bases piden estar matriculado en una universidad española, sin distinguir entre públicas y privadas. La convocatoria del curso 2027-28 todavía no ha salido: no cuentes con ella hasta que se publique.",
+    financing: "No lleva beca Erasmus+. La ayuda estatal es la beca Luisa de Medrano: en el curso 2026-27 da 900 € al mes a quien tiene plaza SICUE en otra provincia, al menos 60 créditos superados, 30 matriculados y una nota media de 5 o más, con un número limitado de ayudas. Sus bases piden estar matriculado en una universidad española, sin distinguir entre públicas y privadas. La convocatoria del curso 2027-28 todavía no ha salido: no cuentes con ella hasta que se publique.",
     links: [
       { label: "Convocatoria SICUE 2027-28 (Crue)", url: SICUE.callUrl },
       { label: "Bases de la beca Luisa de Medrano (BOE)", url: SICUE.medranoUrl },

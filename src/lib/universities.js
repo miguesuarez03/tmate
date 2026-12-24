@@ -786,7 +786,7 @@ export const UNIVERSITIES_INDEX_META = {
 export function getUniversityPageMeta(entry, page) {
   const t = page.totals;
   return {
-    title: `Destinos Erasmus de la ${entry.name} | MAbroad`,
+    title: `Destinos Erasmus y SICUE de la ${entry.name} | MAbroad`,
     description: `Los ${t.agreements} convenios de intercambio de la ${entry.name} en ${t.cities} ciudades de ${t.countries} países, por grado y por país: programa, idioma requerido y la ficha de cada ciudad.`,
     path: getUniversityPath(entry.id),
   };

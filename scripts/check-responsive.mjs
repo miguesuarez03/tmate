@@ -229,7 +229,13 @@ async function scrollStick(page, barSelector, panelSelector, label) {
     const p = document.querySelector(panel)?.getBoundingClientRect();
     return b && p ? Math.round(p.top - b.bottom) : null;
   }, { bar: barSelector, panel: panelSelector });
-  const before = await gap();
+  // En móvil la página sube con suavidad al abrir el panel: se mide cuando está
+  // en su sitio (con el equipo cargado tarda más). Si a los 2 s sigue fuera, falla.
+  let before = await gap();
+  for (let i = 0; i < 20 && before != null && (before < 0 || before > 16); i++) {
+    await page.waitForTimeout(100);
+    before = await gap();
+  }
   await page.mouse.move(10, 300);
   await page.mouse.wheel(0, 300);
   await page.waitForTimeout(250);
@@ -317,7 +323,7 @@ async function main() {
         const found = [];
         try {
           await page.goto(base + p.path, { waitUntil: "load" });
-          if (state.saved) await page.waitForSelector(".uni-chip:not(.uni-chip--empty) .uni-chip__btn", { timeout: 5000 }).catch(() => found.push("no aparece el chip de la universidad"));
+          if (state.saved) await page.waitForSelector(".uni-chip:not(.uni-chip--empty) .uni-chip__btn", { timeout: 15000 }).catch(() => found.push("no aparece el chip de la universidad"));
           await page.waitForTimeout(400);
           found.push(...(await page.evaluate(layoutChecks)));
           if (width < 768) found.push(...(await page.evaluate(smallInputs)));

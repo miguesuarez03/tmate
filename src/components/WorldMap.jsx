@@ -8,7 +8,7 @@ import {
 } from "react-simple-maps";
 import Link from "./Link";
 import styles from "./WorldMap.module.css";
-import { formatScore, getAllCities, getOverallScore, getScoreMap, getScoreLevel, getMapCountry, getMapCountries } from "../lib/cities";
+import { formatScore, getAllCities, getOverallScore, getScoreMap, getScoreLevel, getMapCountry, getMapCountries, isSicueSlug } from "../lib/cities";
 import { CITY_COORDS } from "../lib/cityCoords";
 import { useUniversity } from "../hooks/useUniversity";
 import { useSessionState } from "../hooks/useSessionMemory";
@@ -128,6 +128,9 @@ export default function WorldMap() {
   // País con algún destino que se vea: España (SICUE) solo sale si tu
   // universidad tiene convenio allí.
   const hasCities = (name) => CITIES.some(c => c.country === name && uni.isIncluded(c.slug));
+
+  // Total del contador: los destinos de España (SICUE) solo cuentan si se ven.
+  const totalCities = CITIES.filter(c => !isSicueSlug(c.slug) || uni.isIncluded(c.slug)).length;
 
   const handleMoveEnd = useCallback(pos => setPosition(pos), []);
 
@@ -369,7 +372,7 @@ export default function WorldMap() {
 
         <div className={styles.cityCount}>
           <span className={styles.cityCountDot} style={{ background: vibeFilter ? "#f59e0b" : "#00bfa5" }} />
-          {visibleCities.length} de {CITIES.length} destinos
+          {visibleCities.length} de {totalCities} destinos
         </div>
       </div>
     </div>
