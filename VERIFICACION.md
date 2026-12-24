@@ -1465,3 +1465,26 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 **THE:** solo universidades con convenio (Deusto, Salamanca, Carlos III, Francisco de Vitoria, Comillas —última edición, 2024— y Ramon Llull); el CESAG y BAM no salen. THE contestó al script con su comprobación antibots («Client Challenge»). No se esquiva: se usaron las tablas que el propio servidor había entregado minutos antes a una descarga normal, y el script admite ahora `--the=<carpeta>`. Al volver a bajar los datos se han actualizado también las secciones ESN y la tasa NEET de otras ciudades.
 
 **Fotos:** las cinco miradas una a una; miden más de 1920×1080. Descartada la primera de Madrid (`Palacio de Comunicaciones… DD 32-34 HDR`), que era una vidriera interior.
+
+## tarea/sicue-resto — 24-12-2026: destinos SICUE, resto
+
+**Ciudades:** San Sebastián, Burgos, Cáceres, Úbeda, Zamora, Girona y Béjar (12 convenios). Con ellas, los 44 convenios SICUE tienen ficha y no queda ninguno de los 462 sin ella. Las fuentes de cada dato, con su URL, están en `docs/sicue-fuentes.md`.
+
+**Clima:**
+- **AEMET/OMM 1991–2020** (misma fuente que el primer grupo): San Sebastián-Igueldo (8027, en lo alto del monte), Burgos-Villafría (8075), Cáceres (8261), Zamora (8130) y Girona-Costa Brava (08184, en el aeropuerto, a unos 12 km).
+- **Úbeda:** no hay normales 1991–2020 en Úbeda ni en Baeza, y las de Jaén que publica AEMET son de 1983–2010. La estación más parecida es Sabiote (RIA-IFAPA, a 9 km y 791 m), pero sus datos son [CC BY-NC](https://www.juntadeandalucia.es/datosabiertos/portal/dataset/datos-de-las-estaciones-de-la-red-de-informacion-agroclimatica-de-andalucia-en-la-provincia-de-jaen): no permiten uso comercial. Se usa **Bedmar-Garcíez (JA004)**, de la [RAIF](https://www.juntadeandalucia.es/datosabiertos/portal/dataset/raif-clima) (Junta de Andalucía, CC BY 4.0), a 22 km y 660 m (Úbeda, unos 750). Medias de los datos diarios de 2002 a 2015: días con al menos 20 horas de temperatura, meses con al menos 18 días, 13 o 14 años por mes. Resultado: 10–20, 19–32, 12–22 y 5–13 °C; enero 4,26 de mínima y julio 33,57 de máxima. Cotejo con Sabiote 2001–2020: 9–19, 19–32, 12–21 y 4–12 (1 °C de diferencia como mucho). La ficha dice «Medias 2002–2015» y «Estación a 22 km».
+- **Béjar:** sin estación con serie larga. ERA5-Land de Copernicus con el método de «clima-sin-bloque»: celda 40,4 / −5,8, a 3 km y 1.040 m; corregida a los 959 m de la ciudad (+0,53 °C). Primavera 6,07–15,36; verano 15,52–26,52; otoño 9,05–17,31; invierno 1,50–8,89; enero 0,98 de mínima y julio 27,87 de máxima. La ficha avisa de «Estimación aproximada».
+
+**Coste:**
+- **Fuente oficial** (`costSource`): San Sebastián 835–1.460 € (el mismo desglose de Deusto que en Bilbao); Girona, alrededor de 800 € [como mínimo](https://www.udg.edu/en/internacional/participante-en-programas-de-movilidad/todos-los-pasos/informaciones-practicas/coste-de-vida); Zamora y Béjar, 800–1.000 € (guía de la USAL): es la cifra general de la universidad y la ficha lo dice.
+- **Estimación MAbroad:** Burgos 600–800 € (la [UBU](https://www.ubu.es/servicio-de-relaciones-internacionales/estudiantes-internacionales/guia-ects-informacion-practica-para-estudiantes-internacionales-y-visitantes/vivir-en-burgos/el-coste-de-la-vida) da habitación 200–300, comida 220 y ocio 120–150, sin gastos ni transporte); Cáceres 600–850 € (de referencia, 460 € con comidas en las [residencias de la Junta](https://doe.juntaex.es/pdfs/doe/2026/1150o/26050070.pdf)); Úbeda 600–850 € (de referencia, 584 y 750 € en la [residencia de SAFA](https://magisterio.safa.edu/info-2627)).
+
+**Población:** padrón a 1-1-2026; Úbeda y Béjar, del [INE](https://www.ine.es/jaxiT3/Tabla.htm?t=2891).
+
+**Avisos que llevan las fichas:** Mugi personalizada (San Sebastián) y abono joven de Zamora piden empadronamiento; en Burgos y Cáceres, los requisitos publicados no lo piden; en Girona solo lo piden las BUS 18 y 25; el catalán es la lengua habitual de la UdG; no hay ESN en Úbeda, Zamora, Girona ni Béjar; Béjar no tiene residencia ni comedor universitario, y el Ministerio no publica su criminalidad (menos de 20.000 habitantes).
+
+**THE:** Burgos y Girona, su universidad; San Sebastián, Zamora y Béjar, como campus fuera de la sede (`satellite`); la UEx no sale en THE y SAFA es un centro adscrito: vacías.
+
+**Descartado:** lo que solo estaba en prensa (precio del autobús de Zamora en 2025, tarifas de Mugi para 2027, zona de baño del Duero, residencia cerrada del IES de Béjar) y los tiempos de tren sin fuente de Renfe.
+
+**Fotos:** las siete miradas una a una. En Girona se ha elegido la de las casas del Onyar en vez de la panorámica de tejados.

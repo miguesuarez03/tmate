@@ -2778,5 +2778,82 @@ export const CITY_NEET = {
    "2024": 12,
    "2025": 7.9
   }
+ },
+ "san-sebastian": {
+  "source": "eurostat",
+  "scope": "region",
+  "geo": "ES21",
+  "name": "País Vasco",
+  "years": {
+   "2023": 6.3,
+   "2024": 6.4,
+   "2025": 4.7
+  }
+ },
+ "burgos": {
+  "source": "eurostat",
+  "scope": "region",
+  "geo": "ES41",
+  "name": "Castilla y León",
+  "years": {
+   "2023": 8.5,
+   "2024": 9.4,
+   "2025": 8.7
+  }
+ },
+ "caceres": {
+  "source": "eurostat",
+  "scope": "region",
+  "geo": "ES43",
+  "name": "Extremadura",
+  "years": {
+   "2023": 9.1,
+   "2024": 8.6,
+   "2025": 10.1
+  }
+ },
+ "ubeda": {
+  "source": "eurostat",
+  "scope": "region",
+  "geo": "ES61",
+  "name": "Andalucía",
+  "years": {
+   "2023": 12.1,
+   "2024": 11.7,
+   "2025": 10.6
+  }
+ },
+ "zamora": {
+  "source": "eurostat",
+  "scope": "region",
+  "geo": "ES41",
+  "name": "Castilla y León",
+  "years": {
+   "2023": 8.5,
+   "2024": 9.4,
+   "2025": 8.7
+  }
+ },
+ "girona": {
+  "source": "eurostat",
+  "scope": "region",
+  "geo": "ES51",
+  "name": "Cataluña",
+  "years": {
+   "2023": 10.8,
+   "2024": 11.9,
+   "2025": 8.8
+  }
+ },
+ "bejar": {
+  "source": "eurostat",
+  "scope": "region",
+  "geo": "ES41",
+  "name": "Castilla y León",
+  "years": {
+   "2023": 8.5,
+   "2024": 9.4,
+   "2025": 8.7
+  }
  }
 };

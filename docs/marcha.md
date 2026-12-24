@@ -20,8 +20,8 @@ Reglas: commit y push al cerrar cada bloque y cada grupo de ciudades. Por bloque
 | Bloque | Rama | Estado | Preview |
 |---|---|---|---|
 | 1 | `tarea/erasmus-2027` | ✅ Hecho | https://tmate-git-tarea-erasmus-2027-miguelsuarez-tmate.vercel.app |
-| 2 | `tarea/sicue-base` | En revisión | https://tmate-git-tarea-sicue-base-miguelsuarez-tmate.vercel.app |
-| 3 | `tarea/sicue-resto` | Pendiente | — |
+| 2 | `tarea/sicue-base` | ✅ Hecho | https://tmate-git-tarea-sicue-base-miguelsuarez-tmate.vercel.app |
+| 3 | `tarea/sicue-resto` | En revisión | https://tmate-git-tarea-sicue-resto-miguelsuarez-tmate.vercel.app |
 | 4 | `tarea/loyola-febrero` | Pendiente | — |
 | 5 | `tarea/verificacion-loyola` | Pendiente | — |
 | 6 | `tarea/accesibilidad` | Pendiente | — |
@@ -87,4 +87,24 @@ Reglas: commit y push al cerrar cada bloque y cada grupo de ciudades. Por bloque
 - **1352 (Psicología en Deusto):** el portal dice «aproximadamente 3000€» sin decir de cuánto tiempo. No lo enseño como coste mensual.
 - **Magisterio en BAM (Bilbao):** muchas clases son en euskera y el centro está hoy en Derio (prevé pasar a Bilbao en septiembre de 2027). La ficha lo avisa; quizá la Oficina quiera decirlo también.
 
-**Revisor**: primera ronda con tres hallazgos graves (la lista de universidades decía «fuera de España» con la cifra que ya la incluye; el total del mapa contaba las fichas de España; la ficha de Bilbao no decía que BAM está en Derio) y dos menores (requisitos de la Luisa de Medrano y el título de `/universidades/loyola`). Corregidos los cinco.
+**Revisor**: primera ronda con tres hallazgos graves (la lista de universidades decía «fuera de España» con la cifra que ya la incluye; el total del mapa contaba las fichas de España; la ficha de Bilbao no decía que BAM está en Derio) y dos menores (requisitos de la Luisa de Medrano y el título de `/universidades/loyola`). Corregidos los cinco. Segunda ronda, limpia.
+
+## Bloque 3 · `tarea/sicue-resto`
+
+**Hecho**
+
+- Fichas de San Sebastián, Burgos, Cáceres, Úbeda, Zamora, Girona y Béjar. Ya no queda ningún convenio de estudios de Loyola sin ficha.
+- Fuentes en `docs/sicue-fuentes.md`; método y descartes en `VERIFICACION.md` (sección «tarea/sicue-resto»).
+
+**Qué probar**
+
+- Con Loyola: las siete en el listado y en el mapa; `/universidades/loyola#pais-espana`, con enlace a todas las fichas.
+- `/city/ubeda` y `/city/bejar`: el aviso del bloque de clima.
+- `/city/girona`: el coste («~800 €/mes», como mínimo) y el aviso del catalán.
+
+**Decisiones**
+
+- **Clima de Úbeda:** los datos de la estación más parecida (Sabiote) no permiten uso comercial. Uso la de Bedmar-Garcíez, a 22 km, con licencia abierta; las dos dan casi lo mismo.
+- **Clima de Béjar:** no hay estación; estimación con Copernicus, como en Trento o Génova. Usé la clave que ya tienes en `~/.cdsapirc`, solo contra Copernicus.
+- **Zamora y Béjar** llevan el coste general de la Universidad de Salamanca (800–1.000 €), y la ficha dice que no es específico. Burgos, Cáceres y Úbeda son estimación de MAbroad.
+- **Úbeda:** SAFA es un centro adscrito, así que no se le suma el puesto de la Universidad de Jaén en THE.

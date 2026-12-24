@@ -701,6 +701,15 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "Universidad Francisco de Vitoria": "https://www.ufv.es/informacion-sobre-movilidad-e-internacionalizacion/sicue-entrantes",
   "IQS (Universitat Ramon Llull)": "https://iqs.edu/es/iqs/campus-life/oficina-internacional/programas-de-movilidad",
   "CESAG (Universidad Pontificia Comillas)": "https://www.cesag.org/movilidad-estudiantil/sicue/",
+
+  // ── España (SICUE), resto ──
+  "Universidad de Deusto (campus de San Sebastián)": "https://www.deusto.es/es/inicio/internacional/movilidad-incoming",
+  "Universidad de Burgos": "https://www.ubu.es/becas-de-movilidad/movilidad-nacional-sicue/sicue-alumnos",
+  "Universidad de Extremadura (campus de Cáceres)": "https://sri.unex.es/convocatorias-vigentes-1/movilidad-entrante/",
+  "Centro Universitario Sagrada Familia (SAFA), adscrito a la Universidad de Jaén": "https://magisterio.safa.edu/",
+  "Universidad de Salamanca (Campus Viriato, Zamora)": "https://becas.usal.es/sicue_procedimiento.htm",
+  "Universitat de Girona": "https://www.udg.edu/ca/internacional/would-you-like-to-come-to-the-udg",
+  "Universidad de Salamanca (Ingeniería Industrial, Béjar)": "https://industriales.usal.es/estudiantes/#movilidad",
 };
 
 /**

@@ -256,4 +256,11 @@ export const CITY_POPULATION = {
   "madrid": { population: 3486621, year: 2026, source: "INE (padrón a 1-1-2026)" },
   "barcelona": { population: 1729553, year: 2026, source: "INE (padrón a 1-1-2026)" },
   "palma": { population: 437705, year: 2026, source: "INE (padrón a 1-1-2026)" },
+  "san-sebastian": { population: 190134, year: 2026, source: "INE (padrón a 1-1-2026)" },
+  "burgos": { population: 178733, year: 2026, source: "INE (padrón a 1-1-2026)" },
+  "caceres": { population: 97695, year: 2026, source: "INE (padrón a 1-1-2026)" },
+  "ubeda": { population: 33453, year: 2026, source: "INE (padrón a 1-1-2026)" },
+  "zamora": { population: 60256, year: 2026, source: "INE (padrón a 1-1-2026)" },
+  "girona": { population: 109229, year: 2026, source: "INE (padrón a 1-1-2026)" },
+  "bejar": { population: 12192, year: 2026, source: "INE (padrón a 1-1-2026)" },
 };

@@ -278,6 +278,13 @@ export const CITY_COORDS = {
   madrid: [-3.70, 40.42],
   barcelona: [2.17, 41.39],
   palma: [2.65, 39.57],
+  "san-sebastian": [-1.98, 43.32],
+  burgos: [-3.70, 42.34],
+  caceres: [-6.37, 39.47],
+  ubeda: [-3.37, 38.01],
+  zamora: [-5.75, 41.50],
+  girona: [2.82, 41.98],
+  bejar: [-5.76, 40.39],
 };
 
 /**

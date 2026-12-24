@@ -680,5 +680,18 @@ export const CITY_ESN_SECTIONS = {
  ],
  "palma": [
   "ESN Baleares"
- ]
+ ],
+ "san-sebastian": [
+  "ESN Bilbao"
+ ],
+ "burgos": [
+  "ESN Burgos"
+ ],
+ "caceres": [
+  "ESN UEx"
+ ],
+ "ubeda": [],
+ "zamora": [],
+ "girona": [],
+ "bejar": []
 };

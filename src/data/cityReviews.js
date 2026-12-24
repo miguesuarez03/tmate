@@ -49,4 +49,6 @@ export const CITY_REVIEWS = {
   ...T("2026-12-05", "vilna kaunas bucarest cluj-napoca sofia oslo reikiavik lund uppsala malmo gotemburgo aarhus turku galway innsbruck"),
   // Destinos SICUE, primer grupo (24-12-2026)
   ...T("2026-12-24", "bilbao salamanca madrid barcelona palma"),
+  // Destinos SICUE, resto (24-12-2026)
+  ...T("2026-12-24", "san-sebastian burgos caceres ubeda zamora girona bejar"),
 };

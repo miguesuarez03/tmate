@@ -371,6 +371,18 @@ const THE_NAMES = {
   "barcelona": ["Universitat Ramon Llull"],
   // El CESAG no sale en THE.
   "palma": [],
+  // Destinos SICUE, resto. En un campus fuera de la sede de la universidad, satellite.
+  // San Sebastián: segundo campus de Deusto, con sede en Bilbao.
+  "san-sebastian": [{ name: "University of Deusto", satellite: true }],
+  "burgos": ["University of Burgos"],
+  // La Universidad de Extremadura no sale en THE.
+  "caceres": [],
+  // SAFA es un centro adscrito a la Universidad de Jaén y no sale en THE.
+  "ubeda": [],
+  // Zamora y Béjar: campus de la Universidad de Salamanca fuera de su sede.
+  "zamora": [{ name: "University of Salamanca", satellite: true }],
+  "girona": ["University of Girona"],
+  "bejar": [{ name: "University of Salamanca", satellite: true }],
 };
 
 /** Nombres con que ESN escribe cada ciudad (además del nombre de la ficha). */

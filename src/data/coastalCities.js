@@ -50,4 +50,5 @@ export const COASTAL_CITIES = new Set([
   "bilbao",
   "barcelona",
   "palma",
+  "san-sebastian",
 ]);

@@ -3377,5 +3377,55 @@ export const CITY_UNIVERSITIES = {
    "intlPct": 25
   }
  ],
- "palma": []
+ "palma": [],
+ "san-sebastian": [
+  {
+   "name": "University of Deusto",
+   "edition": 2027,
+   "rank": "1401–1600",
+   "students": 13714,
+   "intlPct": 9,
+   "satellite": true
+  }
+ ],
+ "burgos": [
+  {
+   "name": "University of Burgos",
+   "edition": 2027,
+   "rank": "1401–1600",
+   "students": 8602,
+   "intlPct": 7
+  }
+ ],
+ "caceres": [],
+ "ubeda": [],
+ "zamora": [
+  {
+   "name": "University of Salamanca",
+   "edition": 2027,
+   "rank": "801–1000",
+   "students": 26106,
+   "intlPct": 16,
+   "satellite": true
+  }
+ ],
+ "girona": [
+  {
+   "name": "University of Girona",
+   "edition": 2027,
+   "rank": "801–1000",
+   "students": 14323,
+   "intlPct": 13
+  }
+ ],
+ "bejar": [
+  {
+   "name": "University of Salamanca",
+   "edition": 2027,
+   "rank": "801–1000",
+   "students": 26106,
+   "intlPct": 16,
+   "satellite": true
+  }
+ ]
 };

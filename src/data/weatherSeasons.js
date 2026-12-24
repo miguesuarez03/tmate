@@ -1832,6 +1832,55 @@ export const CITY_SEASONS = {
     { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "16–24°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado, todavía de playa en septiembre.", tags: ["Inicio de curso","Templado","Playa"] },
     { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "9–17°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave.", tags: ["Suave","Tranquilo","Bici"] },
   ],
+  // AEMET, San Sebastián-Igueldo (8027), normales 1991–2020 entregadas a la OMM. La estación está en lo alto del monte Igueldo: a pie de playa hace algo menos de frío y más calor.
+  "san-sebastian": [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "9–16°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca, con lluvia y días claros.", tags: ["Fresca","Lluvia","Paseos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "16–22°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano suave, de playa sin agobios.", tags: ["Suave","Playa","Surf"], highlight: true },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "12–18°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado para empezar el curso.", tags: ["Inicio de curso","Templado","Olas"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "6–12°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave y muy húmedo.", tags: ["Suave","Húmedo","Pintxos"] },
+  ],
+  // AEMET, Burgos-Villafría (8075), normales 1991–2020 entregadas a la OMM.
+  burgos: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "3–16°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca, con heladas tardías.", tags: ["Fresca","Heladas tardías","Paseos"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "11–27°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano agradable de día y fresco de noche.", tags: ["Agradable","Noches frescas","Terrazas"], highlight: true },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "6–17°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco: lleva abrigo pronto.", tags: ["Inicio de curso","Fresco","Museos"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "0–8°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con heladas y alguna nevada.", tags: ["Frío","Heladas","Nieve"] },
+  ],
+  // AEMET, Cáceres (8261), normales 1991–2020 entregadas a la OMM.
+  caceres: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "9–21°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada, la mejor época para el campo.", tags: ["Templada","Dehesa","Terrazas"], highlight: true },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "18–33°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano muy caluroso y seco.", tags: ["Mucho calor","Seco","Noches de terraza"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "12–23°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado para empezar el curso.", tags: ["Inicio de curso","Templado","Paseos"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "4–13°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave de día y frío de noche.", tags: ["Días suaves","Noches frías","Tranquilo"] },
+  ],
+  // RAIF (Junta de Andalucía), Bedmar-Garcíez (JA004), a 660 m; Úbeda está a unos 750 m. Medias de los datos diarios de 2002 a 2015 (13 o 14 años en cada mes), calculadas por MAbroad (ver VERIFICACION.md, tarea/sicue-resto). Sin normales 1991–2020 en Úbeda.
+  ubeda: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "10–20°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada, la mejor época para recorrerla.", tags: ["Templada","Paseos","Fiestas"], highlight: true },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "19–32°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano muy caluroso y seco.", tags: ["Mucho calor","Seco","Noches de terraza"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "12–22°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado para empezar el curso.", tags: ["Inicio de curso","Templado","Tapas"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "5–13°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno fresco, con noches frías.", tags: ["Fresco","Noches frías","Aceituna"] },
+  ],
+  // AEMET, Zamora (8130), normales 1991–2020 entregadas a la OMM.
+  zamora: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "6–19°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada, con noches frescas.", tags: ["Templada","Semana Santa","Noches frescas"], highlight: true },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "14–30°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y seco.", tags: ["Calor","Seco","Río"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "8–20°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño suave de día para empezar el curso.", tags: ["Inicio de curso","Días suaves","Paseos"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "2–10°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con nieblas y heladas.", tags: ["Frío","Nieblas","Heladas"] },
+  ],
+  // AEMET, Girona-Costa Brava (08184), en el aeropuerto, a unos 12 km. Normales 1991–2020 entregadas a la OMM.
+  girona: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "7–21°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada, la mejor época para la ciudad.", tags: ["Templada","Flores","Bici"], highlight: true },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "16–30°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso, con la costa cerca.", tags: ["Calor","Costa Brava","Festivales"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "10–22°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado, con chubascos fuertes.", tags: ["Inicio de curso","Templado","Chubascos"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "1–15°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno de días suaves y noches frías.", tags: ["Días suaves","Noches frías","Montaña"] },
+  ],
+  // Béjar: sin estación válida (ver VERIFICACION.md). Estimación por reanálisis: ERA5-Land de Copernicus (CC BY 4.0), celda de 0,1° 40.4 / -5.8 (a 3 km del centro, a 1040 m; la ciudad, unos 959 m); corregida por altitud (−6,5 °C por cada 1.000 m, +0,53 °C). Medias 1991–2020 calculadas por MAbroad con la máxima y la mínima de las 24 temperaturas horarias de cada día (UTC+1).
+  bejar: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "6–15°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca, con la sierra verde.", tags: ["Fresca","Senderismo","Verde"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "16–27°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano agradable, con noches frescas.", tags: ["Agradable","Montaña","Noches frescas"], highlight: true },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "9–17°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño fresco y de colores en el monte.", tags: ["Inicio de curso","Fresco","Bosque"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "2–9°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con nieve en la sierra.", tags: ["Frío","Heladas","Nieve cerca"] },
+  ],
 };
 
 // Mes más frío y mes más cálido de cada ciudad (normales 1991–2020 de la misma fuente oficial que
@@ -2108,4 +2157,11 @@ export const CITY_CLIMATE_EXTREMES = {
   madrid: { cold: { month: 0, min: 3 }, hot: { month: 6, max: 33.3 }, source: "AEMET, Madrid-Retiro (8222), normales 1991–2020 de la OMM" },
   barcelona: { cold: { month: 0, min: 6.2 }, hot: { month: 7, max: 29.7 }, source: "AEMET, Barcelona Aeropuerto (08181), normales 1991–2020 de la OMM" },
   palma: { cold: { month: 1, min: 8.7 }, hot: { month: 7, max: 30.4 }, source: "AEMET, Palma-Puerto (8301), normales 1991–2020 de la OMM" },
+  "san-sebastian": { cold: { month: 1, min: 5.8 }, hot: { month: 7, max: 22.9 }, source: "AEMET, San Sebastián-Igueldo (8027), normales 1991–2020 de la OMM" },
+  burgos: { cold: { month: 1, min: -0.7 }, hot: { month: 7, max: 27.9 }, source: "AEMET, Burgos-Villafría (8075), normales 1991–2020 de la OMM" },
+  caceres: { cold: { month: 0, min: 3.8 }, hot: { month: 6, max: 34.1 }, source: "AEMET, Cáceres (8261), normales 1991–2020 de la OMM" },
+  ubeda: { cold: { month: 0, min: 4.26 }, hot: { month: 6, max: 33.57 }, source: "RAIF (Junta de Andalucía), Bedmar-Garcíez (JA004), a unos 22 km: medias calculadas por MAbroad con los datos diarios (CC BY 4.0)", period: "2002–2015", shortSeries: true },
+  zamora: { cold: { month: 1, min: 1.6 }, hot: { month: 6, max: 31.5 }, source: "AEMET, Zamora (8130), normales 1991–2020 de la OMM" },
+  girona: { cold: { month: 0, min: 0.9 }, hot: { month: 7, max: 31.3 }, source: "AEMET, Girona-Costa Brava (08184), a unos 12 km, normales 1991–2020 de la OMM" },
+  bejar: { cold: { month: 0, min: 0.98 }, hot: { month: 6, max: 27.87 }, source: "Copernicus, reanálisis ERA5-Land (celda a 3 km del centro, corregida por altitud): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: "aproximada" },
 };

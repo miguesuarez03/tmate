@@ -33,37 +33,37 @@ export default [
  {
   "id": "comunicacion",
   "name": "Comunicación",
-  "destinations": 76
+  "destinations": 77
  },
  {
   "id": "cadv",
   "name": "Comunicación Audiovisual",
-  "destinations": 28
+  "destinations": 30
  },
  {
   "id": "periodismo",
   "name": "Periodismo",
-  "destinations": 52
+  "destinations": 53
  },
  {
   "id": "publicidad",
   "name": "Publicidad",
-  "destinations": 57
+  "destinations": 58
  },
  {
   "id": "edu-primaria",
   "name": "Educación Primaria",
-  "destinations": 52
+  "destinations": 54
  },
  {
   "id": "edu-infantil",
   "name": "Educación Infantil",
-  "destinations": 48
+  "destinations": 49
  },
  {
   "id": "cafd",
   "name": "Ciencias de la Actividad Física y del Deporte",
-  "destinations": 35
+  "destinations": 36
  },
  {
   "id": "giti",
@@ -78,12 +78,12 @@ export default [
  {
   "id": "iem",
   "name": "Ingeniería Electromecánica",
-  "destinations": 44
+  "destinations": 45
  },
  {
   "id": "imr",
   "name": "Ingeniería Mecatrónica y Robótica",
-  "destinations": 23
+  "destinations": 24
  },
  {
   "id": "aeroespacial",
@@ -118,7 +118,7 @@ export default [
  {
   "id": "videojuegos",
   "name": "Diseño y Desarrollo de Videojuegos y Animación Digital",
-  "destinations": 20
+  "destinations": 22
  },
  {
   "id": "farmacia",
@@ -138,12 +138,12 @@ export default [
  {
   "id": "fisioterapia",
   "name": "Fisioterapia",
-  "destinations": 8
+  "destinations": 9
  },
  {
   "id": "medicina",
   "name": "Medicina",
-  "destinations": 7
+  "destinations": 8
  },
  {
   "id": "musica",

@@ -20,6 +20,7 @@ const DAYS_LICENSE = {
 const SOURCE_LINKS = {
   "AEMET": "https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos",
   IPMA: "https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/",
+  "RAIF (Junta de Andalucía)": "https://www.juntadeandalucia.es/datosabiertos/portal/dataset/raif-clima",
 };
 
 function ClimateSource({ source }) {
@@ -120,7 +121,7 @@ export default function WeatherTimeline({ cityName, citySlug }) {
             </div>
           </div>
           <p className={styles.extremesSource}>
-            Son medias: habrá días más fríos y más calurosos. {extremes.reanalysis ? "Estimación" : "Normales climatológicas"} {extremes.period ?? "1991–2020"} · <ClimateSource source={extremes.source} />
+            Son medias: habrá días más fríos y más calurosos. {extremes.reanalysis ? "Estimación" : extremes.shortSeries ? "Medias" : "Normales climatológicas"} {extremes.period ?? "1991–2020"} · <ClimateSource source={extremes.source} />
             {extremes.daysBy && (
               <>
                 {" · «Días de hasta»: cálculo de MAbroad (media de la temperatura más baja o más alta de ese mes en cada año) con datos de "}
