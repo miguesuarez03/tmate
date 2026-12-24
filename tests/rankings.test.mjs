@@ -82,10 +82,12 @@ test("sin dato: al final y sin puesto", () => {
   assert.ok(all.slice(0, firstMissing).every((r) => r.rank != null));
 });
 
-test("filterByProgram reparte las ciudades entre Erasmus+ y fuera", () => {
+test("filterByProgram reparte las ciudades entre Erasmus+, SICUE y fuera", () => {
   const er = filterByProgram(CITIES, "erasmus");
   const otros = filterByProgram(CITIES, "otros");
-  assert.equal(er.length + otros.length, CITIES.length);
+  const sicue = filterByProgram(CITIES, "sicue");
+  assert.equal(er.length + otros.length + sicue.length, CITIES.length);
+  assert.ok(sicue.every((c) => c.programType === "sicue"));
   assert.ok(er.every(isErasmusEligible));
   assert.ok(otros.every((c) => !isErasmusEligible(c)));
   assert.equal(filterByProgram(CITIES, "todos").length, CITIES.length);

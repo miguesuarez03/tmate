@@ -1,6 +1,6 @@
 // Generado por scripts/scoring-data.mjs (npm run scoring:data) — no editar a mano.
 // Fuente: Times Higher Education World University Rankings 2027 (https://www.timeshighereducation.com/json/ranking_tables/world_university_rankings/2027); ediciones 2026, 2025, 2024, 2023 para las universidades que ya no salen en la actual.
-// Descargado el 2026-11-27.
+// Descargado el 2026-12-24.
 export const THE_EDITION = 2027;
 /** slug → [{ name, edition, rank, students, intlPct, satellite? }] (satellite: solo un campus pequeño en la ciudad, no cuenta para la comunidad; rank tal como lo publica THE: «=111», «301–325», «Reporter»…) */
 export const CITY_UNIVERSITIES = {
@@ -3326,5 +3326,56 @@ export const CITY_UNIVERSITIES = {
  ],
  "tegucigalpa": [],
  "caracas": [],
- "willemstad": []
+ "willemstad": [],
+ "bilbao": [
+  {
+   "name": "University of Deusto",
+   "edition": 2027,
+   "rank": "1401–1600",
+   "students": 13714,
+   "intlPct": 9
+  }
+ ],
+ "salamanca": [
+  {
+   "name": "University of Salamanca",
+   "edition": 2027,
+   "rank": "801–1000",
+   "students": 26106,
+   "intlPct": 16
+  }
+ ],
+ "madrid": [
+  {
+   "name": "Carlos III University of Madrid",
+   "edition": 2027,
+   "rank": "801–1000",
+   "students": 18573,
+   "intlPct": 19
+  },
+  {
+   "name": "Universidad Francisco de Vitoria",
+   "edition": 2027,
+   "rank": "1401–1600",
+   "students": 14262,
+   "intlPct": 9
+  },
+  {
+   "name": "Comillas Pontifical University",
+   "edition": 2024,
+   "rank": "1501+",
+   "students": 9765,
+   "intlPct": 7
+  }
+ ],
+ "barcelona": [
+  {
+   "name": "Universitat Ramon Llull",
+   "edition": 2027,
+   "rank": "801–1000",
+   "students": 17516,
+   "intlPct": 25
+  }
+ ],
+ "palma": []
 };

@@ -1435,3 +1435,33 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 | Turku | 206.073 | Eurostat | 2025 |
 | Galway | 84.414 (**antes 83.456, que no sale en el CSO**) | [CSO, F1010](https://data.cso.ie/table/F1010), censo, Galway City Council | 2022 |
 | Innsbruck | 132.820 (**antes 132.499, que era de 2025**) | [Statistik Austria](https://www.statistik.at/blickgem/G0201/g70101.pdf) | 2026 (1-1) |
+
+## tarea/sicue-base — 24-12-2026: destinos SICUE, primer grupo
+
+**Ciudades:** Bilbao, Salamanca, Madrid, Barcelona y Palma (34 de los 44 convenios SICUE de Loyola). Las fuentes de cada dato, con su URL, están en `docs/sicue-fuentes.md` (informes de los investigadores); aquí van las decisiones.
+
+**Programa (Crue):** plazo del 29 de enero al 12 de febrero de 2027, en la universidad de origen; 45 créditos superados y 30 matriculados; medio curso, 24 créditos, y curso completo, 45. [Preguntas frecuentes de Crue](https://www.crue.org/wp-content/uploads/2026/12/01.-FAQs_Programa-SICUE_vf-1.pdf).
+
+**Beca Luisa de Medrano:** [Orden CNU/880/2026](https://www.boe.es/buscar/doc.php?id=BOE-A-2026-18012), art. 4: «matriculados en universidades españolas», sin distinguir públicas y privadas → **vale para Loyola**. 60 créditos superados, 30 matriculados, nota de 5 o más y otra provincia. 900 €/mes en 2026-27 (2.300 ayudas, BOE-B-2026-37866). La convocatoria de 2027-28 no ha salido: la web lo dice y no la promete. El cierre del 31-12-2026 solo se vio en prensa: no se publica.
+
+**Campus mal situados en el portal** (`src/data/universities/loyola.campus.json`; los datos del portal no se tocan): 1376 y 3105 → Cáceres; 3293 y 1348 → San Sebastián; 1994 y 1997 → Úbeda; 3295 → Zamora (lo dice su propia observación). Comprobados con la USAL:
+- **1462** (Mecatrónica y Robótica) → **Béjar**: el [grado](https://usal.es/grado-en-ingenieria-mecatronica-y-robotica) solo se da allí.
+- **1461** (Electromecánica) → **Béjar**: la USAL no tiene ese grado; el [doble de Eléctrica y Mecánica](https://usal.es/doble-titulacion-de-grado-en-ingenieria-electrica-y-en-ingenieria-mecanica/plan_estudios) y el de [Eléctrica](https://usal.es/grado-en-ingenieria-electrica) son de Béjar. Mecánica sola también se da en Zamora: que lo confirme la Oficina de Loyola.
+- **1343** (ADE y Comunicación, «Campus Bilbao / San Sebastián») se queda en Bilbao.
+
+**Población:** padrón a 1-1-2026, [Real Decreto 1089/2026](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25458) (con efectos desde el 31-12-2026).
+
+**Clima:** normales 1991–2020 que AEMET entrega a la OMM, publicadas por [NOAA-NCEI (v6.6, España)](https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/6.6/data/0-data/Region-6-WMO-Normals-9120/Spain/CSV/): Bilbao Aeropuerto (8025), Salamanca-Matacán (8202), Madrid-Retiro (8222), Barcelona Aeropuerto (08181) y Palma-Puerto (8301). La web de AEMET enseña todavía las de 1981–2010, por eso no coinciden. AEMET permite el uso comercial citándola.
+
+**Coste:**
+- **Fuente oficial** (`costSource`): Madrid 600–1.200 € ([Carlos III](https://uc3m.es/living-madrid/need-know/social-cost-life), con alojamiento); Salamanca 800–1.000 € ([guía 2026-27 de la USAL](https://internacional.usal.es/wp-content/uploads/sites/194/2026/06/GUIDE-Information-for-International-Students-ENG.pdf)); Bilbao 835–1.460 €, suma del desglose de [Deusto](https://www.deusto.es/es/inicio/internacional/estudiainternacional/prepara-tu-estancia): habitación 350–700, suministros 80–120, móvil 20–40, internet 20–30, transporte 15–20, compra 200–300 y ocio 150–250.
+- **Estimación MAbroad:** Barcelona 1.100–1.800 € (el [IQS](https://iqs.edu/app/uploads/2025/09/IQS_International-Fact-Sheet.pdf) da alojamiento 500–1.200, comida 450 y varios 120, sin transporte) y Palma 850–1.250 € (ni el CESAG ni la UIB publican el gasto mensual; de referencia, la residencia de la UIB, 666,06 € con desayuno).
+- **Portal de Loyola:** Comillas «700€», dentro del rango de la Carlos III: no se contradicen; se enseña en los consejos como dato de Loyola. UPSA «250€» de alquiler: igual que el folleto de la UPSA. IQS «700$/1000$ sin alojamiento» y alquiler 500–1.200 $: en línea con el IQS. Deusto (1352) «aproximadamente 3000€ entre la universidad, la residencia y el coste de vida»: no dice a qué periodo se refiere, así que no se usa.
+
+**Avisos que llevan las fichas:** en Bilbao y Salamanca el abono joven pide empadronamiento, y en Palma también los perfiles Joven y General de la Tarjeta Única; en BAM (Magisterio, Bilbao) hay mucha clase en euskera; BAM está hoy en Derio y prevé pasar a Bilbao en septiembre de 2027.
+
+**Descartado:** abono de Comillas (54,60 €, desfasado frente al CRTM), menú de la Carlos III (solo en prensa), tiempos de tren sin fuente de Renfe, cierre de Luisa de Medrano (prensa).
+
+**THE:** solo universidades con convenio (Deusto, Salamanca, Carlos III, Francisco de Vitoria, Comillas —última edición, 2024— y Ramon Llull); el CESAG y BAM no salen. THE contestó al script con su comprobación antibots («Client Challenge»). No se esquiva: se usaron las tablas que el propio servidor había entregado minutos antes a una descarga normal, y el script admite ahora `--the=<carpeta>`. Al volver a bajar los datos se han actualizado también las secciones ESN y la tasa NEET de otras ciudades.
+
+**Fotos:** las cinco miradas una a una; miden más de 1920×1080. Descartada la primera de Madrid (`Palacio de Comunicaciones… DD 32-34 HDR`), que era una vidriera interior.

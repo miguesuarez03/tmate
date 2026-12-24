@@ -30,7 +30,8 @@ export default function SearchBar({ light = false, withUniversity = false }) {
 
   // Modo «Mi universidad»: con universidad elegida, solo tus destinos. Las
   // ciudades SICUE solo salen si tu universidad tiene convenio allí.
-  const { isIncluded: include } = useUniversity();
+  const uni = useUniversity();
+  const include = uni.isIncluded;
 
   const suggestions = searchCities(query, max, include);
   // Con algo escrito la lista sale siempre: sin resultados, lo dice.

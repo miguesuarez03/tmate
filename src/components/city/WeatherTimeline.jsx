@@ -18,6 +18,7 @@ const DAYS_LICENSE = {
 // Servicios cuyas condiciones piden enlazar a su web junto a la cita
 // (IPMA: ipma.pt/pt/siteinfo; ver docs/fuentes-clima.md).
 const SOURCE_LINKS = {
+  "AEMET": "https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos",
   IPMA: "https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/",
 };
 

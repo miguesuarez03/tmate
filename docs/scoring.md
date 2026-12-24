@@ -183,9 +183,10 @@ City Match todavía no lo usa. Para activarlo, hay que ordenar con `computeScore
 
 ```bash
 npm run scoring:data   # descarga THE, ESN, UNODC y NEET (Eurostat + GISCO + OIT) y reescribe src/data/scoring/*.js (van a git)
+npm run scoring:data -- --the=<carpeta>   # si THE pide su comprobación antibots: con sus JSON guardados desde el navegador (2027.json, 2026.json…)
 npm test               # comprueba escalas, cobertura y que la nota cuadra en cada ciudad
 ```
 
 - **Eurobarómetro:** se edita a mano en `src/data/scoring/languages.js`, con la fuente en la cabecera.
 - **Grupos y mínimos de la beca:** se editan en `src/data/becaGroups.js`.
-- **Ciudad nueva:** añade su lista de universidades de THE a `THE_NAMES`. Si su país no está en `COUNTRY_ISO`, añádelo también. Comprueba que tiene coordenadas en `cityCoords.js`, porque la región NEET sale de ahí. Luego ejecuta `npm run scoring:data`.
+- **Ciudad nueva:** añade su lista de universidades de THE a `THE_NAMES`. Si su país no está en `COUNTRY_ISO`, añádelo también. Comprueba que tiene coordenadas en `cityCoords.js`, porque la región NEET sale de ahí. Luego ejecuta `npm run scoring:data`. En los destinos SICUE solo cuentan las universidades con convenio en el portal de Loyola (como en las tandas 5 y 6), y no se calcula «te faltan tras la beca».

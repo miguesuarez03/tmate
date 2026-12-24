@@ -690,6 +690,17 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "XIM University": "https://xim.edu.in/wp-content/uploads/2023/02/IRC-Factsheet-2022-23.pdf",
   "XLRI – Xavier School of Management": "https://www.xlri.ac.in/isep",
   "University of Curaçao Dr. Moises da Costa Gomez": "https://uoc.cw/exchange-programs-erasmus/",
+
+  // ── España (SICUE) ──
+  "Universidad de Deusto": "https://www.deusto.es/es/inicio/internacional/movilidad-incoming",
+  "Begoñako Andra Mari (BAM)": "https://bam.eus/es/estudiante/informacion-academica/programas-de-movilidad",
+  "Universidad de Salamanca": "https://becas.usal.es/sicue.htm",
+  "Universidad Pontificia de Salamanca": "https://www.upsa.es/internacional/movilidad-internacional",
+  "Universidad Pontificia Comillas": "https://www.comillas.edu/icade/red-internacional/incoming-exchange-students/",
+  "Universidad Carlos III de Madrid": "https://uc3m.es/estudios/estudiantes-internacionales-uc3m-incoming",
+  "Universidad Francisco de Vitoria": "https://www.ufv.es/informacion-sobre-movilidad-e-internacionalizacion/sicue-entrantes",
+  "IQS (Universitat Ramon Llull)": "https://iqs.edu/es/iqs/campus-life/oficina-internacional/programas-de-movilidad",
+  "CESAG (Universidad Pontificia Comillas)": "https://www.cesag.org/movilidad-estudiantil/sicue/",
 };
 
 /**

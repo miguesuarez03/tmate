@@ -1797,6 +1797,41 @@ export const CITY_SEASONS = {
     { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "9–16°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Fresco y estable, casi igual todo el año.", tags: ["Fresco","Altura","Estable"] },
     { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "10–16°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Fresco y estable, casi igual todo el año.", tags: ["Fresco","Altura","Estable"] },
   ],
+  // AEMET, Bilbao Aeropuerto (8025), normales 1991–2020 entregadas a la OMM.
+  bilbao: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "9–19°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera templada, con chubascos.", tags: ["Templada","Chubascos","Monte"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "15–25°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano suave, buena época para la costa.", tags: ["Suave","Playa","Fiestas"], highlight: true },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "11–21°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado para empezar el curso.", tags: ["Inicio de curso","Templado","Lluvia"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "6–14°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave y húmedo.", tags: ["Suave","Húmedo","Museos"] },
+  ],
+  // AEMET, Salamanca-Matacán (8202), normales 1991–2020 entregadas a la OMM.
+  salamanca: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "4–18°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera fresca, con noches frías.", tags: ["Fresca","Terrazas","Noches frías"] },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "11–30°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y seco, con noches frescas.", tags: ["Calor","Seco","Noches frescas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "5–20°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño suave de día para empezar el curso.", tags: ["Inicio de curso","Días suaves","Terrazas"], highlight: true },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "-1–10°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío, con heladas.", tags: ["Frío","Heladas","Cielos claros"] },
+  ],
+  // AEMET, Madrid-Retiro (8222), normales 1991–2020 entregadas a la OMM.
+  madrid: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "9–20°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera soleada, ideal para la calle.", tags: ["Soleada","Terrazas","Parques"], highlight: true },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "18–32°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano muy caluroso y seco.", tags: ["Mucho calor","Seco","Piscinas"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "11–20°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño suave para empezar el curso.", tags: ["Inicio de curso","Suave","Cultura"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "3–11°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno frío y con sol.", tags: ["Frío","Sol","Museos"] },
+  ],
+  // AEMET, Barcelona Aeropuerto (08181), normales 1991–2020 entregadas a la OMM.
+  barcelona: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "12–19°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera suave junto al mar.", tags: ["Suave","Terrazas","Paseo marítimo"], highlight: true },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "21–28°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y húmedo, de playa.", tags: ["Calor","Playa","Húmedo"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "15–22°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado para empezar el curso.", tags: ["Inicio de curso","Templado","Fiestas"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "7–15°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave.", tags: ["Suave","Sin nieve","Cultura"] },
+  ],
+  // AEMET, Palma-Puerto (8301), normales 1991–2020 entregadas a la OMM.
+  palma: [
+    { id: "spring", label: "Primavera", months: "Mar–May", temp: "13–21°C", emoji: "🌸", bg: "#F0FDF4", accent: "#16A34A", light: "#BBF7D0", summary: "Primavera suave, la mejor época para la isla.", tags: ["Suave","Senderismo","Poca gente"], highlight: true },
+    { id: "summer", label: "Verano", months: "Jun–Ago", temp: "21–29°C", emoji: "☀️", bg: "#FFFBEB", accent: "#D97706", light: "#FDE68A", summary: "Verano caluroso y lleno de turismo.", tags: ["Calor","Playa","Mucho turismo"] },
+    { id: "autumn", label: "Otoño", months: "Sep–Nov", temp: "16–24°C", emoji: "🍂", bg: "#FFF7ED", accent: "#C2410C", light: "#FED7AA", summary: "Otoño templado, todavía de playa en septiembre.", tags: ["Inicio de curso","Templado","Playa"] },
+    { id: "winter", label: "Invierno", months: "Dic–Feb", temp: "9–17°C", emoji: "❄️", bg: "#EFF6FF", accent: "#1D4ED8", light: "#BFDBFE", summary: "Invierno suave.", tags: ["Suave","Tranquilo","Bici"] },
+  ],
 };
 
 // Mes más frío y mes más cálido de cada ciudad (normales 1991–2020 de la misma fuente oficial que
@@ -2068,4 +2103,9 @@ export const CITY_CLIMATE_EXTREMES = {
   cali: { cold: { month: 7, min: 18.46 }, hot: { month: 7, max: 31.12 }, flat: true, source: "OMM, aeropuerto Alfonso Bonilla Aragón (IDEAM 26075040), en Palmira, a unos 20 km" },
   genova: { cold: { month: 1, min: 6.02 }, hot: { month: 7, max: 26.55 }, source: "Copernicus, reanálisis ERA5-Land (celda a 14 km del centro, corregida por altitud): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: "aproximada" },
   quito: { cold: { month: 7, min: 8.92 }, hot: { month: 7, max: 17.51 }, flat: true, source: "Copernicus, reanálisis ERA5-Land (celda a 4 km del centro, corregida por altitud): medias calculadas por MAbroad. Contains modified Copernicus Climate Change Service information 2026", reanalysis: "aproximada" },
+  bilbao: { cold: { month: 1, min: 5.1 }, hot: { month: 7, max: 26.4 }, source: "AEMET, Bilbao Aeropuerto (8025), normales 1991–2020 de la OMM" },
+  salamanca: { cold: { month: 1, min: -1.3 }, hot: { month: 6, max: 31 }, source: "AEMET, Salamanca-Matacán (8202), normales 1991–2020 de la OMM" },
+  madrid: { cold: { month: 0, min: 3 }, hot: { month: 6, max: 33.3 }, source: "AEMET, Madrid-Retiro (8222), normales 1991–2020 de la OMM" },
+  barcelona: { cold: { month: 0, min: 6.2 }, hot: { month: 7, max: 29.7 }, source: "AEMET, Barcelona Aeropuerto (08181), normales 1991–2020 de la OMM" },
+  palma: { cold: { month: 1, min: 8.7 }, hot: { month: 7, max: 30.4 }, source: "AEMET, Palma-Puerto (8301), normales 1991–2020 de la OMM" },
 };

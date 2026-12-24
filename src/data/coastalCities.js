@@ -47,4 +47,7 @@ export const COASTAL_CITIES = new Set([
   "rabat",
   "abiyan",
   "sidney",
+  "bilbao",
+  "barcelona",
+  "palma",
 ]);

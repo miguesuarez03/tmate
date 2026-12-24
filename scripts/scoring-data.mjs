@@ -2,6 +2,11 @@
 // scripts/scoring-data.mjs — descarga los datos con fuente de la nota MAbroad
 //
 //   npm run scoring:data
+//   npm run scoring:data -- --the=<carpeta>   tablas de THE ya descargadas (2027.json, 2026.json…)
+//
+// THE pide a veces una comprobación antibots («Client Challenge») y entonces el
+// script no puede bajar sus tablas: no se esquiva. Abre en el navegador las URL
+// de THE_URL, guarda cada JSON como <año>.json y pásale la carpeta con --the.
 //
 // Escribe en src/data/scoring/ (ficheros que SÍ van a git, para que el build
 // no dependa de la red y cada cambio de dato quede en un commit):
@@ -26,7 +31,7 @@
 // comunidad de la vida estudiantil (docs/scoring.md).
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CITIES } from "../src/data/cities.js";
@@ -356,6 +361,16 @@ const THE_NAMES = {
   "tegucigalpa": [],
   "caracas": [],
   "willemstad": [],
+  // Destinos SICUE. Solo las universidades con convenio en el portal de Loyola, como en las tandas 5 y 6.
+  // BAM (Magisterio) no sale en THE.
+  "bilbao": ["University of Deusto"],
+  // La Universidad Pontificia de Salamanca tiene perfil en THE, sin puesto.
+  "salamanca": ["University of Salamanca"],
+  // Comillas sale por última vez en la edición de 2024.
+  "madrid": ["Carlos III University of Madrid", "Universidad Francisco de Vitoria", "Comillas Pontifical University"],
+  "barcelona": ["Universitat Ramon Llull"],
+  // El CESAG no sale en THE.
+  "palma": [],
 };
 
 /** Nombres con que ESN escribe cada ciudad (además del nombre de la ficha). */
@@ -382,10 +397,17 @@ const ESN_CITY_NAMES = {
 
 const norm = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").toLowerCase().trim();
 
-async function getJson(url) {
+/** Descarga un JSON; si la fuente falla o devuelve una página web, lo intenta otras tres veces. */
+async function getJson(url, tries = 4) {
   const res = await fetch(url, { headers: UA });
-  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
-  return res.json();
+  const text = await res.text();
+  if (res.ok) {
+    try { return JSON.parse(text); } catch { /* una página de error o de espera con código 200 */ }
+  }
+  if (tries <= 1) throw new Error(`${url}: HTTP ${res.status}, no es JSON (${text.slice(0, 80)})`);
+  console.warn(`scoring-data: ${url} no ha dado JSON (HTTP ${res.status}); lo reintento.`);
+  await new Promise((ok) => setTimeout(ok, 5000));
+  return getJson(url, tries - 1);
 }
 
 /** «=111» → 111, «301–325» → 301, «2001+» → 2001, «Reporter» → null. */
@@ -400,8 +422,11 @@ function pct(s) {
 }
 
 async function buildUniversities() {
+  const dir = process.argv.find((a) => a.startsWith("--the="))?.slice("--the=".length);
   const editions = {};
-  for (const y of [THE_EDITION, ...THE_FALLBACK_EDITIONS]) editions[y] = (await getJson(THE_URL(y))).data;
+  for (const y of [THE_EDITION, ...THE_FALLBACK_EDITIONS]) {
+    editions[y] = (dir ? JSON.parse(readFileSync(join(dir, `${y}.json`), "utf8")) : await getJson(THE_URL(y))).data;
+  }
   const out = {};
   const missing = [];
   for (const city of CITIES) {

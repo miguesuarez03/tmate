@@ -1,6 +1,6 @@
 // Generado por scripts/scoring-data.mjs (npm run scoring:data) — no editar a mano.
 // Fuente: Tasa NEET (jóvenes de 15 a 24 años que ni trabajan ni estudian ni se forman, %). Eurostat edat_lfse_22 por región NUTS 2 (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_22?format=JSON&lang=EN&sex=T&age=Y15-24&sinceTimePeriod=2021) con la región de cada ciudad según los límites GISCO NUTS 2024 (https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_10M_2024_4326_LEVL_2.geojson); fuera de Eurostat, OIT por país (indicador SL.UEM.NEET.ZS del Banco Mundial: https://api.worldbank.org/v2/country/all/indicator/SL.UEM.NEET.ZS?format=json&per_page=20000&date=2015:2026).
-// Descargado el 2026-11-27.
+// Descargado el 2026-12-24.
 /** slug → { source: "eurostat" | "ilo", scope: "region" | "country", geo, name?, years: { año: % } } o null (sin dato) */
 export const CITY_NEET = {
  "bolonia": {
@@ -273,8 +273,8 @@ export const CITY_NEET = {
   "name": "Ísland",
   "years": {
    "2023": 3.8,
-   "2024": 4,
-   "2025": 4.1
+   "2024": 3.8,
+   "2025": 3.8
   }
  },
  "dublin": {
@@ -699,7 +699,7 @@ export const CITY_NEET = {
   "geo": "FRI1",
   "name": "Aquitaine",
   "years": {
-   "2023": 9.9,
+   "2023": 9.8,
    "2024": 8.7,
    "2025": 11.3
   }
@@ -743,9 +743,9 @@ export const CITY_NEET = {
   "geo": "MT00",
   "name": "Malta",
   "years": {
-   "2023": 8.2,
-   "2024": 7.6,
-   "2025": 8.4
+   "2023": 8.9,
+   "2024": 8,
+   "2025": 8.3
   }
  },
  "zurich": {
@@ -798,7 +798,7 @@ export const CITY_NEET = {
   "geo": "FRL0",
   "name": "Provence-Alpes-Côte d’Azur",
   "years": {
-   "2023": 11.5,
+   "2023": 11.4,
    "2024": 9.9,
    "2025": 11.4
   }
@@ -810,7 +810,7 @@ export const CITY_NEET = {
   "name": "Nord-Pas de Calais",
   "years": {
    "2023": 14.5,
-   "2024": 13.8,
+   "2024": 13.7,
    "2025": 11.8
   }
  },
@@ -2237,8 +2237,8 @@ export const CITY_NEET = {
   "geo": "FRK1",
   "name": "Auvergne",
   "years": {
-   "2023": 10.4,
-   "2024": 10.7,
+   "2023": 10.3,
+   "2024": 10.6,
    "2025": 9.1
   }
  },
@@ -2722,6 +2722,61 @@ export const CITY_NEET = {
   "years": {
    "2018": 5.1,
    "2020": 17.5
+  }
+ },
+ "bilbao": {
+  "source": "eurostat",
+  "scope": "region",
+  "geo": "ES21",
+  "name": "País Vasco",
+  "years": {
+   "2023": 6.3,
+   "2024": 6.4,
+   "2025": 4.7
+  }
+ },
+ "salamanca": {
+  "source": "eurostat",
+  "scope": "region",
+  "geo": "ES41",
+  "name": "Castilla y León",
+  "years": {
+   "2023": 8.5,
+   "2024": 9.4,
+   "2025": 8.7
+  }
+ },
+ "madrid": {
+  "source": "eurostat",
+  "scope": "region",
+  "geo": "ES30",
+  "name": "Comunidad de Madrid",
+  "years": {
+   "2023": 8.3,
+   "2024": 9.3,
+   "2025": 8.6
+  }
+ },
+ "barcelona": {
+  "source": "eurostat",
+  "scope": "region",
+  "geo": "ES51",
+  "name": "Cataluña",
+  "years": {
+   "2023": 10.8,
+   "2024": 11.9,
+   "2025": 8.8
+  }
+ },
+ "palma": {
+  "source": "eurostat",
+  "scope": "region",
+  "geo": "ES53",
+  "name": "Illes Balears",
+  "years": {
+   "2023": 11.9,
+   "2024": 12,
+   "2025": 7.9
   }
  }
 };

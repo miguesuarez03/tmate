@@ -272,6 +272,12 @@ export const CITY_COORDS = {
   "ciudad-de-guatemala": [-90.51, 14.63],
   "san-salvador":        [-89.19, 13.69],
   "santo-domingo":       [-69.90, 18.49],
+  // Destinos SICUE
+  bilbao: [-2.93, 43.26],
+  salamanca: [-5.66, 40.97],
+  madrid: [-3.70, 40.42],
+  barcelona: [2.17, 41.39],
+  palma: [2.65, 39.57],
 };
 
 /**

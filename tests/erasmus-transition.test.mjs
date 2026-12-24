@@ -42,7 +42,7 @@ test("Suiza: Erasmus+ en 2027-28, sin prometer más cursos", () => {
 test("solo Reino Unido y Suiza están en transición; el resto, sin etiqueta", () => {
   for (const c of CITIES.filter((c) => !isUK(c) && !isCH(c))) {
     assert.equal(getErasmusTransition(c), null, c.slug);
-    assert.equal(getProgramLabel(c), isErasmusEligible(c) ? "Erasmus+" : "Bilateral", c.slug);
+    assert.equal(getProgramLabel(c), isErasmusEligible(c) ? "Erasmus+" : c.programType === "sicue" ? "SICUE" : "Bilateral", c.slug);
   }
 });
 

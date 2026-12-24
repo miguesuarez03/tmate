@@ -165,8 +165,7 @@ está en `main`. Queda:
 
 1. **Destinos sin ficha**: la cola está en `docs/destinos-pendientes-loyola.md` (por número de
    convenios). Tras añadir cada ciudad, `npm run universities:match`.
-2. **Destinos en España (SICUE)**: hoy salen como «próximamente» (`view.domestic`); qué ciudades
-   españolas entran lo decide Miguel.
+2. ~~**Destinos en España (SICUE)**~~: hecho (programa `sicue`, 24/12/2026).
 3. **Datos que hay que pedir a Loyola** (lista de abajo): plazas, duración, grado por campus,
    calendario, ayudas, contacto y requisitos. Con el grado por campus, la beca dejaría de pedir el campus.
 4. **Páginas por grado** (abajo), cuando los destinos tengan ficha casi todos.

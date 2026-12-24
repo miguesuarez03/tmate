@@ -20,7 +20,7 @@ Reglas: commit y push al cerrar cada bloque y cada grupo de ciudades. Por bloque
 | Bloque | Rama | Estado | Preview |
 |---|---|---|---|
 | 1 | `tarea/erasmus-2027` | ✅ Hecho | https://tmate-git-tarea-erasmus-2027-miguelsuarez-tmate.vercel.app |
-| 2 | `tarea/sicue-base` | En curso | — |
+| 2 | `tarea/sicue-base` | En revisión | https://tmate-git-tarea-sicue-base-miguelsuarez-tmate.vercel.app |
 | 3 | `tarea/sicue-resto` | Pendiente | — |
 | 4 | `tarea/loyola-febrero` | Pendiente | — |
 | 5 | `tarea/verificacion-loyola` | Pendiente | — |
@@ -55,3 +55,34 @@ Reglas: commit y push al cerrar cada bloque y cada grupo de ciudades. Por bloque
 **Dudas para Miguel**
 
 - Reino Unido dice «Erasmus+ **desde** 2027-28», y su acuerdo también cubre solo 2027. ¿Lo pongo como Suiza?
+
+## Bloque 2 · `tarea/sicue-base`
+
+**Hecho**
+
+- Programa nuevo `sicue`: sin beca Erasmus+, fuera de sus rankings, de la calculadora y del Learning Agreement. Con Loyola, los destinos en España salen como uno más; sin universidad, solo con el filtro «España (SICUE)» de la home y del comparador.
+- Fuera el «próximamente»: España es un país más en `/universidades/loyola` (462 convenios de estudios; antes, 418 sin España). Los MAGIS siguen plegados.
+- Campus corregidos por `relationId` en `loyola.campus.json`. **1461 y 1462 son de Béjar**, así que Béjar entra en el bloque 3.
+- Tarjeta SICUE en `/tipos-de-intercambio`: plazo nacional, requisitos y beca Luisa de Medrano. La orden no distingue públicas de privadas: vale para Loyola. La de 2027-28 no se promete.
+- Fichas de Bilbao, Salamanca, Madrid, Barcelona y Palma, con el clima de AEMET.
+
+**Qué probar**
+
+- La home sin universidad: no hay España en el mapa ni en el contador; con «España (SICUE)», salen las cinco.
+- Con Loyola: Bilbao, Salamanca, Madrid, Barcelona y Palma en el listado y en el mapa.
+- `/city/bilbao` y `/city/palma`: distintivo SICUE, plazo y ninguna mención a Erasmus.
+- `/comparar` con «España (SICUE)», `/tipos-de-intercambio#sicue` y `/universidades/loyola#pais-espana`.
+
+**Decisiones**
+
+- Buscar «Bilbao» en la home sin universidad no la enseña: el encargo dice que solo salga con el filtro. Sus fichas sí están en Google (sitemap).
+- La nota MAbroad de las fichas SICUE se calcula igual que las demás, con las universidades de tu convenio.
+- El coste de Barcelona y Palma es estimación de MAbroad (y lo dice): ninguna universidad publica el total.
+- THE pide a veces una comprobación antibots y el script no la esquiva: `npm run scoring:data -- --the=<carpeta>` usa las tablas guardadas desde el navegador.
+- Al bajar otra vez los datos de la nota han cambiado un poco los de otras ciudades (ESN y NEET).
+
+**Dudas para Miguel**
+
+- **1461 (Ingeniería Electromecánica, Salamanca):** la USAL no tiene ese grado. Lo más parecido, Eléctrica y su doble con Mecánica, está en Béjar; Mecánica sola, también en Zamora. ¿Lo confirma la Oficina de Loyola?
+- **1352 (Psicología en Deusto):** el portal dice «aproximadamente 3000€» sin decir de cuánto tiempo. No lo enseño como coste mensual.
+- **Magisterio en BAM (Bilbao):** muchas clases son en euskera. La ficha lo avisa; quizá la Oficina quiera decirlo también.

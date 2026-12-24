@@ -251,4 +251,9 @@ export const CITY_POPULATION = {
   "tokio": { population: 14288867, year: 2026, source: "Gobierno Metropolitano de Tokio" },
   "sidney": { population: 5638800, year: 2025, source: "ABS (Greater Sydney)" },
   "uagadugu": { population: 2415266, year: 2019, source: "INSD (censo)" },
+  "bilbao": { population: 354095, year: 2026, source: "INE (padrón a 1-1-2026)" },
+  "salamanca": { population: 146984, year: 2026, source: "INE (padrón a 1-1-2026)" },
+  "madrid": { population: 3486621, year: 2026, source: "INE (padrón a 1-1-2026)" },
+  "barcelona": { population: 1729553, year: 2026, source: "INE (padrón a 1-1-2026)" },
+  "palma": { population: 437705, year: 2026, source: "INE (padrón a 1-1-2026)" },
 };

@@ -1,6 +1,6 @@
 // Generado por scripts/scoring-data.mjs (npm run scoring:data) — no editar a mano.
 // Fuente: Erasmus Student Network, listado público de secciones (https://accounts.esn.org/api/v2/sections); solo secciones con estado «active».
-// Descargado el 2026-11-27.
+// Descargado el 2026-12-24.
 /** slug → nombres de las secciones ESN activas en la ciudad */
 export const CITY_ESN_SECTIONS = {
  "bolonia": [
@@ -343,13 +343,11 @@ export const CITY_ESN_SECTIONS = {
   "ESN Bern"
  ],
  "estambul": [
-  "ESN ALTINBAS",
   "ESN Arel",
   "ESN Bahcesehir",
   "ESN Bogazici",
   "ESN Cerrahpasa",
   "ESN Existanbul",
-  "ESN ISIK",
   "ESN ITU",
   "ESN Kadir Has",
   "ESN Marmara",
@@ -660,5 +658,27 @@ export const CITY_ESN_SECTIONS = {
  "rabat": [],
  "tegucigalpa": [],
  "caracas": [],
- "willemstad": []
+ "willemstad": [],
+ "bilbao": [
+  "ESN Bilbao"
+ ],
+ "salamanca": [
+  "ESN Salamanca"
+ ],
+ "madrid": [
+  "ESN Madrid UPM",
+  "ESN UAM Madrid",
+  "ESN UC3M",
+  "ESN UCM Madrid",
+  "ESN URJC"
+ ],
+ "barcelona": [
+  "ESN Barcelona UB",
+  "ESN Barcelona UPF",
+  "ESN UAB Barcelona",
+  "ESN UPC Barcelona"
+ ],
+ "palma": [
+  "ESN Baleares"
+ ]
 };
