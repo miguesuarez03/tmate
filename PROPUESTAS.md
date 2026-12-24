@@ -247,3 +247,6 @@ Software, Matemáticas y Farmacia). Nada de páginas casi iguales.
 5. **«✨ Mejor época»** en el clima de las fichas: sale de `highlight` en `weatherSeasons.js`, una elección
    editorial; convendría decirlo o revisar el criterio.
 6. **`IconFuego`** se ha quedado sin uso: era el icono de la etiqueta «Trending».
+7. **Selector de universidad abierto sobre un hero** (`University.module.css`, `.pickerUni`): en tema claro el
+   nombre va en azul `#2F5073` sobre fondo casi negro y apenas se lee. Bastaría texto blanco en
+   `.inviteDark.inviteExpanded .pickerUni`. Visto en el CSS, sin comprobar en el navegador.
