@@ -35,9 +35,10 @@ export default function CityCard({ city }) {
   const places = uni.active ? uni.placesFor(city.slug) : [];
   const onlyUnspecified = places.length > 0 && uni.degreeId && places.every((r) => r.degreesUnspecified);
   // Etiqueta de programa: destinos no-Erasmus y los que entran en Erasmus+ en
-  // un curso concreto (Reino Unido 2027-28; Suiza, prevista y pendiente).
+  // el curso 2027-28 (Reino Unido y Suiza). Si tu universidad solo tiene allí
+  // convenio bilateral, no se anuncia Erasmus+.
   const transition = getErasmusTransition(city);
-  const eligible = isErasmusEligible(city);
+  const eligible = isErasmusEligible(city) && !uni.bilateralOnly(city.slug);
   const programTag = !eligible || Boolean(transition);
 
   // Entrada suave al hacer scroll — una sola vez, con IntersectionObserver
@@ -96,11 +97,10 @@ export default function CityCard({ city }) {
           {city.tag}
         </span>
 
-        {/* Programa: destinos no-Erasmus y los que entran en Erasmus+ en un
-            curso concreto (Reino Unido 2027-28; Suiza, prevista y pendiente). */}
+        {/* Programa: destinos no-Erasmus y los que entran en Erasmus+ en 2027-28. */}
         {programTag && (
           <span className="city-card__tag city-card__tag--program">
-            {eligible ? "✅" : "🌍"} {transition ? transition.label : "No Erasmus"}
+            {eligible ? "✅" : "🌍"} {eligible ? transition.label : "No Erasmus"}
           </span>
         )}
 

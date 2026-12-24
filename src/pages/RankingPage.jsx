@@ -120,9 +120,9 @@ function RankingDetail({ criterion }) {
           <p>{criterion.method}</p>
           <p>
             Entran los {ERASMUS_COUNT} destinos Erasmus+ de MAbroad: la Unión Europea, los países asociados al
-            programa y Reino Unido, que vuelve a Erasmus+ en el curso 2027-28. Suiza (su entrada en 2027 está pendiente
-            de aprobación) y los destinos de América no están en este ranking, pero puedes ordenarlos igual en el
-            comparador. Si una plaza lleva beca Erasmus+ lo dice la convocatoria de tu universidad.
+            programa y, en el curso 2027-28, Reino Unido y Suiza. Los destinos de fuera de Europa no están en este
+            ranking, pero puedes ordenarlos igual en el comparador. Si una plaza lleva beca Erasmus+ lo dice la
+            convocatoria de tu universidad.
           </p>
           <p className={styles.methodFine}>
             {isCost

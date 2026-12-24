@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { useLocation, useNavigate } from "react-router";
 import { useIsoLayoutEffect } from "./useIsoLayoutEffect";
 import { getUniversityEntry } from "../data/universities/registry";
-import { buildUniversityView, getCampus, getDegreeName, isStudyRelation } from "../lib/universities";
+import { buildUniversityView, getCampus, getDegreeName, isBilateralOnly, isStudyRelation } from "../lib/universities";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Modo «Mi universidad»: universidad, grado y campus elegidos, para toda la web.
@@ -56,6 +56,7 @@ const OFF = {
   placesFor: () => [],
   allPlacesFor: () => [],
   otherPlacesFor: () => [],
+  bilateralOnly: () => false,
 };
 
 const UniversityContext = createContext(OFF);
@@ -223,6 +224,7 @@ export function UniversityProvider({ children }) {
     const active = Boolean(view);
     const filtering = active && !showAll;
     const inCity = (slug) => (data?.relations ?? []).filter((r) => mapping?.[r.relationId] === slug);
+    const studyIn = (slug) => inCity(slug).filter((r) => isStudyRelation(r, entry));
     return {
       ...base,
       uniId: entry.id,
@@ -243,9 +245,12 @@ export function UniversityProvider({ children }) {
       // Convenios de estudios para el grado elegido en esa ciudad.
       placesFor: (slug) => (view?.bySlug.get(slug) ?? []),
       // Todos los convenios de estudios de la ciudad, de cualquier titulación (ficha: «ver todas»).
-      allPlacesFor: (slug) => inCity(slug).filter((r) => isStudyRelation(r, entry)),
+      allPlacesFor: studyIn,
       // Convenios de otros programas (MAGIS…) en la ciudad: aparte y plegados.
       otherPlacesFor: (slug) => inCity(slug).filter((r) => !isStudyRelation(r, entry)),
+      // ¿Tu universidad solo tiene convenio bilateral en esa ciudad (para tu
+      // grado, o para cualquiera si el tuyo no sale)? No se promete beca Erasmus+.
+      bilateralOnly: (slug) => isBilateralOnly(view?.bySlug.get(slug) ?? studyIn(slug)),
     };
   }, [sel, ready, inviteDismissed, dismissInvite, loaded, failedId, retry, showAll, setUniversity, setDegree, setCampus, clear]);
 

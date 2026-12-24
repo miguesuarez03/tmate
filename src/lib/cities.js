@@ -87,8 +87,9 @@ export function getCityDetailError(slug) {
 
 /**
  * Devuelve true si la ciudad es elegible para Erasmus+ (no es un intercambio
- * bilateral). Incluye los destinos en transición con acuerdo cerrado (Reino
- * Unido, erasmusStatus «confirmed»); los pendientes (Suiza) siguen fuera.
+ * bilateral). Incluye los que entran en el curso 2027-28 (Reino Unido y Suiza).
+ * Es del país, no de tu plaza: el convenio de una universidad con una ciudad
+ * Erasmus+ puede ser bilateral (ver bilateralOnly en hooks/useUniversity.jsx).
  */
 export function isErasmusEligible(city) {
   return city.programType === 'erasmus';
@@ -104,21 +105,17 @@ export function getMatchCities() {
 }
 
 /**
- * Destino que entra (o prevé entrar) en Erasmus+ a partir de un curso concreto.
- * Devuelve null si la ciudad no está en transición, o
- * { from, status, label, short }:
- *  - confirmed (Reino Unido): «Erasmus+ desde 2027-28».
- *  - pending (Suiza): «Erasmus+ previsto 2027 (pendiente)».
- * @param {{ erasmusFrom?: string, erasmusStatus?: 'confirmed' | 'pending' }} city
+ * Destino que entra en Erasmus+ en un curso concreto. Devuelve null si la
+ * ciudad ya era del programa, o { from, label }:
+ *  - Reino Unido: «Erasmus+ desde 2027-28».
+ *  - Suiza (erasmusUntil): «Erasmus+ en 2027-28». Su Parlamento solo ha aprobado
+ *    la financiación de 2027, así que no se prometen más cursos.
+ * @param {{ erasmusFrom?: string, erasmusUntil?: string }} city
  */
 export function getErasmusTransition(city) {
-  if (!city?.erasmusFrom || !city.erasmusStatus) return null;
+  if (!city?.erasmusFrom) return null;
   const from = city.erasmusFrom;
-  if (city.erasmusStatus === 'confirmed') {
-    return { from, status: 'confirmed', label: `Erasmus+ desde ${from}`, short: `Erasmus+ desde ${from}` };
-  }
-  const year = from.slice(0, 4);
-  return { from, status: 'pending', label: `Erasmus+ previsto ${year} (pendiente)`, short: `Erasmus+ ${year} (pendiente)` };
+  return { from, label: `Erasmus+ ${city.erasmusUntil === from ? 'en' : 'desde'} ${from}` };
 }
 
 /**
@@ -246,8 +243,8 @@ export function getScoreBreakdown(slug) {
 /**
  * Lo que falta cada mes tras la beca, con el coste medio de la ficha: dato
  * aparte, NO cuenta en la nota. Erasmus+: mínimo del SEPIE del grupo del país;
- * Suiza: SEMP; América: 0 € (no hay beca común). Ver getBecaGap en lib/scoring.js.
- * @returns {{ beca: number, gap: number, kind: "erasmus" | "semp" | "none", group?: number, estimated?: boolean } | null}
+ * fuera de Erasmus+: 0 € (no hay beca común). Ver getBecaGap en lib/scoring.js.
+ * @returns {{ beca: number, gap: number, kind: "erasmus" | "none", group?: number } | null}
  */
 export function getBecaGapForCity(slug) {
   return BY_SLUG.get(slug)?.beca ?? null;
@@ -257,9 +254,8 @@ export function getBecaGapForCity(slug) {
 export function getBecaGapNote(gap) {
   if (!gap) return "";
   if (gap.kind === "erasmus") {
-    return `con el mínimo de la beca Erasmus+ (${gap.beca} €/mes, grupo ${gap.group}${gap.estimated ? ", estimado" : ""})`;
+    return `con el mínimo de la beca Erasmus+ (${gap.beca} €/mes, grupo ${gap.group})`;
   }
-  if (gap.kind === "semp") return `con la beca suiza SEMP (unos ${gap.beca} €/mes)`;
   return "sin beca común: depende de tu universidad";
 }
 
@@ -518,12 +514,15 @@ export const PROGRAM_FILTERS = ['todos', 'erasmus', 'otros'];
 
 /**
  * @param {CityIndexEntry[]} cities
- * @param {ProgramFilter} program  'erasmus' (beca Erasmus+, con Reino Unido desde
- *   2027-28), 'otros' (Suiza y fuera de Europa: convenios bilaterales) o 'todos'.
+ * @param {ProgramFilter} program  'erasmus' (con Reino Unido y Suiza en 2027-28),
+ *   'otros' (convenios bilaterales, fuera de Erasmus+) o 'todos'.
+ * @param {(slug: string) => boolean} [bilateral]  con «Mi universidad»: ciudades
+ *   Erasmus+ en las que tu universidad solo tiene convenio bilateral.
  */
-export function filterByProgram(cities, program = 'todos') {
-  if (program === 'erasmus') return cities.filter(isErasmusEligible);
-  if (program === 'otros') return cities.filter((c) => !isErasmusEligible(c));
+export function filterByProgram(cities, program = 'todos', bilateral = () => false) {
+  const erasmus = (c) => isErasmusEligible(c) && !bilateral(c.slug);
+  if (program === 'erasmus') return cities.filter(erasmus);
+  if (program === 'otros') return cities.filter((c) => !erasmus(c));
   return cities;
 }
 
@@ -608,7 +607,7 @@ const SIMILAR_MAX_PER_COUNTRY = 2;
 /**
  * Ciudades parecidas a una dada, para los enlaces internos de su ficha
  * («Otros destinos que te pueden gustar»). Puntúa cada ciudad por:
- *  - mismo tipo de programa (Erasmus+, Suiza, América…) y misma región,
+ *  - mismo tipo de programa (Erasmus+, América…) y misma región,
  *  - presupuesto mensual mínimo parecido (costDetail),
  *  - nota global parecida (getOverallScore) y mismo tamaño (getCitySize),
  *  - tipos de experiencia y etiqueta en común.

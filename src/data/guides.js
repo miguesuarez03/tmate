@@ -24,7 +24,11 @@ const SRC = {
   sepieImportes: "https://www.sepie.es/doc/newsletter/2026/65/importes_ka1_hed.pdf",
   sepieFinanciacion: "https://www.sepie.es/doc/convocatoria/2026/infofinanciacioneplus2026.pdf",
   govukErasmus2027: "https://www.gov.uk/government/news/uk-and-eu-finalise-agreement-to-bring-uk-into-erasmus-in-2027",
-  sefriMovilidad: "https://www.sbfi.admin.ch/en/international-mobility-and-cooperation-in-education",
+  sepieFinanciacion2027: "https://www.sepie.es/doc/convocatoria/2027/info_financiacion_eplus27_v1.pdf",
+  suizaErasmus2027: "https://www.sbfi.admin.ch/en/newnsb/QgsBY3QXtZfB",
+  sepieUkSuiza: "http://sepie.es/doc/comunicacion/prensa/2026/nota_aclaraciones_uk_suiza.pdf",
+  // Guía 2027 (español). p. 86: ayuda de viaje en educación superior; p. 90: beca cero; p. 517 (glosario): viaje ecológico.
+  programmeGuide2027Travel: "https://erasmus-plus.ec.europa.eu/sites/default/files/2026-11/programme-guide-erasmus-27_es.pdf#page=86",
   programmeGuide2026: "https://erasmus-plus.ec.europa.eu/sites/default/files/2025-11/programme-guide-2026_en.pdf",
   // p. 66: movilidad con beca cero; p. 446 (glosario): definición de viaje ecológico.
   programmeGuide2026ZeroGrant: "https://erasmus-plus.ec.europa.eu/sites/default/files/2025-11/programme-guide-2026_en.pdf#page=66",
@@ -50,23 +54,23 @@ const SRC = {
 };
 
 const REVIEWED = "2026-11-11";
-// Guías revisadas por la vuelta de Reino Unido a Erasmus+ (curso 2027-28).
-const REVIEWED_UK = "2026-11-12";
+// Guías revisadas con la convocatoria 2027 del SEPIE (Reino Unido y Suiza, asociados).
+const REVIEWED_2027 = "2026-12-24";
 
 /** @type {Array<import('../types').Guide>} */
 export const GUIDES = [
   // ── 1. BECA ────────────────────────────────────────────────────────────────
   {
     slug: "beca-erasmus-cuanto-se-cobra",
-    title: "Beca Erasmus+ 2026/27: cuánto se cobra y cuándo llega",
-    seoTitle: "Beca Erasmus+ 2026/27: cuánto se cobra y cuándo | MAbroad",
+    title: "Beca Erasmus+ 2026-27 y 2027-28: cuánto se cobra y cuándo llega",
+    seoTitle: "Beca Erasmus+ 2026-27 y 2027-28: cuánto es | MAbroad",
     description:
       "Rangos oficiales del SEPIE por grupo de países, complementos de +250 € y +150 €, ayuda de viaje, cuándo llega el anticipo y un ejemplo de cálculo.",
     summary: "Rangos oficiales por país, complementos, ayuda de viaje y cuándo cobras el anticipo.",
     datePublished: REVIEWED,
-    dateModified: REVIEWED_UK,
+    dateModified: REVIEWED_2027,
     intro:
-      "La beca Erasmus+ no es una cifra única: depende del país al que vas, de lo que decida tu universidad dentro de unos rangos oficiales y de si te corresponde algún complemento. Aquí tienes los números de la convocatoria 2026, de dónde salen y qué preguntar en tu oficina de relaciones internacionales (ORI) para saber lo que vas a cobrar tú.",
+      "La beca Erasmus+ no es una cifra única: depende del país al que vas, de lo que decida tu universidad dentro de unos rangos oficiales y de si te corresponde algún complemento. Aquí tienes los números de las convocatorias 2026 y 2027, de dónde salen y qué preguntar en tu oficina de relaciones internacionales (ORI) para saber lo que vas a cobrar tú.",
     sections: [
       {
         id: "convocatoria-y-curso",
@@ -74,26 +78,27 @@ export const GUIDES = [
         blocks: [
           { type: "p", text: "Cuando leas «convocatoria 2026», no la confundas con el curso en el que te vas. La convocatoria es el año en que el SEPIE concede a tu universidad el proyecto de movilidad del que sale el dinero de tu beca. Una estancia del curso 2026/27 puede pagarse con ese proyecto o con uno anterior, según cómo organice tu universidad sus fondos." },
           { type: "p", text: "Un ejemplo real: la página de becas Erasmus+ de prácticas de la [Universitat de Vic](" + SRC.uvicPracticas + ") vincula las estancias del curso 2026/27 a su proyecto de la convocatoria 2025. No es una regla general: cada universidad lo organiza a su manera." },
-          { type: "p", text: "Por eso los rangos de esta guía son los de la convocatoria 2026, pero el dato que manda en tu caso es la tabla de importes que publique tu universidad para tu plaza. Si en la web de tu ORI aparecen dos tablas, pregunta cuál se aplica a tu estancia." },
+          { type: "p", text: "La de 2026 es la referencia para el curso 2026-27 y la de 2027, que el SEPIE detalló el 16 de diciembre de 2026, para el 2027-28. **Los importes para estudiantes son los mismos en las dos** ([documento de 2026](" + SRC.sepieFinanciacion + ") y [documento de 2027](" + SRC.sepieFinanciacion2027 + ")). Lo que cambia es que Reino Unido y Suiza pasan a ser países del programa." },
+          { type: "p", text: "Aun así, el dato que manda en tu caso es la tabla de importes que publique tu universidad para tu plaza. Si en la web de tu ORI aparecen dos tablas, pregunta cuál se aplica a tu estancia." },
         ],
       },
       {
         id: "cuanto",
         heading: "Cuánto se cobra al mes: los tres grupos de países",
         blocks: [
-          { type: "p", text: "Para estancias de estudios de larga duración, la ayuda mensual depende del coste de vida del país de destino. El SEPIE fija un rango para cada grupo y cada universidad elige su importe dentro de él ([tabla de importes KA131 de la convocatoria 2026](" + SRC.sepieImportes + "))." },
+          { type: "p", text: "Para estancias de estudios de larga duración, la ayuda mensual depende del coste de vida del país de destino. El SEPIE fija un rango para cada grupo y cada universidad elige su importe dentro de él ([tabla de 2026](" + SRC.sepieImportes + "); [documento de 2027](" + SRC.sepieFinanciacion2027 + "), apartado 3.3.2)." },
           {
             type: "table",
-            caption: "Ayuda individual mensual para estudios, convocatoria 2026 (SEPIE)",
+            caption: "Ayuda individual mensual para estudios, convocatorias 2026 y 2027 (SEPIE)",
             head: ["Grupo", "Países (UE y asociados)", "Rango mensual"],
             rows: [
-              ["Grupo 1 · coste de vida alto", "Alemania, Austria, Bélgica, Dinamarca, Finlandia, Francia, Irlanda, Islandia, Italia, Liechtenstein, Luxemburgo, Noruega, Países Bajos y Suecia", "350–674 €"],
+              ["Grupo 1 · coste de vida alto", "Alemania, Austria, Bélgica, Dinamarca, Finlandia, Francia, Irlanda, Islandia, Italia, Liechtenstein, Luxemburgo, Noruega, Países Bajos y Suecia; Reino Unido y Suiza, como países del programa en 2027-28", "350–674 €"],
               ["Grupo 2 · coste de vida medio", "Chequia, Chipre, Eslovaquia, Eslovenia, España, Estonia, Grecia, Letonia, Malta y Portugal", "300–606 €"],
               ["Grupo 3 · coste de vida bajo", "Bulgaria, Croacia, Hungría, Lituania, Macedonia del Norte, Polonia, Rumanía, Serbia y Turquía", "250–550 €"],
             ],
           },
-          { type: "p", text: "El grupo 1 incluye también algunos países no asociados al programa, como Reino Unido y Suiza ([documento de financiación 2026 del SEPIE](" + SRC.sepieFinanciacion + "), apartado 3.3.2). Que estén en la tabla no significa que tu universidad tenga plazas Erasmus+ allí: lo explicamos en la [guía sobre Erasmus+ e intercambios fuera de Europa](/guias/erasmus-o-intercambio-fuera-de-europa)." },
-          { type: "p", text: "Reino Unido vuelve a Erasmus+ en el curso 2027-28 ([Gobierno británico](" + SRC.govukErasmus2027 + ")). Su grupo e importe como país del programa los fijará la convocatoria 2027 del SEPIE; mientras tanto, la [calculadora](/beca-erasmus) lo estima con el grupo 1 y lo marca como estimación." },
+          { type: "p", text: "**Curso 2026-27:** Reino Unido y Suiza están en el grupo 1, pero como países no asociados ([documento de 2026](" + SRC.sepieFinanciacion + "), apartado 3.3.2). Que estén en la tabla no significa que tu universidad tenga plazas Erasmus+ allí: lo explicamos en la [guía sobre Erasmus+ e intercambios fuera de Europa](/guias/erasmus-o-intercambio-fuera-de-europa)." },
+          { type: "p", text: "**Curso 2027-28:** los dos son ya países del programa, también en el grupo 1 ([documento de 2027](" + SRC.sepieFinanciacion2027 + "), apartado 3.3.2). En el caso de Suiza, de momento solo está aprobado 2027 ([Gobierno suizo](" + SRC.suizaErasmus2027 + ")). Si el convenio de tu universidad allí es bilateral y no Erasmus+, no cuentes con esta beca." },
           { type: "p", text: "Según ese mismo documento (apartado 3.3.4), las universidades deciden sus importes según su presupuesto, deben publicarlos en su web, no pueden cambiarlos durante el convenio y dan **la misma cantidad base a todos los estudiantes que van al mismo grupo de países** con el mismo tipo de movilidad. Los complementos de abajo y la financiación especial de Canarias se suman aparte, así que el total sí puede variar entre compañeros. Y dos estudiantes que van a Italia desde universidades distintas pueden tener bases diferentes." },
         ],
       },
@@ -101,7 +106,7 @@ export const GUIDES = [
         id: "complementos",
         heading: "Complementos: menos oportunidades y prácticas",
         blocks: [
-          { type: "p", text: "Encima de la cantidad base puede haber dos complementos mensuales ([tabla de importes 2026](" + SRC.sepieImportes + ")):" },
+          { type: "p", text: "Encima de la cantidad base puede haber dos complementos mensuales, iguales en las dos convocatorias ([tabla de importes 2026](" + SRC.sepieImportes + "); [documento de 2027](" + SRC.sepieFinanciacion2027 + ")):" },
           {
             type: "list",
             items: [
@@ -109,16 +114,16 @@ export const GUIDES = [
               "**+150 € al mes si tu movilidad es de prácticas** en una empresa u organización. Es compatible con el anterior.",
             ],
           },
-          { type: "p", text: "Los perfiles de menos oportunidades de la convocatoria 2026 incluyen, entre otros, tener reconocida una discapacidad igual o superior al 33 %, haber sido beneficiario de la beca general del Ministerio (o de la del Departamento de Educación del País Vasco) en el curso anterior o en el de la movilidad, que tu familia cobre el Ingreso Mínimo Vital o una renta mínima, pertenecer a una familia numerosa o monoparental, tener la condición de refugiado o estudiar en Ceuta o Melilla. La lista completa y sus condiciones están en el [documento de financiación del SEPIE](" + SRC.sepieFinanciacion + ") (apartado 3.3.2). Los estudiantes de universidades de Canarias tienen una financiación especial." },
+          { type: "p", text: "Los perfiles de menos oportunidades de las convocatorias 2026 y 2027 incluyen, entre otros, tener reconocida una discapacidad igual o superior al 33 %, haber sido beneficiario de la beca general del Ministerio (o de la del Departamento de Educación del País Vasco) en el curso anterior o en el de la movilidad, que tu familia cobre el Ingreso Mínimo Vital o una renta mínima, pertenecer a una familia numerosa o monoparental, tener la condición de refugiado o estudiar en Ceuta o Melilla. La lista completa y sus condiciones están en el documento de financiación del SEPIE ([2026](" + SRC.sepieFinanciacion + ") y [2027](" + SRC.sepieFinanciacion2027 + "), apartado 3.3.2). Los estudiantes de universidades de Canarias tienen una financiación especial." },
         ],
       },
       {
         id: "viaje",
         heading: "La ayuda de viaje y el viaje ecológico",
         blocks: [
-          { type: "p", text: "En la convocatoria 2026, las movilidades con financiación Erasmus+ incluyen también una ayuda de viaje con los importes de la Guía del Programa ([SEPIE, apartado 3.3.2](" + SRC.sepieFinanciacion + "); [Guía del Programa 2026](" + SRC.programmeGuide2026 + ")). Ojo: también existen las movilidades con «beca cero», en las que participas en el programa sin recibir fondos Erasmus+ ([Guía del Programa 2026, p. 66](" + SRC.programmeGuide2026ZeroGrant + "))." },
+          { type: "p", text: "En las convocatorias 2026 y 2027, las movilidades con financiación Erasmus+ incluyen también una ayuda de viaje con los importes de la Guía del Programa ([SEPIE, apartado 3.3.2](" + SRC.sepieFinanciacion + "); Guía del Programa [2026](" + SRC.programmeGuide2026 + ") y [2027, p. 86](" + SRC.programmeGuide2027Travel + ")). Ojo: también existen las movilidades con «beca cero», en las que participas en el programa sin recibir fondos Erasmus+ ([Guía del Programa 2026, p. 66](" + SRC.programmeGuide2026ZeroGrant + "))." },
           { type: "p", text: "La ayuda de viaje es una cantidad fija por franja de distancia, con dos tarifas: la estándar y la de viaje ecológico, que puede ser mayor según la franja. Cuenta como viaje ecológico el que haces en medios con bajas emisiones (por ejemplo, autobús, tren, bici o coche compartido) en al menos la mitad del viaje de ida y vuelta ([Guía del Programa 2026, glosario, p. 446](" + SRC.programmeGuide2026Green + "))." },
-          { type: "p", text: "Por ejemplo, para la franja de 500 a 1.999 km la tabla del SEPIE da 309 € con la tarifa estándar y 417 € con la ecológica ([tabla 2026](" + SRC.sepieImportes + ")). Tu universidad te dirá qué justificantes del viaje te pide para aplicar la tarifa ecológica." },
+          { type: "p", text: "Por ejemplo, para la franja de 500 a 1.999 km la tabla del SEPIE da 309 € con la tarifa estándar y 417 € con la ecológica ([tabla 2026](" + SRC.sepieImportes + ")), y la Guía del Programa 2027 mantiene los mismos importes. Tu universidad te dirá qué justificantes del viaje te pide para aplicar la tarifa ecológica." },
         ],
       },
       {
@@ -169,9 +174,12 @@ export const GUIDES = [
     sources: [
       { label: "SEPIE — Tabla de importes KA131 (educación superior), convocatoria 2026", url: SRC.sepieImportes },
       { label: "SEPIE — Información sobre financiación de los proyectos Erasmus+, convocatoria 2026", url: SRC.sepieFinanciacion },
+      { label: "SEPIE — Información sobre financiación de los proyectos Erasmus+, convocatoria 2027 (16-12-2026)", url: SRC.sepieFinanciacion2027 },
       { label: "GOV.UK — Acuerdo UE-Reino Unido para entrar en Erasmus+ en 2027", url: SRC.govukErasmus2027 },
+      { label: "Gobierno suizo — Suiza, asociada a Erasmus+ en 2027 (15-12-2026)", url: SRC.suizaErasmus2027 },
       { label: "Comisión Europea — Guía del Programa Erasmus+ 2026 (beca cero, p. 66)", url: SRC.programmeGuide2026ZeroGrant },
       { label: "Comisión Europea — Guía del Programa Erasmus+ 2026 (viaje ecológico, glosario, p. 446)", url: SRC.programmeGuide2026Green },
+      { label: "Comisión Europea — Guía del Programa Erasmus+ 2027 (ayuda de viaje, p. 86)", url: SRC.programmeGuide2027Travel },
       { label: "Comisión Europea — Carta del Estudiante Erasmus+", url: SRC.studentCharter },
       { label: "Universitat de Vic — Becas Erasmus+ de prácticas (ejemplo de curso y proyecto)", url: SRC.uvicPracticas },
     ],
@@ -309,7 +317,7 @@ export const GUIDES = [
       "De los convenios de tu universidad a una lista ordenada: asignaturas, idioma, beca frente a coste de vida, tipo de ciudad y un ejemplo comparando destinos.",
     summary: "Convenios, asignaturas, idioma, beca frente a coste de vida y un ejemplo comparando ciudades.",
     datePublished: REVIEWED,
-    dateModified: REVIEWED_UK,
+    dateModified: REVIEWED_2027,
     intro:
       "Elegir destino no es escoger la ciudad más bonita de Instagram: es encontrar el sitio donde vas a aprobar, poder pagarte el día a día y disfrutar. Este es el orden que te recomendamos para decidir, con las herramientas de MAbroad en cada paso.",
     sections: [
@@ -318,7 +326,7 @@ export const GUIDES = [
         heading: "1. Parte de la lista de convenios de tu universidad",
         blocks: [
           { type: "p", text: "Para una plaza de estudios Erasmus+ solo puedes optar a las plazas que tu universidad oferta para tu titulación, en universidades con las que tiene acuerdo ([Comisión Europea, estudiar en el extranjero](" + SRC.studyingAbroad + ")). Cada universidad las publica en su convocatoria de movilidad; por ejemplo, la [Universidad de Granada](" + SRC.ugrMovilidad + ") reúne sus convocatorias de movilidad internacional de grado en una página. Esa lista es tu universo real de opciones, y suele ser más corta (y más interesante) de lo que parece." },
-          { type: "p", text: "Fíjate también en el tipo de plaza: no es lo mismo una plaza Erasmus+ dentro de Europa que un convenio bilateral con Suiza o fuera de Europa. Reino Unido vuelve a Erasmus+ en el curso 2027-28; si vas antes, su plaza también es un convenio. Lo explicamos en la [guía sobre Erasmus+ e intercambios fuera de Europa](/guias/erasmus-o-intercambio-fuera-de-europa) y en [tipos de intercambio](/tipos-de-intercambio)." },
+          { type: "p", text: "Fíjate también en el tipo de plaza: no es lo mismo una plaza Erasmus+ que un convenio bilateral. Reino Unido y Suiza entran en Erasmus+ en el curso 2027-28 (Suiza, de momento, solo con 2027 aprobado); si vas antes, o si tu universidad tiene allí un convenio bilateral, no es una plaza Erasmus+. Lo explicamos en la [guía sobre Erasmus+ e intercambios fuera de Europa](/guias/erasmus-o-intercambio-fuera-de-europa) y en [tipos de intercambio](/tipos-de-intercambio)." },
         ],
       },
       {
@@ -579,7 +587,7 @@ export const GUIDES = [
       "Erasmus+ en Europa, movilidad Erasmus+ internacional y convenios bilaterales comparados: beca, Learning Agreement, visado, sanidad y coste, con ejemplos.",
     summary: "Beca, Learning Agreement, visado, sanidad y coste: Erasmus+ frente a convenios fuera de Europa.",
     datePublished: REVIEWED,
-    dateModified: REVIEWED_UK,
+    dateModified: REVIEWED_2027,
     intro:
       "No todos los intercambios son Erasmus+, y la diferencia se nota en la beca, en el papeleo y en el bolsillo. Esta guía te ayuda a saber qué tipo de plaza tienes delante y qué implica antes de ponerla en tu lista.",
     sections: [
@@ -590,12 +598,12 @@ export const GUIDES = [
           {
             type: "list",
             items: [
-              "**Erasmus+ en Europa.** Movilidad entre países de la UE y países asociados al programa (Islandia, Liechtenstein, Noruega, Macedonia del Norte, Serbia y Turquía), con Learning Agreement. La beca Erasmus+ depende de la financiación de la plaza: también existen movilidades con «beca cero», sin fondos Erasmus+ ([Guía del Programa 2026, p. 66](" + SRC.programmeGuide2026ZeroGrant + ")).",
+              "**Erasmus+ en Europa.** Movilidad entre países de la UE y países asociados al programa (Islandia, Liechtenstein, Noruega, Macedonia del Norte, Serbia y Turquía; en el curso 2027-28, también Reino Unido y Suiza), con Learning Agreement. La beca Erasmus+ depende de la financiación de la plaza: también existen movilidades con «beca cero», sin fondos Erasmus+ ([Guía del Programa 2026, p. 66](" + SRC.programmeGuide2026ZeroGrant + ")).",
               "**Erasmus+ internacional.** Erasmus+ también financia algunas movilidades a países no asociados de todo el mundo. Con fondos de política interior, una universidad puede dedicar hasta el 20 % de su última subvención a movilidades salientes a esos países ([Guía del Programa, movilidad en educación superior](" + SRC.heMobility + ")). Por ejemplo, la [Universidad Complutense](" + SRC.ucmNoAsociados + ") convoca plazas Erasmus+ en países no asociados para el curso 2026/27. Hay además proyectos de movilidad internacional con fondos de política exterior (KA171), con sus propias condiciones.",
               "**Programas propios y convenios bilaterales.** Acuerdos directos entre tu universidad y otra de fuera del programa, con las condiciones (ayudas, matrícula, reconocimiento) que fije cada convocatoria. Por ejemplo, la [Universidad de Granada](" + SRC.ugrMovilidad + ") publica, junto a sus convocatorias Erasmus+, las de su Programa Propio de movilidad internacional.",
             ],
           },
-          { type: "p", text: "Reino Unido vuelve a Erasmus+ en el curso 2027-28 ([Gobierno británico](" + SRC.govukErasmus2027 + ")): desde entonces sus plazas son Erasmus+ en Europa. Suiza prevé entrar en 2027, pero aún falta que su Parlamento apruebe la financiación ([SEFRI](" + SRC.sefriMovilidad + ")). Hasta entonces, los dos aparecen en el grupo 1 de la tabla de importes del SEPIE como países no asociados ([documento de financiación 2026](" + SRC.sepieFinanciacion + ")): eso permite que algunas universidades financien plazas allí con fondos Erasmus+. Si tu plaza es así o es un convenio bilateral, solo lo sabe tu ORI. Lo resumimos por país en [tipos de intercambio](/tipos-de-intercambio)." },
+          { type: "p", text: "**Reino Unido y Suiza.** Los dos son países del programa desde la convocatoria 2027, la del curso 2027-28 ([Gobierno británico](" + SRC.govukErasmus2027 + "); [Gobierno suizo](" + SRC.suizaErasmus2027 + "), que de momento solo tiene aprobado 2027). En las convocatorias anteriores siguen siendo países no asociados ([SEPIE](" + SRC.sepieUkSuiza + ")): en el curso 2026-27 solo hay beca Erasmus+ si tu universidad dedica fondos a esas plazas. Y en cualquier curso, que el país sea Erasmus+ no convierte un convenio bilateral en una plaza Erasmus+: cuál es la tuya lo sabe tu ORI. Lo resumimos por país en [tipos de intercambio](/tipos-de-intercambio)." },
         ],
       },
       {
@@ -620,7 +628,7 @@ export const GUIDES = [
         id: "dinero",
         heading: "El dinero: donde más se nota",
         blocks: [
-          { type: "p", text: "Sin beca Erasmus+, el coste de vida pesa todavía más. Cada ficha de MAbroad tiene un presupuesto mensual estimado (orientativo, no oficial) que te sirve para comparar: por ejemplo, [Berlín](/city/berlin), [Londres](/city/londres), [Zúrich](/city/zurich), [Toronto](/city/toronto) o [Buenos Aires](/city/buenos-aires)." },
+          { type: "p", text: "Sin beca Erasmus+, el coste de vida pesa todavía más. Cada ficha de MAbroad tiene un presupuesto mensual estimado (orientativo, no oficial) que te sirve para comparar: por ejemplo, [Berlín](/city/berlin), [Toronto](/city/toronto) o [Buenos Aires](/city/buenos-aires)." },
           { type: "p", text: "Un destino lejano puede salir barato en el día a día y caro en el vuelo, el seguro o el visado; otro europeo, al revés. Haz la cuenta completa de toda la estancia: viaje, seguro, trámites de entrada y meses de alquiler, menos las ayudas que tenga tu plaza." },
         ],
       },
@@ -670,9 +678,9 @@ export const GUIDES = [
     sources: [
       { label: "Comisión Europea — Guía del Programa: proyectos de movilidad en educación superior", url: SRC.heMobility },
       { label: "Comisión Europea — Guía del Programa Erasmus+ 2026 (beca cero, p. 66)", url: SRC.programmeGuide2026ZeroGrant },
-      { label: "SEPIE — Información sobre financiación de los proyectos Erasmus+, convocatoria 2026", url: SRC.sepieFinanciacion },
+      { label: "SEPIE — Aclaraciones sobre la incorporación de Suiza y Reino Unido (17-09-2026)", url: SRC.sepieUkSuiza },
       { label: "GOV.UK — Acuerdo UE-Reino Unido para entrar en Erasmus+ en 2027", url: SRC.govukErasmus2027 },
-      { label: "SEFRI (Suiza) — Movilidad y cooperación internacional en educación", url: SRC.sefriMovilidad },
+      { label: "Gobierno suizo — Suiza, asociada a Erasmus+ en 2027 (15-12-2026)", url: SRC.suizaErasmus2027 },
       { label: "Universidad Complutense de Madrid — Erasmus+ en países no asociados 2026/27 (ejemplo)", url: SRC.ucmNoAsociados },
       { label: "Universidad de Granada — Convocatorias de movilidad internacional de grado (ejemplo)", url: SRC.ugrMovilidad },
       { label: "Comisión Europea — Directrices del Learning Agreement (KA131)", url: SRC.laGuidelinesKa131 },

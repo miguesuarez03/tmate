@@ -43,8 +43,7 @@ La lista actual de pendientes está en la sección «Datos de la nota MAbroad» 
 
 Se calcula como `max(0, punto medio − beca de referencia)` (`getBecaGap`) y se muestra en la ficha y en el comparador. La beca de referencia depende del destino:
 
-- **Erasmus+:** el mínimo mensual del SEPIE del grupo del país (convocatoria 2026: grupo 1, 350 €; grupo 2, 300 €; grupo 3, 250 €). Reino Unido usa el grupo 1 como estimación hasta la convocatoria 2027.
-- **Suiza:** la beca SEMP. Son 440 CHF/mes para estudiantes de universidades españolas, según la [tabla 2025/26 de la Universidad de Berna](https://www.unibe.ch/studies/mobility/incoming/from_europe/semp_erasmus_studies/grants/index_eng.html). Al cambio del BCE del 13-11-2026 son unos 475 €.
+- **Erasmus+:** el mínimo mensual del SEPIE del grupo del país (igual en las convocatorias 2026 y 2027: grupo 1, 350 €; grupo 2, 300 €; grupo 3, 250 €). Reino Unido y Suiza están en el grupo 1 y son países del programa en el curso 2027-28.
 - **Estados Unidos, Canadá y Latinoamérica:** 0 €, porque no hay una beca común. Depende de cada universidad.
 
 ### Vida estudiantil (20 %)
@@ -188,5 +187,5 @@ npm test               # comprueba escalas, cobertura y que la nota cuadra en ca
 ```
 
 - **Eurobarómetro:** se edita a mano en `src/data/scoring/languages.js`, con la fuente en la cabecera.
-- **Beca SEMP:** se edita en `src/data/becaGroups.js`.
+- **Grupos y mínimos de la beca:** se editan en `src/data/becaGroups.js`.
 - **Ciudad nueva:** añade su lista de universidades de THE a `THE_NAMES`. Si su país no está en `COUNTRY_ISO`, añádelo también. Comprueba que tiene coordenadas en `cityCoords.js`, porque la región NEET sale de ahí. Luego ejecuta `npm run scoring:data`.

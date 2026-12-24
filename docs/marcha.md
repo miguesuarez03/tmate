@@ -1,0 +1,55 @@
+# Marcha del trabajo largo (desde el 24-12-2026)
+
+Si te dicen «sigue», lee solo este archivo y continúa por el primer bloque sin cerrar.
+`main` no se toca. Cada bloque va en su rama, creada desde la del bloque anterior.
+
+## Encargo (resumen)
+
+1. `tarea/erasmus-2027`: puntos 1, 9 y 20 de `docs/auditoria-2026-12.md`; `npm run caducidades`. Suiza, solo 2027-28 (no prometer más cursos). En Loyola, Ginebra y Zúrich son bilaterales y Brugg tiene de los dos tipos: sin prometer beca en los bilaterales. Explicar las convocatorias 2026-27 y 2027-28.
+2. `tarea/sicue-base`: programa `sicue` (44 convenios de Loyola). Sin beca Erasmus+, fuera de rankings y calculadora. Con Loyola sale como un destino más; sin universidad, solo con el filtro «España (SICUE)» (ni mapa, ni City Match, ni contadores de la home). Quitar el «próximamente» y añadir España a `/universidades/loyola`; MAGIS, plegados. Campus por `relationId`: 1376 y 3105 Cáceres; 3293 y 1348 San Sebastián; 1994 y 1997 Úbeda; 3295 Zamora; comprobar 1461 y 1462 (Salamanca, Béjar o Zamora). Fichas de Bilbao, Salamanca, Madrid, Barcelona y Palma, con clima de AEMET. Plazo nacional 29-01 a 12-02-2027 (Crue). Luisa de Medrano: 900 €/mes en 2026-27, la de 2027-28 no ha salido; comprobar en su orden si vale para privadas.
+3. `tarea/sicue-resto`: San Sebastián, Burgos, Cáceres, Úbeda, Zamora y Girona (y Béjar si sale).
+4. `tarea/loyola-febrero`: en `/universidades/loyola`, una fila por universidad con grados e idiomas, países plegados en móvil, elegir destinos y «Comparar». Volver a sacar los convenios del portal público (https://uloyola.adv-pub.moveonfr.com/home-page-1606/, sin sesión); no borrar los que falten, marcar «Disponible en febrero» y añadir filtro; si no sale entero y fiable, no tocar los datos. La extraordinaria abre el 4 de febrero; el cierre no se publica (remitir a Loyola). Canadá, EE. UU., Japón y Australia, en febrero, solo segundo semestre.
+5. `tarea/verificacion-loyola`: método de `VERIFICACION.md` con el `revisor` en vez de Codex, en grupos de 5: londres glasgow ginebra zurich estambul · nueva-york chicago los-angeles san-francisco miami · nueva-orleans toronto montreal ciudad-de-mexico guadalajara · lima la-paz quito bogota ciudad-de-panama · ciudad-de-guatemala san-salvador montevideo buenos-aires cordoba-argentina · santiago-de-chile rio-de-janeiro. Y punto 12 de la auditoría (24 enlaces rotos, 27 dudosos).
+6. `tarea/accesibilidad`: puntos 14, 15, 16, 17, 19, 21, 23 y 24, y los 7 de «fichas creíbles» en `PROPUESTAS.md`. Botones naranjas con texto `#0F1E2D`. Borrar favoritos y todo el código y CSS sin uso.
+7. `tarea/verificacion-resto`: las demás fichas sin fecha en `cityReviews.js`, en grupos de 5.
+
+Reglas: commit y push al cerrar cada bloque y cada grupo de ciudades. Por bloque: tests, build (PowerShell), `check:responsive` y una ronda del agente `revisor`. Investigación con subagentes Sonnet, 3 a la vez como máximo, que solo devuelven datos con su URL. Datos solo de fuentes oficiales; sin fuente no hay cifra; ninguna ficha sin clima; en los datos de Loyola manda Loyola. Lo que quede fuera, a `PROPUESTAS.md`. No preguntar: elegir lo prudente y apuntarlo aquí.
+
+## Estado
+
+| Bloque | Rama | Estado | Preview |
+|---|---|---|---|
+| 1 | `tarea/erasmus-2027` | En curso | — |
+| 2 | `tarea/sicue-base` | Pendiente | — |
+| 3 | `tarea/sicue-resto` | Pendiente | — |
+| 4 | `tarea/loyola-febrero` | Pendiente | — |
+| 5 | `tarea/verificacion-loyola` | Pendiente | — |
+| 6 | `tarea/accesibilidad` | Pendiente | — |
+| 7 | `tarea/verificacion-resto` | Pendiente | — |
+
+## Bloque 1 · `tarea/erasmus-2027`
+
+**Hecho**
+
+- Suiza (6 ciudades) cuenta como Erasmus+ en 2027-28, con la beca del grupo 1. Fuera la beca SEMP y las estimaciones.
+- Con tu universidad elegida, si en una ciudad solo hay convenio bilateral, la ficha, la tarjeta, el comparador, City Match, la calculadora y el Learning Agreement lo dicen y no prometen beca.
+- Calculadora, tipos de intercambio y guías explican los cursos 2026-27 y 2027-28.
+- El build se para si falla una sola página.
+- `npm run caducidades` lista los textos con fecha pasada o a menos de 30 días. Hoy no hay ninguno falso: los pasados son hechos («desde el 1-7-2026») y los avisos de Exteriores de Burkina Faso, Honduras y Venezuela siguen siendo los últimos.
+
+**Qué probar**
+
+- `/city/zurich` y `/city/brugg`, con y sin Loyola: Zúrich dice «convenio bilateral»; Brugg, no.
+- `/beca-erasmus` con Suiza y Reino Unido, y `/tipos-de-intercambio`.
+- El comparador con el filtro «Fuera de Erasmus+»: ya no sale Suiza.
+
+**Decisiones**
+
+- La regla de los bilaterales es general, no solo para Suiza: en Loyola también afecta a casi todo Reino Unido (salvo Leicester).
+- La etiqueta de Suiza es «Erasmus+ en 2027-28» y no «desde»: solo está aprobado 2027.
+- Los rankings por beca siguen incluyendo los destinos bilaterales de tu universidad; el aviso sale en la ficha.
+- El Deutschland-Ticket no se toca: 63 € hasta el 31-12 y 66,80 € desde enero, y la web ya da los dos.
+
+**Dudas para Miguel**
+
+- Reino Unido dice «Erasmus+ **desde** 2027-28», y su acuerdo también cubre solo 2027. ¿Lo pongo como Suiza?

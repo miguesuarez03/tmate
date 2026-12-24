@@ -449,9 +449,10 @@ async function main() {
 
   console.log(`\n  Prerender completado: ${ok}/${ALL_ROUTES.length} páginas.`);
   if (failed.length) {
-    console.error(`  ⚠ ${failed.length} páginas fallaron:`, failed);
-    // Si falló la home, el build no sirve.
-    if (failed.some((f) => f.path === "/")) process.exit(1);
+    // Una página sin HTML daría 404 en producción aunque siga en el sitemap y
+    // en los enlaces: con una sola que falle, el build se para.
+    console.error(`  ✖ ${failed.length} páginas fallaron, el build se detiene:`, failed);
+    process.exit(1);
   }
 }
 

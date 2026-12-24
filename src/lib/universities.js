@@ -26,6 +26,15 @@ export function getAgreementLabel(type) {
 }
 
 /**
+ * ¿Hay convenios y ninguno es Erasmus+? En esas plazas no se promete la beca
+ * Erasmus+ aunque el país sea del programa (Loyola en Ginebra o Zúrich).
+ * @param {{ agreementType: string }[]} [relations]
+ */
+export function isBilateralOnly(relations = []) {
+  return relations.length > 0 && !relations.some((r) => r.agreementType === "Erasmus-SMS");
+}
+
+/**
  * ¿Es un convenio de estudios (cuatrimestre o curso)? Lo decide el registro
  * de cada universidad (`studyAgreementTypes`); sin lista, todos lo son.
  * @param {any} rel

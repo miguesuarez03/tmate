@@ -16,7 +16,7 @@ import { CITY_UNIVERSITIES } from "../src/data/scoring/universities.js";
 import { CITY_ESN_SECTIONS } from "../src/data/scoring/esn.js";
 import { COUNTRY_HOMICIDE_RATES } from "../src/data/scoring/homicides.js";
 import { COUNTRY_LANGUAGE, CITY_LANGUAGE_PENDING } from "../src/data/scoring/languages.js";
-import { SEPIE_MIN_MONTHLY, SEMP_MONTHLY } from "../src/data/becaGroups.js";
+import { SEPIE_MIN_MONTHLY } from "../src/data/becaGroups.js";
 
 const INDEX = getAllCities();
 
@@ -273,7 +273,7 @@ test("las notas provisionales no entran en los rankings", () => {
   assert.ok(getErasmusRanking("nota").every((r) => !getScoreBreakdown(r.city.slug).provisional));
 });
 
-test("te faltan tras la beca: SEPIE en Erasmus+, SEMP en Suiza y 0 € en América", () => {
+test("te faltan tras la beca: mínimo del SEPIE en Erasmus+ y 0 € fuera", () => {
   for (const c of INDEX) {
     const g = getBecaGapForCity(c.slug);
     assert.ok(g, c.slug);
@@ -281,14 +281,12 @@ test("te faltan tras la beca: SEPIE en Erasmus+, SEMP en Suiza y 0 € en Améri
     if (c.programType === "erasmus") {
       assert.equal(g.kind, "erasmus", c.slug);
       assert.equal(g.beca, SEPIE_MIN_MONTHLY[g.group], c.slug);
-    } else if (c.programType === "switzerland_bilateral") {
-      assert.deepEqual([g.kind, g.beca], ["semp", SEMP_MONTHLY.eur], c.slug);
     } else {
       assert.deepEqual([g.kind, g.beca], ["none", 0], c.slug);
     }
   }
-  const uk = INDEX.find((c) => c.slug === "londres");
-  assert.equal(getBecaGapForCity(uk.slug).estimated, true);
+  // Reino Unido y Suiza: grupo 1 en la convocatoria 2027 del SEPIE.
+  for (const slug of ["londres", "zurich", "brugg"]) assert.equal(getBecaGapForCity(slug).group, 1, slug);
 });
 
 test("niveles: Excelente desde 8,0, Muy buena desde 7,0, Buena desde 6,0 y Mejorable por debajo", () => {

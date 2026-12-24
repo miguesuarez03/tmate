@@ -11,7 +11,7 @@ import { BECA_JSON_LD } from "../lib/seo";
 import { BECA_FAQS } from "../data/faqs";
 import { CITY_COORDS, haversineDistanceKm, distanceToRange, geocodeCity } from "../lib/cityCoords";
 import { getAllCities, parseMinCost, parseMaxCost, isErasmusEligible, getErasmusTransition, getStateCountry, getOfficialTransport } from "../lib/cities";
-import { GROUP1, GROUP2, GROUP3, ESTIMATED_GROUPS, SEPIE_NAMES, SEPIE_MIN_MONTHLY, REGIONAL_AIDS } from "../data/becaGroups";
+import { GROUP1, GROUP2, GROUP3, JOINED_2027, SEPIE_NAMES, SEPIE_MIN_MONTHLY, REGIONAL_AIDS } from "../data/becaGroups";
 import { useUniversity } from "../hooks/useUniversity";
 import { useSessionState } from "../hooks/useSessionMemory";
 import UniversityInvite from "../components/university/UniversityInvite";
@@ -53,7 +53,11 @@ const ORIGIN_CITIES = [
 // Grupos de países, importes base (mínimos del SEPIE) y nombres de sus tablas:
 // src/data/becaGroups.js (fuente única; también la usa «Te faltan ~X €/mes
 // tras la beca» de la ficha y el comparador).
-const ESTIMATE_NOTE = "estimación, pendiente de la convocatoria 2027";
+
+// Convocatorias que se explican en la página (importes idénticos en las dos).
+const SEPIE_2026 = "https://www.sepie.es/doc/convocatoria/2026/infofinanciacioneplus2026.pdf";
+const SEPIE_2027 = "https://www.sepie.es/doc/convocatoria/2027/info_financiacion_eplus27_v1.pdf";
+const GUIDE_2027_TRAVEL = "https://erasmus-plus.ec.europa.eu/sites/default/files/2026-11/programme-guide-erasmus-27_es.pdf#page=86";
 
 /**
  * El país con el que se busca en las tablas del SEPIE:
@@ -64,7 +68,8 @@ function programCountry(country) {
   return SEPIE_NAMES[state] ?? state;
 }
 
-// Travel aid table (official EU Erasmus+ rates, unchanged 2024-25 through 2026-27; last verified against official sources: Aug 2026)
+// Ayuda de viaje (Guía del Programa Erasmus+): la misma tabla en las convocatorias
+// 2026 y 2027. Comprobada el 24-12-2026 en la Guía 2027 (GUIDE_2027_TRAVEL).
 const TRAVEL_AID = [
   { range: "10 – 99 km",      standard: 28,   eco: 56   },
   { range: "100 – 499 km",    standard: 211,  eco: 285  },
@@ -94,6 +99,7 @@ const COUNTRY_DISTANCE = {
   "Macedonia del Norte": "500 – 1.999 km", "Polonia": "500 – 1.999 km",
   "Rumanía": "2.000 – 2.999 km", "Serbia": "500 – 1.999 km",
   "Turquía": "2.000 – 2.999 km",
+  "Reino Unido": "500 – 1.999 km", "Suiza": "500 – 1.999 km",
 };
 
 // Iconos para las subcategorías de coste de vida (mismas etiquetas que
@@ -232,14 +238,11 @@ function Calculator() {
     }
   };
 
-  const officialGroup = GROUP1.includes(sepieCountry) ? 1 : GROUP2.includes(sepieCountry) ? 2 : GROUP3.includes(sepieCountry) ? 3 : null;
-  // Reino Unido (Erasmus+ desde 2027-28): grupo estimado, se marca como tal.
+  const group = GROUP1.includes(sepieCountry) ? 1 : GROUP2.includes(sepieCountry) ? 2 : GROUP3.includes(sepieCountry) ? 3 : null;
+  // Reino Unido y Suiza: Erasmus+ en el curso 2027-28; antes, no asociados.
   const transition = destCity ? getErasmusTransition(destCity) : null;
-  const estimatedGroup = officialGroup === null && transition?.status === "confirmed"
-    ? ESTIMATED_GROUPS[sepieCountry] ?? null
-    : null;
-  const group = officialGroup ?? estimatedGroup;
-  const groupIsEstimate = estimatedGroup !== null;
+  // «Mi universidad»: si allí solo hay convenio bilateral, no se calcula beca.
+  const bilateral = Boolean(destCity) && isErasmusEligible(destCity) && uni.bilateralOnly(destCity.slug);
   const baseRate = group ? SEPIE_MIN_MONTHLY[group] : null;
   const complemento = menosOport ? 250 : 0;
   const monthly = baseRate !== null ? baseRate + complemento : null;
@@ -509,11 +512,15 @@ function Calculator() {
               <p className="beca-calc__result-placeholder" style={{ display: "flex", alignItems: "flex-start", gap: 6 }}>
                 <IconAlerta size={18} /> {destCity.name} no es un destino Erasmus+ estándar, así que esta calculadora no aplica. La financiación depende del convenio de tu universidad (algunas usan fondos Erasmus+ para países no asociados) — consulta con tu oficina de relaciones internacionales.
               </p>
+            ) : bilateral ? (
+              <p className="beca-calc__result-placeholder" style={{ display: "flex", alignItems: "flex-start", gap: 6 }}>
+                <IconAlerta size={18} /> <span>En {uni.entry.shortName}, {destCity.name} es un convenio bilateral, no una plaza Erasmus+: no cuentes con la beca Erasmus+ y pregunta en tu {uni.entry.official.office} qué ayudas hay.</span>
+              </p>
             ) : (
               <>
                 <div className="beca-calc__result-group">
                   <span className="beca-calc__result-label">Destino</span>
-                  <span className="beca-calc__result-val"><Flag emoji={destCity.emoji} /> {destCity.name} — {country} (Grupo {group}{groupIsEstimate && ", estimado"})</span>
+                  <span className="beca-calc__result-val"><Flag emoji={destCity.emoji} /> {destCity.name} — {country} (Grupo {group})</span>
                 </div>
                 <div className="beca-calc__result-group">
                   <span className="beca-calc__result-label">Erasmus base ({monthsText})</span>
@@ -552,9 +559,10 @@ function Calculator() {
                   <span className="beca-calc__total-monthly">({Math.round(total / months).toLocaleString("es-ES")}€/mes de media)</span>
                 </div>
                 <p className="beca-calc__disclaimer" style={{ display: "flex", alignItems: "flex-start", gap: 6 }}>
-                  <IconAlerta size={16} /> {groupIsEstimate
-                    ? `${programCountry(country)} entra en Erasmus+ en el curso ${transition.from}: el grupo y los importes son una ${ESTIMATE_NOTE} del SEPIE, calculada con la tabla de 2026. Cada universidad fija después su importe y lo publica en su web: ese es el oficial.`
-                    : "Estimación orientativa con los importes mínimos del SEPIE. Cada universidad fija su importe dentro del rango de la convocatoria y lo publica en su web: ese es el oficial."}
+                  <IconAlerta size={16} /> <span>
+                    Estimación orientativa con los importes mínimos del SEPIE. Cada universidad fija su importe dentro del rango de la convocatoria y lo publica en su web: ese es el oficial.
+                    {transition && ` ${sepieCountry} es Erasmus+ en el curso ${transition.from}. Si te vas en 2026-27, todavía es un país no asociado: solo hay beca Erasmus+ si tu universidad dedica fondos a esa plaza.`}
+                  </span>
                 </p>
               </>
             )}
@@ -563,7 +571,7 @@ function Calculator() {
       </div>
 
       {/* ── Coste de vida y cuánto te falta poner ── */}
-      {destCity && isErasmusEligible(destCity) && expenseBreakdown.length > 0 && (
+      {destCity && isErasmusEligible(destCity) && !bilateral && expenseBreakdown.length > 0 && (
         <div className="beca-expenses">
           <h3 className="beca-expenses__title" style={{ display: "flex", alignItems: "center", gap: 10 }}><IconBeca size={28} /> Coste de vida estimado en {destCity.name}</h3>
           <p className="beca-expenses__subtitle">
@@ -737,7 +745,7 @@ export default function BecaErasmusPage() {
           <SectionLabel color="#3F7A7D">Importes base</SectionLabel>
           <h2 className="beca-section__title beca-section__title--light">Ayuda base según el país de destino</h2>
           <p className="beca-section__subtitle beca-section__subtitle--light">
-            Los países Erasmus se dividen en tres grupos según el coste de vida. Las cifras son los mínimos que fija el SEPIE en la convocatoria 2026: tu universidad decide el importe exacto dentro del rango y lo publica en su web.
+            Los países Erasmus se dividen en tres grupos según el coste de vida. Las cifras son los mínimos que fija el SEPIE, iguales para los cursos 2026-27 y 2027-28: tu universidad decide el importe exacto dentro del rango y lo publica en su web.
           </p>
 
           <div className="beca-groups">
@@ -749,12 +757,7 @@ export default function BecaErasmusPage() {
                 <span className="beca-group__amount">350€<span>/mes</span></span>
               </div>
               <div className="beca-group__countries">
-                {GROUP1.map((c) => <span key={c} className="beca-group__country">{c}</span>)}
-                {Object.entries(ESTIMATED_GROUPS).filter(([, g]) => g === 1).map(([c]) => (
-                  <span key={c} className="beca-group__country beca-group__country--estimate" title={`${c}: ${ESTIMATE_NOTE}`}>
-                    {c}*
-                  </span>
-                ))}
+                {GROUP1.map((c) => <span key={c} className="beca-group__country">{c}{JOINED_2027.includes(c) && "*"}</span>)}
               </div>
             </div>
 
@@ -783,9 +786,11 @@ export default function BecaErasmusPage() {
             </div>
           </div>
           <p className="beca-groups__note">
-            * Reino Unido entra en Erasmus+ en el curso 2027-28. En la tabla de 2026 figura en el grupo 1 como país no
-            asociado, así que lo ponemos ahí como {ESTIMATE_NOTE}. Suiza prevé entrar en 2027, pero aún falta que lo
-            apruebe su Parlamento: de momento sus plazas siguen con convenios propios.
+            * Reino Unido y Suiza son países del programa en la{" "}
+            <a href={SEPIE_2027} target="_blank" rel="noopener noreferrer">convocatoria 2027 del SEPIE</a> (curso 2027-28).
+            En la <a href={SEPIE_2026} target="_blank" rel="noopener noreferrer">de 2026</a> (curso 2026-27) están en el
+            mismo grupo, pero como países no asociados: solo hay beca Erasmus+ si tu universidad dedica fondos a esas
+            plazas. Suiza, de momento, solo tiene aprobado 2027.
           </p>
         </section>
 
@@ -849,7 +854,7 @@ export default function BecaErasmusPage() {
 
           {/* Travel aid full table */}
           <div className="beca-travel-table-wrap">
-            <h3 className="beca-travel-table__title">Tabla completa de ayuda de viaje (curso 2026-2027)</h3>
+            <h3 className="beca-travel-table__title">Tabla completa de ayuda de viaje (cursos 2026-27 y 2027-28)</h3>
             <p className="beca-travel-table__subtitle">Pago único al inicio de la estancia. La distancia la calcula tu universidad con la <strong>calculadora oficial de la UE</strong>.</p>
             <div className="beca-travel-table">
               <div className="beca-travel-table__header">
@@ -866,7 +871,7 @@ export default function BecaErasmusPage() {
               ))}
             </div>
             <p className="beca-travel-table__note">
-              🇪🇺 Fuente: tarifas oficiales Erasmus+ KA131, vigentes desde 2024-25 hasta el curso 2026-27 (SEPIE / Comisión Europea). A partir de 4.000 km el importe es el mismo independientemente del tipo de transporte.
+              🇪🇺 Fuente: tarifas oficiales Erasmus+ KA131, sin cambios en la <a href={GUIDE_2027_TRAVEL} target="_blank" rel="noopener noreferrer">Guía del Programa 2027</a> (Comisión Europea). A partir de 4.000 km el importe es el mismo independientemente del tipo de transporte.
             </p>
           </div>
         </section>

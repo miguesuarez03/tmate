@@ -39,44 +39,28 @@ atención y conviene contrastarlos con los servicios meteorológicos nacionales 
 AEMET, IPMA…): **Friburgo 9.0** queda por delante de Roma, Atenas, Nápoles o Split (8.5), y
 **Montpellier 9.5** empata con La Valeta por encima de Lisboa (9.4). No se ha cambiado ninguna nota.
 
-### Reino Unido y Suiza en Erasmus+ — hecho el 12/11/2026, con recordatorios
+### Reino Unido y Suiza en Erasmus+ — hecho (12/11/2026 y 24/12/2026), con recordatorios
 
-Decisión de Miguel, ya aplicada. Cada ciudad lleva `erasmusFrom: "2027-28"` y `erasmusStatus` en
-`src/data/cities.js`:
+Las dos cuentan como Erasmus+ (`programType: "erasmus"`, `erasmusFrom: "2027-28"` en `src/data/cities.js`) y
+están en el grupo 1 del SEPIE:
 
-- **Reino Unido** (7 ciudades): `programType: "erasmus"`, `erasmusStatus: "confirmed"` (acuerdo
-  UE-Reino Unido del 17/12/2025,
-  [GOV.UK](https://www.gov.uk/government/news/uk-and-eu-finalise-agreement-to-bring-uk-into-erasmus-in-2027)).
-  Badge «Erasmus+ desde 2027-28». Entra en los rankings, el comparador, City Match, la calculadora y
-  el Learning Agreement.
-- **Suiza** (5 ciudades): sigue `switzerland_bilateral`, `erasmusStatus: "pending"`. El acuerdo de
-  programas UE-Suiza se firmó el 10/11/2025, pero falta que el Parlamento apruebe la financiación;
-  el acuerdo se aplicaría de forma provisional antes de ratificarse el paquete con la UE
-  ([SEFRI](https://www.sbfi.admin.ch/en/international-mobility-and-cooperation-in-education),
-  [Gobierno suizo](https://www.bag.admin.ch/en/nsb?id=104716)). Badge
-  «Erasmus+ previsto 2027 (pendiente)». No entra en los rankings Erasmus+.
+- **Reino Unido** (14 ciudades): «Erasmus+ desde 2027-28» (acuerdo UE-Reino Unido del 17/12/2025).
+- **Suiza** (6 ciudades): «Erasmus+ en 2027-28», con `erasmusUntil`. Su Parlamento solo ha aprobado la
+  financiación de 2027 (14/12/2026), así que la web no promete más cursos.
 
 **Recordatorios:**
 
-1. **Revisar Suiza con la convocatoria 2027 del SEPIE** (y las novedades de
-   [Movetia](https://movetia.ch/en/latest/new-developments-for-erasmus)). Si el Parlamento aprueba la
-   financiación y Suiza entra, cambia en sus 5 ciudades `programType` a `"erasmus"` y
-   `erasmusStatus` a `"confirmed"`. Después revisa la tarjeta de Suiza en `/tipos-de-intercambio`, el
-   subtítulo de la pregunta «destino» de City Match, la nota bajo los grupos de `/beca-erasmus`, el
-   texto de `/ranking/*` y la guía «Erasmus+ o intercambio fuera de Europa». Añade también Suiza a
-   `ESTIMATED_GROUPS` en `BecaErasmusPage.jsx` (o a su grupo oficial) y quita `"Suiza"` del filtro
-   «Suiza y América» del comparador (`PROGRAM_LABELS`). Si no entra, actualiza `erasmusFrom` al curso
-   que se anuncie.
-2. **Grupo del Reino Unido en la convocatoria 2027.** La calculadora lo pone en el grupo 1 como
-   «estimación, pendiente de la convocatoria 2027» (`ESTIMATED_GROUPS`). Cuando se publique la tabla,
-   pásalo a `GROUP1/2/3` y quita la estimación. Revisa también los importes de 2027 del resto de
-   países.
-3. **Cuando empiece el curso 2027-28**, los badges «Erasmus+ desde 2027-28» dejarán de aportar. Se
-   puede quitar `erasmusFrom` del Reino Unido (seguirá siendo Erasmus+) y simplificar los textos que
-   hablan del curso 2026-27.
-4. **Visado del Reino Unido**: la web mantiene lo que dice GOV.UK (Standard Visitor/ETA hasta
-   6 meses, Student visa para más). Si con la entrada en Erasmus+ cambian los requisitos para
-   estudiantes de intercambio, hay que actualizar `/tipos-de-intercambio`.
+1. **Programa Erasmus+ 2028-2034.** Cuando se sepa si Suiza y Reino Unido siguen, actualiza `erasmusUntil`
+   (o quítalo). Ojo: la etiqueta de Reino Unido dice «desde 2027-28», y su acuerdo también es solo para 2027.
+   Si se quiere ser igual de prudente que con Suiza, basta con ponerle `erasmusUntil: "2027-28"`.
+2. **Cuando empiece el curso 2027-28**, los textos que explican el curso 2026-27 sobran: `BecaErasmusPage`,
+   `TiposDeIntercambioPage` y las guías de la beca y de «Erasmus+ o intercambio fuera de Europa».
+3. **Visado del Reino Unido**: el SEPIE confirma (17/09/2026) que la asociación no cambia los visados. La web
+   mantiene lo que dice GOV.UK (Standard Visitor/ETA hasta 6 meses, Student visa para más).
+4. **Convenios de Loyola con Suiza y Reino Unido**: en su portal casi todos son bilaterales (Ginebra, Zúrich y
+   todo Reino Unido salvo Leicester). La web lo dice y no promete beca. Si Loyola los pasa a Erasmus+, se
+   arregla solo al volver a sacar los convenios.
+5. **`npm run caducidades`** antes de cada tanda: lista los textos con fecha pasada o a menos de 30 días.
 
 ### Consejos de estudiantes (Roma, Alemania) — hecho el 12/11/2026, con pendientes
 
@@ -124,8 +108,7 @@ que Praga y Brno no tenían grupo ni importe. Ahora pasa por `programCountry()`
 
 ### América y Erasmus+
 
-El filtro del comparador agrupa Suiza y América como «Suiza y América» (antes «Reino Unido, Suiza
-y América», y antes aún «Fuera de Erasmus+»). Existen movilidades Erasmus+ con países no asociados,
+El filtro del comparador se llama «Fuera de Erasmus+». Existen movilidades Erasmus+ con países no asociados,
 también en América ([Comisión Europea](https://erasmus-plus.ec.europa.eu/sites/default/files/2023-07/factsheet-erasmusplus-celac-2023_en.pdf)):
 conviene revisar si los textos de las fichas americanas dicen que «no hay Erasmus+».
 

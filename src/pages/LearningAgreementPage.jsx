@@ -10,6 +10,7 @@ import { getAllCities, isErasmusEligible } from "../lib/cities";
 import SearchableInput from "../components/SearchableInput";
 import styles from "./LearningAgreementPage.module.css";
 import { CONTACT_EMAIL } from "../data/contact";
+import { useUniversity } from "../hooks/useUniversity";
 import UniversityInvite from "../components/university/UniversityInvite";
 import UniversityOfficialInfo from "../components/university/UniversityOfficialInfo";
 
@@ -390,6 +391,9 @@ function LAWizard() {
   const update = (field, value) => setData(d => ({ ...d, [field]: value }));
 
   const destinoCity = ALL_CITIES.find(c => c.slug === data.ciudadDestino);
+  // «Mi universidad»: allí solo hay convenio bilateral, aunque el país sea Erasmus+.
+  const uni = useUniversity();
+  const bilateral = isErasmusEligible(destinoCity ?? {}) && uni.bilateralOnly(destinoCity.slug);
   // Las universidades están en la ficha completa de la ciudad (no en el
   // índice ligero): se pide al elegir destino y el selector se rellena al llegar.
   const destinoDetail = useCityDetails(destinoCity ? [destinoCity.slug] : [])[destinoCity?.slug];
@@ -658,6 +662,11 @@ function LAWizard() {
               {data.ciudadDestino && !isErasmusEligible(destinoCity) && (
                 <p className={styles.wizardHint} style={{ display: "flex", alignItems: "flex-start", gap: 6 }}>
                   <IconAlerta size={16} /> El Learning Agreement es un documento específico de Erasmus+, y {destinoCity.name} es un destino de intercambio bilateral (no Erasmus+). Para este tipo de programa, el papeleo de equivalencias lo define tu universidad de origen — consulta con tu oficina de relaciones internacionales.
+                </p>
+              )}
+              {bilateral && (
+                <p className={styles.wizardHint} style={{ display: "flex", alignItems: "flex-start", gap: 6 }}>
+                  <IconAlerta size={16} /> <span>En {uni.entry.shortName}, {destinoCity.name} es un convenio bilateral, no una plaza Erasmus+: pregunta en tu {uni.entry.official.office} qué documento de equivalencias se usa.</span>
                 </p>
               )}
               {data.ciudadDestino && isErasmusEligible(destinoCity) && (

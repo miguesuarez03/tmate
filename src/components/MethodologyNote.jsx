@@ -79,7 +79,7 @@ export default function MethodologyNote({ compact = false, review, cityName }) {
             </li>
             <li>
               <strong>Te faltan tras la beca:</strong> el coste medio menos el mínimo de la beca Erasmus+ del grupo del país
-              (en Suiza, la beca SEMP; en América, 0 € porque no hay beca común). Es un dato aparte: no cuenta en la nota.
+              (fuera de Erasmus+, 0 € porque no hay beca común). Es un dato aparte: no cuenta en la nota.
             </li>
             <li>
               <strong>Rankings:</strong> «Mejor nota global» y «Más vida social» usan la nota y la subnota de vida
@@ -98,9 +98,9 @@ export default function MethodologyNote({ compact = false, review, cityName }) {
               sale de la población oficial del municipio que publica el instituto de estadística de cada país.
             </li>
             <li>
-              Los importes de la beca Erasmus+ y la ayuda de viaje siguen la convocatoria 2026 del <strong>SEPIE</strong> y
-              la Guía del Programa de la <strong>Comisión Europea</strong>, pero el importe oficial es el que publica tu
-              universidad.
+              Los importes de la beca Erasmus+ y la ayuda de viaje son los del <strong>SEPIE</strong> y la Guía del
+              Programa de la <strong>Comisión Europea</strong>, iguales en las convocatorias 2026 (curso 2026-27) y 2027
+              (curso 2027-28), pero el importe oficial es el que publica tu universidad.
             </li>
             <li>Las distancias de la calculadora se miden en línea recta con coordenadas (OpenStreetMap / Nominatim).</li>
           </ul>

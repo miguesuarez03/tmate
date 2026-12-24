@@ -93,10 +93,10 @@ const QUESTION_DEFS = [
   {
     id: "destino",
     title: "¿Dónde te gustaría hacer tu intercambio?",
-    subtitle: "La beca Erasmus+ cubre la UE, los países asociados y Reino Unido (desde el curso 2027-28); Suiza, de momento, va por otros convenios",
+    subtitle: "Erasmus+ incluye la UE, los países asociados y, en el curso 2027-28, también Reino Unido y Suiza. La beca depende del convenio de tu universidad",
     options: [
-      { value: "erasmus", label: "Solo destinos con beca Erasmus+", desc: "Europa, con Reino Unido desde 2027-28" },
-      { value: "europa", label: "Toda Europa", desc: "También Suiza, con otros convenios" },
+      { value: "erasmus", label: "Solo destinos con beca Erasmus+", desc: "Europa, con Reino Unido y Suiza en 2027-28" },
+      { value: "europa", label: "Toda Europa", desc: "Con Erasmus+ o con otros convenios" },
       { value: "mundo", label: "Europa y fuera de Europa", desc: "También América, Asia y Oceanía" },
       { value: NEUTRAL, label: "Me da igual" },
     ],
@@ -789,6 +789,8 @@ export default function CityMatchPage() {
     if (!showResults) return [];
     return cityPool(answers.destino)
       .filter((c) => uni.isIncluded(c.slug))
+      // «Solo con beca Erasmus+»: fuera las que en tu universidad son bilaterales.
+      .filter((c) => answers.destino !== "erasmus" || !uni.bilateralOnly(c.slug))
       .map((c) => ({ ...computeMatch(c, answers), failed: failedMustHaves(c, answers, mustIds) }))
       .sort((a, b) => b.percent - a.percent || b.overall - a.overall);
   }, [showResults, answers, mustIds, uni]);
@@ -980,7 +982,7 @@ export default function CityMatchPage() {
                     <span className={styles.nextIcon}><IconBeca size={34} /></span>
                     <span className={styles.nextCardTitle}>Calcula tu beca</span>
                     <span className={styles.nextCardDesc}>
-                      {isErasmusEligible(shown[0].city)
+                      {isErasmusEligible(shown[0].city) && !uni.bilateralOnly(shown[0].city.slug)
                         ? `Cuánto cobrarías al mes en ${shown[0].city.name} y cuánto tendrías que poner tú.`
                         : "Cuánto cobrarías al mes con Erasmus+ y cuánto tendrías que poner tú."}
                     </span>

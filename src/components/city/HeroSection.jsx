@@ -3,6 +3,7 @@ import Link from "../Link";
 import styles from "./HeroSection.module.css";
 import { getCityWhatsappGroup } from "../../data/cityWhatsappGroups";
 import { getCityHousingLink } from "../../data/cityHousingLinks";
+import { useUniversity } from "../../hooks/useUniversity";
 import { isErasmusEligible, getErasmusTransition, getScoreLevel, getMoodTagKeys, getCostSourceLabel, hasOfficialCost, getBecaGapForCity, getBecaGapNote, getNearLine } from "../../lib/cities";
 import { IconUniversidad, IconIdiomas, IconFiesta, IconBeca, IconSol, IconBici, IconSeguridad, IconComida, IconArte, IconLaptop, IconPlaya, IconComparar } from "../icons";
 import ScoreRing from "../ScoreRing";
@@ -101,10 +102,13 @@ export default function HeroSection({ city, overallScore, insights, scoreDetail 
   const whatsappGroup = getCityWhatsappGroup(city.slug);
   const housing = getCityHousingLink(city.slug);
   const erasmusEligible = isErasmusEligible(city);
-  // Reino Unido: Erasmus+ desde 2027-28 (acuerdo cerrado). Suiza: previsto, pendiente.
+  // Reino Unido (desde 2027-28) y Suiza (en 2027-28).
   const transition = getErasmusTransition(city);
+  // «Mi universidad»: si allí solo tiene convenio bilateral, no se habla de beca Erasmus+.
+  const uni = useUniversity();
+  const bilateral = erasmusEligible && uni.bilateralOnly(city.slug);
   // Lo que falta al mes tras la beca (dato aparte, no cuenta en la nota).
-  const becaGap = getBecaGapForCity(city.slug);
+  const becaGap = bilateral ? null : getBecaGapForCity(city.slug);
   // Ficha pequeña junto a una ciudad grande: «A 28 km de Milán» (enlaza si esa ciudad tiene ficha).
   const near = getNearLine(city);
 
@@ -146,11 +150,11 @@ export default function HeroSection({ city, overallScore, insights, scoreDetail 
             </p>
           )}
 
-          <p className={erasmusEligible ? styles.heroProgramBadgeOk : styles.heroProgramBadgeWarn}>
-            {erasmusEligible
-              ? `✅ ${transition ? transition.label : "Destino Erasmus+"} · Beca si tu universidad tiene convenio`
-              : transition
-                ? `🌍 Convenio bilateral por ahora · ${transition.label}`
+          <p className={erasmusEligible && !bilateral ? styles.heroProgramBadgeOk : styles.heroProgramBadgeWarn}>
+            {bilateral
+              ? `🌍 Convenio bilateral en ${uni.entry.shortName}, no Erasmus+ · Pregunta por las ayudas en tu ${uni.entry.official.office}`
+              : erasmusEligible
+                ? `✅ ${transition ? transition.label : "Destino Erasmus+"} · Beca si tu universidad tiene convenio Erasmus+`
                 : "🌍 Intercambio fuera de Erasmus+ · Según los convenios de tu universidad"}
           </p>
 

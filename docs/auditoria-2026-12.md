@@ -15,7 +15,7 @@ La web ya está publicada y Google puede indexarla. Por eso «bloquea abrir al p
 
 | Bloquea abrir al público | Gravedad | Esfuerzo |
 |---|---|---|
-| 1. Suiza sale como «pendiente» y ya está aprobada | Alta | M |
+| 1. Suiza sale como «pendiente» y ya está aprobada ✅ | Alta | M |
 | 2. Texto y fotos de relleno en las 260 fichas ✅ | Alta | M |
 | 3. Etiquetas falsas en la cabecera de las fichas ✅ | Alta | S |
 | 4. Los buscadores fallan con países y con tildes ✅ | Alta | S |
@@ -23,13 +23,13 @@ La web ya está publicada y Google puede indexarla. Por eso «bloquea abrir al p
 | 6. Privacidad: dos textos que se contradicen ✅ | Alta | S |
 | 7. Texto gris y naranja demasiado claro ✅ | Alta | M |
 | 8. Calculadora de beca sin etiquetas ✅ | Media | S |
-| 9. Textos de la convocatoria 2026, con la de 2027 ya publicada | Media | M |
+| 9. Textos de la convocatoria 2026, con la de 2027 ya publicada ✅ | Media | M |
 
 ---
 
 ## Bloquea abrir al público
 
-### 1. Suiza sale como «pendiente» y ya está aprobada en Erasmus+ 2027
+### 1. Suiza sale como «pendiente» y ya está aprobada en Erasmus+ 2027 — ✅ hecho el 24-12-2026
 
 - **Gravedad:** alta · **Esfuerzo:** M
 - **Dónde:**
@@ -120,7 +120,7 @@ La web ya está publicada y Google puede indexarla. Por eso «bloquea abrir al p
 - **Cómo afecta:** con lector de pantalla, los deslizadores y el desplegable de distancia no dicen qué son, así que la calculadora no se puede usar bien. Además pone «1 meses» (l. 413 y 511).
 - **Arreglo:** unir cada `<label>` a su control con `htmlFor` e `id`, dar `aria-label` a los dos campos de ciudad y poner bien el singular.
 
-### 9. Textos de la convocatoria 2026, con la de 2027 ya publicada
+### 9. Textos de la convocatoria 2026, con la de 2027 ya publicada — ✅ hecho el 24-12-2026
 
 - **Gravedad:** media · **Esfuerzo:** M
 - **Dónde:** `src/data/becaGroups.js:6, 28-32`, `src/pages/BecaErasmusPage.jsx:56, 732, 778, 844, 861`, `src/data/guides.js:24-25, 69-119, 170-171, 424-425, 673`, `src/data/faqs.js:102-104`, `src/components/MethodologyNote.jsx:101`.
@@ -198,7 +198,7 @@ La web ya está publicada y Google puede indexarla. Por eso «bloquea abrir al p
 
 ### SEO, seguridad y mantenimiento
 
-**20. Una página puede desaparecer sin avisar** — media · S
+**20. Una página puede desaparecer sin avisar** — media · S — ✅ hecho el 24-12-2026
 - **Dónde:** `scripts/prerender.mjs:450-455`.
 - **Cómo afecta:** si falla la generación de una ficha, el despliegue sigue adelante y esa dirección da 404, aunque siga en el sitemap. Hoy no falta ninguna.
 - **Arreglo:** parar el build si falla cualquier página.

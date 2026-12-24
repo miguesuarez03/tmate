@@ -219,28 +219,24 @@ export function computeScore(subs, weights = SCORING_WEIGHTS) {
 /**
  * Beca mensual de referencia y lo que falta para cubrir el coste medio.
  * Erasmus+: mínimo del SEPIE del grupo del país (Reino Unido: grupo estimado).
- * Suiza: SEMP. Resto (América): 0 €, porque no hay beca común.
+ * Fuera de Erasmus+: 0 €, porque no hay beca común.
  * @param {{ programType: string, country: string }} city
  * @param {number} monthlyMid
- * @param {{ GROUP1: string[], GROUP2: string[], GROUP3: string[], ESTIMATED_GROUPS: object, SEPIE_NAMES: object, SEPIE_MIN_MONTHLY: object, SEMP_MONTHLY: { eur: number } }} becaData
- * @returns {{ beca: number, gap: number, kind: "erasmus" | "semp" | "none", group?: number, estimated?: boolean } | null}
+ * @param {{ GROUP1: string[], GROUP2: string[], GROUP3: string[], SEPIE_NAMES: object, SEPIE_MIN_MONTHLY: object }} becaData
+ * @returns {{ beca: number, gap: number, kind: "erasmus" | "none", group?: number } | null}
  */
 export function getBecaGap(city, monthlyMid, becaData) {
   if (!isNum(monthlyMid) || monthlyMid <= 0) return null;
-  const { GROUP1, GROUP2, GROUP3, ESTIMATED_GROUPS, SEPIE_NAMES, SEPIE_MIN_MONTHLY, SEMP_MONTHLY } = becaData;
+  const { GROUP1, GROUP2, GROUP3, SEPIE_NAMES, SEPIE_MIN_MONTHLY } = becaData;
   const gap = (beca) => Math.max(0, Math.round(monthlyMid - beca));
   if (city.programType === "erasmus") {
     const state = getStateCountry(city.country);
     const name = SEPIE_NAMES[state] ?? state;
-    const official = GROUP1.includes(name) ? 1 : GROUP2.includes(name) ? 2 : GROUP3.includes(name) ? 3 : null;
-    const group = official ?? ESTIMATED_GROUPS[name] ?? null;
+    const group = GROUP1.includes(name) ? 1 : GROUP2.includes(name) ? 2 : GROUP3.includes(name) ? 3 : null;
     if (group) {
       const beca = SEPIE_MIN_MONTHLY[group];
-      return { beca, gap: gap(beca), kind: "erasmus", group, estimated: official == null };
+      return { beca, gap: gap(beca), kind: "erasmus", group };
     }
-  }
-  if (city.programType === "switzerland_bilateral") {
-    return { beca: SEMP_MONTHLY.eur, gap: gap(SEMP_MONTHLY.eur), kind: "semp" };
   }
   return { beca: 0, gap: gap(0), kind: "none" };
 }

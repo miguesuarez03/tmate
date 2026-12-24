@@ -10,11 +10,10 @@ export type PriceLevel = '€' | '€€' | '€€€' | '€€€€';
 export type ExperienceType = 'erasmus' | 'internship' | 'work-travel' | 'volunteering';
 
 // ── Tipo de programa de intercambio (Erasmus+ vs. bilateral) ──────────────────
-// Reino Unido es 'erasmus' (con erasmusFrom "2027-28", erasmusStatus confirmed);
-// Suiza sigue 'switzerland_bilateral' con erasmusStatus pending.
-export type ErasmusStatus = 'confirmed' | 'pending';
+// Reino Unido y Suiza son 'erasmus' con erasmusFrom "2027-28" (Suiza, además, con
+// erasmusUntil: solo está aprobado ese curso).
 // study_abroad_world: convenios bilaterales en Asia, África y Oceanía.
-export type ProgramType = 'erasmus' | 'switzerland_bilateral' | 'study_abroad_usa_canada' | 'study_abroad_latam' | 'study_abroad_world';
+export type ProgramType = 'erasmus' | 'study_abroad_usa_canada' | 'study_abroad_latam' | 'study_abroad_world';
 
 // ── Región geográfica ─────────────────────────────────────────────────────────
 export type Region =
@@ -59,10 +58,10 @@ export interface CityBase {
   heroImg: string;            // imagen hero (1400px)
   experiences: ExperienceType[];
   programType: ProgramType;
-  /** Curso desde el que el destino entra (o prevé entrar) en Erasmus+, p. ej. "2027-28". */
+  /** Curso desde el que el destino entra en Erasmus+, p. ej. "2027-28". */
   erasmusFrom?: string;
-  /** confirmed: acuerdo cerrado (ya cuenta como Erasmus+); pending: falta aprobación (no cuenta aún). */
-  erasmusStatus?: ErasmusStatus;
+  /** Último curso con la participación aprobada (Suiza): no se prometen más. */
+  erasmusUntil?: string;
   /** true: City Match no la sugiere (Exteriores desaconseja viajar); sigue visible en el resto de la web. */
   matchExcluded?: boolean;
 }
@@ -171,7 +170,7 @@ export interface CityInsights {
 export interface CityIndexEntry extends Pick<City,
   'slug' | 'name' | 'nameEn' | 'country' | 'emoji' | 'programType' | 'region' | 'tag' |
   'phrase' | 'costDetail' | 'vibe' | 'erasmus' | 'weather' | 'language' | 'img' | 'experiences' |
-  'erasmusFrom' | 'erasmusStatus' | 'matchExcluded'> {
+  'erasmusFrom' | 'erasmusUntil' | 'matchExcluded'> {
   /** Nota 0–10 de cada categoría (id de SCORE_CATEGORIES → nota). */
   scores: Record<string, number>;
   /** Nota MAbroad (src/lib/scoring.js): media ponderada de las 8 subnotas; null si falta más del 30 % del peso. */
@@ -207,11 +206,10 @@ export type SubscoreId =
 export type ExtraScoreId = 'idioma';
 
 export interface BecaGap {
-  beca: number;            // €/mes de referencia (mínimo SEPIE, SEMP o 0)
+  beca: number;            // €/mes de referencia (mínimo SEPIE o 0)
   gap: number;             // €/mes que faltan para el coste medio (≥ 0)
-  kind: 'erasmus' | 'semp' | 'none';
+  kind: 'erasmus' | 'none';
   group?: 1 | 2 | 3;
-  estimated?: boolean;     // grupo estimado (Reino Unido hasta la convocatoria 2027)
 }
 
 // ─── Filtros y búsqueda ───────────────────────────────────────────────────────

@@ -4,7 +4,7 @@ import { useSearchParams } from "react-router";
 import Link from "../components/Link";
 import {
   formatScore,
-  getAllCities, getScoreMap, getOverallScore, parseMinCost, getProgramLabel, getCompareLeader, buildCompareVerdict, COMPARE_MIN_CATEGORY_GAP,
+  getAllCities, getScoreMap, getOverallScore, parseMinCost, getProgramLabel, isErasmusEligible, getCompareLeader, buildCompareVerdict, COMPARE_MIN_CATEGORY_GAP,
   getRankingCriteria, getCriterion, rankCities, filterByProgram, formatCriterionValue, getRankingPath, PROGRAM_FILTERS,
   getScoreBreakdown, getBecaGapForCity, getBecaGapNote,
   normalizeForSearch,
@@ -55,11 +55,12 @@ const CITY_SLUGS = new Set(ALL_CITIES.map((c) => c.slug));
 // Chips de orden rápido (?orden=<id>): los mismos criterios que los rankings
 // (src/data/rankings.js). Se combinan con el buscador y con ?programa=.
 const SORT_CRITERIA = getRankingCriteria();
-// «otros» = Suiza y los destinos fuera de Europa sin Erasmus+ (programType distinto de erasmus en cities.js).
+// «otros» = destinos fuera de Europa sin Erasmus+ (programType distinto de erasmus en cities.js) y, con
+// «Mi universidad», también los europeos en los que solo tiene convenio bilateral.
 // Reino Unido entra en «erasmus» (Erasmus+ desde 2027-28, acuerdo cerrado).
 // Se nombran por lo que son, sin afirmar que nunca haya Erasmus+: depende de
 // la convocatoria de cada universidad.
-const PROGRAM_LABELS = { todos: "Todos", erasmus: "Erasmus+ (UE y asociados)", otros: "Suiza y fuera de Europa" };
+const PROGRAM_LABELS = { todos: "Todos", erasmus: "Erasmus+ (UE y asociados)", otros: "Fuera de Erasmus+" };
 
 // Texto guía del selector según cuántas ciudades hay elegidas (0–3).
 const SELECTION_HINTS = [
@@ -99,12 +100,27 @@ function bestIndices(values, higherIsBetter = true) {
 /** «Te faltan ~X €/mes tras la beca» (dato aparte, no cuenta en la nota). */
 const gapText = (g) => (!g ? "—" : g.gap > 0 ? `~${g.gap.toLocaleString("es-ES")} €/mes` : "0 €: la beca lo cubre");
 
+/**
+ * Programa y beca de una ciudad para quien compara: con «Mi universidad», si
+ * allí solo hay convenio bilateral, no se cuenta con la beca Erasmus+.
+ */
+function useProgram() {
+  const uni = useUniversity();
+  const bilateral = (c) => isErasmusEligible(c) && uni.bilateralOnly(c.slug);
+  return {
+    label: (c) => (bilateral(c) ? `Convenio bilateral en ${uni.entry.shortName}` : getProgramLabel(c)),
+    gap: (c) => (bilateral(c) ? null : getBecaGapForCity(c.slug)),
+    gapNote: (c) => (bilateral(c) ? "convenio bilateral: pregunta por las ayudas" : getBecaGapNote(getBecaGapForCity(c.slug))),
+  };
+}
+
 /* ─── Desglose de la nota (escritorio) ──────────────────────────────────
    Una fila por subnota de la nota MAbroad (lib/scoring.js), una columna por
    ciudad. En cada fila se resalta la mejor (todas si empatan arriba). */
 function NotaBreakdownTable({ cities }) {
   const breakdowns = cities.map((c) => getScoreBreakdown(c.slug));
-  const gaps = cities.map((c) => getBecaGapForCity(c.slug));
+  const program = useProgram();
+  const gaps = cities.map(program.gap);
   const overall = breakdowns.map((b) => b?.overall ?? null);
   const bestOverall = bestIndices(overall);
   const bestGap = bestIndices(gaps.map((g) => g?.gap ?? null), false);
@@ -179,7 +195,7 @@ function NotaBreakdownTable({ cities }) {
             {gaps.map((g, i) => cell(i, bestGap.includes(i), (
               <>
                 <span className={styles.ntScore}>{gapText(g)}</span>
-                <span className={styles.ntSub}>{getBecaGapNote(g)}</span>
+                <span className={styles.ntSub}>{program.gapNote(cities[i])}</span>
               </>
             )))}
           </tr>
@@ -488,7 +504,8 @@ function VersusGrid({ scoreIds, selectedCities, scoreMaps }) {
 function MobileCompareTable({ cities, scoreMaps, overallScores, winnerIdx, tiedIdx, onRemove }) {
   const cols = cities.length;
   const minCost = Math.min(...cities.map((c) => parseMinCost(c.costDetail)));
-  const bestGapIdx = bestIndices(cities.map((c) => getBecaGapForCity(c.slug)?.gap ?? null), false);
+  const program = useProgram();
+  const bestGapIdx = bestIndices(cities.map((c) => program.gap(c)?.gap ?? null), false);
   const breakdowns = cities.map((c) => getScoreBreakdown(c.slug));
 
   const basics = [
@@ -513,12 +530,12 @@ function MobileCompareTable({ cities, scoreMaps, overallScores, winnerIdx, tiedI
     {
       id: "beca", label: "Te faltan tras la beca (no cuenta en la nota)",
       cell: (c, i) => (
-        <span className={bestGapIdx.includes(i) ? styles.mtBest : undefined}>{gapText(getBecaGapForCity(c.slug))}</span>
+        <span className={bestGapIdx.includes(i) ? styles.mtBest : undefined}>{gapText(program.gap(c))}</span>
       ),
     },
     { id: "clima", label: "Clima", cell: (c) => c.weather },
     { id: "idioma", label: "Idioma", cell: (c) => c.language },
-    { id: "programa", label: "Programa", cell: (c) => getProgramLabel(c) },
+    { id: "programa", label: "Programa", cell: (c) => program.label(c) },
   ];
 
   const row = (id, label, cells, icon = null) => (
@@ -813,6 +830,7 @@ export default function ComparePage() {
 
   // Modo «Mi universidad»: solo destinos con convenio (apagado, no quita nada).
   const uni = useUniversity();
+  const programInfo = useProgram();
   // Destacados: los trending y después los más populares (índice `erasmus`),
   // entre tus destinos si hay universidad. Siempre filas completas: 8 o 4.
   const featured = useMemo(() => {
@@ -825,7 +843,7 @@ export default function ComparePage() {
   }, [uni]);
   const filtered = useMemo(() => {
     const q = normalizeForSearch(search);
-    return filterByProgram(ALL_CITIES, program).filter(
+    return filterByProgram(ALL_CITIES, program, uni.bilateralOnly).filter(
       (c) => uni.isIncluded(c.slug) &&
         (!q || [c.name, c.country, c.tag].some((text) => normalizeForSearch(text).includes(q)))
     );
@@ -869,7 +887,7 @@ export default function ComparePage() {
   // y se ocultan los que no tienen ninguno (ver filtro de arriba); al borrar
   // la búsqueda se vuelve al estado inicial (solo el primer grupo abierto).
   // Con el filtro de programa, el que se abre es el primer grupo que tenga
-  // ciudades (con «Suiza y fuera de Europa» no hay ninguna de Europa del Sur).
+  // ciudades (con «Fuera de Erasmus+» no hay ninguna de Europa del Sur).
   const [openRegions, setOpenRegions] = useState(() => new Set([regionGroups[0]?.region ?? REGION_ORDER[0]]));
   useEffect(() => {
     if (search.trim()) {
@@ -1137,7 +1155,7 @@ export default function ComparePage() {
                     <div className={styles.featureBlock}>
                       <span className={styles.featureLabel}>Tipo de programa</span>
                       <span className={styles.featureVal}>
-                        {getProgramLabel(city) === "Bilateral" ? "Bilateral (no Erasmus+)" : getProgramLabel(city)}
+                        {programInfo.label(city) === "Bilateral" ? "Bilateral (no Erasmus+)" : programInfo.label(city)}
                       </span>
                     </div>
                     <div className={styles.featureBlock}>

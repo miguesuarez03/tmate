@@ -18,7 +18,8 @@
 //   pleno de lo aprobado según el LA, seguro):
 //   https://erasmus-plus.ec.europa.eu/es/resources-and-tools/erasmus-student-charter-0
 // · Importes y ayuda de viaje 2026 (rangos por grupo; máx. 674 €/mes, grupo 1):
-//   https://www.sepie.es/doc/newsletter/2026/65/importes_ka1_hed.pdf
+//   https://www.sepie.es/doc/newsletter/2026/65/importes_ka1_hed.pdf ; los de 2027 son
+//   los mismos: https://www.sepie.es/doc/convocatoria/2027/info_financiacion_eplus27_v1.pdf
 // · Modelo de convenio de subvención (saldo tras el EU Survey, cláusula 5.2;
 //   seguro de salud, responsabilidad civil y accidentes, cláusula 7):
 //   https://relint.uva.es/wp-content/uploads/2026/05/Convenio-Subvencion-Convocatoria-Practicas-Erasmus-26-27.pdf
@@ -100,11 +101,11 @@ export const BECA_FAQS = [
   },
   {
     // Fuentes: SEPIE, tabla de importes KA131 de la convocatoria 2026
-    // (https://sepie.es/doc/newsletter/2026/65/importes_ka1_hed.pdf) y el
-    // documento de financiación 2026, apdo. 3.3.4: las instituciones deciden
+    // (https://sepie.es/doc/newsletter/2026/65/importes_ka1_hed.pdf) y los
+    // documentos de financiación 2026 y 2027, apdo. 3.3.4: las instituciones deciden
     // los importes dentro de los rangos, los publican y los aplican por igual
     // a todos los estudiantes del mismo grupo de países y tipo de movilidad.
     q: "¿Los importes son iguales en todas las universidades?",
-    a: "No. El SEPIE fija para cada grupo de países un rango mensual, y cada universidad decide su importe dentro de ese rango para su proyecto, según su presupuesto, y lo publica en su web. Además, puede sumar ayudas propias. Por eso dos estudiantes que van al mismo país desde universidades distintas pueden cobrar cantidades distintas.",
+    a: "No. El SEPIE fija para cada grupo de países un rango mensual (el mismo en las convocatorias 2026 y 2027), y cada universidad decide su importe dentro de ese rango para su proyecto, según su presupuesto, y lo publica en su web. Además, puede sumar ayudas propias. Por eso dos estudiantes que van al mismo país desde universidades distintas pueden cobrar cantidades distintas.",
   },
 ];
