@@ -19,8 +19,8 @@ Reglas: commit y push al cerrar cada bloque y cada grupo de ciudades. Por bloque
 
 | Bloque | Rama | Estado | Preview |
 |---|---|---|---|
-| 1 | `tarea/erasmus-2027` | En curso | — |
-| 2 | `tarea/sicue-base` | Pendiente | — |
+| 1 | `tarea/erasmus-2027` | ✅ Hecho | https://tmate-git-tarea-erasmus-2027-miguelsuarez-tmate.vercel.app |
+| 2 | `tarea/sicue-base` | En curso | — |
 | 3 | `tarea/sicue-resto` | Pendiente | — |
 | 4 | `tarea/loyola-febrero` | Pendiente | — |
 | 5 | `tarea/verificacion-loyola` | Pendiente | — |
@@ -49,6 +49,8 @@ Reglas: commit y push al cerrar cada bloque y cada grupo de ciudades. Por bloque
 - La etiqueta de Suiza es «Erasmus+ en 2027-28» y no «desde»: solo está aprobado 2027.
 - Los rankings «con beca Erasmus+» dejan fuera los destinos en los que tu universidad solo tiene convenio bilateral (lo pidió el revisor).
 - El Deutschland-Ticket no se toca: 63 € hasta el 31-12 y 66,80 € desde enero, y la web ya da los dos.
+
+**Revisor**: una ronda con un hallazgo grave (los rankings «con beca Erasmus+» incluían los bilaterales de Loyola) y tres menores, corregidos. Segunda ronda sin graves; el aviso de los rankings dice ahora que faltan los bilaterales.
 
 **Dudas para Miguel**
 

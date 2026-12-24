@@ -530,7 +530,7 @@ function RankingsSection() {
           <p className="rankings-subtitle">
             Destinos con beca Erasmus+, con los mismos datos que ves en cada ficha de ciudad y en el comparador.
           </p>
-          <UniversityBanner count={uni.filtering ? getErasmusCityCount(uni.isErasmusPlace) : 0} lead="Ranking entre" />
+          <UniversityBanner count={uni.filtering ? getErasmusCityCount(uni.isErasmusPlace) : 0} lead="Ranking entre" erasmusOnly />
         </div>
 
         <div className="rankings-tabs">

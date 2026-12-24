@@ -81,7 +81,7 @@ function RankingDetail({ criterion }) {
       </header>
 
       <main className={styles.main}>
-        <UniversityBanner count={uni.filtering ? getErasmusCityCount(uni.isErasmusPlace) : 0} lead="Ranking entre" />
+        <UniversityBanner count={uni.filtering ? getErasmusCityCount(uni.isErasmusPlace) : 0} lead="Ranking entre" erasmusOnly />
         <h2 className={styles.listTitle}>Top {entries.length}: {criterion.label.toLowerCase()}</h2>
         <ol className={styles.list}>
           {entries.map((e) => (
@@ -199,7 +199,7 @@ function RankingsIndex() {
       </header>
 
       <main className={styles.main}>
-        <UniversityBanner count={uni.filtering ? getErasmusCityCount(include) : 0} lead="Rankings entre" />
+        <UniversityBanner count={uni.filtering ? getErasmusCityCount(include) : 0} lead="Rankings entre" erasmusOnly />
         <ul className={styles.indexGrid}>
           {CRITERIA.map((c) => {
             const Icon = getCriterionIcon(c);
