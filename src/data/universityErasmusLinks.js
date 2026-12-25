@@ -559,6 +559,10 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   // ── Quito ────────────────────────────────────────────────────────────────
   "Universidad San Francisco de Quito (USFQ)": "https://www.usfq.edu.ec/en/global-usfq/study-usfq",
   "Universidad de los Andes": "https://www.uniandes.edu.co/internacionalizacion/es/estudiantes-entrantes",
+  "Universidad de Cartagena": "https://www.unicartagena.edu.co/internacional/movilidad-entrante",
+  "Universidad EAFIT": "https://www.eafit.edu.co/internacionalizacion/international-exchange-students",
+  "Universidad Pontificia Bolivariana (UPB)": "https://www.upb.edu.co/es/intercambio/quiero-ser-upb/semestre-intercambio",
+  "Universidad de Antioquia": "https://www.udea.edu.co/wps/portal/udea/web/inicio/internacional/movilidad-nacional-internacional/extranjeros-universidad",
   "Universidad Externado de Colombia": "https://www.uexternado.edu.co/international/movilidad-entrante/",
   "Universidad del Rosario": "https://urosario.edu.co/en/ur-international/exchange-student/international-student/exchange-program",
   "Universidad de las Américas (UDLA)": "https://www.udla.edu.ec/en/centro-internacional/estudia-un-semestre-en-udla/",

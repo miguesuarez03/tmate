@@ -163,7 +163,7 @@ export const CITY_POPULATION = {
   "cordoba-argentina": { population: 1505250, year: 2022, source: "INDEC" },
   "santiago-de-chile": { population: 7400741, year: 2024, source: "INE Chile", area: "Región Metropolitana" },
   "bogota": { population: 7945996, year: 2026, source: "DANE (proyección)" },
-  "medellin": { population: 2529403, year: 2018, source: "DANE" },
+  "medellin": { population: 2526795, year: 2026, source: "DANE" },
   "caserta": { population: 72793, year: 2024, source: "ISTAT" },
   "covilha": { population: 46455, year: 2021, source: "INE (Censos 2021)" },
   "cosenza": { population: 63240, year: 2024, source: "ISTAT" },
