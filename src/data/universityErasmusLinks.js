@@ -488,9 +488,19 @@ export const UNIVERSITY_ERASMUS_LINKS = {
 
   // ── Boston ───────────────────────────────────────────────────────────────
   "Boston University": "https://www.bu.edu/abroad/for-exchange-students-coming-to-bu/",
-  "Northeastern University": "https://international.northeastern.edu/ogs/exchange-visitor-program/",
+  "University of California San Diego (UCSD)": "https://global.ucsd.edu/programs-partnerships/global-exchange-programs/gep-inbound.html",
+  "University of San Diego (USD)": "https://www.sandiego.edu/international/oiss/newly-admitted/exchange-students.php",
+  "San Diego State University (SDSU)": "https://www.sdsu.edu/international-student-center/advising-info-for/j-1-exchange-students",
+  "University of Washington (UW)": "https://www.washington.edu/studyabroad/visitingexchange/",
+  "Seattle University": "https://www.seattleu.edu/isc/inbound-exchange/",
+  "University of Texas at Austin (UT Austin)": "https://global.utexas.edu/isss/advising-services/student-exchange-program/exchange-program-application-process",
+  "St. Edward's University": "https://www.stedwards.edu/academics/student-success/international-students/exchange-students",
+  "Georgetown University": "https://studyabroad.georgetown.edu/exchange/",
+  "American University": "https://www.american.edu/abroadatau/",
+  "George Washington University (GWU)": "https://studyabroad.gwu.edu/inbound-exchange-programs",
+  "Northeastern University": "https://geo.northeastern.edu/programs/incoming-exchange-program/",
+  "University of Massachusetts Boston": "https://www.umb.edu/academics/global-programs/international-exchange-students/",
   "Boston College": "https://www.bc.edu/bc-web/sites/global-engagement/sites/office-of-global-education/exchange-students.html",
-  "Harvard University (Cambridge)": "https://www.hio.harvard.edu/",
 
   // ── Chicago ──────────────────────────────────────────────────────────────
   "University of Chicago": "https://college.uchicago.edu/international-partnerships",
@@ -516,6 +526,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "Universidad Católica Boliviana \"San Pablo\"": "https://internacional.ucb.edu.bo/programa-de-movilidad-estudiantil/movilidad-estudiantil-entrante/",
   "Universidad La Salle Boliviana": "https://ulasalle.edu.bo/desarrollo-humano/intercambios/",
   "Universidad del Pacífico": "https://incoming.up.edu.pe",
+  "Universidad Nacional de San Antonio Abad del Cusco (UNSAAC)": "https://octi.unsaac.edu.pe/movilidad-entrante-2/",
 
   // ── Ciudad de Panamá ─────────────────────────────────────────────────────
   "Universidad Tecnológica de Panamá (UTP)": "https://utp.ac.pa/movilidad-internacional-del-exterior-hacia-la-utp-estudiantes",
@@ -567,9 +578,12 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "York University": "https://www.yorku.ca/international/global-learning/incoming-academic-exchange/",
 
   // ── Vancouver ────────────────────────────────────────────────────────────
-  "University of British Columbia (UBC)": "https://goglobal.ubc.ca/go-global/coming-ubc",
+  "University of British Columbia (UBC)": "https://goglobal.ubc.ca/go-global/coming-ubc/coming-ubc-exchange",
   "Simon Fraser University (SFU)": "https://www.sfu.ca/students/exchange.html",
-  "British Columbia Institute of Technology (BCIT)": "https://www.bcit.ca/construction-environment/about-the-school/international-exchange/incoming-students/",
+  "Université Laval": "https://www.ulaval.ca/en/admission/prepare-your-application/exchange-students",
+  "University of Ottawa": "https://www.uottawa.ca/study/international-experience/incoming-exchanges",
+  "Carleton University": "https://carleton.ca/go-isso/incoming-student-exchange-program/",
+  "British Columbia Institute of Technology (BCIT)": "https://www.bcit.ca/international-mobility/inbound-programs/incoming-exchange-students/",
 
   // ── Montreal ─────────────────────────────────────────────────────────────
   "McGill University": "https://www.mcgill.ca/mcgillabroad/come-mcgill/request-exchange",
@@ -582,6 +596,9 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "Tecnológico de Monterrey (Campus CDMX)": "https://studyinmexico.tec.mx/en/campus-ciudad-de-mexico",
   "ITAM": "https://intercambio.itam.mx/en/international-office",
   "Universidad Iberoamericana": "https://internacional.ibero.mx/en/incoming-students/",
+  "Tecnológico de Monterrey (ITESM)": "https://studyinmexico.tec.mx/en",
+  "Universidad de Monterrey (UDEM)": "https://www.udem.edu.mx/en/study/udem-for-one-semester",
+  "Universidad Autónoma de Nuevo León (UANL)": "https://www.uanl.mx/en/tramites/intercambio-de-estudiantes-extranjeros-en-la-uanl/",
 
   // ── Guadalajara ──────────────────────────────────────────────────────────
   "Universidad de Guadalajara (UDG)": "https://ci.cgai.udg.mx/en/estudiantes/externos",
