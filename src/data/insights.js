@@ -11816,7 +11816,7 @@ export const CITY_INSIGHTS = {
     ],
   },
   "rio-de-janeiro": {
-    heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Christ_the_Redeemer_-_Cristo_Redentor.jpg/1920px-Christ_the_Redeemer_-_Cristo_Redentor.jpg",
+    heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Rio_de_Janeiro_skyline_and_Sugarloaf_Mountain_at_sunset%2C_Brazil_3.jpg/1920px-Rio_de_Janeiro_skyline_and_Sugarloaf_Mountain_at_sunset%2C_Brazil_3.jpg",
     tagline: "Playa al salir de clase y montaña detrás de casa.",
     atmosphere: "Cálida y musical: samba en la calle, zumos en la esquina y fútbol en la arena.",
     scores: [
@@ -13919,7 +13919,7 @@ export const CITY_INSIGHTS = {
     ],
   },
   "ciudad-de-mexico": {
-    heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Panorama_of_Mexico_City_from_Torre_Latinoamericana.jpg/1920px-Panorama_of_Mexico_City_from_Torre_Latinoamericana.jpg",
+    heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Mexico_City_Palacio_de_bellas_artes.jpg/1920px-Mexico_City_Palacio_de_bellas_artes.jpg",
     tagline: "Historia, mercados y vida universitaria en una ciudad inmensa.",
     atmosphere: "Intensa y sabrosa: música en la calle, puestos de tacos y tráfico a todas horas.",
     scores: [

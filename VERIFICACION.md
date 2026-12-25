@@ -5,7 +5,7 @@ Claude Code hace cada tanda y Codex la revisa con `codex exec` en solo lectura (
 
 ## Dónde vamos
 
-**Siguiente tanda: 20** (Nicosia, La Valeta, Estambul, Londres, Edimburgo). Rosenheim (tanda 8) espera los datos locales de Miguel: ver «Pendiente de Miguel» al final. (actualizar al cerrar cada tanda).
+**27 destinos de las tandas 20–30 se cerraron el 25-12-2026** en `tarea/verificacion-loyola`, porque Loyola tiene convenio allí. **Quedan 28**, los que en la tabla salen como «Faltan», y van en `tarea/verificacion-resto`. Rosenheim (tanda 8) espera los datos locales de Miguel: ver «Pendiente de Miguel» al final. (actualizar al cerrar cada tanda).
 
 ## Qué se revisa en cada ciudad
 
@@ -64,17 +64,17 @@ Orden: primero los destinos Erasmus+ más demandados por estudiantes españoles 
 | 17 | Vilna (`vilna`), Kaunas (`kaunas`), Bucarest (`bucarest`), Cluj-Napoca (`cluj-napoca`), Sofía (`sofia`) | ✅ 05-12-2026 |
 | 18 | Oslo (`oslo`), Reikiavik (`reikiavik`), Lund (`lund`), Uppsala (`uppsala`), Malmö (`malmo`) | ✅ 05-12-2026 |
 | 19 | Gotemburgo (`gotemburgo`), Aarhus (`aarhus`), Turku (`turku`), Galway (`galway`), Innsbruck (`innsbruck`) | ✅ 05-12-2026 |
-| 20 | Nicosia (`nicosia`), La Valeta (`la-valeta`), Estambul (`estambul`), Londres (`londres`), Edimburgo (`edimburgo`) | Pendiente |
-| 21 | Mánchester (`manchester`), Glasgow (`glasgow`), Bristol (`bristol`), Liverpool (`liverpool`), Leeds (`leeds`) | Pendiente |
-| 22 | Zúrich (`zurich`), Ginebra (`ginebra`), Lausana (`lausana`), Basilea (`basilea`), Berna (`berna`) | Pendiente |
-| 23 | Nueva York (`nueva-york`), Boston (`boston`), Chicago (`chicago`), Los Ángeles (`los-angeles`), San Francisco (`san-francisco`) | Pendiente |
-| 24 | Washington D.C. (`washington`), Miami (`miami`), Austin (`austin`), Seattle (`seattle`), Nueva Orleans (`nueva-orleans`) | Pendiente |
-| 25 | Ann Arbor (`ann-arbor`), San Diego (`san-diego`), Toronto (`toronto`), Vancouver (`vancouver`), Montreal (`montreal`) | Pendiente |
-| 26 | Quebec (`quebec`), Ottawa (`ottawa`), Ciudad de México (`ciudad-de-mexico`), Guadalajara (`guadalajara`), Monterrey (`monterrey`) | Pendiente |
-| 27 | Buenos Aires (`buenos-aires`), Córdoba (`cordoba-argentina`), Santiago de Chile (`santiago-de-chile`), Bogotá (`bogota`), Medellín (`medellin`) | Pendiente |
-| 28 | Cartagena de Indias (`cartagena-de-indias`), Lima (`lima`), Cusco (`cusco`), São Paulo (`sao-paulo`), Río de Janeiro (`rio-de-janeiro`) | Pendiente |
-| 29 | Florianópolis (`florianopolis`), Montevideo (`montevideo`), Quito (`quito`), Ciudad de Panamá (`ciudad-de-panama`), San José (`san-jose-costa-rica`) | Pendiente |
-| 30 | La Paz (`la-paz`), Asunción (`asuncion`), Ciudad de Guatemala (`ciudad-de-guatemala`), San Salvador (`san-salvador`), Santo Domingo (`santo-domingo`) | Pendiente |
+| 20 | Nicosia (`nicosia`), La Valeta (`la-valeta`), Estambul (`estambul`), Londres (`londres`), Edimburgo (`edimburgo`) | Faltan Nicosia, La Valeta, Edimburgo; el resto, ✅ 25-12-2026 |
+| 21 | Mánchester (`manchester`), Glasgow (`glasgow`), Bristol (`bristol`), Liverpool (`liverpool`), Leeds (`leeds`) | Faltan Mánchester, Bristol, Liverpool, Leeds; el resto, ✅ 25-12-2026 |
+| 22 | Zúrich (`zurich`), Ginebra (`ginebra`), Lausana (`lausana`), Basilea (`basilea`), Berna (`berna`) | Faltan Lausana, Basilea, Berna; el resto, ✅ 25-12-2026 |
+| 23 | Nueva York (`nueva-york`), Boston (`boston`), Chicago (`chicago`), Los Ángeles (`los-angeles`), San Francisco (`san-francisco`) | Faltan Boston; el resto, ✅ 25-12-2026 |
+| 24 | Washington D.C. (`washington`), Miami (`miami`), Austin (`austin`), Seattle (`seattle`), Nueva Orleans (`nueva-orleans`) | Faltan Washington D.C., Austin, Seattle; el resto, ✅ 25-12-2026 |
+| 25 | Ann Arbor (`ann-arbor`), San Diego (`san-diego`), Toronto (`toronto`), Vancouver (`vancouver`), Montreal (`montreal`) | Faltan Ann Arbor, San Diego, Vancouver; el resto, ✅ 25-12-2026 |
+| 26 | Quebec (`quebec`), Ottawa (`ottawa`), Ciudad de México (`ciudad-de-mexico`), Guadalajara (`guadalajara`), Monterrey (`monterrey`) | Faltan Quebec, Ottawa, Monterrey; el resto, ✅ 25-12-2026 |
+| 27 | Buenos Aires (`buenos-aires`), Córdoba (`cordoba-argentina`), Santiago de Chile (`santiago-de-chile`), Bogotá (`bogota`), Medellín (`medellin`) | Faltan Medellín; el resto, ✅ 25-12-2026 |
+| 28 | Cartagena de Indias (`cartagena-de-indias`), Lima (`lima`), Cusco (`cusco`), São Paulo (`sao-paulo`), Río de Janeiro (`rio-de-janeiro`) | Faltan Cartagena de Indias, Cusco, São Paulo; el resto, ✅ 25-12-2026 |
+| 29 | Florianópolis (`florianopolis`), Montevideo (`montevideo`), Quito (`quito`), Ciudad de Panamá (`ciudad-de-panama`), San José (`san-jose-costa-rica`) | Faltan Florianópolis, San José; el resto, ✅ 25-12-2026 |
+| 30 | La Paz (`la-paz`), Asunción (`asuncion`), Ciudad de Guatemala (`ciudad-de-guatemala`), San Salvador (`san-salvador`), Santo Domingo (`santo-domingo`) | Faltan Asunción, Santo Domingo; el resto, ✅ 25-12-2026 |
 
 ## Registro de tandas
 
@@ -1566,6 +1566,13 @@ Rama creada desde `tarea/destinos-tanda-9`. Dos agentes `contenido-verificacion`
 - **Santiago de Chile:** coste de Loyola (1078, 1075 y 1084: 500.000–1.000.000 de pesos), al cambio de 1.085,55 pesos por euro del Banco Central de Chile (24-12-2026, [mindicador.cl](https://mindicador.cl/api/euro)), porque el BCE no publica el peso chileno. [Tarifas](https://www.dtpm.cl/index.php/tarjeta-bip/tarifas-vigentes-stpm), [permanencia transitoria](https://serviciomigraciones.cl/en/permanencia-transitoria-permit/), [tasas](https://serviciomigraciones.cl/en/immigration-fees/) y [Exteriores](https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=chile). «Una de las capitales más seguras» no tenía fuente y Exteriores avisa de que la seguridad empeora: de 7,5 a 6,3. Añadidas las tres universidades del convenio que faltaban. La UDP y la Mayor piden B2 de español; Loyola dice B1.
 - **Río de Janeiro:** coste de Loyola (1057, 500 € de alquiler y 600 de otros gastos). [Tasas y familias de la PUC-Rio](https://dsi.puc-rio.br/ensinopesq/ccci/incoming/fees_tuition.html), [hoja 2027](https://tu-dresden.de/studium/im-studium/ressourcen/dateien/akademisches-auslandsamt/tudweltweit/brasilien/puc/PUC-Rio_Fact_Sheet_2027.pdf), [metro](https://www.metrorio.com.br/como-pagar/meios-e-tarifas) y [Exteriores](https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Detalle-recomendaciones-de-viaje.aspx?trc=Brasil). Era falso que la PUC-Rio tenga residencia, y un consejo animaba a visitar favelas en excursión cuando Exteriores recomienda no ir. La tasa del visado no se publica: el consulado da dos cifras.
 - **Población:** Santiago pasa a la Región Metropolitana (Censo 2024) y Río a la estimación del IBGE para 2026, leídas en el buscador.
+
+### Fotos
+
+Las 27, miradas a ojo: todas son de su ciudad. Se cambiaron dos porque se veían mal:
+
+- **Ciudad de México**: la panorámica desde la Torre Latinoamericana medía 24.115×2.306 y salía borrosa al recortarla. Ahora, el Palacio de Bellas Artes desde arriba (Jeses, CC BY-SA 2.5).
+- **Río de Janeiro**: la foto vertical del Cristo Redentor quedaba sin cabeza al recortarla. Ahora, la bahía de Botafogo con el Corcovado (Wilfredo Rodríguez, CC0).
 
 ### Enlaces rotos (punto 12 de la auditoría)
 
