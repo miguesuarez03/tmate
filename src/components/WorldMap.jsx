@@ -48,8 +48,7 @@ const CITIES = getAllCities()
       score: getOverallScore(city.slug),
       fiesta: scores.vida_social?.score ?? 7,
       cultura: scores.estilo_vida?.score ?? 7,
-      economia: scores.coste?.score ?? 7,
-      dinero: scores.coste?.score ?? 7,
+      barato: scores.coste?.score ?? 7,
     };
   });
 
@@ -59,6 +58,8 @@ const CITIES = getAllCities()
 const MAP_COUNTRY_LIST = getMapCountries().filter(c => c.position);
 // Zoom mínimo: el del mapa y el del botón «Alejar» (la vista mundial es 0.29).
 const MIN_ZOOM = 0.22;
+// Zoom al elegir una ciudad en la lista: el de un país mediano.
+const LIST_ZOOM = 3;
 const COUNTRY_VIEW = Object.fromEntries(MAP_COUNTRY_LIST.map(c => [c.name, c.position]));
 
 // ─── FILTROS DE VIBE ──────────────────────────────────────────────────────────
@@ -72,11 +73,13 @@ const VIBE_FILTERS = [
 // ─── HELPERS ──────────────────────────────────────────────────────────────────
 const scoreColor = (score) => getScoreLevel(score).color;
 const scoreLabel = (score) => getScoreLevel(score).label;
+// react-simple-maps pide un estilo por estado (normal, hover y pulsado).
+const markerStyle = (style) => ({ default: style, hover: style, pressed: style });
 
 // ─── POPUP ────────────────────────────────────────────────────────────────────
 function CityPopup({ city, onClose }) {
   return (
-    <div className={styles.popup} onClick={e => e.stopPropagation()}>
+    <div className={styles.popup} onClick={e => e.stopPropagation()} role="region" aria-label={`Ficha de ${city.name}`}>
       <button className={styles.popupClose} onClick={onClose} aria-label="Cerrar">✕</button>
       <div className={styles.popupImg}>
         <img {...responsiveImage(city.img, { slots: POPUP_PHOTO_SLOTS, fallback: 500 })} alt={`${city.name}, ${city.country}`} width={500} height={280} loading="lazy" decoding="async" />
@@ -93,7 +96,7 @@ function CityPopup({ city, onClose }) {
         <div className={styles.popupVibes}>
           <span className={styles.popupVibe} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><IconFiesta size={16} /> {city.fiesta}/10</span>
           <span className={styles.popupVibe} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><IconEdificio size={16} /> {city.cultura}/10</span>
-          <span className={styles.popupVibe} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><IconBeca size={16} /> {city.economia}/10</span>
+          <span className={styles.popupVibe} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><IconBeca size={16} /> {city.barato}/10</span>
         </div>
         <div className={styles.popupTags}>
           {city.cost && <span className={styles.popupTag} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><IconBeca size={16} /> {city.cost}</span>}
@@ -121,7 +124,7 @@ export default function WorldMap() {
   const zoom = position.zoom;
   // Filtros del mapa: se mantienen durante la sesión.
   const [country, setCountry]     = useSessionState("mapa:pais", "Todos");
-  const [vibeFilter, setVibeFilter] = useSessionState("mapa:filtro", null); // null | "fiesta"|"cultura"|"economia"|"dinero"
+  const [vibeFilter, setVibeFilter] = useSessionState("mapa:filtro", null); // null | "fiesta"|"cultura"|"barato"
   const containerRef              = useRef(null);
   const uni                       = useUniversity();
 
@@ -148,13 +151,29 @@ export default function WorldMap() {
     if (!uni.isIncluded(c.slug)) return false;
     if (country !== "Todos" && c.country !== country) return false;
     if (vibeFilter) {
-      const val = vibeFilter === "barato"
-        ? Math.round((c.economia + c.dinero) / 2)
-        : c[vibeFilter];
+      const val = vibeFilter === "barato" ? Math.round(c.barato) : c[vibeFilter];
       if (val < 7) return false;
     }
     return true;
   });
+
+  // Los pines son solo para ratón y táctil: con teclado o lector de pantalla,
+  // la ciudad se elige en esta lista, que abre la misma ficha.
+  const cityOptions = [...visibleCities].sort((a, b) => a.name.localeCompare(b.name, "es"));
+  const selectFromList = (slug) => {
+    const city = visibleCities.find(c => c.slug === slug) ?? null;
+    setTooltip(null);
+    setSelected(city);
+    if (city) setPosition(p => ({ coordinates: city.coords, zoom: Math.max(p.zoom, LIST_ZOOM) }));
+  };
+
+  // Escape cierra la ficha de la ciudad.
+  useEffect(() => {
+    if (!selected) return undefined;
+    const onKey = (e) => { if (e.key === "Escape") setSelected(null); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [selected]);
 
   const handlePinEnter = useCallback((city, e) => {
     const rect = containerRef.current?.getBoundingClientRect();
@@ -175,7 +194,7 @@ export default function WorldMap() {
       <div className={styles.mapHeader}>
         <p className={styles.mapEyebrow}>Explora destinos</p>
         <h2 className={styles.mapTitle}>Encuentra tu ciudad Erasmus</h2>
-        <p className={styles.mapSub}>Filtra por país o por lo que más te importa · Haz clic en un pin para ver la guía</p>
+        <p className={styles.mapSub}>Filtra por país o por lo que más te importa · Toca un pin o elige la ciudad en la lista</p>
       </div>
 
       {/* ── FILTROS — barra encima del mapa (fuera del lienzo para no tapar pins) ── */}
@@ -188,10 +207,27 @@ export default function WorldMap() {
             className={styles.countrySelect}
             value={country}
             onChange={e => setCountry(e.target.value)}
+            aria-label="Filtrar el mapa por país"
           >
             <option value="Todos">Todos</option>
             {MAP_COUNTRY_LIST.filter(c => c.name !== "España" || hasCities(c.name)).map(c => (
               <option key={c.name} value={c.name}>{c.name}</option>
+            ))}
+          </select>
+        </div>
+
+        {/* Lista de ciudades: lo mismo que tocar un pin */}
+        <div className={styles.countryFilter}>
+          <span className={styles.filterLabel} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><IconEdificio size={18} /> Ciudad</span>
+          <select
+            className={styles.countrySelect}
+            value={visibleCities.some(c => c.slug === selected?.slug) ? selected.slug : ""}
+            onChange={e => selectFromList(e.target.value)}
+            aria-label="Elegir una ciudad del mapa"
+          >
+            <option value="">Elige una</option>
+            {cityOptions.map(c => (
+              <option key={c.slug} value={c.slug}>{c.name}</option>
             ))}
           </select>
         </div>
@@ -204,6 +240,9 @@ export default function WorldMap() {
           {VIBE_FILTERS.map(f => (
             <button
               key={f.key}
+              type="button"
+              aria-pressed={vibeFilter === f.key}
+              aria-label={`${f.label}: ${f.desc}`}
               className={`${styles.vibeBtn} ${vibeFilter === f.key ? styles.vibeBtnActive : ""}`}
               onClick={() => setVibeFilter(v => v === f.key ? null : f.key)}
               title={f.desc}
@@ -225,6 +264,10 @@ export default function WorldMap() {
         )}
       </div>
 
+      <p className="sr-only" role="status">
+        {selected ? `Ficha abierta: ${selected.name}, ${selected.country}. Nota: ${formatScore(selected.score)} sobre 10.` : ""}
+      </p>
+
       <div className={styles.mapContainer} ref={containerRef}>
 
         {/* ── MAPA ── */}
@@ -232,6 +275,8 @@ export default function WorldMap() {
           projection="geoMercator"
           projectionConfig={{ scale: 800 }}
           style={{ width: "100%", height: "100%" }}
+          role="img"
+          aria-label="Mapa de destinos. Con teclado, elige la ciudad en la lista «Ciudad» de los filtros."
         >
           <ZoomableGroup
             center={position.coordinates}
@@ -246,6 +291,7 @@ export default function WorldMap() {
                   <Geography
                     key={geo.rsmKey}
                     geography={geo}
+                    tabIndex={-1}
                     style={{
                       default: { fill: "var(--map-land)", stroke: "var(--map-land-stroke)", strokeWidth: 0.4, outline: "none" },
                       hover:   { fill: "var(--map-land-hover)", stroke: "var(--map-land-stroke)", strokeWidth: 0.4, outline: "none" },
@@ -265,7 +311,7 @@ export default function WorldMap() {
               const fontSize = Math.max(4, Math.min(10, base * 10));
               const emojiSize = Math.max(7, Math.min(18, base * 16));
               return (
-                <Marker key={c.name} coordinates={c.position.label} style={{ pointerEvents: "none" }}>
+                <Marker key={c.name} coordinates={c.position.label} style={markerStyle({ pointerEvents: "none" })}>
                   <SvgFlag emoji={c.flag} y={0} height={emojiSize * 0.8} />
                   <text
                     textAnchor="middle"
@@ -306,7 +352,7 @@ export default function WorldMap() {
                   onClick={visible ? e => handlePinClick(city, e) : undefined}
                   onMouseEnter={visible ? e => handlePinEnter(city, e) : undefined}
                   onMouseLeave={visible ? handlePinLeave : undefined}
-                  style={{ cursor: visible ? "pointer" : "default" }}
+                  style={markerStyle({ cursor: visible ? "pointer" : "default" })}
                 >
                   {/* Anillo exterior */}
                   <circle
@@ -353,8 +399,7 @@ export default function WorldMap() {
             <div className={styles.tooltipVibes}>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><IconFiesta size={14} /> {tooltip.city.fiesta}</span>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><IconEdificio size={14} /> {tooltip.city.cultura}</span>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><IconBeca size={14} /> {tooltip.city.economia}</span>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><IconBeca size={14} /> {tooltip.city.dinero}</span>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><IconBeca size={14} /> {tooltip.city.barato}</span>
             </div>
           </div>
         )}

@@ -1,7 +1,7 @@
 // Contraste mínimo WCAG AA (4,5:1) de los colores de texto pequeños, leído del CSS.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 
 const read = (path) => readFileSync(new URL(`../src/${path}`, import.meta.url), "utf8");
 const css = read("styles/global.css");
@@ -83,4 +83,51 @@ test("«X en pocas palabras»: texto blanco sobre los degradados de las tarjetas
   const stops = [...bento.matchAll(/linear-gradient\(135deg, (#\w{6}), (#\w{6})\)/g)].flatMap((m) => [m[1], m[2]]);
   assert.equal(stops.length, 6);
   for (const stop of stops) check(`blanco sobre ${stop}`, "#FFFFFF", stop);
+});
+
+// ── Naranja de fondo ──
+const cssFiles = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((f) => {
+  const url = new URL(f.name + (f.isDirectory() ? "/" : ""), dir);
+  return f.isDirectory() ? cssFiles(url) : f.name.endsWith(".css") ? [url] : [];
+});
+
+test("texto sobre naranja: --on-primary, nunca blanco", () => {
+  for (const orange of ["#F5963A", "#FFC95E"]) check(`--on-primary sobre ${orange}`, LIGHT["--on-primary"], orange);
+  for (const url of cssFiles(new URL("../src/", import.meta.url))) {
+    for (const [, body] of readFileSync(url, "utf8").matchAll(/\{([^{}]*)\}/g)) {
+      if (!/(^|[;\s])background(-color)?:\s*var\(--(gradient-brand|color-primary)\)/.test(body)) continue;
+      assert.doesNotMatch(body, /(^|[;\s])color:\s*(#fff(fff)?|white)\b/i, `${url.pathname.split("/").pop()}: texto blanco sobre naranja`);
+    }
+  }
+});
+
+// ── Colores de categoría y de paso usados como texto ──
+// En el CSS van como color-mix(in srgb, <color> 50%, var(--text-ink)).
+test("colores de categoría y de paso como texto, mezclados con --text-ink", () => {
+  const colors = ["ProcesoPage", "LearningAgreementPage", "TiposDeIntercambioPage"]
+    .flatMap((page) => [...read(`pages/${page}.jsx`).matchAll(/^\s+color: "(#\w{6})",/gm)].map((m) => m[1]))
+    .concat([...read("components/city/NeighborhoodSlider.jsx").match(/const colors = \[([^\]]+)\]/)[1].matchAll(/#\w{6}/g)].map((m) => m[0]))
+    .concat([...read("pages/ComparePage.jsx").match(/COL_COLORS = \[([^\]]+)\]/)[1].matchAll(/#\w{6}/g)].map((m) => m[0]));
+  assert.ok(colors.length > 20);
+  for (const [theme, tokens] of [["claro", LIGHT], ["oscuro", DARK]]) {
+    for (const color of new Set(colors)) {
+      const [r, g, b] = parse(color);
+      const text = `rgba(${over(`rgba(${r},${g},${b},0.5)`, tokens["--text-ink"]).join(",")},1)`;
+      for (const bg of ["--color-white", "--color-surface"]) {
+        check(`${color} sobre ${bg} (${theme})`, text, tokens[bg]);
+        check(`${color} sobre su tinte en ${bg} (${theme})`, text, tokens[bg], `rgba(${r},${g},${b},0.134)`);
+      }
+    }
+  }
+});
+
+test("verde de texto y etiquetas de las cabeceras azules", () => {
+  for (const bg of ["--color-white", "--color-surface"]) {
+    check(`verde sobre ${bg}`, LIGHT["--color-emerald-text"], LIGHT[bg]);
+    check(`verde sobre ${bg} (oscuro)`, DARK["--color-emerald-text"], DARK[bg]);
+  }
+  for (const page of ["ProcesoPage", "BecaErasmusPage", "LearningAgreementPage", "TiposDeIntercambioPage"]) {
+    const label = /<SectionLabel color="(#\w{6})">/.exec(read(`pages/${page}.jsx`))[1];
+    check(`etiqueta de ${page}`, label, LIGHT["--color-navy"]);
+  }
 });

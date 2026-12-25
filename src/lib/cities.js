@@ -379,23 +379,6 @@ export function sortCities(cities, key = 'name') {
   }
 }
 
-// ─── RANKINGS ─────────────────────────────────────────────────────────────────
-
-/**
- * Devuelve todas las ciudades rankeadas por overallScore.
- * Listo para una página /rankings futura.
- * @returns {Array<City & { rank: number, overallScore: number }>}
- */
-export function getRankedCities() {
-  return CITIES
-    .map(city => ({
-      ...city,
-      overallScore: getOverallScore(city.slug),
-    }))
-    .sort((a, b) => b.overallScore - a.overallScore)
-    .map((city, i) => ({ ...city, rank: i + 1 }));
-}
-
 // ─── CRITERIOS DE RANKING (src/data/rankings.js) ─────────────────────────────
 // Los chips de orden del comparador, las pestañas de la home y las páginas
 // /ranking/<slug> usan estas funciones: así un ranking dice lo mismo en
@@ -597,28 +580,12 @@ export function getRankingMeta(criterion) {
   return { title: criterion.seoTitle, description: criterion.description };
 }
 
-/**
- * Top N ciudades por score Erasmus.
- * @param {number} n
- * @returns {City[]}
- */
-export function getTopCities(n = 5) {
-  return [...CITIES]
-    .sort((a, b) => b.erasmus - a.erasmus)
-    .slice(0, n);
-}
-
 // ─── REGIÓN ───────────────────────────────────────────────────────────────────
 
 /** Devuelve las regiones únicas disponibles (+ "Todos"). */
 export function getRegions() {
   const regions = Array.from(new Set(CITIES.map(c => c.region))).sort();
   return ['Todos', ...regions];
-}
-
-/** Ciudades de la misma región, excluyendo la actual. */
-export function getCitiesByRegion(region, excludeSlug = null) {
-  return CITIES.filter(c => c.region === region && c.slug !== excludeSlug);
 }
 
 // ─── CIUDADES RELACIONADAS ────────────────────────────────────────────────────
@@ -695,66 +662,6 @@ export function getCitiesGroupedByRegion() {
       region,
       cities: groups[region].sort((a, b) => a.name.localeCompare(b.name, "es")),
     }));
-}
-
-// ─── FAVORITOS ────────────────────────────────────────────────────────────────
-// Persistencia en localStorage. Preparado para conectar a un backend futuro.
-
-const FAVORITES_KEY = 'tmate:favorites';
-
-export function getFavorites() {
-  try {
-    return JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]');
-  } catch {
-    return [];
-  }
-}
-
-export function toggleFavorite(slug) {
-  const favs = getFavorites();
-  const next = favs.includes(slug)
-    ? favs.filter(s => s !== slug)
-    : [...favs, slug];
-  localStorage.setItem(FAVORITES_KEY, JSON.stringify(next));
-  return next;
-}
-
-export function isFavorite(slug) {
-  return getFavorites().includes(slug);
-}
-
-export function getFavoriteCities() {
-  const slugs = getFavorites();
-  return slugs.map(s => getCityBySlug(s)).filter(Boolean);
-}
-
-// ─── COMPARATIVA ─────────────────────────────────────────────────────────────
-// Preparado para la feature /compare?cities=berlin,lisboa
-
-const COMPARE_KEY = 'tmate:compare';
-const MAX_COMPARE = 3;
-
-export function getCompareCities() {
-  try {
-    return JSON.parse(sessionStorage.getItem(COMPARE_KEY) || '[]');
-  } catch {
-    return [];
-  }
-}
-
-export function toggleCompare(slug) {
-  const current = getCompareCities();
-  const next = current.includes(slug)
-    ? current.filter(s => s !== slug)
-    : current.length < MAX_COMPARE
-      ? [...current, slug]
-      : current; // silently ignore if at max
-  sessionStorage.setItem(COMPARE_KEY, JSON.stringify(next));
-  return next;
-}
-
-export function clearCompare() {
-  sessionStorage.removeItem(COMPARE_KEY);
 }
 
 // ─── FECHA DE REVISIÓN ───────────────────────────────────────────────────────
@@ -977,9 +884,6 @@ export function getScoreLevel(score) {
   if (shown >= 6) return { label: 'Buena', color: '#F59E0B', background: '#B45309' };
   return { label: 'Mejorable', color: '#EF4444', background: '#B91C1C' };
 }
-
-/** Total de ciudades. */
-export const CITY_COUNT = CITIES.length;
 
 // ─── BÚSQUEDA FUZZY ─────────────────────────────────────────────────────────
 // Sin librería externa: con ~150 ciudades, normalizar tildes/mayúsculas +

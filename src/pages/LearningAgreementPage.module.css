@@ -185,11 +185,6 @@
   transform: translateY(-3px);
   box-shadow: 0 8px 24px rgba(0,0,0,0.08);
 }
-.firmaCardActive {
-  border-color: var(--firma-color);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--firma-color) 15%, transparent);
-  transform: translateY(-3px);
-}
 .firmaBadge {
   position: absolute;
   top: -11px;
@@ -220,32 +215,10 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--firma-color);
+  color: color-mix(in srgb, var(--firma-color) 50%, var(--text-ink));
   background: color-mix(in srgb, var(--firma-color) 12%, transparent);
   border-radius: var(--radius-full);
   padding: 3px 10px;
-}
-.firmaDetail {
-  border: 1.5px solid;
-  border-radius: var(--radius-lg);
-  padding: 18px 20px;
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  animation: fadeUp 0.3s var(--ease-smooth) both;
-}
-.firmaDetailIcon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
-.firmaDetailTitle {
-  font-size: 15px;
-  font-weight: 700;
-  display: block;
-  margin-bottom: 6px;
-}
-.firmaDetailText {
-  font-size: 14px;
-  color: var(--color-slate);
-  line-height: 1.65;
-  margin: 0;
 }
 .firmaHint {
   text-align: center;
@@ -304,6 +277,7 @@
 }
 .tipHeaderText { flex: 1; }
 .tipTag {
+  color: color-mix(in srgb, var(--tip-color) 50%, var(--text-ink));
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
@@ -322,6 +296,7 @@
   margin-top: 3px;
 }
 .tipChevron {
+  color: color-mix(in srgb, var(--tip-color) 50%, var(--text-ink));
   font-size: 11px;
   flex-shrink: 0;
   margin-top: 6px;
@@ -371,6 +346,7 @@
   display: flex; align-items: center; gap: 14px; flex: 1;
 }
 .firmaStep {
+  color: color-mix(in srgb, var(--firma-color) 50%, var(--text-ink));
   font-size: 11px; font-weight: 800; text-transform: uppercase;
   letter-spacing: 0.06em; display: block; margin-bottom: 2px;
 }
@@ -470,7 +446,7 @@
   font-size: 15px;
   flex-shrink: 0;
   line-height: 1.3;
-  color: var(--color-emerald);
+  color: var(--color-emerald-text);
   font-weight: 800;
 }
 .checklistPill:not(.checklistPillDone) .checklistPillIcon {
@@ -502,8 +478,6 @@
 @media (max-width: 640px) {
   .firmaPlus { display: none; }
   .firmasRow { display: flex; flex-direction: column; gap: 12px; }
-  .tipModal { max-height: 90vh; max-height: 90dvh; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
-  .tipModalOverlay { align-items: flex-end; padding: 0; }
   .checklistGrid { grid-template-columns: 1fr; }
   .checklistHeader { flex-wrap: wrap; }
   .checklistBar { width: 100%; }
@@ -530,12 +504,12 @@
 }
 
 .wizardDotActive {
-  border-color: var(--color-emerald); color: var(--color-emerald);
+  border-color: var(--color-emerald); color: var(--color-emerald-text);
   box-shadow: 0 0 0 4px rgba(16,185,129,0.12);
 }
 
 .wizardDotDone {
-  background: #10B981; border-color: #10B981; color: #fff;
+  background: #10B981; border-color: #10B981; color: #0F1E2D;
 }
 
 .wizardLine {
@@ -561,7 +535,7 @@
 .wizardCardEmoji { font-size: 30px; flex-shrink: 0; }
 
 .wizardCardStep {
-  font-size: 12px; font-weight: 700; color: var(--color-emerald);
+  font-size: 12px; font-weight: 700; color: var(--color-emerald-text);
   text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 2px;
 }
 
@@ -617,7 +591,7 @@
 
 .wizardSummaryTitle {
   font-size: 11px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.06em; color: var(--color-emerald); margin: 0 0 4px;
+  letter-spacing: 0.06em; color: var(--color-emerald-text); margin: 0 0 4px;
 }
 
 .wizardCardFooter {
@@ -647,7 +621,7 @@
   padding: 12px 22px;
   border-radius: var(--radius-md);
   border: none;
-  background: #10B981; color: #fff;
+  background: #10B981; color: #06281D;
   font-weight: 700; font-size: 14px;
   cursor: pointer;
   transition: background 0.2s, transform 0.2s;
@@ -689,13 +663,13 @@
   font-weight: 700; font-size: 13px;
   cursor: pointer; min-height: 44px;
 }
-.wizardCopyBtn:hover { border-color: var(--color-emerald); color: var(--color-emerald); }
+.wizardCopyBtn:hover { border-color: var(--color-emerald); color: var(--color-emerald-text); }
 
 .wizardRestartBtn {
   padding: 10px 20px;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--color-emerald);
-  background: var(--color-white); color: var(--color-emerald);
+  background: var(--color-white); color: var(--color-emerald-text);
   font-weight: 700; font-size: 13px;
   cursor: pointer; min-height: 44px;
 }

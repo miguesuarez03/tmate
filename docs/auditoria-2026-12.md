@@ -146,7 +146,7 @@ La web ya está publicada y Google puede indexarla. Por eso «bloquea abrir al p
 - **Cómo afecta:** todas las fichas anuncian un grupo de WhatsApp y una búsqueda de alojamiento que no existen, y la web parece a medias. La cabecera ya los oculta. El de alojamiento está fijo: saldría aunque hubiera enlace.
 - **Arreglo:** enseñar cada acceso solo si hay enlace, igual que en `HeroSection.jsx`.
 
-**12. 24 enlaces externos rotos** — media · M
+**12. 24 enlaces externos rotos** — media · M — ✅ hecho el 25-12-2026 (quedan los que hay que abrir a mano, en `VERIFICACION.md`)
 - **Dónde:** 14 en `src/data/universityErasmusLinks.js` (por ejemplo, l. 95-98: King's College, LSE, Imperial y Queen Mary; 117, 187, 188, 197, 249, 279, 295, 535, 554) y el resto en datos de Loyola y consejos. Uno está mal formado: `src/data/universities/loyola.json:2793`.
 - **Cómo afecta:** el estudiante pulsa «Info para estudiantes de intercambio» y llega a un error 404. En Londres fallan cuatro de las cinco universidades.
 - **Arreglo:** buscar la página nueva o quitar el enlace; la tarjeta ya funciona sin él. Otros 27 enlaces rechazan comprobaciones automáticas: hay que abrirlos a mano.
@@ -163,22 +163,22 @@ La web ya está publicada y Google puede indexarla. Por eso «bloquea abrir al p
 
 ### Accesibilidad
 
-**14. Ventanas emergentes sin cierre por teclado** — media · S — a medias: la de las fichas ya no existe (24-12-2026); **queda la del Learning Agreement**
+**14. Ventanas emergentes sin cierre por teclado** — media · S — ✅ hecho el 25-12-2026
 - **Dónde:** `src/components/city/BentoHighlights.jsx:93-130` y `src/pages/LearningAgreementPage.jsx:161-190`.
 - **Cómo afecta:** con teclado o lector de pantalla no se nota que se han abierto, y Escape no las cierra.
 - **Arreglo:** copiar lo que ya hacen `FeedbackWidget` y `ShareExperienceModal`.
 
-**15. Mapa sin teclado** — media · M
+**15. Mapa sin teclado** — media · M — ✅ hecho el 25-12-2026 (lista de ciudades en los filtros)
 - **Dónde:** `src/components/WorldMap.jsx:182-210, 239-247, 296-303, 349-350`.
 - **Cómo afecta:** no se puede elegir una ciudad sin ratón o pantalla táctil, y hay que pasar por 177 países que no hacen nada. El cuadro flotante repite dos veces la nota de coste.
 - **Arreglo:** `tabIndex={-1}` en los países, etiqueta en el desplegable, `aria-pressed` en los filtros y pines enfocables, o una lista de ciudades equivalente. Quitar la nota repetida.
 
-**16. Titular que cambia sin parar** — media · S
+**16. Titular que cambia sin parar** — media · S — ✅ hecho el 25-12-2026
 - **Dónde:** `src/pages/HomePage.jsx:169-192`.
 - **Cómo afecta:** la palabra cambia cada 2,4 s, sin pausa y también con «reducir movimiento» activado. Incumple WCAG 2.2.2.
 - **Arreglo:** dejarla fija con movimiento reducido y pararla tras una vuelta.
 
-**17. Comparador: controles poco claros** — baja · S
+**17. Comparador: controles poco claros** — baja · S — ✅ hecho el 25-12-2026
 - **Dónde:** `src/pages/ComparePage.jsx:989, 1197, 1200`.
 - **Cómo afecta:** un lector de pantalla lee dos botones solo como «✕», y el buscador depende del texto de ejemplo.
 - **Arreglo:** `aria-label` como el que ya tienen los botones de las líneas 544 y 1214.
@@ -191,7 +191,7 @@ La web ya está publicada y Google puede indexarla. Por eso «bloquea abrir al p
 - **Arreglo:** dejar en el índice común solo nombre, país y enlace, y cargar el resto donde haga falta. Antes, mirar los datos reales en Speed Insights de Vercel.
 - **Fiabilidad:** es una medición de laboratorio en un solo equipo y el revisor no la repitió. Los pesos sí están comprobados. El índice es menos de un tercio de lo que se descarga: ayuda, pero no lo arregla todo.
 
-**19. Fotos del comparador demasiado grandes** — baja · S
+**19. Fotos del comparador demasiado grandes** — baja · S — ✅ hecho el 25-12-2026
 - **Dónde:** `src/pages/ComparePage.jsx:36-40`.
 - **Cómo afecta:** en móvil se descargan a 960 px y se pintan a unos 170. Son unos 0,7 MB de más si se ven las ocho.
 - **Arreglo:** declarar `50vw` hasta 900 px y `25vw` después, que es lo que ocupa la rejilla.
@@ -203,7 +203,7 @@ La web ya está publicada y Google puede indexarla. Por eso «bloquea abrir al p
 - **Cómo afecta:** si falla la generación de una ficha, el despliegue sigue adelante y esa dirección da 404, aunque siga en el sitemap. Hoy no falta ninguna.
 - **Arreglo:** parar el build si falla cualquier página.
 
-**21. Fecha del sitemap siempre nueva** — baja · S
+**21. Fecha del sitemap siempre nueva** — baja · S — ✅ hecho el 25-12-2026
 - **Dónde:** `scripts/prerender.mjs:231`.
 - **Cómo afecta:** las 285 direcciones llevan la fecha del último despliegue, y Google acaba ignorándola.
 - **Arreglo:** usar la fecha de `cityReviews.js` o el hash por página que ya se calcula para IndexNow.
@@ -213,12 +213,12 @@ La web ya está publicada y Google puede indexarla. Por eso «bloquea abrir al p
 - **Cómo afecta:** el plan gratuito admite [250 envíos al mes](https://web3forms.com/pricing) entre los tres. Un bot podría agotarlos; quedaría el envío por correo como respaldo.
 - **Arreglo:** vigilar el uso y, si llega spam, añadir hCaptcha, que es gratis pero obliga a tocar la CSP. No urge.
 
-**23. Permisos de más en producción** — baja · S
+**23. Permisos de más en producción** — baja · S — ✅ hecho el 25-12-2026
 - **Dónde:** `vercel.json:22`.
 - **Cómo afecta:** la política de seguridad deja cargar código de `vercel.live`, que solo hace falta en las previews. No es un agujero; es superficie de más, y ya se conocía.
 - **Arreglo:** quitarlo si no se usa la barra de comentarios de Vercel.
 
-**24. Código sin usar** — baja · S
+**24. Código sin usar** — baja · S — ✅ hecho el 25-12-2026
 - `src/components/ScoreCard.jsx` y `src/hooks/useFavorites.js`, enteros.
 - `src/lib/cities.js`: `getRankedCities` (371), `getTopCities` (579), `getCitiesByRegion` (594), favoritos (677-705), `getCompareCities`, `toggleCompare` y `clearCompare` (709-735) y `CITY_COUNT` (954).
 - `src/lib/universities.js:375`: `getPendingCardInfo`.

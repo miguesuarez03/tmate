@@ -386,24 +386,6 @@ export function clipText(text, max = 90) {
   return t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t;
 }
 
-/**
- * Datos de la tarjeta «Ficha en preparación» de una ciudad sin ficha:
- * universidades (sin repetir), idioma requerido y coste que da el portal.
- */
-export function getPendingCardInfo(group) {
-  const rels = group.relations;
-  const universities = [...new Set(rels.map((r) => r.university))];
-  const languages = [...new Set(rels.map((r) => cleanPortalText(r.languageRequirement)).filter(Boolean).map((l) => clipText(l, 70)))];
-  const cost = rels.map((r) => splitPortalCosts(r).living).find(Boolean) ?? null;
-  return {
-    universities,
-    language: languages[0] ?? null,
-    moreLanguages: Math.max(0, languages.length - 1),
-    cost: cost ? clipText(cost, 80) : null,
-    ...summarizeRelations(rels),
-  };
-}
-
 // ─── Observaciones: notas de la universidad y opiniones de alumnos ──────────
 // El portal mezcla en un mismo campo observaciones de la universidad
 // («Algunas asignaturas en alemán») y opiniones de antiguos alumnos

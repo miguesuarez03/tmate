@@ -266,25 +266,6 @@ export interface RankedEntry {
 /** Filtro por programa del comparador (?programa=). */
 export type ProgramFilter = 'todos' | 'erasmus' | 'otros' | 'sicue';
 
-export interface RankedCity extends City {
-  rank: number;
-  overallScore: number;       // calculado desde insights.scores
-}
-
-// ─── Favoritos ────────────────────────────────────────────────────────────────
-// Preparado para la feature de favoritos (localStorage)
-
-export interface FavoritesState {
-  slugs: string[];
-}
-
-// ─── Comparativa ─────────────────────────────────────────────────────────────
-// Preparado para comparar 2-3 ciudades lado a lado
-
-export interface ComparisonState {
-  slugs: string[];            // máx 3 ciudades
-}
-
 // ─── Guías (/guias) ─────────────────────────────────────────────────────────
 // Texto con formato inline: "[texto](url)" = enlace, "**texto**" = negrita.
 

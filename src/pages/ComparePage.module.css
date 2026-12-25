@@ -107,7 +107,7 @@
   gap: 8px;
   background: color-mix(in srgb, var(--pill-color) 12%, transparent);
   border: 1.5px solid var(--pill-color);
-  color: var(--pill-color);
+  color: color-mix(in srgb, var(--pill-color) 50%, var(--text-ink));
   border-radius: var(--radius-full);
   padding: 6px 14px;
   font-size: 14px;
@@ -124,7 +124,7 @@
 
 .compareBtn {
   background: var(--gradient-brand);
-  color: #fff; border: none;
+  color: var(--on-primary); border: none;
   border-radius: var(--radius-full);
   padding: 12px 28px;
   font-size: 15px; font-weight: 700;
@@ -830,7 +830,6 @@
 }
 
 
-/* ─── RESUMEN AUTOMÁTICO ─────────────────────────────────────────────────── */
 /* ─── Veredicto («En resumen») ───────────────────────────────────────────── */
 .verdict {
   background: linear-gradient(135deg, var(--surface-tint-primary), var(--surface-tint-teal));
@@ -856,20 +855,6 @@
 }
 
 .summarySection {}
-.summaryCard {
-  background: linear-gradient(135deg, rgba(245,150,58,0.05), rgba(63,122,125,0.05));
-  border: 1.5px solid rgba(245,150,58,0.15);
-  border-radius: var(--radius-xl);
-  padding: 24px 28px;
-}
-.summaryList {
-  list-style: none; margin: 0; padding: 0;
-  display: flex; flex-direction: column; gap: 12px;
-}
-.summaryList li {
-  font-size: 14.5px; line-height: 1.6; color: var(--color-slate);
-  padding-left: 2px;
-}
 
 /* ─── VISTA DE CONJUNTO + DIFERENCIAS (lado a lado en escritorio) ───────── */
 .overviewSection {
@@ -941,7 +926,6 @@
 .diffBarScore { font-size: 12.5px; font-weight: 700; color: var(--color-dark); text-align: right; }
 
 /* ─── PUNTOS FUERTES Y A TENER EN CUENTA ──────────────────────────────────── */
-.prosConsSection {}
 .prosConsGrid {
   display: grid; grid-template-columns: repeat(var(--cols, 2), 1fr); gap: 20px;
 }
@@ -1043,7 +1027,7 @@
 .mtHeadName {
   display: block; padding: 0 30px 0 2px;
   font-family: var(--font-display); font-weight: 800; font-size: 14px; line-height: 1.2;
-  color: var(--accent); text-align: left;
+  color: color-mix(in srgb, var(--accent) 50%, var(--text-ink)); text-align: left;
   overflow-wrap: anywhere;
 }
 .mtHeadScore {
@@ -1071,7 +1055,7 @@
   font-family: var(--font-display); font-weight: 800; font-size: 16px;
 }
 .mtNote { font-family: var(--font-body); font-size: 12px; font-weight: 600; color: var(--color-slate-light); }
-.mtBest { font-weight: 800; color: var(--color-emerald); }
+.mtBest { font-weight: 800; color: var(--color-emerald-text); }
 .mtBar {
   display: block; height: 4px; margin: 5px auto 0; max-width: 72px;
   border-radius: 2px; background: var(--color-border); overflow: hidden;

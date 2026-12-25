@@ -56,6 +56,9 @@ export default function WeatherTimeline({ cityName, citySlug }) {
       <div className={styles.header}>
         <p className={styles.eyebrow}>Clima anual</p>
         <h2 className={styles.title}>Las cuatro estaciones en {cityName}</h2>
+        {seasons.some(s => s.highlight) && (
+          <p className={styles.note}>«Recomendada» es la época que más nos gusta en MAbroad: una opinión, no un dato del clima.</p>
+        )}
       </div>
       <div className={styles.grid}>
         {seasons.map(s => (
@@ -68,13 +71,13 @@ export default function WeatherTimeline({ cityName, citySlug }) {
                   <p className={styles.cardMonths}>{s.months}</p>
                 </div>
               </div>
-              {s.highlight && <div className={styles.bestBadge} style={{ background: s.accent }}>✨ Mejor época</div>}
+              {s.highlight && <div className={styles.bestBadge}>✨ Recomendada</div>}
             </div>
             <p className={styles.cardTemp} style={{ color: s.accent }}>{s.temp}</p>
             <p className={styles.cardSummary}>{s.summary}</p>
             <div className={styles.cardTags}>
               {s.tags.map((t, i) => (
-                <span key={i} className={styles.cardTag} style={{ background: `${s.light}80`, color: s.accent }}>
+                <span key={i} className={styles.cardTag} style={{ background: `${s.light}80` }}>
                   {t}
                 </span>
               ))}

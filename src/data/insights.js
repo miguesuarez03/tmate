@@ -27947,23 +27947,6 @@ const DEFAULT_SCORES = (city) => [
   { id: "seguridad", label: "Seguridad", icon: "🛡️", score: 8.0, summary: "Ciudad segura para estándares europeos. Precaución normal.", color: "#22C55E", subcategories: [] },
 ];
 
-export const getCityInsights = (slug, cityData) => {
-  const custom = CITY_INSIGHTS[slug];
-  if (custom) {
-    return {
-      ...custom,
-      // Always use the city's own heroImg if it exists and custom one fails
-      heroImg: custom.heroImg || cityData?.img || "",
-    };
-  }
-  return {
-    heroImg: cityData?.img || "",
-    tagline: cityData?.description || "",
-    atmosphere: cityData?.vibe || "",
-    scores: DEFAULT_SCORES(cityData),
-  };
-};
-
 // ─── DEFAULT_INSIGHTS ─────────────────────────────────────────────────────────
 // Exportado para que lib/cities.js pueda usarlo directamente.
 // Ciudades sin insights propios usan este fallback automáticamente.

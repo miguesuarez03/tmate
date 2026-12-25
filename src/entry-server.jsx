@@ -43,6 +43,7 @@ import UniversityPage from "./pages/UniversityPage";
 import NotFoundPage from "./pages/NotFoundPage";
 
 import { CITY_MATCH_QUESTION_COUNT } from "./data/cityMatch";
+import { CITY_REVIEWS } from "./data/cityReviews";
 import {
   getAllCities, getOverallScore, getCityMeta, getHomeMeta, getLoadedCityDetail,
   getRankingCriteria, getCriterionBySlug, getRankingMeta, getRankingPath, getErasmusRanking,
@@ -181,6 +182,7 @@ export const ALL_ROUTES = [
   // Guías (src/data/guides.js): una URL limpia por guía.
   ...getGuides().map((g) => ({
     path: `/guias/${g.slug}`,
+    lastmod: g.dateModified,
     changefreq: "monthly",
     priority: 0.7,
   })),
@@ -198,6 +200,7 @@ export const ALL_ROUTES = [
   })),
   ...getAllCities().map((c) => ({
     path: `/city/${c.slug}`,
+    lastmod: CITY_REVIEWS[c.slug],
     changefreq: "monthly",
     priority: 0.6,
   })),

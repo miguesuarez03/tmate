@@ -65,7 +65,7 @@
 
 .uniLink {
   font-family: var(--font-body); font-size: 0.78rem;
-  color: var(--uni-color, var(--color-teal)); font-weight: 600;
+  color: color-mix(in srgb, var(--uni-color, var(--color-teal)) 50%, var(--text-ink)); font-weight: 600;
 }
 
 .uniArrow {

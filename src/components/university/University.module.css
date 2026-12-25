@@ -1,50 +1,7 @@
 /* ─── Modo «Mi universidad» ───────────────────────────────────────────────
-   Selector, aviso de filtrado, tarjetas «Ficha en preparación» y la sección
+   Buscador, aviso de filtrado, tarjetas «Ficha en preparación» y la sección
    de convenios de la ficha. Solo variables de la paleta (global.css),
    así el modo oscuro sale solo. */
-
-/* ── Selector ── */
-.selector {
-  margin: 0 0 18px;
-}
-.trigger {
-  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  padding: 8px 14px; border-radius: var(--radius-full);
-  border: 1px dashed var(--color-border); background: transparent;
-  color: var(--color-slate); font: 600 13px var(--font-body); cursor: pointer;
-  transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
-}
-.trigger:hover, .trigger:focus-visible {
-  border-color: var(--color-teal); color: var(--color-teal); background: var(--surface-tint-teal);
-}
-.triggerHint { font-weight: 500; color: var(--color-muted); }
-
-.selectorOpen {
-  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px;
-  padding: 14px 16px; border-radius: var(--radius-md);
-  border: 1px solid var(--color-border); background: var(--surface-tint-teal);
-}
-.selectorTitle {
-  display: inline-flex; align-items: center; gap: 6px; align-self: center;
-  font: 700 14px var(--font-display); color: var(--color-teal);
-}
-.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 220px; }
-.fieldLabel {
-  font: 700 11px var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-slate);
-}
-.select {
-  width: 100%; padding: 9px 12px; border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border); background: var(--color-white); color: var(--color-dark);
-  font: 500 14px var(--font-body);
-}
-.select:disabled { opacity: 0.6; cursor: not-allowed; }
-.selectorActions { display: flex; gap: 8px; flex-wrap: wrap; }
-.loadError { flex-basis: 100%; margin: 0; color: var(--color-dark); font: 500 13px/1.5 var(--font-body); }
-.ghostBtn {
-  padding: 9px 14px; border-radius: var(--radius-sm); border: 1px solid var(--color-border);
-  background: var(--color-white); color: var(--color-dark); font: 600 13px var(--font-body); cursor: pointer;
-}
-.ghostBtn:hover, .ghostBtn:focus-visible { border-color: var(--color-teal); color: var(--color-teal); }
 
 /* ── Aviso «Mostrando X destinos…» ── */
 .banner {
@@ -58,10 +15,6 @@
 }
 
 /* ── Etiquetas comunes ── */
-.placesBadge {
-  display: inline-block; margin: 8px 0 0; padding: 3px 10px; border-radius: var(--radius-full);
-  background: var(--surface-tint-teal); color: var(--color-teal); font: 700 12px var(--font-body);
-}
 .rriTag {
   display: inline-block; margin: 0; padding: 3px 10px; border-radius: var(--radius-full);
   background: var(--surface-tint-primary); color: var(--color-dark); font: 600 12px var(--font-body);
@@ -158,9 +111,6 @@
   display: flex; flex-direction: column; gap: 6px; margin-top: 20px;
   font: 400 12px/1.5 var(--font-body); color: var(--color-slate);
 }
-.portalLink { font: 700 14px var(--font-body); color: var(--color-teal); }
-.primaryBtn { border-color: var(--color-primary); background: var(--color-primary); color: #fff; }
-.primaryBtn:hover, .primaryBtn:focus-visible { border-color: var(--color-primary); color: #fff; filter: brightness(1.05); }
 
 /* ── Observaciones: notas del portal y opiniones de alumnos ── */
 .notesSource { font-weight: 700; color: var(--color-slate); }
@@ -227,12 +177,6 @@
 .inviteExpanded .pickerField { margin-right: 40px; }
 /* Desplegada en la página: la lista no pasa de media pantalla, para que todo
    quepa a la vista al centrarla. */
-.inviteExpanded .pickerList { max-height: min(280px, 38vh, 38dvh); }
-.inviteExpanded .selector { margin: 0; }
-.inviteDark.inviteExpanded .selectorOpen { background: rgba(15,30,45,0.72); border-color: rgba(255,255,255,0.2); }
-.inviteDark.inviteExpanded .selectorTitle,
-.inviteDark.inviteExpanded .fieldLabel { color: #fff; }
-.inviteDark.inviteExpanded .loadError { color: #fff; }
 
 /* ── Buscador «Tu uni y grado» (UniversityPicker) ── */
 .picker { display: flex; flex-direction: column; gap: 8px; min-width: 0; text-align: left; }
@@ -246,18 +190,6 @@
   font: 500 15px var(--font-body); color: var(--color-dark);
 }
 .pickerInput::placeholder { color: var(--color-muted); }
-.pickerList {
-  list-style: none; margin: 0; padding: 4px; max-height: var(--picker-max, 280px); overflow-y: auto;
-  border-radius: 12px; border: 1px solid var(--color-border); background: var(--color-white);
-}
-.pickerOption {
-  display: flex; flex-direction: column; gap: 2px; padding: 9px 12px; border-radius: 8px; cursor: pointer;
-}
-.pickerOptionActive { background: var(--surface-tint-teal); }
-.pickerOptionCurrent .pickerLabel::after { content: " ✓"; color: var(--color-primary); }
-.pickerLabel { font: 600 14px/1.3 var(--font-body); color: var(--color-dark); }
-.pickerSub { font: 500 12px var(--font-body); color: var(--color-slate); }
-.pickerEmpty { padding: 10px 12px; font: 500 13px var(--font-body); color: var(--color-slate); }
 /* Paso 2: «← Cambiar universidad» y «Todos los grados» (pastilla pequeña). */
 .pickerAll {
   min-height: 32px; padding: 0 12px; border-radius: var(--radius-full); cursor: pointer;
@@ -273,11 +205,9 @@
   background: var(--surface-tint-teal); color: var(--color-teal); font: 600 13px var(--font-body); cursor: pointer;
 }
 .pickerBack:hover, .pickerBack:focus-visible { background: var(--color-teal); color: #fff; }
-.pickerUni { min-width: 0; font: 700 14px var(--font-body); color: var(--color-dark); overflow-wrap: anywhere; }
 
 .inviteExpanded .picker { padding: 12px; border-radius: var(--radius-md); background: var(--color-white); box-shadow: var(--shadow-sm); }
 .inviteDark.inviteExpanded .picker { background: rgba(15,30,45,0.85); }
-.inviteDark.inviteExpanded .pickerList { background: var(--color-white); }
 
 /* ── Ficha (tarjeta de la nota): tus convenios aquí ── */
 .cityNote {
@@ -318,7 +248,4 @@
 @media (max-width: 600px) {
   .inviteMain { font-size: 13px; padding-left: 10px; }
   .inviteCta { white-space: normal; }
-  .triggerHint { display: none; }
-  .selectorActions { width: 100%; }
-  .selectorActions .ghostBtn { flex: 1; }
 }

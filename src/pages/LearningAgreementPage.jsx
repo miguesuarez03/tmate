@@ -5,6 +5,7 @@ import JourneySteps from "../components/JourneySteps";
 import { IconUniversidad, IconEdificio, IconGlobo, IconManos, IconAmigos, IconLibros, IconLapiz, IconRobot, IconAlerta, IconSobre, IconCheck, IconCiclo, IconReloj, IconFiesta, IconClipboard } from "../components/icons";
 import { useSEO } from "../hooks/useSEO";
 import { useStoredState } from "../hooks/useStoredState";
+import { useModalDialog } from "../hooks/useModalDialog";
 import { useCityDetails } from "../hooks/useCityDetail";
 import { getAllCities, getAbroadCities, isErasmusEligible } from "../lib/cities";
 import SearchableInput from "../components/SearchableInput";
@@ -133,6 +134,9 @@ const CHECKLIST_ITEMS = [
 function FirmasDiagram() {
   const [active, setActive] = useState(null);
   const activeData = FIRMAS.find(f => f.id === active);
+  const panelRef = useRef(null);
+  const closeRef = useRef(null);
+  useModalDialog(Boolean(activeData), { panelRef, initialFocusRef: closeRef, onClose: () => setActive(null) });
 
   return (
     <div className={styles.firmasWrap}>
@@ -140,9 +144,11 @@ function FirmasDiagram() {
         {FIRMAS.map((firma, i) => (
           <div key={firma.id} className={styles.firmaCol}>
             <button
+              type="button"
               className={styles.firmaCard}
               style={{ "--firma-color": firma.color }}
               onClick={() => setActive(firma.id)}
+              aria-haspopup="dialog"
             >
               <span className={styles.firmaBadge}>{i + 1}</span>
               <span className={styles.firmaIcon}><firma.Icon size={36} /></span>
@@ -163,20 +169,25 @@ function FirmasDiagram() {
       {activeData && (
         <div className={styles.firmaModalOverlay} onClick={() => setActive(null)}>
           <div
+            ref={panelRef}
             className={styles.firmaModal}
             style={{ "--firma-color": activeData.color }}
             onClick={e => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="firma-modal-titulo"
           >
             <div className={styles.firmaModalHeader}>
               <div className={styles.firmaModalLeft}>
                 <span className={styles.firmaIcon} style={{ fontSize: 28 }}><activeData.Icon size={40} /></span>
                 <div>
-                  <span className={styles.firmaStep} style={{ color: activeData.color }}>{activeData.step}</span>
-                  <p className={styles.firmaLabel} style={{ margin: 0 }}>{activeData.label}</p>
+                  <span className={styles.firmaStep}>{activeData.step}</span>
+                  <p id="firma-modal-titulo" className={styles.firmaLabel} style={{ margin: 0 }}>{activeData.label}</p>
                   <p className={styles.firmaDesc} style={{ margin: 0 }}>{activeData.desc}</p>
                 </div>
               </div>
               <button
+                ref={closeRef}
                 type="button"
                 className={styles.firmaModalClose}
                 onClick={() => setActive(null)}
@@ -206,12 +217,12 @@ function TipCard({ tip }) {
             <tip.Icon size={32} />
           </span>
           <div className={styles.tipHeaderText}>
-            <div className={styles.tipTag} style={{ color: tip.color }}>{tip.tag}</div>
+            <div className={styles.tipTag}>{tip.tag}</div>
             <div className={styles.tipTitle}>{tip.title}</div>
             {!open && <div className={styles.tipShort}>{tip.short}</div>}
           </div>
         </div>
-        <span className={styles.tipChevron} style={{ color: tip.color }}>
+        <span className={styles.tipChevron}>
           {open ? "▲" : "▼"}
         </span>
       </button>
@@ -848,7 +859,7 @@ export default function LearningAgreementPage() {
           <Link className={`${styles.backBtn} link-btn`} to="/proceso">
             ← Volver al proceso
           </Link>
-          <SectionLabel color="#10B981">Documento clave</SectionLabel>
+          <SectionLabel color="#6EE7B7">Documento clave</SectionLabel>
           <h1 className={styles.heroTitle}>
             Tu Learning<br />
             <span className={styles.heroAccent}>Agreement</span>
@@ -895,7 +906,7 @@ export default function LearningAgreementPage() {
       {/* ── QUÉ ES: DIAGRAMA ── */}
       <section className={styles.section}>
         <div className={styles.sectionInner}>
-          <SectionLabel color="#10B981">Qué es exactamente</SectionLabel>
+          <SectionLabel color="var(--color-emerald-text)">Qué es exactamente</SectionLabel>
           <h2 className={styles.sectionTitle}>Un contrato entre tres partes</h2>
           <p className={styles.sectionText}>
             El LA dice qué asignaturas cursas en destino y cómo se reconocen cuando vuelves.
@@ -908,7 +919,7 @@ export default function LearningAgreementPage() {
       {/* ── 6 CLAVES ── */}
       <section className={styles.sectionAlt}>
         <div className={styles.sectionInner}>
-          <SectionLabel color="#10B981">Cómo hacerlo bien</SectionLabel>
+          <SectionLabel color="var(--color-emerald-text)">Cómo hacerlo bien</SectionLabel>
           <h2 className={styles.sectionTitle}>Claves para que te convaliden todo</h2>
           <p className={styles.sectionText}>
             Con la estrategia correcta, el Learning Agreement deja de ser un dolor de cabeza.
@@ -931,7 +942,7 @@ export default function LearningAgreementPage() {
       {/* ── WIZARD: PROPUESTA DE EQUIVALENCIAS ── */}
       <section className={`${styles.section} ${styles.anchorSection}`} id="wizard-la">
         <div className={styles.sectionInner} style={{ maxWidth: 640 }}>
-          <SectionLabel color="#10B981">Herramienta</SectionLabel>
+          <SectionLabel color="var(--color-emerald-text)">Herramienta</SectionLabel>
           <h2 className={styles.sectionTitle}>Pide tu propuesta de equivalencias</h2>
           <p className={styles.sectionText}>
             Rellena estos datos en menos de 2 minutos y te ayudamos a preparar una propuesta de equivalencias para

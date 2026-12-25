@@ -5,6 +5,7 @@ import Link from "../Link";
 import { IconCheck, IconLapiz } from "../icons";
 import styles from "./ShareExperienceModal.module.css";
 import { CONTACT_EMAIL } from "../../data/contact";
+import { useModalDialog } from "../../hooks/useModalDialog";
 
 // Índice ligero de ciudades (ver lib/cities.js).
 const ALL_CITIES = getAllCities();
@@ -84,7 +85,6 @@ export default function ShareExperienceModal({ open, onClose, initialCity = "" }
   const panelRef = useRef(null);
   const firstFieldRef = useRef(null);
   const closeRef = useRef(null);
-  const returnFocusRef = useRef(null);
   const uid = useId();
   const id = (name) => `exp-${name}-${uid}`;
   const titleId = id("title");
@@ -100,50 +100,16 @@ export default function ShareExperienceModal({ open, onClose, initialCity = "" }
   const city = ALL_CITIES.find((c) => c.slug === data.city);
   const update = (field, value) => setData((d) => ({ ...d, [field]: value }));
 
-  // Al abrir: formulario limpio (con la ciudad de la ficha, si viene de una),
-  // foco al primer campo, Escape para cerrar, Tab atrapado dentro y la página
-  // de detrás sin scroll. Al cerrar, el foco vuelve a donde estaba.
+  // Al abrir: formulario limpio (con la ciudad de la ficha, si viene de una).
   useEffect(() => {
-    if (!open) return undefined;
-    returnFocusRef.current = document.activeElement;
+    if (!open) return;
     setData({ ...EMPTY, city: initialCity });
     setStatus("idle");
     setErrorMsg("");
-
-    const t = setTimeout(() => firstFieldRef.current?.focus(), 30);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const onKey = (e) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        onClose();
-        return;
-      }
-      if (e.key !== "Tab" || !panelRef.current) return;
-      const focusables = panelRef.current.querySelectorAll(
-        'button:not([disabled]), select:not([disabled]), textarea:not([disabled]), input:not([disabled]):not([type="hidden"]):not([tabindex="-1"]), a[href]'
-      );
-      if (!focusables.length) return;
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener("keydown", onKey);
-
-    return () => {
-      clearTimeout(t);
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
-      returnFocusRef.current?.focus?.();
-    };
   }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Foco al primer campo, Escape, Tab dentro de la ventana y vuelta del foco.
+  useModalDialog(open, { panelRef, initialFocusRef: firstFieldRef, onClose });
 
   // Tras enviar, el foco pasa al botón «Cerrar» del mensaje de gracias.
   useEffect(() => {

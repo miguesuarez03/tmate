@@ -440,8 +440,8 @@ export function NavbarCity({ cityName, overall }) {
         <div style={{ display: "flex", alignItems: "center", gap: "var(--city-nav-gap, 14px)" }}>
           {overall != null && (
             <div style={{ display: "flex", alignItems: "center", gap: 8, background: "var(--gradient-brand)", borderRadius: "var(--radius-full)", padding: "6px var(--city-score-px, 18px)", whiteSpace: "nowrap" }}>
-              <span style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 900, color: "#fff", lineHeight: 1 }}>{formatScore(overall)}</span>
-              <span style={{ fontSize: 12, color: "rgba(255,255,255,0.75)", fontWeight: 500 }}>/ 10</span>
+              <span style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 900, color: "var(--on-primary)", lineHeight: 1 }}>{formatScore(overall)}</span>
+              <span style={{ fontSize: 12, color: "var(--on-primary)", fontWeight: 500 }}>/ 10</span>
             </div>
           )}
           <UniversityChip isDark={overlay} />

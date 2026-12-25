@@ -222,20 +222,7 @@ Software, Matemáticas y Farmacia). Nada de páginas casi iguales.
    resultados en la calculadora (`SearchableInput` no tiene texto de «sin resultados»).
 3. **Odense**: la ficha avisa de un cambio de tarifas en enero de 2027; revisar el precio entonces.
 
-## Vistos en la tanda «fichas creíbles» (24/12/2026)
+## Vistos en la tanda «accesibilidad» (25/12/2026)
 
-1. **Colores de categoría y de paso como texto**: los naranjas `#F97316` y `#F59E0B`, el verde `#10B981`
-   y otros van escritos en los datos de `ProcesoPage`, `LearningAgreementPage`, `TiposDeIntercambioPage`,
-   `ScoreCard` y `NeighborhoodSlider`, y se usan también en textos pequeños. No llegan a 4,5:1 sobre blanco.
-2. **Turquesa sobre azul oscuro**: las etiquetas `#3F7A7D` de los heroes y los códigos del globo de la
-   home se leen mal. `#8FC5C8`, que ya se usa en `ProcesoPage`, serviría.
-3. **Blanco sobre naranja**: los botones con `--gradient-brand` o `--color-primary` y texto blanco se
-   quedan en 2,3:1 o menos. El menú ya usa texto `#16364D` al pasar el ratón sobre los heroes.
-4. **Total de la calculadora** (`.beca-calc__total-val`): el número lleva el degradado naranja-amarillo
-   como color de texto, muy claro sobre blanco.
-5. **«✨ Mejor época»** en el clima de las fichas: sale de `highlight` en `weatherSeasons.js`, una elección
-   editorial; convendría decirlo o revisar el criterio.
-6. **`IconFuego`** se ha quedado sin uso: era el icono de la etiqueta «Trending».
-7. **Selector de universidad abierto sobre un hero** (`University.module.css`, `.pickerUni`): en tema claro el
-   nombre va en azul `#2F5073` sobre fondo casi negro y apenas se lee. Bastaría texto blanco en
-   `.inviteDark.inviteExpanded .pickerUni`. Visto en el CSS, sin comprobar en el navegador.
+1. **Nota de la segunda ciudad en el comparador**: va en blanco sobre un degradado `#F59E0B` → `#EF4444`
+   (`COL_GRADIENTS` en `ComparePage.jsx`) y no llega a 4,5:1. Habría que elegir otro color para esa columna.

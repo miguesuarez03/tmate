@@ -169,16 +169,24 @@ function CountUpStat({ value }) {
   return <span ref={ref} className="hero__stat-val">{display}</span>;
 }
 
+// La palabra del titular da una vuelta y se queda fija en la primera (WCAG
+// 2.2.2: nada se mueve sin parar). Con prefers-reduced-motion no cambia.
 function AnimatedWord() {
   const [idx, setIdx] = useState(0);
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    let step = 0;
+    let swap;
     const timer = setInterval(() => {
+      step += 1;
+      const next = step % HERO_WORDS.length;
       setVisible(false);
-      setTimeout(() => { setIdx((i) => (i + 1) % HERO_WORDS.length); setVisible(true); }, 320);
+      swap = setTimeout(() => { setIdx(next); setVisible(true); }, 320);
+      if (next === 0) clearInterval(timer);
     }, 2400);
-    return () => clearInterval(timer);
+    return () => { clearInterval(timer); clearTimeout(swap); };
   }, []);
 
   const current = HERO_WORDS[idx];

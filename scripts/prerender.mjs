@@ -227,14 +227,15 @@ function outPathFor(route) {
 }
 
 // ─── Sitemap ─────────────────────────────────────────────────────────────────
+// lastmod solo donde hay una fecha de revisión de verdad (fichas y guías): si
+// todas llevasen la del despliegue, Google acabaría ignorándola.
 function buildSitemap(routes, siteUrl) {
-  const today = new Date().toISOString().slice(0, 10);
   const urls = routes
     .filter((r) => !r.noindex) // páginas noindex (p. ej. /creditos): fuera del sitemap
     .map(
       (r) => `  <url>
-    <loc>${siteUrl}${r.path === "/" ? "/" : r.path}</loc>
-    <lastmod>${today}</lastmod>
+    <loc>${siteUrl}${r.path === "/" ? "/" : r.path}</loc>${r.lastmod ? `
+    <lastmod>${r.lastmod}</lastmod>` : ""}
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority.toFixed(1)}</priority>
   </url>`

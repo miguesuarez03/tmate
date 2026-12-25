@@ -273,7 +273,7 @@ function StepDetail({ step }) {
       {/* Header */}
       <div className="proceso-detail__header">
         <span className="proceso-detail__num">{step.num}</span>
-        <div className="proceso-detail__tag" style={{ background: step.color + "22", color: step.color }}>
+        <div className="proceso-detail__tag" style={{ background: step.color + "22" }}>
           {step.tag}
         </div>
       </div>
@@ -403,7 +403,7 @@ function MobileStories({ steps, active, onChange }) {
 
         <div className="proceso-stories__header">
           <span className="proceso-stories__num">{step.num}</span>
-          <div className="proceso-stories__tag" style={{ background: step.color + "22", color: step.color }}>
+          <div className="proceso-stories__tag" style={{ background: step.color + "22" }}>
             {step.tag}
           </div>
         </div>
@@ -521,7 +521,7 @@ export default function ProcesoPage() {
           <Link className="proceso-back link-btn" to="/">
             ← Volver al inicio
           </Link>
-          <SectionLabel color="#3F7A7D">Guía completa</SectionLabel>
+          <SectionLabel color="#A6D5DB">Guía completa</SectionLabel>
           <h1 className="proceso-hero__title">
             ¿Cómo funciona<br />
             <span className="proceso-hero__title-accent">el Erasmus?</span>

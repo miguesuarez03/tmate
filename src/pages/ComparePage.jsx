@@ -35,9 +35,9 @@ const ALL_CITIES = getAllCities();
 // Huecos de las fotos del comparador (ver ComparePage.module.css).
 const MINI_THUMB_SLOTS = [[null, "42px", 1]]; // avatar circular
 const FEATURED_SLOTS = [
-  ["(max-width: 560px)", "100vw", 4 / 3],
-  ["(max-width: 1024px)", "50vw", 4 / 3],
-  [null, "300px", 4 / 3],
+  ["(max-width: 900px)", "50vw", 4 / 3],
+  ["(max-width: 1240px)", "25vw", 4 / 3],
+  [null, "290px", 4 / 3],
 ];
 // Cabecera de cada ciudad comparada: columnas de un contenedor de 1200px (2-4).
 const RESULT_HERO_SLOTS = [
@@ -1011,7 +1011,7 @@ export default function ComparePage() {
                       <div className={styles.cityCardOverlay} style={{ background: `linear-gradient(to top, ${COL_COLORS[i]}cc 0%, rgba(0,0,0,0.2) 60%)` }} />
                       <div className={styles.cityCardTop}>
                         <span className={styles.cityEmoji}><Flag emoji={city.emoji} /></span>
-                        <button className={styles.removeBtn} onClick={() => remove(city.slug)}>✕</button>
+                        <button type="button" className={styles.removeBtn} onClick={() => remove(city.slug)} aria-label={`Quitar ${city.name} de la comparativa`}>✕</button>
                       </div>
                       <div className={styles.cityCardInfo}>
                         <h2 className={styles.cityCardName}>{city.name}</h2>
@@ -1220,9 +1220,10 @@ export default function ComparePage() {
             <span className={styles.searchIcon}><IconLupa size={18} /></span>
             <input className={styles.searchInput} type="text"
               placeholder="Busca por ciudad, país o tag…"
+              aria-label="Buscar destinos por ciudad, país o etiqueta"
               value={search} onChange={(e) => setSearch(e.target.value)} />
             {search && (
-              <button className={styles.searchClear} onClick={() => setSearch("")}>✕</button>
+              <button type="button" className={styles.searchClear} onClick={() => setSearch("")} aria-label="Borrar la búsqueda">✕</button>
             )}
           </div>
 

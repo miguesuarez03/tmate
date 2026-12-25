@@ -11,8 +11,6 @@
 /* Tarjetas justo debajo del bloque del fundador: sin doble espacio entre las dos. */
 .sectionAfter { padding-top: 0; }
 
-.sectionHeader { text-align: center; max-width: 640px; margin: 0 auto 44px; }
-
 /* «Erasmus contados por quien los vive»: versión compacta. */
 .sectionCompact { padding-block: clamp(28px, 5vw, 48px); }
 .sectionCompact.sectionAfter { padding-top: clamp(16px, 3vw, 28px); }
@@ -22,7 +20,6 @@
   font-weight: 800; line-height: 1.2; color: var(--color-dark);
 }
 .compactSub { margin: 2px 0 0; font-size: 13px; line-height: 1.45; color: var(--color-muted); }
-.sectionSub { margin: 14px auto 0; font-size: clamp(15px, 2vw, 17px); line-height: 1.6; color: var(--color-slate-light); }
 
 /* ── Estado 1: «Mi experiencia» ── */
 .founder {
@@ -105,7 +102,7 @@
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 48px; padding: 13px 28px;
   border: none; border-radius: var(--radius-full);
-  background: var(--gradient-brand); color: #16364D;
+  background: var(--gradient-brand); color: var(--on-primary);
   font: inherit; font-size: 15px; font-weight: 800; white-space: nowrap;
   cursor: pointer;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);

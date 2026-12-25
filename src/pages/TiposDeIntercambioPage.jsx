@@ -91,7 +91,7 @@ export default function TiposDeIntercambioPage() {
 
       <section className={styles.hero}>
         <div className={styles.heroContent}>
-          <SectionLabel color="#10B981">Guía rápida</SectionLabel>
+          <SectionLabel color="#6EE7B7">Guía rápida</SectionLabel>
           <h1 className={styles.heroTitle}>Tipos de intercambio</h1>
           <p className={styles.heroSub}>
             No todos los destinos de MAbroad son Erasmus+. Aquí te explicamos qué significa cada tipo de programa,
