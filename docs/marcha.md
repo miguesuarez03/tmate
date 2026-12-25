@@ -24,7 +24,7 @@ Reglas: commit y push al cerrar cada bloque y cada grupo de ciudades. Por bloque
 | 3 | `tarea/sicue-resto` | ✅ Hecho | https://tmate-git-tarea-sicue-resto-miguelsuarez-tmate.vercel.app |
 | 4 | `tarea/loyola-febrero` | ✅ Hecho | https://tmate-git-tarea-loyola-febrero-miguelsuarez-tmate.vercel.app |
 | 5 | `tarea/verificacion-loyola` | ✅ Hecho | https://tmate-git-tarea-verificacion-loyola-miguelsuarez-tmate.vercel.app |
-| 6 | `tarea/accesibilidad` | 🔄 En curso | — |
+| 6 | `tarea/accesibilidad` | ✅ Hecho | https://tmate-git-tarea-accesibilidad-miguelsuarez-tmate.vercel.app |
 | 7 | `tarea/verificacion-resto` | Pendiente | — |
 
 ## Bloque 1 · `tarea/erasmus-2027`
@@ -183,3 +183,31 @@ Si faltan menos de 10 convenios, el primer comando no marca nada: puede ser solo
 - **Tarifas que cambian pronto:** Montreal (1 de enero), Bogotá (enero), Miami (1 de febrero) y Buenos Aires (cada mes).
 - **Tasa nueva del visado de EE. UU. (Visa Integrity Fee):** no he podido confirmar si ya se cobra. No sale en las fichas.
 - **28 enlaces que ningún programa puede abrir:** la lista está en `VERIFICACION.md`, en «Enlaces rotos». Hay que abrirlos a mano.
+
+## Bloque 6 · `tarea/accesibilidad`
+
+**Hecho**
+
+- Las ventanas de firmas y de experiencias se manejan con teclado: el foco entra, no se sale, Escape cierra y vuelve al botón.
+- El mapa tiene una lista «Ciudad» que hace lo mismo que los pines, que solo iban con ratón o dedo.
+- La palabra que cambia en la portada da una vuelta y se queda quieta. El botón de pausa del vídeo también la para.
+- Contraste: botones naranjas con texto `#0F1E2D`, y textos de color, notas del comparador y etiquetas por encima de 4,5:1. Hay un test que lo vigila.
+- El sitemap solo pone fecha (`lastmod`) en las páginas que tienen una fecha real de revisión.
+- Borrados favoritos, la comparativa antigua y unos 27 kB de CSS que no usaba nadie.
+
+**Qué probar**
+
+- Portada: botones naranjas, la palabra que cambia y el botón de pausa.
+- Mapa: elegir una ciudad en la lista «Ciudad» y cerrar la ficha con Escape.
+- `/comparar` con tres ciudades, en claro y en oscuro: la nota de la segunda columna va ahora en oscuro sobre naranja, y la de la tercera, en blanco sobre marrón.
+
+**Decisiones**
+
+- En el mapa no se hacen enfocables los 200 pines: con el tabulador serían 200 paradas. La lista hace lo mismo en una.
+- La barra de comentarios de Vercel ya no carga en los previews, porque `vercel.live` sale de la política de seguridad.
+
+**Revisor**: dos rondas. En la primera, un hallazgo grave (blanco sobre amarillo en la nota de la tercera ciudad del comparador) y nueve menores o medios, corregidos o apuntados en `PROPUESTAS.md`. En la segunda, nada grave y dos menores: uno corregido y otro en `PROPUESTAS.md`.
+
+**Dudas para Miguel**
+
+- Ninguna que bloquee. Si usas la barra de comentarios de Vercel en los previews, dímelo y vuelve.

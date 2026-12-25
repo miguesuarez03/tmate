@@ -227,3 +227,5 @@ Software, Matemáticas y Farmacia). Nada de páginas casi iguales.
 1. **Notas de la ficha de ciudad**: `InsightDashboard.jsx` escribe cada nota en el color de su nivel
    (`scoreColor`), y el verde `#22C55E` sobre blanco se queda en 2,3:1. Bastaría mezclarlo con `--text-ink`,
    como en el comparador, o usar el círculo relleno con el número en blanco.
+2. **Nombre sobre la foto en el comparador**: el velo de color solo asegura 4,5:1 en la parte de abajo. Con una
+   foto muy clara, un nombre que quede a media altura se leería mal.
