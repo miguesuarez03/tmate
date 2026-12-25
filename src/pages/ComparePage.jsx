@@ -77,10 +77,13 @@ const SCORE_IDS = [
 ];
 
 const COL_COLORS = ["#3F7A7D", "#F59E0B", "#B45309"];
-const COL_GRADIENTS = [
-  "linear-gradient(135deg,#3F7A7D,#2F5073)",
-  "linear-gradient(135deg,#F59E0B,#EF4444)",
-  "linear-gradient(135deg,#FFC95E,#B45309)",
+// El mismo color, para textos: a pelo no llegan a 4,5:1 (el naranja, 2,15:1).
+const COL_TEXT = COL_COLORS.map((c) => `color-mix(in srgb, ${c} 50%, var(--text-ink))`);
+// Fondo y texto de la nota global de cada columna.
+const COL_BADGE = [
+  { background: "linear-gradient(135deg,#3F7A7D,#2F5073)", color: "#FFFFFF" },
+  { background: "linear-gradient(135deg,#FFC95E,#F59E0B)", color: "#0F1E2D" },
+  { background: "linear-gradient(135deg,#B45309,#92400E)", color: "#FFFFFF" },
 ];
 
 // Nota con un decimal, o «—» si la ciudad no tiene (ver lib/scoring.js).
@@ -144,7 +147,7 @@ function NotaBreakdownTable({ cities }) {
           <tr>
             <th scope="col"><span className="sr-only">Subnota</span></th>
             {cities.map((c, i) => (
-              <th key={c.slug} scope="col" style={{ color: COL_COLORS[i] }}><Flag emoji={c.emoji} /> {c.name}</th>
+              <th key={c.slug} scope="col" style={{ color: COL_TEXT[i] }}><Flag emoji={c.emoji} /> {c.name}</th>
             ))}
           </tr>
         </thead>
@@ -289,7 +292,7 @@ function RadarChart({ scoreIds, selectedCities, scoreMaps }) {
 function buildTopDifferences(scoreIds, selectedCities, scoreMaps, limit = 3) {
   return scoreIds
     .map((id) => {
-      const rows = selectedCities.map((city, i) => ({ city, color: COL_COLORS[i], scoreObj: scoreMaps[i][id] }));
+      const rows = selectedCities.map((city, i) => ({ city, text: COL_TEXT[i], color: COL_COLORS[i], scoreObj: scoreMaps[i][id] }));
       const scores = rows.map((r) => r.scoreObj?.score ?? 0);
       const gap = Math.max(...scores) - Math.min(...scores);
       const winnerIdx = scores.indexOf(Math.max(...scores));
@@ -316,7 +319,7 @@ function joinWithY(parts) {
 
 function Verdict({ cities }) {
   const v = useMemo(() => buildCompareVerdict(cities), [cities]);
-  const name = (i) => <strong style={{ color: COL_COLORS[i] }}>{cities[i].name}</strong>;
+  const name = (i) => <strong style={{ color: COL_TEXT[i] }}>{cities[i].name}</strong>;
   const score = (i) => formatScore(v.overall[i]);
   const all = cities.map((_, i) => i);
 
@@ -402,7 +405,7 @@ function VersusCard({ categoryMeta, rows, open, onToggle }) {
                     style={{ height: `${(r.score / 10) * 100}%`, background: r.color, opacity: isW ? 1 : 0.5 }}
                   />
                 </div>
-                <span className={styles.versusMiniScore} style={{ color: isW ? r.color : "var(--color-muted)" }}>
+                <span className={styles.versusMiniScore} style={{ color: isW ? r.text : "var(--color-muted)" }}>
                   {r.score.toFixed(1)}
                 </span>
               </div>
@@ -422,10 +425,10 @@ function VersusCard({ categoryMeta, rows, open, onToggle }) {
                   className={`${styles.versusCol} ${isWinner ? styles.versusColWinner : ""}`}
                   style={{ "--accent": r.color }}>
                   <div className={styles.versusColHead}>
-                    <span className={styles.versusColName} style={{ color: r.color }}>{r.city.name}</span>
+                    <span className={styles.versusColName} style={{ color: r.text }}>{r.city.name}</span>
                     {isWinner && <span className={styles.versusTrophy}><IconRanking size={28} /></span>}
                   </div>
-                  <span className={styles.versusColScore} style={isWinner ? { color: r.color } : {}}>
+                  <span className={styles.versusColScore} style={isWinner ? { color: r.text } : {}}>
                     {r.score.toFixed(1)}
                   </span>
                   <div className={styles.versusColBar}>
@@ -464,6 +467,7 @@ function VersusGrid({ scoreIds, selectedCities, scoreMaps }) {
     const rows = selectedCities.map((city, i) => ({
       city,
       color: COL_COLORS[i],
+      text: COL_TEXT[i],
       score: scoreMaps[i][id]?.score ?? 0,
       phrase: getComparePhrase(city.slug, id),
     }));
@@ -516,7 +520,7 @@ function MobileCompareTable({ cities, scoreMaps, overallScores, winnerIdx, tiedI
     {
       id: "overall", label: "Nota global",
       cell: (c, i) => (
-        <span className={styles.mtScore} style={{ color: winnerIdx === i ? COL_COLORS[i] : undefined }}>
+        <span className={styles.mtScore} style={{ color: winnerIdx === i ? COL_TEXT[i] : undefined }}>
           {winnerIdx === i && <IconCorona size={14} />}
           {fmtScore(overallScores[i])}
           {tiedIdx.includes(i) && <span className={styles.mtNote}>empate</span>}
@@ -561,7 +565,7 @@ function MobileCompareTable({ cities, scoreMaps, overallScores, winnerIdx, tiedI
               <th key={c.slug} scope="col" className={styles.mtHead} style={{ "--accent": COL_COLORS[i] }}>
                 <span className={styles.mtHeadName}><Flag emoji={c.emoji} /> {c.name}</span>
                 <ScoreBreakdown slug={c.slug} cityName={c.name}>
-                  <span className={styles.mtHeadScore} style={{ background: COL_GRADIENTS[i] }}>{fmtScore(overallScores[i])}</span>
+                  <span className={styles.mtHeadScore} style={COL_BADGE[i]}>{fmtScore(overallScores[i])}</span>
                 </ScoreBreakdown>
                 <button type="button" className={styles.mtRemove} onClick={() => onRemove(c.slug)} aria-label={`Quitar ${c.name} de la comparativa`}>✕</button>
               </th>
@@ -581,7 +585,7 @@ function MobileCompareTable({ cities, scoreMaps, overallScores, winnerIdx, tiedI
             const v = values[i];
             return (
               <td key={c.slug}>
-                <span className={styles.mtScore} style={{ color: isBest ? COL_COLORS[i] : undefined }}>
+                <span className={styles.mtScore} style={{ color: isBest ? COL_TEXT[i] : undefined }}>
                   {v == null ? <span className={styles.mtNote}>Pendiente</span> : v.toFixed(1)}
                   {isBest && <span className="sr-only"> (la mejor)</span>}
                 </span>
@@ -604,7 +608,7 @@ function MobileCompareTable({ cities, scoreMaps, overallScores, winnerIdx, tiedI
             const best = single && scores[i] === max;
             return (
               <td key={c.slug}>
-                <span className={styles.mtScore} style={{ color: best ? COL_COLORS[i] : undefined }}>
+                <span className={styles.mtScore} style={{ color: best ? COL_TEXT[i] : undefined }}>
                   {scores[i].toFixed(1)}
                   {best && <span className="sr-only"> (la mejor)</span>}
                 </span>
@@ -620,7 +624,7 @@ function MobileCompareTable({ cities, scoreMaps, overallScores, winnerIdx, tiedI
           <tr>
             {cities.map((c, i) => (
               <td key={c.slug}>
-                <Link className={styles.mtLink} style={{ color: COL_COLORS[i], borderColor: COL_COLORS[i] }} to={`/city/${c.slug}`}>
+                <Link className={styles.mtLink} style={{ color: COL_TEXT[i], borderColor: COL_COLORS[i] }} to={`/city/${c.slug}`}>
                   Ver guía →
                 </Link>
               </td>
@@ -1008,7 +1012,7 @@ export default function ComparePage() {
                     <div className={styles.cityCardHero}>
                       <img className={styles.cityCardHeroImg} {...responsiveImage(city.img, { slots: RESULT_HERO_SLOTS })} alt="" width={800} height={330} loading="lazy" decoding="async" />
                       <PhotoCredit src={city.img} corner="bottom-right" />
-                      <div className={styles.cityCardOverlay} style={{ background: `linear-gradient(to top, ${COL_COLORS[i]}cc 0%, rgba(0,0,0,0.2) 60%)` }} />
+                      <div className={styles.cityCardOverlay} style={{ background: `linear-gradient(to top, color-mix(in srgb, ${COL_COLORS[i]} 35%, #0F1E2D) 0%, rgba(0,0,0,0.2) 60%)` }} />
                       <div className={styles.cityCardTop}>
                         <span className={styles.cityEmoji}><Flag emoji={city.emoji} /></span>
                         <button type="button" className={styles.removeBtn} onClick={() => remove(city.slug)} aria-label={`Quitar ${city.name} de la comparativa`}>✕</button>
@@ -1031,7 +1035,7 @@ export default function ComparePage() {
                     </div>
 
                     {/* Score badge */}
-                    <div className={styles.overallBadge} style={{ background: COL_GRADIENTS[i] }}>
+                    <div className={styles.overallBadge} style={COL_BADGE[i]}>
                       {isTop && <span className={styles.crownIcon}><IconCorona size={20} /></span>}
                       <ScoreBreakdown showHint slug={city.slug} cityName={city.name} align="start">
                         <span className={styles.overallBtnInner}>
@@ -1048,7 +1052,7 @@ export default function ComparePage() {
                       <div className={styles.stat}><span><IconIdiomas size={18} /></span><span>{city.language}</span></div>
                     </div>
 
-                    <Link className={`${styles.cityLinkBtn} link-btn`} style={{ borderColor: COL_COLORS[i], color: COL_COLORS[i] }}
+                    <Link className={`${styles.cityLinkBtn} link-btn`} style={{ borderColor: COL_COLORS[i], color: COL_TEXT[i] }}
                       to={`/city/${city.slug}`}>
                       Ver guía completa →
                     </Link>
@@ -1071,7 +1075,7 @@ export default function ComparePage() {
                   const { pros, cons } = buildProsCons(scoreMaps[i]);
                   return (
                     <div key={city.slug} className={styles.prosConsCol} style={{ borderTopColor: COL_COLORS[i] }}>
-                      <div className={styles.prosConsHead} style={{ color: COL_COLORS[i] }}><Flag emoji={city.emoji} /> {city.name}</div>
+                      <div className={styles.prosConsHead} style={{ color: COL_TEXT[i] }}><Flag emoji={city.emoji} /> {city.name}</div>
                       <div className={styles.prosConsBlock}>
                         <span className={styles.prosConsLabel} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><IconCheck size={16} /> Puntos fuertes</span>
                         <ul className={styles.prosConsList}>
@@ -1112,7 +1116,7 @@ export default function ComparePage() {
                           const isWinner = i === d.winnerIdx;
                           return (
                             <div key={r.city.slug} className={styles.diffBarItem}>
-                              <span className={styles.diffBarLabel} style={{ color: isWinner ? r.color : "var(--color-slate-light)" }}>
+                              <span className={styles.diffBarLabel} style={{ color: isWinner ? r.text : "var(--color-slate-light)" }}>
                                 <Flag emoji={r.city.emoji} /> {r.city.name}
                               </span>
                               <div className={styles.diffBarTrack}>
@@ -1147,7 +1151,7 @@ export default function ComparePage() {
                 {selectedCities.map((city, i) => (
                   <div key={city.slug} className={styles.featureCol}
                     style={{ "--accent": COL_COLORS[i], borderTopColor: COL_COLORS[i] }}>
-                    <div className={styles.featureColHead} style={{ color: COL_COLORS[i] }}>
+                    <div className={styles.featureColHead} style={{ color: COL_TEXT[i] }}>
                       <Flag emoji={city.emoji} /> {city.name}
                     </div>
                     <div className={styles.featureBlock}>

@@ -742,7 +742,7 @@ export default function BecaErasmusPage() {
 
         {/* ── GRUPOS / IMPORTES ── */}
         <section className="beca-section beca-section--dark">
-          <SectionLabel color="var(--color-teal)">Importes base</SectionLabel>
+          <SectionLabel color="#A6D5DB">Importes base</SectionLabel>
           <h2 className="beca-section__title beca-section__title--light">Ayuda base según el país de destino</h2>
           <p className="beca-section__subtitle beca-section__subtitle--light">
             Los países Erasmus se dividen en tres grupos según el coste de vida. Las cifras son los mínimos que fija el SEPIE, iguales para los cursos 2026-27 y 2027-28: tu universidad decide el importe exacto dentro del rango y lo publica en su web.

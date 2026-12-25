@@ -130,4 +130,19 @@ test("verde de texto y etiquetas de las cabeceras azules", () => {
     const label = /<SectionLabel color="(#\w{6})">/.exec(read(`pages/${page}.jsx`))[1];
     check(`etiqueta de ${page}`, label, LIGHT["--color-navy"]);
   }
+  // La sección oscura de la beca lleva su propia etiqueta.
+  const dark = /beca-section--dark">\s*<SectionLabel color="([^"]+)">/.exec(read("pages/BecaErasmusPage.jsx"))[1];
+  for (const stop of LIGHT["--gradient-dark"].match(/#\w{6}/g)) check(`etiqueta oscura de la beca sobre ${stop}`, dark, stop);
+});
+
+// ── Comparador: la nota global de cada columna va sobre su color ──
+test("comparador: nota global legible en las tres columnas", () => {
+  const source = read("pages/ComparePage.jsx");
+  const badges = [...source.match(/COL_BADGE = \[([\s\S]+?)\n\];/)[1].matchAll(/background: "([^"]+)", color: "([^"]+)"/g)];
+  assert.equal(badges.length, 3);
+  for (const [, background, color] of badges) {
+    for (const stop of background.match(/#\w{6}/g)) check(`nota sobre ${stop}`, color, stop);
+  }
+  // Los colores de columna no se usan a pelo como texto: para eso está COL_TEXT.
+  assert.doesNotMatch(source, /style=\{[^}]*[{ ]color: [^,}]*(COL_COLORS\[|r\.color)/);
 });

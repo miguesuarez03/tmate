@@ -7,10 +7,9 @@ src/
 ├── types/
 │   └── index.ts          ← TODOS los tipos TypeScript del proyecto
 ├── lib/
-│   └── cities.js         ← Todas las operaciones sobre ciudades (filtros, rankings, favoritos...)
+│   └── cities.js         ← Todas las operaciones sobre ciudades (filtros, rankings, comparador...)
 ├── hooks/
 │   ├── useCityFilter.js  ← Filtros reactivos para la lista de ciudades
-│   ├── useFavorites.js   ← Favoritos persistidos en localStorage
 │   └── useSEO.js         ← SEO dinámico por página (title, meta, OG)
 ├── data/
 │   ├── cities.js         ← Datos base de las 20 ciudades
@@ -21,7 +20,6 @@ src/
 │   ├── Layout.jsx        ← Navbar, Footer, Logo, SectionLabel
 │   ├── CityCard.jsx      ← Card de ciudad para el grid
 │   ├── SearchBar.jsx     ← Buscador con autocomplete
-│   ├── ScoreCard.jsx     ← Dashboard de scores expandible
 │   ├── WorldMap.jsx      ← Mapa interactivo (react-simple-maps), carga lazy
 │   ├── ScrollRestoration.jsx ← Restaura el scroll al navegar atrás/adelante
 │   └── RouteLoader.jsx   ← Indicador de carga entre páginas (code-splitting)
@@ -114,16 +112,6 @@ y se aprueban a mano (nunca texto inventado). Cada una lleva curso, universidade
 
 ## Features preparadas (listas para implementar)
 
-### Favoritos
-```js
-import { useFavorites } from '../hooks/useFavorites';
-
-const { isFav, toggleFavorite } = useFavorites();
-// <button onClick={() => toggleFavorite(city.slug)}>
-//   {isFav(city.slug) ? '❤️' : '🤍'}
-// </button>
-```
-
 ### Rankings
 Los criterios (Más baratas, Más vida social, Mejor clima, Más seguras, Se vive en inglés, Piso más fácil, Más prácticas y la nota global) están en `src/data/rankings.js`: de ahí salen los chips de orden del comparador (`/comparar?orden=<id>&programa=erasmus|otros`), las pestañas de rankings de la home y las páginas `/ranking` y `/ranking/<slug>` (prerenderizadas y en el sitemap).
 ```js
@@ -149,12 +137,6 @@ import { useCityFilter } from '../hooks/useCityFilter';
 
 const { cities, setQuery, sortKey, setSortKey } = useCityFilter();
 // El hook ya soporta: región, texto libre, tipo de experiencia, ordenación
-```
-
-### Comparativa
-```js
-import { getCompareCities, toggleCompare } from '../lib/cities';
-// sessionStorage, max 3 ciudades, listo para una página /compare
 ```
 
 ### SEO por página

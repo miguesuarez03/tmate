@@ -79,7 +79,7 @@ const markerStyle = (style) => ({ default: style, hover: style, pressed: style }
 // ─── POPUP ────────────────────────────────────────────────────────────────────
 function CityPopup({ city, onClose }) {
   return (
-    <div className={styles.popup} onClick={e => e.stopPropagation()} role="region" aria-label={`Ficha de ${city.name}`}>
+    <div className={styles.popup} data-city-popup onClick={e => e.stopPropagation()} role="region" aria-label={`Ficha de ${city.name}`}>
       <button className={styles.popupClose} onClick={onClose} aria-label="Cerrar">✕</button>
       <div className={styles.popupImg}>
         <img {...responsiveImage(city.img, { slots: POPUP_PHOTO_SLOTS, fallback: 500 })} alt={`${city.name}, ${city.country}`} width={500} height={280} loading="lazy" decoding="async" />
@@ -126,6 +126,7 @@ export default function WorldMap() {
   const [country, setCountry]     = useSessionState("mapa:pais", "Todos");
   const [vibeFilter, setVibeFilter] = useSessionState("mapa:filtro", null); // null | "fiesta"|"cultura"|"barato"
   const containerRef              = useRef(null);
+  const cityListRef               = useRef(null);
   const uni                       = useUniversity();
 
   // País con algún destino que se vea: España (SICUE) solo sale si tu
@@ -167,13 +168,19 @@ export default function WorldMap() {
     if (city) setPosition(p => ({ coordinates: city.coords, zoom: Math.max(p.zoom, LIST_ZOOM) }));
   };
 
+  // Al cerrar la ficha con el foco dentro, el foco vuelve a la lista de ciudades.
+  const closeCity = useCallback(() => {
+    if (document.activeElement?.closest("[data-city-popup]")) cityListRef.current?.focus({ preventScroll: true });
+    setSelected(null);
+  }, []);
+
   // Escape cierra la ficha de la ciudad.
   useEffect(() => {
     if (!selected) return undefined;
-    const onKey = (e) => { if (e.key === "Escape") setSelected(null); };
+    const onKey = (e) => { if (e.key === "Escape") closeCity(); };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [selected]);
+  }, [selected, closeCity]);
 
   const handlePinEnter = useCallback((city, e) => {
     const rect = containerRef.current?.getBoundingClientRect();
@@ -220,6 +227,7 @@ export default function WorldMap() {
         <div className={styles.countryFilter}>
           <span className={styles.filterLabel} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><IconEdificio size={18} /> Ciudad</span>
           <select
+            ref={cityListRef}
             className={styles.countrySelect}
             value={visibleCities.some(c => c.slug === selected?.slug) ? selected.slug : ""}
             onChange={e => selectFromList(e.target.value)}
@@ -406,7 +414,7 @@ export default function WorldMap() {
 
         {/* Popup ciudad */}
         {selected && (
-          <CityPopup city={selected} onClose={() => setSelected(null)} />
+          <CityPopup city={selected} onClose={closeCity} />
         )}
 
         {/* Controles zoom */}

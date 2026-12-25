@@ -169,14 +169,16 @@ function CountUpStat({ value }) {
   return <span ref={ref} className="hero__stat-val">{display}</span>;
 }
 
-// La palabra del titular da una vuelta y se queda fija en la primera (WCAG
-// 2.2.2: nada se mueve sin parar). Con prefers-reduced-motion no cambia.
-function AnimatedWord() {
+// La palabra del titular da una vuelta (unos 12 s) y se queda fija en la
+// primera. Como pasa de 5 s, tiene que poder pararse (WCAG 2.2.2): solo se mueve
+// si está el botón de pausa del vídeo, que la devuelve a la primera. Con
+// prefers-reduced-motion no cambia.
+function AnimatedWord({ running }) {
   const [idx, setIdx] = useState(0);
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    if (!running || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     let step = 0;
     let swap;
     const timer = setInterval(() => {
@@ -186,8 +188,8 @@ function AnimatedWord() {
       swap = setTimeout(() => { setIdx(next); setVisible(true); }, 320);
       if (next === 0) clearInterval(timer);
     }, 2400);
-    return () => { clearInterval(timer); clearTimeout(swap); };
-  }, []);
+    return () => { clearInterval(timer); clearTimeout(swap); setIdx(0); setVisible(true); };
+  }, [running]);
 
   const current = HERO_WORDS[idx];
   const adj = current.gender === "m" ? "próximo" : "próxima";
@@ -276,7 +278,7 @@ function pickHeroVideoSources() {
 // el vídeo (preload="none"), pararlo cuando el hero sale de pantalla (no
 // tiene sentido decodificar vídeo que nadie ve) y reflejar en el botón si
 // el navegador bloqueó el arranque (p. ej. iOS en modo ahorro de batería).
-function HeroBackground() {
+function HeroBackground({ onRunningChange }) {
   const videoRef = useRef(null);
   const [videoAllowed, setVideoAllowed] = useState(false);
   const [sources, setSources] = useState(null);
@@ -309,6 +311,9 @@ function HeroBackground() {
       if (err?.name === "NotAllowedError") setBlocked(true);
     });
   }, [videoAllowed, paused, inView]);
+
+  // Hay movimiento, y un botón para pararlo: la palabra del titular va con él.
+  useEffect(() => { onRunningChange(videoAllowed && !paused); }, [onRunningChange, videoAllowed, paused]);
 
   const playing = !paused && !blocked;
 
@@ -640,6 +645,8 @@ export default function HomePage() {
   const filtered = onlySicue && !uni.filtering ? vibeFiltered : vibeFiltered.filter(c => uni.isIncluded(c.slug));
   const totalCount = filtered.length;
 
+  const [heroRunning, setHeroRunning] = useState(false);
+
   // SEO dinámico
   useSEO({ isHome: true, jsonLd: HOME_JSON_LD });
 
@@ -663,7 +670,7 @@ export default function HomePage() {
       {/* HERO */}
       <section className="hero">
         <div className="hero__bg" />
-        <HeroBackground />
+        <HeroBackground onRunningChange={setHeroRunning} />
         <div className="hero__orb" style={{ top: "14%", left: "7%", width: 320, height: 320, background: "radial-gradient(circle, rgba(245,150,58,0.22) 0%, transparent 70%)" }} />
         <div className="hero__orb" style={{ bottom: "18%", right: "4%", width: 260, height: 260, background: "radial-gradient(circle, rgba(63,122,125,0.2) 0%, transparent 70%)", animationDelay: "2s" }} />
 
@@ -692,7 +699,7 @@ export default function HomePage() {
 
           <h1 className="hero__title fade-up-2">
             <span className="hero__title-line1">Descubre tu</span>
-            <AnimatedWord />
+            <AnimatedWord running={heroRunning} />
           </h1>
 
           <p className="hero__subtitle fade-up-3">
