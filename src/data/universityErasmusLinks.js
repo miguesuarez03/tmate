@@ -519,6 +519,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
 
   // ── Ciudad de Panamá ─────────────────────────────────────────────────────
   "Universidad Tecnológica de Panamá (UTP)": "https://utp.ac.pa/movilidad-internacional-del-exterior-hacia-la-utp-estudiantes",
+  "Universidad Rafael Landívar (URL)": "https://principal.url.edu.gt/intercambios-para-extranjeros/",
 
   // ── San José ─────────────────────────────────────────────────────────────
   "Universidad de Costa Rica (UCR)": "https://oaice.ucr.ac.cr/en/",
