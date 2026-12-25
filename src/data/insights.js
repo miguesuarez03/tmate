@@ -9228,7 +9228,7 @@ export const CITY_INSIGHTS = {
     ],
   },
   manchester: {
-    heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Manchester_City_Centre_Skyline_from_the_Canal.jpg/1920px-Manchester_City_Centre_Skyline_from_the_Canal.jpg",
+    heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Manchester_Skyline_2018.jpg/1920px-Manchester_Skyline_2018.jpg",
     tagline: "Música en directo, fútbol y ladrillo industrial.",
     atmosphere: "Lluvia sobre ladrillo rojo, guitarras en el Northern Quarter y camisetas de dos colores los días de derbi.",
     scores: [
@@ -12052,7 +12052,7 @@ export const CITY_INSIGHTS = {
     ],
   },
   "cartagena-de-indias": {
-    heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Ciudad_Amurallada_Cartagena_de_Indias.jpg/1920px-Ciudad_Amurallada_Cartagena_de_Indias.jpg",
+    heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Puerta_del_Reloj%2C_Cartagena_03.jpg/1920px-Puerta_del_Reloj%2C_Cartagena_03.jpg",
     tagline: "Murallas, colores y calor frente al Caribe.",
     atmosphere: "Champeta a todo volumen, fruta fresca en la calle y brisa sobre la muralla al caer el sol.",
     scores: [
@@ -14856,7 +14856,7 @@ export const CITY_INSIGHTS = {
     ],
   },
   seattle: {
-    heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Seattle_Space_Needle_morning.JPG/1920px-Seattle_Space_Needle_morning.JPG",
+    heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Seattle_4.jpg/1920px-Seattle_4.jpg",
     tagline: "Lluvia fina, café y montañas al fondo.",
     atmosphere: "Cafeterías llenas de portátiles, ferris cruzando la bahía y el Rainier asomando cuando se abre el cielo.",
     scores: [
