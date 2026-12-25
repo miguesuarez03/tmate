@@ -313,7 +313,7 @@ function HeroBackground({ onRunningChange }) {
   }, [videoAllowed, paused, inView]);
 
   // Hay movimiento, y un botón para pararlo: la palabra del titular va con él.
-  useEffect(() => { onRunningChange(videoAllowed && !paused); }, [onRunningChange, videoAllowed, paused]);
+  useEffect(() => { onRunningChange(videoAllowed && !paused && !blocked); }, [onRunningChange, videoAllowed, paused, blocked]);
 
   const playing = !paused && !blocked;
 
