@@ -464,7 +464,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   // ── São Paulo ────────────────────────────────────────────────────────────
   "Universidade de São Paulo (USP)": "https://internationaloffice.usp.br/new/en/incoming/",
   "Pontifícia Universidade Católica de São Paulo (PUC-SP)": "https://www.pucsp.br/arii/study-puc-sp",
-  "Fundação Getulio Vargas (FGV)": "https://portal.fgv.br/en",
+  "Fundação Getulio Vargas (FGV)": "https://dint.fgv.br/en",
   "Universidade Presbiteriana Mackenzie": "https://www.mackenzie.br/en/universidade/coi/study-at-upm/incoming-students/undergraduate",
 
   // ── Río de Janeiro ───────────────────────────────────────────────────────
@@ -473,7 +473,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "Universidade do Estado do Rio de Janeiro (UERJ)": "https://www.dircint.uerj.br/mobilidade/alunos-estrangeiros/graduacao/regular",
 
   // ── Florianópolis ────────────────────────────────────────────────────────
-  "Universidade Federal de Santa Catarina (UFSC)": "https://sinter.ufsc.br/tag/incoming/?lang=en",
+  "Universidade Federal de Santa Catarina (UFSC)": "https://sinter.ufsc.br/incoming/informacoes-gerais-para-intercambistas/?lang=en",
   "Universidade do Estado de Santa Catarina (UDESC)": "https://www.udesc.br/international/exchangeprograms",
 
   // ── Cartagena de Indias ──────────────────────────────────────────────────
@@ -539,8 +539,15 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "Universidad Rafael Landívar (URL)": "https://principal.url.edu.gt/intercambios-para-extranjeros/",
 
   // ── San José ─────────────────────────────────────────────────────────────
-  "Universidad de Costa Rica (UCR)": "https://oaice.ucr.ac.cr/en/",
-  "Universidad Veritas": "https://studyabroad.veritas.cr/",
+  "Universidad de Costa Rica (UCR)": "https://oaice.ucr.ac.cr/informacion-para-estudiantes-internacionales",
+  "Universidad Nacional de Asunción (UNA)": "https://relacionesinternacionales.una.py/guia-del-extranjero/",
+  "Universidad Americana": "https://internacional.americana.edu.py/movilidad-entrante/",
+  "Pontificia Universidad Católica Madre y Maestra (PUCMM)": "https://internacional.pucmm.edu.do/estudiantes-internacionales/programa-intercambio/",
+  "Universidad Iberoamericana (UNIBE)": "https://www.unibe.edu.do/vinculacion-e-internacionalizacion/u-go/movilidad-entrante-u-go-incoming/",
+  "Instituto Tecnológico de Santo Domingo (INTEC)": "https://movilidad.intec.edu.do/estudiante-entrante/",
+  "Universidad Latinoamericana de Ciencia y Tecnología (ULACIT)": "https://ulacit.ac.cr/ulacit-global/international-students/student-support-health-insurance-visa-practical-information/",
+  "Universidad Latina de Costa Rica": "https://ulatina.ac.cr/internacionalidad",
+  "Universidad Veritas": "https://veritas.lcieducation.com/en/study-abroad",
 
   // ── Montevideo ───────────────────────────────────────────────────────────
   "Universidad Católica del Uruguay (UCU)": "https://www.ucu.edu.uy/categoria/Estudiantes-de-intercambio-687",

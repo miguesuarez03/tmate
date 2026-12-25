@@ -54,5 +54,5 @@ export const CITY_REVIEWS = {
   // Destinos de Loyola sin revisar (tarea/verificacion-loyola)
   ...T("2026-12-25", "londres glasgow ginebra zurich estambul nueva-york chicago los-angeles san-francisco miami nueva-orleans toronto montreal ciudad-de-mexico guadalajara lima la-paz quito bogota ciudad-de-panama ciudad-de-guatemala san-salvador montevideo buenos-aires cordoba-argentina santiago-de-chile rio-de-janeiro"),
   // Las demás fichas sin revisar (tarea/verificacion-resto)
-  ...T("2026-12-25", "nicosia la-valeta edimburgo lausana manchester bristol liverpool leeds basilea berna boston washington austin seattle ann-arbor san-diego vancouver ottawa quebec monterrey cusco medellin cartagena-de-indias"),
+  ...T("2026-12-25", "nicosia la-valeta edimburgo lausana manchester bristol liverpool leeds basilea berna boston washington austin seattle ann-arbor san-diego vancouver ottawa quebec monterrey cusco medellin cartagena-de-indias sao-paulo florianopolis san-jose-costa-rica santo-domingo asuncion"),
 };
