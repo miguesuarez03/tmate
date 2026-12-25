@@ -294,6 +294,28 @@ const PORTAL_FIXES = [
 /** Texto del portal ordenado: sin «||» sueltos, espacios dobles ni erratas conocidas. */
 const URL_RE = /https?:\/\/[^\s]+/g;
 
+// Enlaces del portal que ya no existen, con la página que los sustituye. Se
+// corrigen aquí, no en los datos: esos se vuelven a sacar enteros del portal.
+const PORTAL_URLS = {
+  "https://www.leuphana.de/en/institutions/international-center/coming-to-leuphana/studying-at-leuphana/living-in-lueneburg/cost-of-living.html": "https://www.leuphana.de/en/institutions/international-center/coming-to-leuphana.html",
+  "https://www.pfh-university.com/studies/international-office/international-exchange-students.html": "https://www.pfh.de/en",
+  "https://internacional.uahurtado.cl/int-programa-de-intercambio-presencial-uah/": "https://internacional.uahurtado.cl/",
+  "http://web.ibs-b.hu/incoming_students": "https://www.ibs-b.hu/en/",
+  "http://www.ibs-b.hu/campuses/residence-hall": "https://www.ibs-b.hu/en/",
+  "https://en.unipr.it/living-parma/cost-living": "https://www.unipr.it/en",
+  "https://fontys.edu/Short-term-programmes/Exchange-programmes/Sports-Performance.htm": "https://www.fontys.nl/en/Study-at-Fontys/Exchange-programmes/Sports-Performance.htm",
+  "https://www.cogsci.unitn.it/51/corsi-di-studio": "https://www.cogsci.unitn.it/en",
+  "https://www.uoc.cw/faculties/faculty-of-social-sciences-economics": "https://www.uoc.cw/",
+};
+
+/** Enlace del portal corregido: sin el envoltorio de un filtro de correo y sin páginas caídas. */
+function fixPortalUrl(raw) {
+  const wrapped = raw.match(/^https:\/\/urldefense\.com\/v3\/__(.+?)__;/);
+  if (wrapped) return wrapped[1];
+  const url = raw.replace(/[.,;:)]+$/, "");
+  return PORTAL_URLS[url] ? PORTAL_URLS[url] + raw.slice(url.length) : raw;
+}
+
 export function cleanPortalText(text) {
   const raw = String(text ?? "").replace(/\s+/g, " ").trim();
   if (!raw || /^(not applicable|n\/a|-|refer to (the )?link below\.?)$/i.test(raw)) return null;
@@ -306,7 +328,7 @@ export function cleanPortalText(text) {
   t = t.replace(/([A-C][12])\s+or\s+(?=[A-ZÁÉÍÓÚ])/g, "$1 o ");
   // Mayúscula al empezar cada frase.
   t = t.replace(/(^|[.!?]\s+)([a-záéíóúñ])/g, (m, p, c) => p + c.toUpperCase());
-  return t.replace(/\u0000(\d+)\u0000/g, (m, i) => urls[Number(i)]);
+  return t.replace(/\u0000(\d+)\u0000/g, (m, i) => fixPortalUrl(urls[Number(i)]));
 }
 
 // Un trozo es de alojamiento si empieza por la etiqueta («Accomodation: …»,

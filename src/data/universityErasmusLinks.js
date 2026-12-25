@@ -15,7 +15,7 @@
 
 export const UNIVERSITY_ERASMUS_LINKS = {
   // ── Bolonia ──────────────────────────────────────────────────────────────
-  "Università di Bologna": "https://www.unibo.it/en/international/incoming-exchange-students",
+  "Università di Bologna": "https://www.unibo.it/en/study/incoming-outgoing-international-mobility/incoming-exchange-students",
   "Accademia di Belle Arti di Bologna": "https://www.ababo.it/cultural-heritage/erasmus-relazioni-internazionali/incoming-students",
 
   // ── Milán ────────────────────────────────────────────────────────────────
@@ -112,7 +112,6 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "Université Libre de Bruxelles (ULB)": "https://www.ulb.be/en/incoming-mobility/incoming-erasmus-students",
   "VUB": "https://www.vub.be/en/internationalisation-vub/international-relations-what-we-do-how-you-can-reach-us/exchange-erasmus-projects/come-vub-exchange",
   "KU Leuven (campus BXL)": "https://www.kuleuven.be/english/education/student/register/exchange/brussels",
-  "Vesalius College": "https://www.vesalius.edu/admissions/exchange-students/",
 
   // ── Estocolmo ────────────────────────────────────────────────────────────
   "KTH Royal Institute of Technology": "https://www.kth.se/en/studies/exchange/exchange-studies-at-kth-1.6519",
@@ -191,7 +190,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   // ── Hamburgo ─────────────────────────────────────────────────────────────
   "Universität Hamburg": "https://www.uni-hamburg.de/en/internationales/studierende/incoming/austausch-gaststudium/",
   "HafenCity Universität (HCU)": "https://www.hcu-hamburg.de/en/international/incoming-1",
-  "Technische Universität Hamburg (TUHH)": "https://www.tuhh.de/tuhh/en/international/campus-international/exchange-students",
+  "Technische Universität Hamburg (TUHH)": "https://www.tuhh.de/tuhh/en/international",
 
   // ── Gante ────────────────────────────────────────────────────────────────
   "Universiteit Gent (UGent)": "https://www.ugent.be/prospect/en/administration/application/application-exchange",
@@ -243,7 +242,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "Hanze University of Applied Sciences": "https://www.hanze.nl/en/study/studying-at-hanze/exchange-programmes",
 
   // ── Coimbra ──────────────────────────────────────────────────────────────
-  "Universidade de Coimbra": "https://www.uc.pt/en/iru/study-abroad/incoming-students-study-at-the-university-of-coimbra/",
+  "Universidade de Coimbra": "https://www.uc.pt/en/iru/",
   "Universidade Politécnica de Coimbra": "https://www.ipc.pt/en/internacional/mobilidade-internacional/erasmus-uniao-europeia/incoming/",
 
   // ── Uppsala ──────────────────────────────────────────────────────────────
@@ -260,7 +259,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "Audencia Business School": "https://apply.exchangestudents.audencia.com/",
 
   // ── Breslavia ────────────────────────────────────────────────────────────
-  "Uniwersytet Wrocławski": "https://international.uni.wroc.pl/en/incoming-exchange-students/erasmus-exchange",
+  "Uniwersytet Wrocławski": "https://international.uwr.edu.pl/en/",
   "Politechnika Wrocławska": "https://crm.pwr.edu.pl/en/international-students/exchange-erasmus/incoming",
 
   // ── Cluj-Napoca ──────────────────────────────────────────────────────────
@@ -273,7 +272,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
 
   // ── Lausana ──────────────────────────────────────────────────────────────
   "École Polytechnique Fédérale de Lausanne (EPFL)": "https://www.epfl.ch/education/international/en/coming-to-epfl/semester-courses/",
-  "Université de Lausanne (UNIL)": "https://www.unil.ch/international/en/home/menuinst/etudiants-internationaux/etudiantes-dechange/etudier-a-lunil.html",
+  "Université de Lausanne (UNIL)": "https://www.unil.ch/unil/en/home/menuinst/etudier/mobilite-et-echange/etudiantes-et-etudiants-internationaux/etudiantes-et-etudiants-d-echange/etudier-a-lunil.html",
 
   // ── Malmö ────────────────────────────────────────────────────────────────
   "Malmö University": "https://mau.se/en/education/apply-for-exchange-studies/",
@@ -289,8 +288,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   // ── Toulouse ─────────────────────────────────────────────────────────────
   "Université Toulouse Capitole": "https://www.ut-capitole.fr/home/incoming-students/youre-an-exchange-student",
   "Université Toulouse Jean Jaurès": "https://international.univ-tlse2.fr/accueil/formation/etudiant-echange-erasmus-convention-bilaterale",
-  "INSA Toulouse": "https://www.insa-toulouse.fr/en/international-2-4/",
-  "ISAE-SUPAERO": "https://www.isae-supaero.fr/formation/nos-semestres-programmes-courts/",
+  "INSA Toulouse": "https://www.insa-toulouse.fr/en/international/",
 
   // ── Burdeos ──────────────────────────────────────────────────────────────
   "Université de Bordeaux": "https://www.u-bordeaux.fr/en/international/come-to-bordeaux/international-students/exchange-programmes",
@@ -404,7 +402,6 @@ export const UNIVERSITY_ERASMUS_LINKS = {
 
   // ── Trieste ──────────────────────────────────────────────────────────────
   "Università degli Studi di Trieste": "https://amm.units.it/en/international-mobility/destination-units/incoming-students",
-  "SISSA (Scuola Internazionale Superiore di Studi Avanzati)": "https://wiki.sissa.it/students/index.php/Erasmus",
 
   // ── Parma ────────────────────────────────────────────────────────────────
   "Università di Parma": "https://www.unipr.it/en/erasmus-and-international-home",
@@ -481,7 +478,6 @@ export const UNIVERSITY_ERASMUS_LINKS = {
 
   // ── Cartagena de Indias ──────────────────────────────────────────────────
   "Universidad Tecnológica de Bolívar (UTB)": "https://www.utb.edu.co/utb-global/international-students/exchange-semester-in-utb/",
-  "Universidad de Cartagena": "https://www.unicartagena.edu.co/internacional/estudiantes-extranjeros/informacion-general",
   "Universidad Jorge Tadeo Lozano (sede Caribe)": "https://www.utadeo.edu.co/es/link/cooperacion-nacional-e-internacional-national-and-international-affairs/93196/international-students",
 
   // ── Nueva York ───────────────────────────────────────────────────────────
@@ -514,9 +510,12 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "University of California, Berkeley": "https://studyabroad.berkeley.edu/visiting-exchange-student",
 
   // ── Lima ─────────────────────────────────────────────────────────────────
-  "Pontificia Universidad Católica del Perú (PUCP)": "https://internacionalizacion.pucp.edu.pe/en/informacion-para-estudiantes-internacionales/programas-de-intercambio-para-estudiantes-extranjeros/estudiante-de-intercambio-internacional/",
+  "Pontificia Universidad Católica del Perú (PUCP)": "https://internacional.pucp.edu.pe/estudiantes-internacionales-2/estudia-en-la-pucp/",
+  "Universidad Antonio Ruiz de Montoya (UARM)": "https://www.uarm.edu.pe/relaciones-institucionales/movilidad-entrante-incoming/",
   "Universidad de Lima": "https://www.ulima.edu.pe/en/internacional/para-alumnos-extranjeros",
-  "Universidad del Pacífico": "https://ori.up.edu.pe/en/incoming/",
+  "Universidad Católica Boliviana \"San Pablo\"": "https://internacional.ucb.edu.bo/programa-de-movilidad-estudiantil/movilidad-estudiantil-entrante/",
+  "Universidad La Salle Boliviana": "https://ulasalle.edu.bo/desarrollo-humano/intercambios/",
+  "Universidad del Pacífico": "https://incoming.up.edu.pe",
 
   // ── Ciudad de Panamá ─────────────────────────────────────────────────────
   "Universidad Tecnológica de Panamá (UTP)": "https://utp.ac.pa/movilidad-internacional-del-exterior-hacia-la-utp-estudiantes",
@@ -531,7 +530,11 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "Universidad de Montevideo": "https://www.um.edu.uy/international",
 
   // ── Quito ────────────────────────────────────────────────────────────────
-  "Universidad San Francisco de Quito (USFQ)": "https://www.usfq.edu.ec/en/opi/international/international-students",
+  "Universidad San Francisco de Quito (USFQ)": "https://www.usfq.edu.ec/en/global-usfq/study-usfq",
+  "Universidad de los Andes": "https://www.uniandes.edu.co/internacionalizacion/es/estudiantes-entrantes",
+  "Universidad Externado de Colombia": "https://www.uexternado.edu.co/international/movilidad-entrante/",
+  "Universidad del Rosario": "https://urosario.edu.co/en/ur-international/exchange-student/international-student/exchange-program",
+  "Universidad de las Américas (UDLA)": "https://www.udla.edu.ec/en/centro-internacional/estudia-un-semestre-en-udla/",
   "Pontificia Universidad Católica del Ecuador (PUCE)": "https://www.puce.edu.ec/internacionalizacion-universitaria/estudiantes-internacionales/",
 
   // ── Miami ────────────────────────────────────────────────────────────────
@@ -566,13 +569,14 @@ export const UNIVERSITY_ERASMUS_LINKS = {
 
   // ── Guadalajara ──────────────────────────────────────────────────────────
   "Universidad de Guadalajara (UDG)": "https://ci.cgai.udg.mx/en/estudiantes/externos",
-  "ITESO – Universidad Jesuita de Guadalajara": "https://intercambios.iteso.mx/en/proceso-de-intercambio",
+  "ITESO – Universidad Jesuita de Guadalajara": "https://www.iteso.mx/web/internacional/visiting_students",
+  "Tecnológico de Monterrey, Campus Guadalajara": "https://studyinmexico.tec.mx/en/campus-guadalajara",
 
   // ── Tandas Loyola A ─────────────────────────────────────
   "Università degli Studi della Campania Luigi Vanvitelli": "https://www.unicampania.it/index.php/international/international-students",
   "Universidade da Beira Interior": "https://www.ubi.pt/Entidade/incoming_erasmus_studies",
   "Università della Calabria": "https://www.unical.it/internazionale/intenational-students/incoming-students-erasmus-plus/",
-  "Università degli Studi di Modena e Reggio Emilia": "https://international.unimore.it/erasmusincoming.html",
+  "Università degli Studi di Modena e Reggio Emilia": "https://www.unimore.it/en/internationalisation/incoming-erasmus",
   "Università degli Studi di Trento": "https://www.unitn.it/en/international/coming-unitrento/exchange-student",
 
   // ── Tandas Loyola B ─────────────────────────────────────
@@ -667,7 +671,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "Umeå universitet": "https://www.umu.se/en/education/application-and-admission/future-exchange-students/",
   "FHNW Fachhochschule Nordwestschweiz": "https://www.fhnw.ch/en/business/degree-programmes/international/offers-for-incoming-students",
   "Rheinisch-Westfälische Technische Hochschule Aachen": "https://www.rwth-aachen.de/exchange-students",
-  "Otto-Friedrich-Universität Bamberg": "https://uni-bamberg.de/studies/exchange-students-eg-erasmus",
+  "Otto-Friedrich-Universität Bamberg": "https://www.uni-bamberg.de/en/studies/exchange-students-eg-erasmus/",
   "Rheinische Friedrich-Wilhelms-Universität Bonn": "https://www.uni-bonn.de/en/studying/international-students/exchange-students/erasmus-program/erasmus-study-in-bonn",
   // Nottingham Trent University: ntu.ac.uk da 403 a los bots; sin enlace hasta confirmarlo.
 

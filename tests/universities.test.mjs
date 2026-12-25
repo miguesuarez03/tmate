@@ -276,6 +276,9 @@ test("transporte en Alemania: Deutschland-Ticket con fuente oficial y semesterti
 test("limpieza del portal: las URL quedan intactas y la puntuación final fuera del enlace", async () => {
   const { cleanPortalText, linkifyParts } = await import("../src/lib/universities.js");
   assert.equal(cleanPortalText("https://ca.example.org/info"), "https://ca.example.org/info");
+  // Las páginas caídas del portal se cambian por la que las sustituye.
+  assert.equal(cleanPortalText("Cost of living: https://en.unipr.it/living-parma/cost-living."), "Cost of living: https://www.unipr.it/en.");
+  assert.equal(cleanPortalText("https://urldefense.com/v3/__https://thebeijingcenter.org/x/__;!!D9dNQwwGXtA!X6$"), "https://thebeijingcenter.org/x/");
   assert.deepEqual(linkifyParts("Ver https://x.org/a. Y más"), [{ text: "Ver " }, { url: "https://x.org/a" }, { text: "." }, { text: " Y más" }]);
   assert.deepEqual(linkifyParts("(https://x.org/a)"), [{ text: "(" }, { url: "https://x.org/a" }, { text: ")" }]);
 });
