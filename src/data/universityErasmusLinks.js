@@ -92,10 +92,8 @@ export const UNIVERSITY_ERASMUS_LINKS = {
 
   // ── Londres ──────────────────────────────────────────────────────────────
   "UCL": "https://www.ucl.ac.uk/students/global-opportunities/incoming-exchange-students",
-  "King's College London": "https://www.kcl.ac.uk/study/global-mobility/incoming-students",
-  "LSE": "https://www.lse.ac.uk/study-at-lse/General-Course/Incoming-exchange-students",
-  "Imperial College": "https://www.imperial.ac.uk/study/study-abroad-and-exchanges/incoming-exchange-students/",
-  "Queen Mary": "https://www.qmul.ac.uk/international/global-opportunities/incoming-exchange-students/",
+  "King's College London": "https://www.kcl.ac.uk/abroad/study-in-london",
+  "LSE": "https://www.lse.ac.uk/study-at-lse/study-abroad/go-lse/inbound-ug/how-to-apply",
 
   // ── Ámsterdam ────────────────────────────────────────────────────────────
   "University of Amsterdam (UvA)": "https://www.uva.nl/en/education/exchange/exchange.html",
@@ -184,8 +182,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
 
   // ── Ginebra ──────────────────────────────────────────────────────────────
   "Université de Genève (UNIGE)": "https://www.unige.ch/dase/en/echange/incoming/",
-  "Graduate Institute of International and Development Studies (IHEID)": "https://www.graduateinstitute.ch/exchange-students",
-  "HEG Genève": "https://www.hesge.ch/heg/en/international/incoming-students",
+  "HEG Genève": "https://heg.hesge.ch/en/international-relations/incoming-mobility",
 
   // ── Florencia ────────────────────────────────────────────────────────────
   "Università degli Studi di Firenze": "https://www.unifi.it/en/study-us/university-life/erasmus-and-more/international-mobility/incoming-erasmus-students",
@@ -315,7 +312,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "University of Malta": "https://www.um.edu.mt/studentlife/internationalopportunities/erasmus/incoming/",
 
   // ── Zúrich ───────────────────────────────────────────────────────────────
-  "ETH Zürich": "https://ethz.ch/en/studies/international.html",
+  "ETH Zürich": "https://ethz.ch/en/studies/non-degree-courses/exchange.html",
   "Universität Zürich (UZH)": "https://www.internationals.uzh.ch/en.html",
 
   // ── Brno ─────────────────────────────────────────────────────────────────
@@ -378,8 +375,8 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "Manchester Metropolitan University": "https://www.mmu.ac.uk/study/international/exchange-to-manchester-met",
 
   // ── Glasgow ──────────────────────────────────────────────────────────────
-  "University of Glasgow": "https://www.gla.ac.uk/study/visiting/studyabroadexchange/",
-  "University of Strathclyde": "https://www.strath.ac.uk/business/undergraduate/international/comingtostrathclyde/internationalexchange/",
+  "University of Glasgow": "https://www.gla.ac.uk/study/visiting/studyabroadexchange/internationalexchange/",
+  "University of Strathclyde": "https://www.strath.ac.uk/studywithus/studyabroad/comingtostrathclyde/incomingexchangepartnerserasmus/",
 
   // ── Bristol ──────────────────────────────────────────────────────────────
   "University of Bristol": "https://www.bristol.ac.uk/centre-for-study-abroad/inbound/study-abroad-programmes-at-bristol/",
@@ -393,7 +390,8 @@ export const UNIVERSITY_ERASMUS_LINKS = {
 
   // ── Estambul ─────────────────────────────────────────────────────────────
   "Boğaziçi University": "https://intl.bogazici.edu.tr/?q=incoming-students",
-  "Istanbul University": "https://erasmus.istanbul.edu.tr/en",
+  "İstanbul Ticaret Üniversitesi": "https://erasmus.ticaret.edu.tr/en/",
+  "Doğuş Üniversitesi": "https://www.dogus.edu.tr/en/international/erasmus-exchange-program/erasmus-student-mobility/learning-mobility/incoming-student-mobility",
   "Istanbul Technical University": "https://erasmus.itu.edu.tr/en",
 
   // ── Pisa ─────────────────────────────────────────────────────────────────
