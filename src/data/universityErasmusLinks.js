@@ -487,8 +487,8 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   // ── Nueva York ───────────────────────────────────────────────────────────
   "Columbia University": "https://global.undergrad.columbia.edu/content/incoming-exchange",
   "New York University (NYU)": "https://www.nyu.edu/academics/studying-abroad/exchange/internationalexchange.html",
-  "The New School": "https://www.newschool.edu/study-abroad/exchange-students/",
-  "Fordham University": "https://www.fordham.edu/study-abroad/programs/worldwide-semester-programs/exchange-programs/incoming-exchange-students/",
+  "The New School": "https://apply.newschool.edu/portal/exchange",
+  "Mercy University": "https://mercy.edu/student-support/international-student-services/short-term-non-degree-exchange-students",
 
   // ── Boston ───────────────────────────────────────────────────────────────
   "Boston University": "https://www.bu.edu/abroad/for-exchange-students-coming-to-bu/",
@@ -497,7 +497,8 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "Harvard University (Cambridge)": "https://www.hio.harvard.edu/",
 
   // ── Chicago ──────────────────────────────────────────────────────────────
-  "University of Chicago": "https://internationalaffairs.uchicago.edu/",
+  "University of Chicago": "https://college.uchicago.edu/international-partnerships",
+  "Loyola University Chicago": "https://www.luc.edu/globalengagement/exchangeresourcecenter/applytoloyola/",
   "Northwestern University": "https://www.northwestern.edu/abroad/visiting-students/",
   "DePaul University": "https://www.depaul.edu/admission/international-admission/visiting-international-students",
   "University of Illinois Chicago (UIC)": "https://ois.uic.edu/programs/uic-exchange/",
@@ -508,8 +509,8 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "Loyola Marymount University": "https://studentaffairs.lmu.edu/community/officeforinternationalstudentsandscholars/internationalstudents/exchangestudents/",
 
   // ── San Francisco ────────────────────────────────────────────────────────
-  "University of San Francisco (USF)": "https://myusf.usfca.edu/node/3192951",
-  "San Francisco State University": "https://international.sfsu.edu/prospective-exchange",
+  "University of San Francisco (USF)": "https://usfca-cge.terradotta.com/index.cfm?FuseAction=Programs.ViewProgram&Program_ID=10114",
+  "San Francisco State University": "https://www.sfsu.edu/departments/international-education/j-1-exchange-visitors",
   "University of California, Berkeley": "https://studyabroad.berkeley.edu/visiting-exchange-student",
 
   // ── Lima ─────────────────────────────────────────────────────────────────
@@ -536,6 +537,9 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   // ── Miami ────────────────────────────────────────────────────────────────
   "University of Miami": "https://studyabroad.miami.edu/students/incoming-exchange-students/index.html",
   "Florida International University (FIU)": "https://studyabroad.fiu.edu/incoming-exchange-students/",
+  "Loyola University New Orleans": "https://cie.loyno.edu/exchange-students",
+  "LSU New Orleans (antes UNO)": "https://www.lsuneworleans.edu/studyabroad/isep/incoming-students",
+  "Tulane University": "https://cge.tulane.edu/our-students/exchange-students-0",
 
   // ── Toronto ──────────────────────────────────────────────────────────────
   "University of Toronto": "https://learningabroad.utoronto.ca/inbound-visiting/",
