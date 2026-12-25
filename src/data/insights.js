@@ -9519,7 +9519,7 @@ export const CITY_INSIGHTS = {
     scores: [
       {
         id: "coste", label: "Coste de vida", icon: "💰", score: 3.5,
-        summary: "La universidad calcula entre 2.050 y 2.150 CHF al mes, matrícula incluida.",
+        summary: "La universidad calcula entre 1.910 y 2.010 CHF al mes, sin contar la matrícula.",
         color: "#B45309",
         subcategories: [
           { label: "Alojamiento", score: 3.0, desc: "Unos 600 CHF al mes con suministros, según la Universität Basel." },
@@ -11713,7 +11713,7 @@ export const CITY_INSIGHTS = {
           { label: "Alojamiento", score: 5.8, desc: "Unos 2.600 reales (430 €) por una habitación en piso compartido, según la FGV." },
           { label: "Comida y supermercados", score: 7.0, desc: "Entre 800 y 2.000 reales al mes, según la universidad que lo calcule. Los restaurantes de comida al peso son la opción barata." },
           { label: "Transporte", score: 7.0, desc: "Unos 260 reales (43 €) al mes, según la FGV." },
-          { label: "Ocio y gastos diarios", score: 6.8, desc: "Mucha oferta gratis. El MASP es gratis los martes y los viernes desde las 18 h, con reserva." },
+          { label: "Ocio y gastos diarios", score: 6.8, desc: "Mucha oferta gratis. El MASP no cobra los martes ni los viernes desde las 18 h, con reserva." },
         ],
       },
       {
@@ -15212,7 +15212,7 @@ export const CITY_INSIGHTS = {
         subcategories: [
           { label: "Alojamiento", score: 3.0, desc: "Alojamiento y comida: 17.220 USD por curso, según la University of Michigan." },
           { label: "Comida y supermercados", score: 4.5, desc: "La cifra de la universidad incluye el plan de comidas ilimitado." },
-          { label: "Transporte", score: 8.0, desc: "Autobuses del campus gratis; los de la ciudad, 1,50 USD el viaje." },
+          { label: "Transporte", score: 8.0, desc: "Los autobuses del campus y los de la ciudad (TheRide) son gratis con el carné amarillo de la universidad." },
           { label: "Ocio y gastos diarios", score: 5.0, desc: "La universidad calcula 2.458 USD por curso para gastos personales." },
         ],
       },
@@ -15303,7 +15303,7 @@ export const CITY_INSIGHTS = {
         color: "#22C55E",
         subcategories: [
           { label: "Seguridad general", score: 8.0, desc: "Cuidado con las bicis y con los portátiles en las cafeterías." },
-          { label: "Seguridad nocturna", score: 7.8, desc: "La universidad ofrece transporte nocturno gratuito, SafeRide. El de la ciudad, FlexRide, es de pago." },
+          { label: "Seguridad nocturna", score: 7.8, desc: "SafeRide, gratis de 20:00 a 2:00 en otoño e invierno, te lleva a casa desde el campus si vives a menos de una milla." },
           { label: "Ambiente de la ciudad", score: 8.5, desc: "Mucha calma fuera de los días de partido." },
         ],
       },

@@ -25,7 +25,7 @@ Reglas: commit y push al cerrar cada bloque y cada grupo de ciudades. Por bloque
 | 4 | `tarea/loyola-febrero` | ✅ Hecho | https://tmate-git-tarea-loyola-febrero-miguelsuarez-tmate.vercel.app |
 | 5 | `tarea/verificacion-loyola` | ✅ Hecho | https://tmate-git-tarea-verificacion-loyola-miguelsuarez-tmate.vercel.app |
 | 6 | `tarea/accesibilidad` | ✅ Hecho | https://tmate-git-tarea-accesibilidad-miguelsuarez-tmate.vercel.app |
-| 7 | `tarea/verificacion-resto` | Pendiente | — |
+| 7 | `tarea/verificacion-resto` | ✅ Hecho | https://tmate-git-tarea-verificacion-resto-miguelsuarez-tmate.vercel.app |
 
 ## Bloque 1 · `tarea/erasmus-2027`
 
@@ -211,3 +211,32 @@ Si faltan menos de 10 convenios, el primer comando no marca nada: puede ser solo
 **Dudas para Miguel**
 
 - Ninguna que bloquee. Si usas la barra de comentarios de Vercel en los previews, dímelo y vuelve.
+
+## Bloque 7 · `tarea/verificacion-resto`
+
+**Hecho**
+
+- Las 28 fichas que quedaban sin fecha, con el mismo método que en el bloque 5. Con esto, todas las ciudades de la tabla de `VERIFICACION.md` están fechadas.
+- Fuera superlativos, precios sueltos y listas de barrios «seguros». Lo que era falso: la residencia de la USP no es para intercambio, la PUCMM y el INTEC no tienen alojamiento, y la ficha de Asunción presentaba el Ykua Bolaños, el incendio de un supermercado, como cita cultural.
+- Universidades: sale el INCAE de San José, que está en Alajuela, y entran la ULACIT y UMass Boston. Fuera también Harvard, Concordia, Champlain y Limoilou.
+- Fotos nuevas en Mánchester, Cartagena y Seattle.
+
+**Qué probar**
+
+- `/city/edimburgo`, `/city/boston`, `/city/quebec`, `/city/sao-paulo` y `/city/santo-domingo`: coste, consejos y «Datos revisados el…».
+- `/city/manchester`, `/city/cartagena-de-indias` y `/city/seattle`: las fotos nuevas.
+
+**Decisiones**
+
+- Monterrey, Cusco, Medellín, Cartagena, Florianópolis y Asunción se quedan como «Estimación MAbroad»: sus universidades no publican un presupuesto completo.
+- San José usa la cifra de la Universidad Latina; la ULACIT calcula el doble, y la ficha enseña las dos.
+- Seguridad: nota más baja donde Exteriores avisa (São Paulo, 4,4; Medellín, 5,2; Cartagena, 5,5; San José, 5,6; Santo Domingo, 6; Asunción, 6,5).
+
+**Revisor**: una ronda, repartida en dos mitades de 14 ciudades. Nada grave. Corregidos o confirmados con fuente once detalles menores o medios: entre otros, el coste de Basilea contaba una matrícula que el intercambio no paga, el seguro de Austin iba sin la repatriación y la gestión, y «segundo semestre de 2027» en Boston podía leerse mal. Las fuentes las miró por muestreo, no dato a dato.
+
+**Dudas para Miguel**
+
+- **Asunción:** la estimación de 350–550 € no se ha podido contrastar con nada oficial.
+- **Tarifas que cambian pronto:** autobús de Malta (enero), Medellín, Cartagena y São Paulo (suelen cambiar en enero) y metro de Washington (se vota en abril).
+- **Quebec:** falta confirmar cómo queda el permiso de estudios de la provincia (CAQ) en 2027.
+- **Enlaces que ningún programa puede abrir** (Universidad de Chipre, GW y American University): hay que abrirlos a mano.

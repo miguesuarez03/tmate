@@ -778,7 +778,7 @@ export const CITIES = [
       { name: "Marchmont", vibe: "Estudiantil & tranquilo", price: "€€" },
       { name: "Leith", vibe: "Portuario & alternativo", price: "€€" },
     ],
-    tips: ["Un semestre (hasta 6 meses): basta la ETA con pasaporte español (20 £), sin poder trabajar ni hacer prácticas. Un curso entero pide visado de estudiante (558 £) y la tasa sanitaria (776 £ al año)", "La Universidad de Edimburgo solo garantiza residencia a quien va el curso completo y la pide antes del 31 de julio", "Heriot-Watt cierra las solicitudes el 15 de junio (primer semestre) y el 15 de octubre (segundo)", "Ridacard de estudiante para los autobuses de Lothian: 68 £ cada cuatro semanas (tarifa de 2026)", "El autobús gratis para menores de 22 años es para quien vive en Escocia al menos seis meses al año: con un semestre no cuentes con él"],
+    tips: ["Un semestre (hasta 6 meses): basta la ETA con pasaporte español (20 £), sin poder trabajar ni hacer prácticas. Un curso entero pide visado de estudiante (558 £) y la tasa sanitaria (776 £ al año)", "La Universidad de Edimburgo solo garantiza residencia a quien va el curso completo y la pide antes del 31 de julio", "Heriot-Watt cierra la solicitud de intercambio el 15 de junio (primer semestre) y el 15 de octubre (segundo). Si vas un semestre, no te garantiza residencia", "Ridacard de estudiante para los autobuses de Lothian: 68 £ cada cuatro semanas (tarifa de 2026)", "El autobús gratis para menores de 22 años es para quien vive en Escocia al menos seis meses al año: con un semestre no cuentes con él"],
     experiences: ["internship"],
   },
   {
@@ -2525,8 +2525,8 @@ export const CITIES = [
     region: "Europa del Oeste",
     tag: "Frontera de Tres Países",
     phrase: "Tres países en el mismo día, sin salir del tranvía",
-    costDetail: "2.220–2.320€/mes",
-    costSource: "Universität Basel (2026)",
+    costDetail: "2.070–2.170€/mes",
+    costSource: "Universität Basel (2026), sin la matrícula",
     vibe: "Trifronteriza & Farmacéutica",
     erasmus: 75,
     weather: "Templado continental",
@@ -2541,7 +2541,7 @@ export const CITIES = [
       { name: "Gundeldingen", vibe: "Residencial & asequible", price: "€€" },
       { name: "St. Johann", vibe: "Tranquilo & cercano al campus", price: "€€€" },
     ],
-    tips: ["La Universität Basel calcula entre 2.050 y 2.150 CHF al mes, con 600 de alojamiento y 140 de matrícula (unos 2.220–2.320 € al cambio del BCE del 24-12-2026)", "U-Abo, el abono mensual de menores de 25 años: 58 CHF si estás empadronado en la zona y 83 si no. Vale también en parte de Alemania y Francia", "Si te quedas más de 3 meses necesitas permiso de residencia: 65 CHF, e inscripción en los 14 primeros días", "Con la tarjeta sanitaria europea puedes pedir la exención del seguro médico suizo", "WoVe alquila habitaciones a estudiantes: pide dos meses de fianza y un mínimo de tres meses en las amuebladas"],
+    tips: ["La Universität Basel calcula entre 1.910 y 2.010 CHF al mes, con 600 de alojamiento (unos 2.070–2.170 € al cambio del BCE del 24-12-2026). Los estudiantes de intercambio no suelen pagar allí la matrícula, que son otros 140", "U-Abo, el abono mensual de menores de 25 años: 58 CHF si estás empadronado en la zona y 83 si no. Vale también en parte de Alemania y Francia", "Si te quedas más de 3 meses necesitas permiso de residencia: 65 CHF, e inscripción en los 14 primeros días", "Con la tarjeta sanitaria europea puedes pedir la exención del seguro médico suizo", "WoVe alquila habitaciones a estudiantes: pide dos meses de fianza y un mínimo de tres meses en las amuebladas"],
     experiences: ["internship"],
   },
   {
@@ -3368,7 +3368,7 @@ export const CITIES = [
       { name: "Fenway-Kenmore", vibe: "Universitario & animado", price: "€€" },
       { name: "Back Bay", vibe: "Elegante & histórico", price: "€€€" },
     ],
-    tips: ["Necesitas visado J-1, con el formulario DS-2019 que emite la universidad: 220 USD de tasa SEVIS y 185 USD de tasa de visado", "Ni Boston University, ni Northeastern, ni Boston College garantizan residencia a los estudiantes de intercambio: ten un plan B", "Metro y autobús: 90 USD el abono mensual. El de semestre cuesta 320 USD (cuatro meses) y se pide antes de llegar, a través de la universidad", "El seguro médico de la universidad suele ser obligatorio. En Boston College son 2.640 USD para el segundo semestre de 2027", "Lleva abrigo y botas: en invierno nieva"],
+    tips: ["Necesitas visado J-1, con el formulario DS-2019 que emite la universidad: 220 USD de tasa SEVIS y 185 USD de tasa de visado", "Ni Boston University, ni Northeastern, ni Boston College garantizan residencia a los estudiantes de intercambio: ten un plan B", "Metro y autobús: 90 USD el abono mensual. El de semestre cuesta 320 USD (cuatro meses) y se pide antes de llegar, a través de la universidad", "El seguro médico de la universidad suele ser obligatorio. En Boston College son 2.640 USD para el semestre de primavera de 2027, el que empieza en enero", "Lleva abrigo y botas: en invierno nieva"],
     experiences: ["internship", "volunteering"],
   },
   {
@@ -3803,7 +3803,7 @@ export const CITIES = [
       { name: "Hyde Park", vibe: "Tranquilo & residencial", price: "€€" },
       { name: "South Congress (SoCo)", vibe: "Trendy & boutiques", price: "€€€" },
     ],
-    tips: ["Necesitas visado J-1, con el formulario DS-2019 que emite la universidad: 220 USD de tasa SEVIS y 185 USD de tasa de visado", "UT Austin obliga a contratar su seguro médico: 1.204 USD en otoño y 1.505 en primavera (2026-27), y no acepta uno de fuera", "Con el carné de UT viajas gratis en los autobuses de CapMetro. Sin él, el tope mensual sube a 49,50 USD el 10 de enero de 2027", "En UT, casi todos los estudiantes de intercambio viven fuera del campus. En St. Edward's es obligatorio vivir dentro", "Los murciélagos salen del puente de Congress Avenue al anochecer, de primavera a otoño"],
+    tips: ["Necesitas visado J-1, con el formulario DS-2019 que emite la universidad: 220 USD de tasa SEVIS y 185 USD de tasa de visado", "UT Austin obliga a contratar su seguro médico: 1.298 USD en otoño y 1.622 en primavera (2026-27), con repatriación y gestión. No acepta uno de fuera", "Con el carné de UT viajas gratis en los autobuses de CapMetro. Sin él, el tope mensual sube a 49,50 USD el 10 de enero de 2027", "En UT, casi todos los estudiantes de intercambio viven fuera del campus. En St. Edward's es obligatorio vivir dentro", "Los murciélagos salen del puente de Congress Avenue al anochecer, de primavera a otoño"],
     experiences: ["internship", "work-travel"],
   },
   {
@@ -3832,7 +3832,7 @@ export const CITIES = [
       { name: "Capitol Hill", vibe: "Nocturno & diverso", price: "€€€" },
       { name: "Fremont / Ballard", vibe: "Artístico & tranquilo", price: "€€" },
     ],
-    tips: ["Necesitas visado J-1, con el formulario DS-2019 que emite la universidad: 220 USD de tasa SEVIS y 185 USD de tasa de visado", "En la University of Washington, el abono de transporte (U-PASS) es obligatorio y cuesta 81 USD por trimestre. Cubre autobús y tren ligero, no los ferris", "La universidad exige seguro médico: el suyo cuesta 537 USD por trimestre (2026-27), y puedes pedir la exención si llevas uno equivalente", "La UW funciona por trimestres: el de otoño empieza a finales de septiembre. Mira si encaja con tu semestre", "Lleva un buen impermeable"],
+    tips: ["Necesitas visado J-1, con el formulario DS-2019 que emite la universidad: 220 USD de tasa SEVIS y 185 USD de tasa de visado", "En la University of Washington, el abono de transporte (U-PASS) es obligatorio y cuesta 81 USD por trimestre. Cubre autobús y tren ligero, pero no los ferris del estado (Washington State Ferries)", "La universidad exige seguro médico: el suyo cuesta 537 USD por trimestre (2026-27), y puedes pedir la exención si llevas uno equivalente", "La UW funciona por trimestres: el de otoño empieza a finales de septiembre. Mira si encaja con tu semestre", "Lleva un buen impermeable"],
     experiences: ["internship", "volunteering"],
   },
   {
@@ -3913,7 +3913,7 @@ export const CITIES = [
     heroImg: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/UniversityofMIchiganDiag.JPG/1920px-UniversityofMIchiganDiag.JPG",
     description: "Ann Arbor gira alrededor de la University of Michigan. Los sábados de otoño, más de 100.000 personas llenan el Michigan Stadium, 'The Big House', para ver fútbol americano. El resto de la semana es una ciudad tranquila, con el río Huron, un gran arboreto y librerías junto al campus. El invierno es largo y con nieve.",
     highlights: ["University of Michigan, una gran universidad pública", "Michigan Stadium, 'The Big House', con más de 107.000 asientos", "Nichols Arboretum y el río Huron, junto al campus", "Ann Arbor Art Fair, la feria de arte de julio"],
-    universities: ["University of Michigan", "Washtenaw Community College"],
+    universities: ["University of Michigan"],
     neighborhoods: [
       { name: "South University", vibe: "Estudiantil & bares de campus", price: "€€" },
       { name: "Kerrytown", vibe: "Histórico & mercado de productores", price: "€€€" },
