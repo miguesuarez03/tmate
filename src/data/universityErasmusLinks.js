@@ -543,6 +543,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
 
   // ── Toronto ──────────────────────────────────────────────────────────────
   "University of Toronto": "https://learningabroad.utoronto.ca/inbound-visiting/",
+  "Centennial College": "https://ge.centennialcollege.ca/index.cfm?FuseAction=Abroad.ViewLink&Link_ID=FECCA595-F673-84E3-BC1F68113EB56716&Parent_ID=0",
   "Toronto Metropolitan University (TMU)": "https://www.torontomu.ca/global-learning/incoming-students/inbound-exchange/",
   "York University": "https://www.yorku.ca/international/global-learning/incoming-academic-exchange/",
 
@@ -555,7 +556,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "McGill University": "https://www.mcgill.ca/mcgillabroad/come-mcgill/request-exchange",
   "Université de Montréal": "https://international.umontreal.ca/english/international-students/student-exchange-program/",
   "Concordia University": "https://www.concordia.ca/international/students-from-abroad/inbound-exchange.html",
-  "UQAM": "https://uqam.ca/en/information/international/",
+  "UQAM": "https://sri.uqam.ca/services-offerts/accompagnement-des-etudiants-internationaux-pour-un-programme-d-echange-avec-l-uqam/",
 
   // ── Ciudad de México ─────────────────────────────────────────────────────
   "UNAM (Universidad Nacional Autónoma de México)": "https://www.unaminternacional.unam.mx/en/movilidad/entrante",

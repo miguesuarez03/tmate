@@ -23,7 +23,7 @@ Reglas: commit y push al cerrar cada bloque y cada grupo de ciudades. Por bloque
 | 2 | `tarea/sicue-base` | ✅ Hecho | https://tmate-git-tarea-sicue-base-miguelsuarez-tmate.vercel.app |
 | 3 | `tarea/sicue-resto` | ✅ Hecho | https://tmate-git-tarea-sicue-resto-miguelsuarez-tmate.vercel.app |
 | 4 | `tarea/loyola-febrero` | ✅ Hecho | https://tmate-git-tarea-loyola-febrero-miguelsuarez-tmate.vercel.app |
-| 5 | `tarea/verificacion-loyola` | 🔄 En curso (11 de 27 ciudades) | https://tmate-git-tarea-verificacion-loyola-miguelsuarez-tmate.vercel.app |
+| 5 | `tarea/verificacion-loyola` | 🔄 En curso (13 de 27 ciudades) | https://tmate-git-tarea-verificacion-loyola-miguelsuarez-tmate.vercel.app |
 | 6 | `tarea/accesibilidad` | Pendiente | — |
 | 7 | `tarea/verificacion-resto` | Pendiente | — |
 

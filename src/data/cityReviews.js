@@ -52,5 +52,5 @@ export const CITY_REVIEWS = {
   // Destinos SICUE, resto (24-12-2026)
   ...T("2026-12-24", "san-sebastian burgos caceres ubeda zamora girona bejar"),
   // Destinos de Loyola sin revisar (tarea/verificacion-loyola)
-  ...T("2026-12-25", "londres glasgow ginebra zurich estambul nueva-york chicago los-angeles san-francisco miami nueva-orleans"),
+  ...T("2026-12-25", "londres glasgow ginebra zurich estambul nueva-york chicago los-angeles san-francisco miami nueva-orleans toronto montreal"),
 };
