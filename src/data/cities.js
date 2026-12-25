@@ -3587,7 +3587,7 @@ export const CITIES = [
       { name: "La Mariscal", vibe: "Turístico & nocturno", price: "€€" },
       { name: "Cumbayá", vibe: "Moderno & residencial", price: "€€€" },
     ],
-    tips: ["Según la Universidad Loyola, entre 700 y 900 USD al mes. La PUCE da entre 700 y 800", "Como turista puedes estar 90 días, y un semestre dura más: pide el visado de estudiante (50 USD de solicitud y 80 de concesión)", "La PUCE exige un seguro de salud y vida de 70.000 USD con repatriación, y un certificado de buena salud", "Consulta las recomendaciones de Exteriores antes de moverte por el país: pide no viajar a las provincias de la costa", "La altitud se nota los primeros días: descansa, bebe agua y usa protector solar"],
+    tips: ["Según la Universidad Loyola, entre 700 y 900 USD al mes. La PUCE calcula unos 700", "Como turista puedes estar 90 días, y un semestre dura más: pide el visado de estudiante (50 USD de solicitud y 80 de concesión)", "La PUCE exige un seguro de salud y vida de 70.000 USD con repatriación, y un certificado de buena salud", "Consulta las recomendaciones de Exteriores antes de moverte por el país: pide no viajar a las provincias de la costa", "La altitud se nota los primeros días: descansa, bebe agua y usa protector solar"],
     experiences: ["volunteering", "internship"],
   },
   {
@@ -4128,7 +4128,7 @@ export const CITIES = [
       { name: "San Benito (Zona Rosa)", vibe: "Negocios, ocio y vida nocturna", price: "€€€" },
       { name: "Antiguo Cuscatlán", vibe: "Universitario, cerca de la UCA, tranquilo", price: "€€" },
     ],
-    tips: ["Según la Universidad Loyola, de 600 a 700 USD al mes con alojamiento incluido", "El campus de la UCA está en Antiguo Cuscatlán, no en San Salvador: busca casa por esa zona", "Para estudiar necesitas la residencia temporal de estudiante, aunque sea un semestre. Pide los pasos a la UCA antes de viajar", "La UCA exige seguro médico y de emergencias, y un certificado de salud física y mental", "El régimen de excepción limita las garantías si te detienen, según Exteriores. Lleva siempre tu documentación y consulta sus recomendaciones"],
+    tips: ["Según la Universidad Loyola, de 600 a 700 USD al mes con alojamiento incluido", "El campus de la UCA está en Antiguo Cuscatlán, no en San Salvador: busca casa por esa zona", "Para estudiar necesitas un permiso de Migración: pregunta a la UCA cuál te toca y cómo se pide antes de viajar", "La UCA exige seguro médico y de emergencias, y un certificado de salud física y mental", "El régimen de excepción limita las garantías si te detienen, según Exteriores. Lleva siempre tu documentación y consulta sus recomendaciones"],
     experiences: ["internship", "volunteering", "work-travel"],
   },
   {

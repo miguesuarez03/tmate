@@ -23,8 +23,8 @@ Reglas: commit y push al cerrar cada bloque y cada grupo de ciudades. Por bloque
 | 2 | `tarea/sicue-base` | ✅ Hecho | https://tmate-git-tarea-sicue-base-miguelsuarez-tmate.vercel.app |
 | 3 | `tarea/sicue-resto` | ✅ Hecho | https://tmate-git-tarea-sicue-resto-miguelsuarez-tmate.vercel.app |
 | 4 | `tarea/loyola-febrero` | ✅ Hecho | https://tmate-git-tarea-loyola-febrero-miguelsuarez-tmate.vercel.app |
-| 5 | `tarea/verificacion-loyola` | 🔄 En curso (27 de 27 ciudades; falta la segunda ronda del revisor) | https://tmate-git-tarea-verificacion-loyola-miguelsuarez-tmate.vercel.app |
-| 6 | `tarea/accesibilidad` | Pendiente | — |
+| 5 | `tarea/verificacion-loyola` | ✅ Hecho | https://tmate-git-tarea-verificacion-loyola-miguelsuarez-tmate.vercel.app |
+| 6 | `tarea/accesibilidad` | 🔄 En curso | — |
 | 7 | `tarea/verificacion-resto` | Pendiente | — |
 
 ## Bloque 1 · `tarea/erasmus-2027`
@@ -173,7 +173,7 @@ Si faltan menos de 10 convenios, el primer comando no marca nada: puede ser solo
 - Seguridad: nota más baja donde Exteriores avisa (Quito y Guatemala, 4,5; Río, 4,3; Bogotá y Guadalajara, 5; Lima, 5,2; Ciudad de México, 5,3; San Salvador, 5,8; Santiago, 6,3; Montevideo, 6,8).
 - Los enlaces caídos del portal se corrigen al enseñarlos, no en los datos, porque estos se vuelven a sacar enteros.
 
-**Revisor**: una ronda con dos hallazgos graves, corregidos (el abono de Glasgow no es de estudiante y la residencia de Chicago llega a 14.950 USD).
+**Revisor**: dos rondas. En la primera, dos hallazgos graves (el abono de Glasgow no es de estudiante y la residencia de Chicago llega a 14.950 USD); en la segunda, uno (la PUCE de Quito calcula 700 USD, no «entre 700 y 800»). Corregidos.
 
 **Dudas para Miguel**
 
