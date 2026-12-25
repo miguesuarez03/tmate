@@ -959,19 +959,6 @@ a { text-decoration: none; color: inherit; }
   .city-card__content--two-tags .city-card__phrase { -webkit-line-clamp: 1; line-clamp: 1; }
 }
 
-/* ─── EXPERIENCE CARDS ───────────────────────────────────────────────────── */
-.exp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.exp-card {
-  border-radius: var(--radius-xl); padding: 28px 24px;
-  background: var(--color-surface); border: 1.5px solid var(--color-border);
-  transition: all 0.3s var(--ease-spring);
-}
-.exp-card:hover { transform: translateY(-4px); }
-.exp-card__icon { font-size: 36px; display: block; margin-bottom: 14px; }
-.exp-card__title { font-family: var(--font-display); font-size: 19px; font-weight: 700; color: var(--color-dark); margin-bottom: 5px; }
-.exp-card__subtitle { font-size: 13px; color: var(--color-slate-light); line-height: 1.5; margin-bottom: 16px; }
-.exp-card__badge { display: inline-flex; align-items: center; border-radius: var(--radius-full); padding: 4px 12px; font-size: 11px; font-weight: 700; }
-
 /* ─── BUTTONS ────────────────────────────────────────────────────────────── */
 .btn-primary {
   background: var(--gradient-brand); border: none; border-radius: var(--radius-md);
@@ -1073,18 +1060,9 @@ a.btn-primary, a.btn-ghost { display: inline-block; line-height: normal; text-al
   .navbar--city .navbar__logo-text { display: none; }
 }
 
-/* ─── CONTENT SECTIONS ───────────────────────────────────────────────────── */
-.sidebar { display: flex; flex-direction: column; gap: 14px; }
-
-.exp-badges { display: flex; gap: 10px; flex-wrap: wrap; }
-.exp-badge { display: flex; align-items: center; gap: 8px; border-radius: 12px; padding: 10px 16px; border: 1.5px solid; }
-.exp-badge__icon { font-size: 18px; }
-.exp-badge__label { font-size: 13px; font-weight: 700; }
-
 /* ─── RESPONSIVE ─────────────────────────────────────────────────────────── */
 @media (max-width: 1100px) {
   .cities-grid { grid-template-columns: repeat(3, 1fr); }
-  .exp-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* El navbar horizontal de escritorio (.navbar__links) solo aparece desde
@@ -1160,8 +1138,6 @@ a.btn-primary, a.btn-ghost { display: inline-block; line-height: normal; text-al
   .cities-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .city-card { aspect-ratio: 3/4; }
 
-  .exp-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .exp-card { padding: 20px 16px; }
   .section { padding: 48px var(--section-px); }
   .section__header { flex-direction: column; align-items: flex-start; }
   .cta__buttons { flex-direction: column; align-items: center; }
@@ -1169,13 +1145,10 @@ a.btn-primary, a.btn-ghost { display: inline-block; line-height: normal; text-al
   .footer { flex-direction: column; text-align: center; }
   /* Cities grid tablet */
   .cities-grid { grid-template-columns: repeat(2, 1fr); }
-  /* Exp grid */
-  .exp-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 480px) {
   .cities-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .exp-grid { grid-template-columns: 1fr; }
   .hero__trending { display: none; }
   .hero__quicklink { font-size: 10.5px; padding: 5px 9px; }
   .filters { gap: 6px; }

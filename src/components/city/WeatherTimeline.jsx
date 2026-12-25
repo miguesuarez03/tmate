@@ -57,7 +57,7 @@ export default function WeatherTimeline({ cityName, citySlug }) {
         <p className={styles.eyebrow}>Clima anual</p>
         <h2 className={styles.title}>Las cuatro estaciones en {cityName}</h2>
         {seasons.some(s => s.highlight) && (
-          <p className={styles.note}>«Recomendada» es la época que más nos gusta en MAbroad: una opinión, no un dato del clima.</p>
+          <p className={styles.note}>«Recomendada» y «mejor época» son la opinión de MAbroad, no un dato del clima.</p>
         )}
       </div>
       <div className={styles.grid}>

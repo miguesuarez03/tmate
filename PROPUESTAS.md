@@ -224,5 +224,6 @@ Software, Matemáticas y Farmacia). Nada de páginas casi iguales.
 
 ## Vistos en la tanda «accesibilidad» (25/12/2026)
 
-1. **Nota de la segunda ciudad en el comparador**: va en blanco sobre un degradado `#F59E0B` → `#EF4444`
-   (`COL_GRADIENTS` en `ComparePage.jsx`) y no llega a 4,5:1. Habría que elegir otro color para esa columna.
+1. **Notas de la ficha de ciudad**: `InsightDashboard.jsx` escribe cada nota en el color de su nivel
+   (`scoreColor`), y el verde `#22C55E` sobre blanco se queda en 2,3:1. Bastaría mezclarlo con `--text-ink`,
+   como en el comparador, o usar el círculo relleno con el número en blanco.
