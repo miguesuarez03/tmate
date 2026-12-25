@@ -53,4 +53,6 @@ export const CITY_REVIEWS = {
   ...T("2026-12-24", "san-sebastian burgos caceres ubeda zamora girona bejar"),
   // Destinos de Loyola sin revisar (tarea/verificacion-loyola)
   ...T("2026-12-25", "londres glasgow ginebra zurich estambul nueva-york chicago los-angeles san-francisco miami nueva-orleans toronto montreal ciudad-de-mexico guadalajara lima la-paz quito bogota ciudad-de-panama ciudad-de-guatemala san-salvador montevideo buenos-aires cordoba-argentina santiago-de-chile rio-de-janeiro"),
+  // Las demás fichas sin revisar (tarea/verificacion-resto)
+  ...T("2026-12-25", "nicosia la-valeta edimburgo lausana manchester bristol liverpool leeds basilea berna"),
 };

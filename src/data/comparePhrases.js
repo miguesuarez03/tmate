@@ -265,14 +265,14 @@ export const COMPARE_PHRASES = {
     seguridad: "Segura en general, con la precaución habitual de cualquier capital",
   },
   edimburgo: {
-    coste: "Cara, similar a Dublín, presupuesta 1.000–1.400€/mes",
-    alojamiento: "Mercado tenso, especialmente si tu estancia coincide con agosto",
-    vida_social: "El pub y el Fringe Festival definen la vida social de la ciudad",
+    coste: "Cara: unos 1.850 € al mes, según su universidad",
+    alojamiento: "Mercado difícil, y más si tu estancia toca agosto",
+    vida_social: "Pubs, sociedades de estudiantes y el Fringe en agosto",
     integracion: "Inglés nativo y escoceses cercanos, y de vuelta en Erasmus+ desde el curso 2027-28",
     movilidad: "Ciudad muy caminable, con bus y tranvía para completar el resto",
     estilo_vida: "Gótica y literaria, con las Highlands a un trayecto corto",
     empleo: "Fuerte en finanzas, ciencia de datos y el sector cultural",
-    seguridad: "Una de las capitales más seguras y tranquilas del Reino Unido",
+    seguridad: "Tranquila, con las precauciones normales de noche",
   },
   atenas: {
     coste: "Estimación de 500–800€/mes, coste moderado",

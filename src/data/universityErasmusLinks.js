@@ -143,7 +143,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
 
   // ── Edimburgo ────────────────────────────────────────────────────────────
   "University of Edinburgh": "https://edinburgh-global.ed.ac.uk/study-abroad/study-options/european-exchange",
-  "Heriot-Watt University": "https://www.hw.ac.uk/uk/students/studies/exchange/incoming-exchange-students.htm",
+  "Heriot-Watt University": "https://www.hw.ac.uk/students/manage-your-studies/exchange/incoming-exchange-students",
 
   // ── Atenas ───────────────────────────────────────────────────────────────
   "National and Kapodistrian University of Athens (NKUA)": "https://en.interel.uoa.gr/erasmus_student_mobility",
@@ -303,7 +303,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "Politechnika Gdańska": "https://pg.edu.pl/en/students/international-mobility/erasmus-incoming-students",
 
   // ── Nicosia ──────────────────────────────────────────────────────────────
-  "University of Cyprus": "https://www.ucy.ac.cy/ir/mobility/erasmus-international/studies-incoming/?lang=en",
+  "University of Cyprus": "https://www.ucy.ac.cy/ir/mobility/erasmus/studies-incoming-er/?lang=en",
   "University of Nicosia": "https://www.unic.ac.cy/erasmus/study-mobility-incoming-mobility/",
 
   // ── La Valeta ────────────────────────────────────────────────────────────
@@ -369,7 +369,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "Università per Stranieri di Perugia": "https://www.unistrapg.it/en/international-mobility/incoming-mobility",
 
   // ── Mánchester ───────────────────────────────────────────────────────────
-  "University of Manchester": "https://www.manchester.ac.uk/study/international/study-abroad-exchange/contact/",
+  "University of Manchester": "https://www.manchester.ac.uk/study/international/study-abroad-exchange/",
   "Manchester Metropolitan University": "https://www.mmu.ac.uk/study/international/exchange-to-manchester-met",
 
   // ── Glasgow ──────────────────────────────────────────────────────────────
@@ -381,10 +381,10 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "University of the West of England (UWE)": "https://www.uwe.ac.uk/study/international-study-exchange",
 
   // ── Basilea ──────────────────────────────────────────────────────────────
-  "Universität Basel": "https://www.unibas.ch/en/Studies/In-My-Studies/Mobility/Mobility-Global/In-Coming.html",
+  "Universität Basel": "https://www.unibas.ch/en/Studies/In-My-Studies/Mobility/Mobility-Europe/Swiss-European-Mobility-Program.html",
 
   // ── Berna ────────────────────────────────────────────────────────────────
-  "Universität Bern": "https://www.int.unibe.ch/",
+  "Universität Bern": "https://www.unibe.ch/studies/mobility/incoming/index_eng.html",
 
   // ── Estambul ─────────────────────────────────────────────────────────────
   "Boğaziçi University": "https://intl.bogazici.edu.tr/?q=incoming-students",
