@@ -470,7 +470,7 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   // ── Río de Janeiro ───────────────────────────────────────────────────────
   "Pontifícia Universidade Católica do Rio de Janeiro (PUC-Rio)": "https://www.puc-rio.br/ensinopesq/ccci/incoming/students.html",
   "Universidade Federal do Rio de Janeiro (UFRJ)": "https://internacional.ufrj.br/en/study-at-ufrj/incoming-mobility/",
-  "Universidade do Estado do Rio de Janeiro (UERJ)": "http://dci.uerj.br/ingles/index.php/exchange/international-students/undergraduate",
+  "Universidade do Estado do Rio de Janeiro (UERJ)": "https://www.dircint.uerj.br/mobilidade/alunos-estrangeiros/graduacao/regular",
 
   // ── Florianópolis ────────────────────────────────────────────────────────
   "Universidade Federal de Santa Catarina (UFSC)": "https://sinter.ufsc.br/tag/incoming/?lang=en",
@@ -519,6 +519,12 @@ export const UNIVERSITY_ERASMUS_LINKS = {
 
   // ── Ciudad de Panamá ─────────────────────────────────────────────────────
   "Universidad Tecnológica de Panamá (UTP)": "https://utp.ac.pa/movilidad-internacional-del-exterior-hacia-la-utp-estudiantes",
+  "Universidad Católica de Córdoba (UCC)": "https://www.ucc.edu.ar/intercambio",
+  "Universidad Nacional de Córdoba (UNC)": "https://estudiantes.internacionales.unc.edu.ar/",
+  "Pontificia Universidad Católica Argentina (UCA)": "https://uca.edu.ar/en/uca-internacional/study-at-uca",
+  "Universidad de San Andrés": "https://www.udesa.edu.ar/exchange",
+  "Universidad Nacional de las Artes (UNA)": "https://una.edu.ar/contenidos/estudiantes-internacionales-international-students_13841",
+  "Universidad del Salvador (USAL)": "https://www.usal.edu.ar/internacional/estudiantes-internacionales/",
   "Universidad Rafael Landívar (URL)": "https://principal.url.edu.gt/intercambios-para-extranjeros/",
 
   // ── San José ─────────────────────────────────────────────────────────────
@@ -526,8 +532,17 @@ export const UNIVERSITY_ERASMUS_LINKS = {
   "Universidad Veritas": "https://studyabroad.veritas.cr/",
 
   // ── Montevideo ───────────────────────────────────────────────────────────
-  "Universidad Católica del Uruguay (UCU)": "https://www.ucu.edu.uy/categoria/Incoming-579",
+  "Universidad Católica del Uruguay (UCU)": "https://www.ucu.edu.uy/categoria/Estudiantes-de-intercambio-687",
+  "Universidad de la República (UdelaR)": "https://udelar.edu.uy/internacionales/movilidad-por-convenio/",
   "Universidad ORT Uruguay": "https://www.ort.edu.uy/en/international-office/study-in-uruguay/student-exchange",
+  "Universidad Alberto Hurtado": "https://internacional.uahurtado.cl/in-exchange-program/",
+  "Universidad Adolfo Ibáñez": "https://www.uai.cl/internacional/soy-estudiante-internacional/te-interesa-la-uai",
+  "Pontificia Universidad Católica de Chile (UC)": "https://internacionalizacion.uc.cl/en/come-to-uc/exchange/",
+  "Universidad Mayor": "https://rrii.umayor.cl/estudiantes-extranjeros",
+  "Universidad Diego Portales": "https://internacional.udp.cl/en/movilidad-internacional/estudiantes-internacionales/intercambio-semestral/",
+  "Universidad Autónoma de Chile": "https://www.uautonoma.cl/internacional/soy-estudiante-extranjero/",
+  "Universidad Centroamericana \"José Simeón Cañas\" (UCA)": "https://www.uca.edu.sv/dric/estudiantes-internacionales",
+  "Universidad Dr. José Matías Delgado": "https://ujmd.edu.sv/Internacionalizacion/",
   "Universidad de Montevideo": "https://www.um.edu.uy/international",
 
   // ── Quito ────────────────────────────────────────────────────────────────
