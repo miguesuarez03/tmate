@@ -1574,9 +1574,13 @@ Las 27, miradas a ojo: todas son de su ciudad. Se cambiaron dos porque se veían
 - **Ciudad de México**: la panorámica desde la Torre Latinoamericana medía 24.115×2.306 y salía borrosa al recortarla. Ahora, el Palacio de Bellas Artes desde arriba (Jeses, CC BY-SA 2.5).
 - **Río de Janeiro**: la foto vertical del Cristo Redentor quedaba sin cabeza al recortarla. Ahora, la bahía de Botafogo con el Corcovado (Wilfredo Rodríguez, CC0).
 
+### Revisión del agente `revisor`
+
+Primera ronda, dos hallazgos graves, corregidos tras abrir la fuente: en **Glasgow**, el abono de diez semanas (132 £) es de adulto, no de estudiante ([SPT](https://www.spt.co.uk/tickets/subway-tickets/)); en **Chicago**, las habitaciones dobles llegan a 14.950 USD, no a 13.826 ([tarifas 2026-27](https://www.luc.edu/reslife/futureresidents/roomboardrates/2026-2027rates/)).
+
 ### Enlaces rotos (punto 12 de la auditoría)
 
 - Comprobados los enlaces de datos y textos con un programa, y con otro los que fallaban. Muchos de los que rechazaban al primero funcionan.
 - **Universidades:** cambiados por la página nueva Bolonia, Hamburgo (TUHH), Coímbra, Breslavia, Lausana, INSA Toulouse, San Francisco de Quito, Módena y Bamberg. Quitados, porque no hay página que los sustituya: Vesalius, ISAE-SUPAERO, SISSA (certificado caducado) y Cartagena (error del servidor).
 - **Textos del portal de Loyola:** los datos no se tocan, porque se vuelven a sacar enteros. Los 9 enlaces caídos y el mal formado se corrigen al pintarlos (`PORTAL_URLS` en `src/lib/universities.js`).
-- **Dudosos:** abiertos con otro lector, funcionan Portsmouth, Edimburgo, Manchester Met, SETU y Creighton. Siguen sin dejarse comprobar con un programa, y hay que **abrirlos a mano**: ACU, Florencia, Trento, Trieste, Bérgamo, Turín, Siena, Milán (Statale), Hertfordshire, Leicester, UCL, Montréal (UdeM), Oporto, Chipre, UMich-Flint, Tecnológica de Bolívar, Utica, Grenoble Alpes, Bari (Poliba), ITAM, Zúrich (UZH) e INSA Lyon (cerrada por vacaciones). Están en `src/data/universityErasmusLinks.js`.
+- **Dudosos:** abiertos con otro lector, funcionan Portsmouth, Edimburgo, Manchester Met, SETU y Creighton. Siguen sin dejarse comprobar con un programa, y hay que **abrirlos a mano**: ACU, Florencia, Trento, Trieste, Bérgamo, Turín, Siena, Milán (Statale), Hertfordshire, Leicester, UCL, Montréal (UdeM), Oporto, Chipre, UMich-Flint, Tecnológica de Bolívar, Utica, Grenoble Alpes, Bari (Poliba), ITAM, Zúrich (UZH), INSA Lyon (cerrada por vacaciones), y las páginas nuevas de Coímbra, San Francisco State, San Andrés (Buenos Aires), Udelar (Montevideo), Matías Delgado (San Salvador) y Externado (Bogotá). Están en `src/data/universityErasmusLinks.js`.

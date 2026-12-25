@@ -2475,7 +2475,7 @@ export const CITIES = [
       { name: "Finnieston", vibe: "De moda & gastronómico", price: "€€" },
       { name: "Southside", vibe: "Residencial & asequible", price: "€" },
     ],
-    tips: ["Un semestre (hasta 6 meses): basta la ETA con pasaporte español (20 £), sin poder trabajar ni hacer prácticas. Un curso entero pide visado de estudiante (558 £) y la tasa sanitaria (776 £ al año)", "Strathclyde tiene habitaciones para estudiantes de intercambio desde 146,16 £ por semana (2026-27): pídela dentro de plazo", "Idioma según la Universidad Loyola: B2 de inglés para Strathclyde; en ADE y Economía, Cambridge con 169 puntos y 162 en cada parte", "Subway: 1,80 £ con Smartcard o tarjeta; el abono de estudiante de diez semanas cuesta 132 £", "El autobús gratis para menores de 22 años es para quien vive en Escocia al menos seis meses al año: con un semestre no cuentes con él"],
+    tips: ["Un semestre (hasta 6 meses): basta la ETA con pasaporte español (20 £), sin poder trabajar ni hacer prácticas. Un curso entero pide visado de estudiante (558 £) y la tasa sanitaria (776 £ al año)", "Strathclyde tiene habitaciones para estudiantes de intercambio desde 146,16 £ por semana (2026-27): pídela dentro de plazo", "Idioma según la Universidad Loyola: B2 de inglés para Strathclyde; en ADE y Economía, Cambridge con 169 puntos y 162 en cada parte", "Subway: 1,80 £ con Smartcard o tarjeta; el abono de diez semanas cuesta 132 £ y se compra por internet", "El autobús gratis para menores de 22 años es para quien vive en Escocia al menos seis meses al año: con un semestre no cuentes con él"],
     experiences: ["internship"],
   },
   {

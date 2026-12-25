@@ -23,7 +23,7 @@ Reglas: commit y push al cerrar cada bloque y cada grupo de ciudades. Por bloque
 | 2 | `tarea/sicue-base` | ✅ Hecho | https://tmate-git-tarea-sicue-base-miguelsuarez-tmate.vercel.app |
 | 3 | `tarea/sicue-resto` | ✅ Hecho | https://tmate-git-tarea-sicue-resto-miguelsuarez-tmate.vercel.app |
 | 4 | `tarea/loyola-febrero` | ✅ Hecho | https://tmate-git-tarea-loyola-febrero-miguelsuarez-tmate.vercel.app |
-| 5 | `tarea/verificacion-loyola` | 🔄 En curso (27 de 27 ciudades; faltan fotos y revisor) | https://tmate-git-tarea-verificacion-loyola-miguelsuarez-tmate.vercel.app |
+| 5 | `tarea/verificacion-loyola` | 🔄 En curso (27 de 27 ciudades; falta la segunda ronda del revisor) | https://tmate-git-tarea-verificacion-loyola-miguelsuarez-tmate.vercel.app |
 | 6 | `tarea/accesibilidad` | Pendiente | — |
 | 7 | `tarea/verificacion-resto` | Pendiente | — |
 
@@ -150,3 +150,36 @@ Si faltan menos de 10 convenios, el primer comando no marca nada: puede ser solo
 - **Chía (Colombia):** destino nuevo sin ficha, apuntado en `PROPUESTAS.md`.
 
 **Revisor**: una ronda sin nada grave y cinco menores, corregidos: el aviso de febrero, Palacký salía en dos filas, las notas sobre Búfalo, la barra «Comparar» tapaba el final del pie y `--febrero` se fiaba con un solo convenio de menos.
+
+## Bloque 5 · `tarea/verificacion-loyola`
+
+**Hecho**
+
+- Las 27 ciudades revisadas con fuentes oficiales: coste, transporte, visado, alojamiento, seguridad, población y textos. Todas enseñan «Datos revisados el 25-12-2026» y las fuentes están en `VERIFICACION.md`.
+- Añadidas las universidades del convenio que no salían en la ficha. Fuera superlativos, precios sueltos y un falso testimonio (Londres).
+- Enlaces rotos: 9 universidades con página nueva, 4 quitadas porque no hay otra y 9 enlaces del portal de Loyola corregidos.
+- Fotos nuevas en Ciudad de México (salía borrosa) y Río (el Cristo salía sin cabeza).
+
+**Qué probar**
+
+- `/city/londres`, `/city/nueva-york`, `/city/quito` y `/city/ciudad-de-guatemala`: coste, consejos y «Datos revisados el…».
+- `/city/ciudad-de-mexico` y `/city/rio-de-janeiro`: las fotos nuevas.
+
+**Decisiones**
+
+- Coste: manda Loyola si da la cifra con moneda; si no, la universidad. Las cifras anuales o por semestre se reparten entre los meses de clase (4,5 por semestre).
+- Toronto usa el coste de Centennial College, porque el de Loyola es bastante más bajo; la ficha enseña los dos.
+- Panamá usa las cifras de la Embajada de España, y Santiago, el cambio del Banco Central de Chile (el BCE no publica el peso chileno).
+- Seguridad: nota más baja donde Exteriores avisa (Quito y Guatemala, 4,5; Río, 4,3; Bogotá y Guadalajara, 5; Lima, 5,2; Ciudad de México, 5,3; San Salvador, 5,8; Santiago, 6,3; Montevideo, 6,8).
+- Los enlaces caídos del portal se corrigen al enseñarlos, no en los datos, porque estos se vuelven a sacar enteros.
+
+**Revisor**: una ronda con dos hallazgos graves, corregidos (el abono de Glasgow no es de estudiante y la residencia de Chicago llega a 14.950 USD).
+
+**Dudas para Miguel**
+
+- **San Salvador (UCA):** Loyola pide B2 de inglés y la UCA da las clases en español. ¿Lo aclara la Oficina? Además, la UCA cierra las solicitudes del primer ciclo de 2027 el 15 de enero.
+- **Santiago (Diego Portales y Mayor):** piden B2 y Loyola dice B1. La ficha enseña lo de Loyola.
+- **Mercy (Nueva York):** Loyola dice «2000» sin moneda. No lo uso.
+- **Tarifas que cambian pronto:** Montreal (1 de enero), Bogotá (enero), Miami (1 de febrero) y Buenos Aires (cada mes).
+- **Tasa nueva del visado de EE. UU. (Visa Integrity Fee):** no he podido confirmar si ya se cobra. No sale en las fichas.
+- **28 enlaces que ningún programa puede abrir:** la lista está en `VERIFICACION.md`, en «Enlaces rotos». Hay que abrirlos a mano.

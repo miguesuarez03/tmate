@@ -9334,7 +9334,7 @@ export const CITY_INSIGHTS = {
         subcategories: [
           { label: "Alojamiento", score: 4.0, desc: "En Strathclyde, residencia para intercambio desde 146,16 £ por semana (2026-27)." },
           { label: "Comida y supermercados", score: 5.5, desc: "Supermercados británicos estándar mantienen el gasto en comida razonable." },
-          { label: "Transporte", score: 5.0, desc: "El Subway cuesta 1,80 £ con Smartcard, y hay abono de estudiante de diez semanas por 132 £." },
+          { label: "Transporte", score: 5.0, desc: "El Subway cuesta 1,80 £ con Smartcard, y hay un abono de diez semanas por 132 £." },
           { label: "Ocio y gastos diarios", score: 4.5, desc: "Salir se nota en el presupuesto, pero museos como Kelvingrove son gratis." },
         ],
       },
@@ -12536,7 +12536,7 @@ export const CITY_INSIGHTS = {
         summary: "El presupuesto de Loyola University Chicago sale entre 2.430 y 2.640 USD al mes.",
         color: "#B45309",
         subcategories: [
-          { label: "Alojamiento", score: 3.5, desc: "Residencia en doble, de 11.270 a 13.826 USD por curso (2026-27)." },
+          { label: "Alojamiento", score: 3.5, desc: "Residencia en doble, de 11.270 a 14.950 USD por curso (2026-27)." },
           { label: "Comida y supermercados", score: 5.5, desc: "En residencia, el plan de comidas es obligatorio. Por libre, los barrios tienen opciones para todos los bolsillos." },
           { label: "Transporte", score: 7.0, desc: "U-Pass de 160 USD por semestre. Sin él, 75 USD por 30 días." },
           { label: "Ocio y gastos diarios", score: 5.0, desc: "Playas, parques y Millennium Park son gratis." },
@@ -12551,7 +12551,7 @@ export const CITY_INSIGHTS = {
         color: "#EF4444",
         subcategories: [
           { label: "Disponibilidad", score: 6.0, desc: "Oferta en muchos barrios, con precios muy distintos." },
-          { label: "Precio", score: 5.0, desc: "Por curso y en doble, de 11.270 a 13.826 USD en la residencia de Loyola University Chicago." },
+          { label: "Precio", score: 5.0, desc: "Por curso y en doble, de 11.270 a 14.950 USD en la residencia de Loyola University Chicago." },
           { label: "Facilidad de búsqueda", score: 5.5, desc: "Si buscas por libre, mira antes el barrio y el trayecto en la «L»." },
           { label: "Residencias universitarias", score: 7.0, desc: "En el campus de Lake Shore, junto al lago y con plan de comidas." },
         ],
